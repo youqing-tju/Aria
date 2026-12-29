@@ -8,7 +8,8 @@ The first six studies are preserved in [413088c0](https://github.com/youqing-tju
 | [02](https://github.com/youqing-tju/daylight-widget/commit/d3225f98a237a292db0b6d73d3f540705bd08583) | [Controls](preview/controls.jpg) | 9 | 24 | 10 passed | 34 passed |
 | [03](https://github.com/youqing-tju/daylight-widget/commit/e44f936e22a5b4d3881a7301b0b38fafbb0123ed) | [Transitions](preview/transitions.jpg) | 10 | 34 | 10 passed | 45 passed |
 | [04](https://github.com/youqing-tju/daylight-widget/commit/8c40b463a71f434f7a0064b4654ccb1ae9cbec7a) | [Workspace](preview/workspace.jpg) | 9 | 43 | 10 passed | 55 passed |
-| 05 | [Navigation](preview/navigation.jpg) | 9 | 52 | 10 passed | 65 passed |
+| [05](https://github.com/youqing-tju/daylight-widget/commit/111d5a1eabf04afba430a273eb2fe2f5fb7381e6) | [Navigation](preview/navigation.jpg) | 9 | 52 | 10 passed | 65 passed |
+| 06 | [Feedback](preview/feedback.jpg) | 10 | 62 | 10 passed | 76 passed |
 
 ## What was checked
 

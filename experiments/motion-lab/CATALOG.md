@@ -4,7 +4,7 @@ Search by number or name in the [local gallery](index.html). Append the ID after
 
 The [integration notes](INTEGRATION.md) explain host values, presets and scheduling boundaries. See [references](REFERENCES.md) for design influences and licensing.
 
-52 interactive studies in 7 categories.
+62 interactive studies in 8 categories.
 
 ## Atmosphere
 
@@ -26,6 +26,21 @@ The [integration notes](INTEGRATION.md) explain host values, presets and schedul
 | 22 | [Curve handle](src/studies/controls.js#L220) | `#curve` | Bend a timing curve | Handle 18% → Handle 65% | Spring period, Sample points |
 | 23 | [Anchor grid](src/studies/controls.js#L252) | `#anchor` | Snap a widget into place | Center → Lower center | Spring period, Corner inset |
 | 24 | [Constellation search](src/studies/controls.js#L289) | `#constellation` | Type S, K, Y or tap | All 8 → S · 4 matches | Spring period, Orbit radius |
+
+## Feedback
+
+| No. | Study | ID | Gesture | Initial → next | Tuning |
+| --- | --- | --- | --- | --- | --- |
+| 53 | [Echo undo](src/studies/feedback.js) | `#echo` | Undo a dismissed task | Dismissed → Restored | Spring period, Afterimages |
+| 54 | [Finish loop](src/studies/feedback.js) | `#finish` | Scrub through completion | 53% → Complete | Spring period, Loop weight |
+| 55 | [Hush bell](src/studies/feedback.js) | `#hush` | Silence the reminder | Alerts on → Muted | Spring period, Swing |
+| 56 | [Find beacon](src/studies/feedback.js) | `#beacon` | Ping a device on the map | Desk → Keys | Spring period, Ping radius |
+| 57 | [Tag validation](src/studies/feedback.js) | `#validation` | Type MINT or tap | Empty → M | Spring period, Join depth |
+| 58 | [Notice queue](src/studies/feedback.js) | `#notices` | Flick away one reminder | Tea break → Water plants | Spring period, Card tilt |
+| 59 | [Carbon copy](src/studies/feedback.js) | `#carbon` | Copy a swatch | Original → Copied | Spring period, Arc height |
+| 60 | [Packet chute](src/studies/feedback.js) | `#download` | Send a file to the tray | Local → Stored | Spring period, Packet rows |
+| 61 | [Proof mark](src/studies/feedback.js) | `#proof` | Accept the correction | Suggested → Corrected | Spring period, Annotation lift |
+| 62 | [Milestone medal](src/studies/feedback.js) | `#medal` | Pin an achievement | In progress → Awarded | Spring period, Pleats |
 
 ## Navigation
 

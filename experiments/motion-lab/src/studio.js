@@ -125,6 +125,7 @@
     const follow = motion.spring(initial / max, 2.5, 0.8);
     const touch = motion.spring(0, 5, 0.78);
     const impulse = motion.spring(0, 3, 1);
+    const reject = def.reject && motion.spring(0, 6, 0.28);
     // Spatial choices can cross a row boundary without visiting the intervening slots.
     const position = def.position?.(initial).map(component => motion.spring(component));
     let value = initial, origin = 0, point = { x: 240, y: 150 };
@@ -181,6 +182,10 @@
       key(key) {
         const target = def.shortcut?.(key, value);
         if (Number.isInteger(target)) commit(target);
+        else if (def.reject?.(key) && value < max) {
+          reject.v = 45;
+          return true;
+        }
         else if (role === "slider" && (key === " " || key === "Enter")) activate();
         else if (key === "Home") commit(0);
         else if (key === "End") commit(max);
@@ -201,7 +206,7 @@
       state: () => ({
         value, phase: travel.x, f: clamp(travel.x), lag: clamp(follow.x),
         tail: follow.x, speed: travel.v, p: clamp(touch.x), kick: clamp(impulse.x),
-        x: point.x, y: point.y,
+        x: point.x, y: point.y, reject: reject?.x ?? 0,
         u: position?.[0].x ?? 0, v: position?.[1].x ?? 0
       })
     };

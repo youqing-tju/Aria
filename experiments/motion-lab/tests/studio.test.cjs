@@ -170,3 +170,21 @@ test("Reading boundaries and direct directory keys", () => {
   assert.ok(index.key("A"));
   assert.equal(index.value(),0);
 });
+
+test("Sample correction rejects unexpected letters and completion can be undone", () => {
+  const m = model("validation");
+  assert.ok(m.key("M"));
+  assert.ok(m.key("z"));
+  assert.equal(m.value(),1);
+  m.advance(0.014,false);
+  assert.notEqual(m.state().reject,0);
+  m.advance(0,true);
+  assert.equal(m.state().reject,0);
+  for (const key of ["I","N","T"]) m.key(key);
+  assert.equal(m.value(),4);
+  m.key("Backspace");
+  assert.equal(m.value(),3);
+  assert.equal(gesture("finish",136,258,289,0,53),100);
+  assert.equal(gesture("finish",375,258,-305,0,100),0);
+  assert.equal(gesture("notices",325,150,-210,0),1);
+});
