@@ -1,6 +1,7 @@
 {
   "style": {
     "ambient": "Ambient",
+    "architectural": "Architectural",
     "atmospheric": "Atmospheric",
     "cinematic": "Cinematic",
     "clay": "Clay",
@@ -134,6 +135,7 @@
     "procedural": "Procedural",
     "projection": "Projection",
     "react": "React",
+    "react-native": "React Native",
     "shading": "Shading",
     "spring-tokens": "Spring tokens",
     "svg": "SVG",

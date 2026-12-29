@@ -7,6 +7,10 @@
   const { element, link, metadata } = A.reviews;
   const $ = id => document.getElementById(id);
   const kinds = { scene: "Animated scenes", system: "UI motion sets" };
+  const rightsLabels = { permissive: "Permissive or CC0", copyleft: "Copyleft",
+    declared: "Project declaration", limited: "Restricted or no grant",
+    conflict: "Conflicting terms", unknown: "Unknown" };
+  const checkLabels = { interaction: "Observed in use", page: "Page or shell", "author-link": "Creator link only" };
   const eachKind = (items, kind) => items.filter(t => t.kind === kind);
   const buildTerms = row => normalize([row.id, row.title, ...row.creators, kinds[row.kind],
     ...tagTerms(row), row.license.code, row.license.media, ...row.related.flatMap(id => [
@@ -16,18 +20,49 @@
   A.themeBrowser = function themeBrowser({ visibility, openStudy, address }) {
     const dialog = $("theme-guide"), search = $("theme-search"), list = $("theme-results");
     const kind = $("theme-kind"), pick = $("theme-pick"), body = $("theme-entry");
+    const rights = $("theme-rights"), check = $("theme-check"), order = $("theme-order");
+    const refinements = [rights, check, order];
+    function options(select, labels, field) {
+      select.add(new Option("All", ""));
+      for (const [value, label] of Object.entries(labels)) {
+        const count = themes.filter(row => field(row) === value).length;
+        if (count) select.add(new Option(label + " · " + count, value));
+      }
+    }
+    options(rights, rightsLabels, row => row.license.status);
+    options(check, checkLabels, row => row.previewCheck);
     let results = themes, selected = themes[0], atlas, terms;
+    // Render every selection immediately. Keep only the newest URL in a burst
+    // so typing or holding an arrow does not exhaust the browser's history budget.
+    let pending = 0, written = -Infinity;
+    function cancelLink() {
+      clearTimeout(pending);
+      pending = 0;
+    }
+    function syncLink(remember, flush = false) {
+      cancelLink();
+      const wait = 240 - (performance.now() - written);
+      const origin = location.href;
+      const commit = () => {
+        pending = 0;
+        if (!dialog.open || location.href !== origin) return;
+        written = performance.now();
+        address("theme/" + (selected?.id ?? ""), remember);
+      };
+      if (remember || flush || wait <= 0) commit();
+      else pending = setTimeout(commit, wait);
+    }
     $("theme-count").textContent = themes.length;
-    kind.add(new Option("All themes · " + themes.length, ""));
+    kind.add(new Option("All · " + themes.length, ""));
     for (const [id, label] of Object.entries({ scene: "Scenes", system: "UI sets" })) {
       kind.add(new Option(label + " · " + eachKind(themes, id).length, id));
     }
     function reset() {
       search.value = "";
       kind.value = "";
+      for (const field of refinements) field.value = "";
     }
     function searchTag(value) {
-      reset();
       search.value = value;
       filter();
       search.focus();
@@ -43,7 +78,10 @@
         const slot = element("span");
         atlas.attach(slot, A.catalog.find(spec => spec.id === id), "highlights");
         button.append(slot, element("span", String(study.no).padStart(2, "0"), "index"), study.name);
-        button.addEventListener("click", () => openStudy(id));
+        button.addEventListener("click", () => {
+          if (pending) syncLink(false, true);
+          openStudy(id);
+        });
         section.append(button);
       }
       return section;
@@ -95,7 +133,7 @@
       if (!row) {
         body.replaceChildren();
         delete body.dataset.themeId;
-        address("theme/", remember);
+        syncLink(remember);
         return;
       }
       for (const item of list.querySelectorAll("button")) {
@@ -108,13 +146,22 @@
         }
       }
       describe(row);
-      address("theme/" + row.id, remember);
+      syncLink(remember);
     }
     function filter(remember = false) {
       const words = normalize(search.value.trim()).split(/\s+/);
+      const active = refinements.filter(field => field.value).length;
+      $("theme-active").textContent = active ? " · " + active + " active" : "";
       results = themes.filter(t => (!kind.value || t.kind === kind.value) &&
+        (!rights.value || t.license.status === rights.value) &&
+        (!check.value || t.previewCheck === check.value) &&
         words.every(word => /^#\d+$/.test(word) ? t.related.some(id => studies[id].no === Number(word.slice(1))) :
           matchesWord(t, terms.get(t.id), word)));
+      if (order.value) {
+        const key = order.value === "title" ? row => row.title : row => row.creators[0];
+        results.sort((a, b) => a.kind.localeCompare(b.kind, "en") ||
+          key(a).localeCompare(key(b), "en") || a.id.localeCompare(b.id, "en"));
+      }
       list.replaceChildren();
       pick.replaceChildren();
       for (const [group, label] of Object.entries(kinds)) {
@@ -158,7 +205,7 @@
         body.focus();
       }
     });
-    kind.addEventListener("change", () => filter());
+    for (const field of [kind, ...refinements]) field.addEventListener("change", () => filter());
     pick.addEventListener("change", () => select(results.find(row => row.id === pick.value)));
     list.addEventListener("keydown", event => {
       if (event.altKey || event.metaKey || event.ctrlKey) return;
@@ -171,6 +218,7 @@
     });
     dialog.addEventListener("close", () => {
       if (dialog.open) return;
+      cancelLink();
       atlas?.clear();
       body.replaceChildren();
       list.replaceChildren();

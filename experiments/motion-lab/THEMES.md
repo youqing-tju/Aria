@@ -1,6 +1,6 @@
 # Theme field guide
 
-13 whole animated scenes and 14 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+16 whole animated scenes and 17 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,12 +8,12 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 14 | Playback or gesture observed | 3 |
-| Project declaration | 1 | Page or shell checked | 23 |
+| Permissive notice or public domain dedication | 17 | Playback or gesture observed | 3 |
+| Project declaration | 1 | Page or shell checked | 29 |
 | Conflicting terms | 1 | Creator link only | 1 |
 | Copyleft | 1 |  |  |
-| Restricted or no grant | 4 |  |  |
-| Unknown | 6 |  |  |
+| Restricted or no grant | 5 |  |  |
+| Unknown | 8 |  |  |
 
 ## Animated scenes
 
@@ -32,6 +32,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [fluid-wake](#fluid-wake) | WebGL Fluid Simulation | MIT · simulation code |
 | [pieces-menagerie](#pieces-menagerie) | In Pieces | Unknown |
 | [population-relief](#population-relief) | Human Terrain | MIT · repository notice |
+| [paper-equilibrium](#paper-equilibrium) | Origami Simulator | MIT · simulator code |
+| [baobab-rooms](#baobab-rooms) | UNESCO Virtual Museum of Stolen Cultural Objects | Unknown |
+| [airmail-globe](#airmail-globe) | Paper Planes | Unknown |
 
 ## UI motion sets
 
@@ -51,6 +54,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [kando-radial](#kando-radial) | Kando · radial menus | MIT · application code |
 | [pixel-departures](#pixel-departures) | Burn My Windows · pixel transitions | GPL-3.0-or-later · selected shaders |
 | [view-timelines](#view-timelines) | Scroll-driven Animations · view timelines | Apache-2.0 · site code |
+| [ionic-sheets](#ionic-sheets) | Ionic · sheet and overlay gestures | MIT · framework |
+| [elastic-outlines](#elastic-outlines) | Elastic SVG Elements | Custom · no redistribution as-is |
+| [screen-bounds](#screen-bounds) | Screen Transitions · gesture ownership | MIT · transition toolkit |
 
 ## canvas-cycle
 
@@ -509,6 +515,114 @@ The repository carries a 2016 MIT notice for Russell Goldenberg and the starter 
 - Motion · Projection, Depth, Tracking
 - Use · Comparison, Data, Navigation
 - Technology · WebGL, Projection, Grid
+
+## paper-equilibrium
+
+**Origami Simulator** · Animated scenes
+
+Amanda Ghassaei · simulator / Erik Demaine and Neil Gershenfeld · research coauthors / Sasaki Kosuke and project contributors
+
+[Local guide](index.html#theme/paper-equilibrium) · [External preview](https://origamisimulator.org/) · [Simulator repository](https://github.com/amandaghassaei/OrigamiSimulator) · [Author’s illustrated explanation](https://amandaghassaei.com/projects/origami_simulator/) · [Credits and controls](https://github.com/amandaghassaei/OrigamiSimulator/blob/903ef27afcec7113390659935ae884798ed27188/README.md) · [License evidence](https://github.com/amandaghassaei/OrigamiSimulator/blob/903ef27afcec7113390659935ae884798ed27188/LICENSE)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+The original uses a GPU solver. Its live 3D behavior and VR mode were not tested.
+
+**Watch**
+
+Move Fold Percent through zero and reverse the creases. Rotate the model halfway through a fold, then switch to Strain in Advanced Options.
+
+All the creases pull on the same sheet at once. A solver balances the forces as the fold target changes. The tension between two neighboring faces becomes as informative as the final shape.
+
+**Compare locally**
+
+Concertina map preserves a route through several folds. Origami heart separates the timing of two wings. Paper gyroscope lets you inspect an edge-on view without changing the underlying shape.
+
+[33 · Concertina map](index.html#concertina) · [15 · Origami heart](index.html#heart) · [63 · Paper gyroscope](index.html#gyro)
+
+**Rights**
+
+Code · MIT · simulator code / Media · Separate · crease patterns
+
+The license identifies Amanda Ghassaei. Individual crease patterns, diagrams and libraries have their own creators. Check them before importing or distributing an example.
+
+- Style · Paper, Sculptural, Diagram
+- Input · Scrub, Rotate, Drag
+- Motion · Fold, Projection, Balance
+- Use · Simulation, Illustration
+- Technology · WebGL, Three.js, Shading
+
+## baobab-rooms
+
+**UNESCO Virtual Museum of Stolen Cultural Objects** · Animated scenes
+
+UNESCO · commissioning institution / Francis Kéré and Kéré Architecture · spatial design / DDB Paris and makemepulse · creative and technical production
+
+[Local guide](index.html#theme/baobab-rooms) · [External preview](https://museum.unesco.org/) · [Studio walkthrough](https://www.makemepulse.com/case-study/unesco-virtual-museum-of-stolen-cultural-objects) · [Institutional launch record](https://www.unesco.org/en/articles/unesco-launches-worlds-first-virtual-museum-stolen-cultural-objects-global-scale-mondiacult-2025) · [License evidence](https://www.unesco.org/en/culture-and-digital-technologies/virtual-museum)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+Review based on the museum loading page, institutional record and studio walkthrough. Full 3D and headset navigation remain unverified.
+
+**Watch**
+
+Follow the curving ramp from the central tree into a regional room. Compare the spatial route with the direct menu for Return and Restitution.
+
+The spiral supplies a continuous sense of ascent. The baobab gives the visitor a landmark to return to. A room menu offers a shorter path when the purpose changes from exploring to finding a specific collection.
+
+**Compare locally**
+
+Folder tunnel changes the viewing frame. Direction ribbon anticipates the next corner. Shared horizon connects a thumbnail to a detail view. Look for an equally clear way back in all three.
+
+[51 · Folder tunnel](index.html#tunnel) · [44 · Direction ribbon](index.html#direction) · [26 · Shared horizon](index.html#hero)
+
+**Rights**
+
+Code · Unknown / Media · All rights reserved · cited visualizations
+
+UNESCO identifies separate copyright holders for the ramp, interiors and digitization example. No engine license or permission to reuse objects or reconstructions verified.
+
+- Style · Architectural, Cinematic, Sculptural
+- Input · Pick
+- Motion · Depth, Projection, Tracking
+- Use · Navigation, Storytelling, Illustration
+- Technology · WebGL, Projection
+
+## airmail-globe
+
+**Paper Planes** · Animated scenes
+
+Active Theory · design and development / Experiments with Google · publisher
+
+[Local guide](index.html#theme/airmail-globe) · [External preview](https://paperplanes.world/) · [Studio project](https://activetheory.net/work/paper-planes) · [Publisher’s preview](https://experiments.withgoogle.com/paper-planes)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+The original uses location stamps and sharing. The application shell and project record were checked without granting location access or sending a plane.
+
+**Watch**
+
+Use the publisher’s preview to follow a sheet from its folds to the location stamp and release. Look for the moment personal craft becomes shared travel.
+
+Folding, stamping and throwing give the same small object three successive roles. The catch makes the path between people tangible, even when the sender has left.
+
+**Compare locally**
+
+Ink seal commits a mark, Window handoff crosses a boundary and Pixel courier announces delivery. Decide where a sender should still be able to cancel.
+
+[7 · Ink seal](index.html#seal) · [36 · Window handoff](index.html#handoff) · [73 · Pixel courier](index.html#courier)
+
+**Rights**
+
+Code · Unknown / Media · Unknown · illustrations and motion
+
+The publisher’s showcase identifies Active Theory and WebGL. No reusable project repository or license verified.
+
+- Style · Paper, Playful
+- Input · Drag, Flick
+- Motion · Fold, Transfer, Sequence
+- Use · Communication, Transfer, Illustration
+- Technology · WebGL, Projection
 
 ## mochi-clay
 
@@ -993,3 +1107,109 @@ Bramus identifies the page source and confirms there is no public site repositor
 - Motion · Depth, Projection, Snap, Tracking
 - Use · Reading, Navigation, Layout
 - Technology · CSS, DOM layers
+
+## ionic-sheets
+
+**Ionic · sheet and overlay gestures** · UI motion sets
+
+Ionic Framework contributors / Drifty Co. · copyright holder
+
+[Local guide](index.html#theme/ionic-sheets) · [External preview](https://ionicframework.com/docs/api/modal) · [Framework repository](https://github.com/ionic-team/ionic-framework) · [Action sheet](https://ionicframework.com/docs/api/action-sheet) · [Gesture and snap logic](https://github.com/ionic-team/ionic-framework/blob/ed65c196c337367491f4221f028f0923d6e896b4/core/src/components/modal/gestures/sheet.ts) · [Sheet animation](https://github.com/ionic-team/ionic-framework/blob/ed65c196c337367491f4221f028f0923d6e896b4/core/src/components/modal/animations/sheet.ts) · [Action sheet entrance](https://github.com/ionic-team/ionic-framework/blob/ed65c196c337367491f4221f028f0923d6e896b4/core/src/components/action-sheet/animations/ios.enter.ts) · [License evidence](https://github.com/ionic-team/ionic-framework/blob/ed65c196c337367491f4221f028f0923d6e896b4/LICENSE)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+The source and web documentation were checked. Native platform behavior was not tested.
+
+**Watch**
+
+Compare a slow sheet drag with an early, fast release. Stop at a middle breakpoint, then move the content. Contrast that handoff with a single-step action sheet.
+
+A sheet can expand, hand control to scrolling or dismiss. Release speed helps choose the next stop. The backdrop and presenting surface follow the sheet so that partial coverage has a legible meaning.
+
+**Compare locally**
+
+Edge pocket exposes a flick threshold. Scissor lift shows discrete heights. Notice queue gives a card an exit of its own. Compare where the touch target should stop accepting input.
+
+[6 · Edge pocket](index.html#pocket) · [71 · Scissor lift](index.html#lift) · [58 · Notice queue](index.html#notices)
+
+**Rights**
+
+Code · MIT · framework / Media · Unknown · documentation examples
+
+The source license covers Ionic Framework. Review documentation assets and downstream components separately. The linked implementation paths describe Ionic’s iOS mode.
+
+- Style · Minimal, Geometric
+- Input · Drag, Swipe, Flick
+- Motion · Snap, Depth, Threshold
+- Use · Navigation, Selection, Layout
+- Technology · CSS, DOM layers
+
+## elastic-outlines
+
+**Elastic SVG Elements** · UI motion sets
+
+Manoela Ilic · design and article / Codrops · publisher
+
+[Local guide](index.html#theme/elastic-outlines) · [External preview](https://tympanus.net/Development/ElasticSVGElements/) · [Demo repository](https://github.com/codrops/ElasticSVGElements) · [Author’s breakdown](https://tympanus.net/codrops/2014/12/15/elastic-svg-elements/) · [Pull-up menu](https://tympanus.net/Development/ElasticSVGElements/pullupmenu.html) · [Inputs](https://tympanus.net/Development/ElasticSVGElements/inputs.html) · [Site license](https://tympanus.net/codrops/licensing/) · [License evidence](https://github.com/codrops/ElasticSVGElements/blob/733bfc20d164f262622dcd47c7905d762c8804db/README.md)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+**Watch**
+
+Open the sidebar, lift the pull-up menu and focus a field under Inputs. Follow the edge nearest the action and compare how far the rest of the control moves.
+
+An animated path absorbs the pull while the content has a stable baseline. Menus can bend across their full width. A field can give the same cue with a much smaller piece of its outline.
+
+**Compare locally**
+
+Privacy zip opens a boundary. Soft radio stretches between stops. Focus key separates a moving face from its hit target. Compare what moves when the pointer changes course.
+
+[9 · Privacy zip](index.html#zip) · [10 · Soft radio](index.html#membrane) · [2 · Focus key](index.html#keycap)
+
+**Rights**
+
+Code · Custom · no redistribution as-is / Media · Separate · icons and dependencies
+
+The project README allows integration but restricts republication, redistribution or sale as-is. The general Codrops MIT default allows exceptions. Snap.svg, Draggabilly and Font Awesome require separate checks.
+
+- Style · Playful, Minimal
+- Input · Drag, Tap, Type
+- Motion · Elastic, Morph, Stretch
+- Use · Forms, Navigation, Feedback
+- Technology · SVG, Paths, DOM layers
+
+## screen-bounds
+
+**Screen Transitions · gesture ownership** · UI motion sets
+
+Ed (eds2002) · author / React Navigation · article host
+
+[Local guide](index.html#theme/screen-bounds) · [External preview](https://reactnavigation.org/blog/2026/04/27/building-custom-screen-transitions/) · [Toolkit repository](https://github.com/eds2002/react-native-screen-transitions) · [Bounds transitions](https://screen-transitions.esjr.org/shared-elements/) · [Gesture ownership](https://screen-transitions.esjr.org/gesture-ownership/) · [Project guide](https://github.com/eds2002/react-native-screen-transitions/blob/4a0355452e83216fa5a02d1fdd0297968b1f88f5/README.md) · [License evidence](https://github.com/eds2002/react-native-screen-transitions/blob/4a0355452e83216fa5a02d1fdd0297968b1f88f5/LICENSE)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+The preview is the creator’s illustrated walkthrough. No mobile application was installed.
+
+**Watch**
+
+Compare the horizontal card walkthrough with the image zoom example. Follow the origin rectangle and notice when a drag is allowed to take over from scrolling.
+
+The toolkit separates the gesture that owns movement from the geometry used to render it. A saved source rectangle can anchor an expanding mask, while the transition back depends on which view owns the swipe.
+
+**Compare locally**
+
+Origin portal connects a mask to a starting point. Shared horizon keeps one subject recognizable. Layer peel makes the return path scrubbable. Check whether each still reads correctly at half travel.
+
+[27 · Origin portal](index.html#portal) · [26 · Shared horizon](index.html#hero) · [29 · Layer peel](index.html#peel)
+
+**Rights**
+
+Code · MIT · transition toolkit / Media · Unknown · tutorial media
+
+The author’s library is an independent toolkit. Its MIT notice does not cover every host integration, platform asset or tutorial illustration.
+
+- Style · Minimal, Geometric
+- Input · Drag, Swipe, Tap
+- Motion · Shared element, Masking, Tracking
+- Use · Navigation, Layout
+- Technology · React Native, Layers

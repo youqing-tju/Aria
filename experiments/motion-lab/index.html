@@ -252,6 +252,19 @@
           <select id="theme-kind" aria-label="Kind of reference"></select>
           <button id="theme-reset" class="inline-link">Reset</button>
           <select id="theme-pick" aria-label="Choose a reference"></select>
+          <details id="theme-refine">
+            <summary>Evidence &amp; order<span id="theme-active"></span></summary>
+            <div class="theme-fields">
+              <label>Code terms<select id="theme-rights"></select></label>
+              <label>Preview evidence<select id="theme-check"></select></label>
+              <label>Within each group<select id="theme-order">
+                <option value="">Guide order</option>
+                <option value="title">Title A to Z</option>
+                <option value="creator">First creator A to Z</option>
+              </select></label>
+              <p>Code terms cover only the scope shown. Check media separately.</p>
+            </div>
+          </details>
         </div>
         <div id="theme-results" role="group" aria-label="References"></div>
       </div>

@@ -23,3 +23,13 @@ Compare dye and momentum, clipped animal facets, registered population maps, rad
 13 scenes and 14 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 27, Playwright WebKit 6. Each browser checked 107 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/9b31ba50560487d4e5c532fbb145b1b6c6f957a1) · 586199 bytes · SHA-256 `15dd9213e8b8bcae4fef2607d8571f2d7cf56b9ec6dce591e10cdb25d8e979c6`
+
+## 33 references · Folds, spatial navigation and gesture ownership
+
+[paper-equilibrium](THEMES.md#paper-equilibrium) · [baobab-rooms](THEMES.md#baobab-rooms) · [airmail-globe](THEMES.md#airmail-globe) · [ionic-sheets](THEMES.md#ionic-sheets) · [elastic-outlines](THEMES.md#elastic-outlines) · [screen-bounds](THEMES.md#screen-bounds)
+
+These entries compare a simulated crease, a spiral exhibition, a traveling paper plane, sheet stops, elastic SVG outlines and mobile screen bounds. The museum review relied on the studio walkthrough. No location permission was granted and no native apps were installed. The guide now filters code terms and preview evidence separately and orders each group by creator or title. A first WebKit run exposed a history limit on the 101st rapid write and a second exposed a native picker width issue at 320 px. The final build coalesces URL changes, keeps a short sidebar’s search field in view and contains the picker. All three engines passed 155 rapid selections, immediate preview and back, close and 320–1220 px layouts. Chromium rechecked all 100 inspector records, 1,200 exact study poses and 400 Atlas frames against the gallery baseline.
+
+16 scenes and 17 UI sets. 128 Node tests passed. Browser coverage included Chromium 33, Firefox 6, Playwright WebKit 33. Each browser checked 117 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/729b42a9a853efbf489e490eea08436a787a33a5) · 602256 bytes · SHA-256 `4529fe2a367d4bb7d4feaedb176e138cb2286c91164f47e009ba3ad32b751ad5`

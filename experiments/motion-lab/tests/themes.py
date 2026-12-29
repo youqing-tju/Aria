@@ -28,7 +28,7 @@ def current(page, theme):
     expect(page.locator("#theme-guide")).to_be_visible()
     expect(page.locator("#theme-entry")).to_have_attribute("data-theme-id", theme)
     expect(page.locator("#theme-title")).to_have_text(INDEX[theme]["title"])
-    assert page.url.endswith("#theme/" + theme), page.url
+    page.wait_for_function("id => location.hash === '#theme/' + id", arg=theme, timeout=2000)
 
 
 def ready(page):
@@ -179,6 +179,107 @@ def verify_search(page):
     print("PASS", len(pairs), "theme tag queries, keyboard, creator and study search, kind and empty states", flush=True)
 
 
+def verify_refinement(page, args):
+    page.click("#theme-library")
+    details = page.locator("#theme-refine")
+    details.locator("summary").press("Enter")
+    expect(details).to_have_attribute("open", "")
+    rights, checks, order = [page.locator("#theme-" + k) for k in ("rights", "check", "order")]
+    for field, key in ((rights, lambda t: t["license"]["status"]), (checks, lambda t: t["previewCheck"])):
+        choices = field.locator("option").evaluate_all("els => els.map(el => el.value)")
+        assert choices[0] == "" and sorted(choices[1:]) == sorted({key(t) for t in THEMES})
+        for value in choices[1:]:
+            field.select_option(value)
+            assert theme_ids(page) == [t["id"] for t in THEMES if key(t) == value]
+        field.select_option("")
+    # Use a specific overlap, then verify an empty intersection is reversible.
+    rights.select_option("permissive")
+    checks.select_option("interaction")
+    page.select_option("#theme-kind", "system")
+    page.fill("#theme-search", "Tobias Ahlin")
+    assert theme_ids(page) == ["spinkit-tempo"]
+    page.click('#theme-entry button[data-tag="technology:css"]')
+    assert theme_ids(page) == [t["id"] for t in THEMES if t["kind"] == "system" and
+                               t["license"]["status"] == "permissive" and t["previewCheck"] == "interaction"
+                               and "css" in t["tags"]["technology"]]
+    page.fill("#theme-search", "Tobias Ahlin")
+    checks.select_option("author-link")
+    expect(page.locator("#theme-empty")).to_be_visible()
+    page.click("#theme-clear")
+    assert all(f.input_value() == "" for f in [rights, checks, order])
+    assert theme_ids(page) == list(INDEX)
+    for value in ("title", "creator"):
+        order.select_option(value)
+        expected = page.evaluate("""([rows, by]) => {
+          const collator = new Intl.Collator("en");
+          const prop = t => by === "creator" ? t.creators[0] : t.title;
+          return ["scene","system"].flatMap(kind =>
+            rows.filter(t => t.kind === kind).sort((a, b) =>
+              collator.compare(prop(a), prop(b)) || collator.compare(a.id, b.id)).map(t => t.id));
+        }""", [THEMES, value])
+        assert theme_ids(page) == expected
+        assert page.locator("#theme-pick option").evaluate_all("opts => opts.map(o => o.value)") == expected
+        nav = page.locator('#theme-results [aria-pressed="true"]')
+        nav.press("End")
+        current(page, expected[-1])
+        nav.press("ArrowDown")
+        current(page, expected[0])
+        page.click("#theme-prev")
+        current(page, expected[-1])
+    rights.select_option("copyleft")
+    expect(page.locator("#theme-active")).to_have_text("· 2 active")
+    check_axe(page, args.axe, "theme evidence controls")
+    details.locator("summary").click()
+    page.click("#theme-guide .close")
+    page.click("#theme-library")
+    assert rights.input_value() == "copyleft" and order.input_value() == "creator"
+    assert "pixel-departures" in theme_ids(page)
+    page.click("#theme-reset")
+    expect(page.locator("#theme-active")).to_be_empty()
+    assert theme_ids(page) == list(INDEX)
+    page.click("#theme-guide .close")
+    print("PASS scoped code and playback evidence, combined tags, both group orders and reset", flush=True)
+
+
+def verify_burst(page):
+    page.click("#theme-library")
+    start = theme_ids(page).index(page.locator("#theme-entry").get_attribute("data-theme-id"))
+    hops = 155
+    count = page.evaluate("""n => {
+      const replace = history.replaceState;
+      let writes = 0;
+      history.replaceState = function (...args) {
+        ++writes;
+        return replace.apply(this, args);
+      };
+      try {
+        for (let i = 0; i < n; ++i) document.querySelector('#theme-next').click();
+      } finally {
+        history.replaceState = replace;
+      }
+      return writes;
+    }""", hops)
+    assert count < hops // 2, count
+    current(page, THEMES[(start + hops) % len(THEMES)]["id"])
+    # Open a local demo before the last selection has been written.
+    page.evaluate("""() => {
+        document.querySelector('#theme-next').click();
+        document.querySelector('.theme-studies button').click();
+    }""")
+    target = THEMES[(start + hops + 1) % len(THEMES)]
+    assert page.url.endswith("#" + target["related"][0])
+    page.go_back()
+    current(page, target["id"])
+    page.evaluate("""() => {
+        document.querySelector('#theme-next').click();
+        document.querySelector('#theme-guide .close').click();
+    }""")
+    page.wait_for_function("!location.hash")
+    page.wait_for_timeout(300)
+    assert page.evaluate("!location.hash && !document.querySelector('#theme-guide').open")
+    print("PASS", hops, "rapid theme choices, final link, immediate preview, browser back and close", flush=True)
+
+
 def verify_navigation(page, args):
     page.fill("#search", "sergi zal")
     page.select_option("#sort-by", "motion")
@@ -269,7 +370,28 @@ def verify_responsive(page, args):
         page.tap("#inspector .close")
         current(page, "scroll-dusk")
         page.tap("#theme-guide .close")
-    print("PASS touch comparison and dark layout from 320 to 1220 CSS pixels", flush=True)
+    page.tap("#theme-library")
+    page.tap("#theme-refine summary")
+    for width, height in [(320, 640), (500, 390), (751, 510), (950, 640), (1220, 900)]:
+        page.set_viewport_size({"width": width, "height": height})
+        if width > 750:
+            page.fill("#theme-search", "UNESCO")
+            expect(page.locator("#theme-search")).to_be_in_viewport(ratio=0.98)
+            page.fill("#theme-search", "")
+        page.select_option("#theme-rights", "unknown")
+        page.select_option("#theme-order", "title")
+        if width <= 750:
+            page.select_option("#theme-pick", "baobab-rooms")
+        else:
+            page.tap('[data-reference="baobab-rooms"]')
+        current(page, "baobab-rooms")
+        assert page.evaluate("""[...document.querySelectorAll(
+           '#theme-guide,#theme-body,#theme-entry,#theme-tools,#theme-refine,.theme-fields,#theme-index'
+           )].every(e => e.scrollWidth <= e.clientWidth+1)"""), width
+        page.tap("#theme-reset")
+        assert theme_ids(page) == list(INDEX)
+    page.tap("#theme-guide .close")
+    print("PASS touch comparison, expanded evidence controls and dark layout from 320 to 1220 CSS pixels", flush=True)
 
 
 def main():
@@ -299,6 +421,8 @@ def main():
             else:
                 verify_all(page, args)
                 verify_search(page)
+                verify_refinement(page, args)
+                verify_burst(page)
                 verify_navigation(page, args)
             page.close()
         browser.close()
