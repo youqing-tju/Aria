@@ -4,7 +4,7 @@ Search by number or name in the [local gallery](index.html). Append the ID after
 
 The [integration notes](INTEGRATION.md) explain host values, presets and scheduling boundaries. See [references](REFERENCES.md) for design influences and licensing.
 
-90 interactive studies in 9 categories.
+100 interactive studies in 10 categories.
 
 ## Atmosphere
 
@@ -95,6 +95,21 @@ The [integration notes](INTEGRATION.md) explain host values, presets and schedul
 | 79 | [Isometric week](src/studies/pixels.js) | `#voxel` | Extrude task totals | Mon → Fri | Spring period, Unit height |
 | 80 | [Cat nap](src/studies/pixels.js) | `#nap` | Wake the desk companion | Napping → Available | Spring period, Tail reach |
 | 81 | [Koi decoder](src/studies/pixels.js) | `#mosaic` | Resolve a tiled picture | 32 px → 8 px | Spring period, Ripple pitch |
+
+## Playground
+
+| No. | Study | ID | Gesture | Initial → next | Tuning |
+| --- | --- | --- | --- | --- | --- |
+| 91 | [Glass kaleidoscope](src/studies/playground.js) | `#kaleidoscope` | Turn the crystal | Facet 7 → Facet 21 | Spring period, Mirrors |
+| 92 | [Clock bridge](src/studies/playground.js) | `#bridge` | Find a shared hour | 07:00 → 13:00 | Spring period, Offset |
+| 93 | [Ribbon plotter](src/studies/playground.js) | `#plotter` | Draw or unwind the rosette | 18% drawn → 85% drawn | Spring period, Lobes |
+| 94 | [Marking menu](src/studies/playground.js) | `#marking` | Flick toward a command | Pin → Copy | Spring period, Reach |
+| 95 | [Rack focus](src/studies/playground.js) | `#focus` | Shift the focus plane | Foreground → Platform | Spring period, Defocus |
+| 96 | [Sand ledger](src/studies/playground.js) | `#hourglass` | Pour the remaining time | 10 min elapsed → 45 min elapsed | Spring period, Grains |
+| 97 | [Spirit level](src/studies/playground.js) | `#level` | Find the horizontal | -9° → Level | Spring period, Snap zone |
+| 98 | [Wind-up walker](src/studies/playground.js) | `#walker` | Walk through five stops | Inbox → Review | Spring period, Step lift |
+| 99 | [Three-ink mixer](src/studies/playground.js) | `#triad` | Mix a color in two dimensions | 40 / 30 / 30 → 20 / 20 / 60 | Spring period, Ink strength |
+| 100 | [Starlight ferry](src/studies/playground.js) | `#whale` | Connect a whale in the sky | 3 / 20 links → Whale complete | Spring period, Starlight |
 
 ## Tactile
 

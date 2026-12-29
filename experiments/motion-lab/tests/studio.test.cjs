@@ -241,3 +241,26 @@ test("Time, wind, spatial source and steeping limits", () => {
   assert.equal(gesture("steep",237,103,0,121),5);
   assert.equal(gesture("sunroom",240,128,-225,0),0);
 });
+
+test("Radial cancellation, level snap, walker linkage and ink simplex", () => {
+  const marking=model("marking");
+  marking.apply(3);
+  marking.advance(0,true);
+  marking.down({x:240,y:150,inside:true});
+  marking.move({x:311,y:104,dx:71,dy:-46,moved:true,inside:true});
+  marking.up({x:240,y:150,dx:0,dy:0,moved:true,inside:true});
+  assert.equal(marking.value(),3);
+  assert.equal(gesture("level",110,150,118,0,6),15);
+  assert.equal(gesture("whale",110,111,321,0,3),20);
+  for(const u of [-16,-3,8,16]){
+    const p=A.walkerKnee(0,0,u,44);
+    assert.ok(Math.abs(Math.hypot(...p)-25)<1e-8);
+    assert.ok(Math.abs(Math.hypot(p[0]-u,p[1]-44)-25)<1e-8);
+  }
+  assert.equal(A.inkChips.length,66);
+  assert.equal(new Set(A.inkChips.map(chip=>chip.w.join())).size,66);
+  for(const [n,chip] of A.inkChips.entries()){
+    assert.equal(chip.w.reduce((a,b)=>a+b,0),10);
+    assert.equal(gesture("triad",145,50,chip.x-145,chip.y-50),n);
+  }
+});
