@@ -69,6 +69,8 @@ To repeat the calibration, use the environment in [verification](VERIFICATION.md
 python3 -B tests/assess.py --only 1,35,80,84 --output /tmp/aria-pilot.json
 ```
 
+See the [100-study assessment](ASSESSMENT.md) for full-run variation, repeated direct-pointer measurements, outliers and exact reproduction commands.
+
 ## Sources for the protocol
 
 - [Apple Human Interface Guidelines, Motion](https://developer.apple.com/design/human-interface-guidelines/motion) informs the tests of optional movement, gesture feedback and cancellation.

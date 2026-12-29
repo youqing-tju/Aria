@@ -4,7 +4,7 @@
   const $ = selector => document.querySelector(selector);
   const all = selector => [...document.querySelectorAll(selector)];
   const A = AriaMotion;
-  const inspector = $("#inspector"), notebook = $("#notebook");
+  const inspector = $("#inspector"), notebook = $("#notebook"), refine = $("#refine");
   const number = index => String(index + 1).padStart(2, "0");
   const gallery = $("#gallery"), search = $("#search"), category = $("#category");
   const pageSize = 6, storageKey = "aria-motion-stars";
@@ -13,7 +13,7 @@
   const studies = A.catalog.map((spec, index) => ({
     spec, index, saved: { id: spec.id },
     terms: [spec.name, spec.id, spec.hint, spec.action, spec.use, spec.group, spec.channel,
-      spec.role, spec.original ? "original" : ""].join(" ").toLowerCase()
+      spec.role, spec.original ? "original" : "", A.discovery.words(spec.id)].join(" ").toLowerCase()
   }));
   let matches = studies, starred, savedChanged = false;
   try {
@@ -129,6 +129,12 @@
         atlas.attach(card.querySelector(".slot"), spec, $("#pose").value);
         hint.textContent = spec.group;
       } else study.slot = card.querySelector(".slot");
+      const badge = filters.badge(spec.id);
+      if (badge) {
+        hint.title = hint.textContent;
+        hint.textContent = badge;
+        caption.title += " · " + spec.hint + " · Provisional " + badge;
+      }
       caption.addEventListener("click", () => {
         returnTo = caption;
         address(spec.id, true);
@@ -142,16 +148,20 @@
     const container = $(".browse");
     if (!inspector.open && container.getBoundingClientRect().top < 0) container.scrollIntoView();
   }
-  function filter(reset = true) {
-    const query = search.value.trim().toLowerCase();
+  function eligible() {
+    const query = A.discovery.normalize(search.value.trim());
     const words = query.split(/\s+/);
     // A pasted shortlist retains stable catalog order and never changes saved stars.
     const numbers = /^#?\d+(?:\s*[,\uFF0C]\s*#?\d+)*\s*[,\uFF0C]?$/.test(query)
       ? new Set(query.match(/\d+/g).map(Number)) : null;
-    matches = studies.filter(s => (!onlySaved || starred.has(s.spec.id)) &&
+    return studies.filter(s => (!onlySaved || starred.has(s.spec.id)) &&
       (!category.value || s.spec.group === category.value) &&
       (numbers ? numbers.has(s.index + 1) : words.every(word =>
         word === "original" ? s.spec.original : s.terms.includes(word))));
+  }
+  const filters = A.reviews.filters({ changed: () => filter(), visibility: applyVisibility, eligible });
+  function filter(reset = true) {
+    matches = filters.apply(eligible());
     if (reset) {
       firstResult();
       page = 0;
@@ -161,6 +171,7 @@
   function clear() {
     search.value = category.value = "";
     onlySaved = false;
+    filters.reset();
     filter();
   }
   $("#count").textContent = studies.length;
@@ -171,7 +182,7 @@
   }
   window.addEventListener("keydown", e => {
     if (e.key !== "/" || e.ctrlKey || e.altKey || e.metaKey || e.isComposing ||
-        e.target.matches?.("textarea,input,select,[contenteditable]") || inspector.open || notebook.open) return;
+        e.target.matches?.("textarea,input,select,[contenteditable]") || inspector.open || notebook.open || refine.open) return;
     e.preventDefault();
     firstResult();
     search.focus();
@@ -333,8 +344,9 @@
   });
 
   function applyVisibility() {
-    atlas.pause(notebook.open || active);
-    for (const study of live()) study.control.pause(notebook.open || (active && study !== active));
+    const covered = notebook.open || refine.open;
+    atlas.pause(covered || active);
+    for (const study of live()) study.control.pause(covered || (active && study !== active));
   }
   function restore() {
     if (!active) return;
@@ -348,6 +360,7 @@
   }
   function show(study) {
     if (notebook.open) notebook.close();
+    if (refine.open) refine.close();
     restore();
     if (!matches.includes(study)) clear();
     if (layout === "tiles" && !study.slot) {
@@ -364,6 +377,7 @@
     $("#study-name").textContent = spec.name;
     $("#study-group").textContent = spec.group;
     $("#action").textContent = spec.action;
+    A.reviews.inspect(spec.id);
     $("#use").textContent = spec.use;
     $("#principle").textContent = spec.principle;
     const links = [{ label: spec.name + " · MIT source", url: spec.code }, ...spec.sources];
@@ -438,7 +452,7 @@
   });
   $("#notes-button").addEventListener("click", () => { notebook.showModal(); applyVisibility(); });
   notebook.addEventListener("close", applyVisibility);
-  for (const dialog of [inspector, notebook]) {
+  for (const dialog of [inspector, notebook, refine]) {
     const dismiss = dialog === inspector ? dismissStudy : () => dialog.close();
     dialog.querySelector(".close").addEventListener("click", dismiss);
     dialog.addEventListener("click", event => {

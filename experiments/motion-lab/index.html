@@ -69,8 +69,18 @@
     </section>
     <noscript>Enable JavaScript in this browser to run the studies.</noscript>
     <div class="browse">
+      <div class="query-tools">
+        <button class="secondary" id="filter-button" aria-haspopup="dialog" aria-controls="refine">Filters</button>
+        <label class="sort-control">Sort <select id="sort-by" aria-label="Sort studies by"></select></label>
+        <button class="circle-button" id="direction-order" aria-label="Reverse order">↑</button>
+        <span id="score-note" hidden>Provisional · individual scale</span>
+      </div>
+      <div id="applied" hidden>
+        <span id="filter-summary"></span>
+        <button id="forget-filters" class="inline-link">Remove filters</button>
+      </div>
       <div class="filters" role="search" aria-label="Find studies">
-        <input type="search" id="search" placeholder="Search name, gesture or 7, 35, 100" aria-label="Search studies" aria-keyshortcuts="/" title="Use / to search. Separate numbers with commas. Enter opens the first result.">
+        <input type="search" id="search" placeholder="Name, tag, creator or 7, 35, 100" aria-label="Search studies" aria-keyshortcuts="/" title="Use / to search. Separate numbers with commas. Enter opens the first result.">
         <select id="category" aria-label="Category"></select>
         <button id="saved" class="secondary" aria-pressed="false">Saved</button>
         <div class="layout" role="group" aria-label="Layout">
@@ -132,6 +142,7 @@
           </div>
         </div>
         <p id="action"></p>
+        <button id="review-jump" class="inline-link">Credits, tags &amp; review ↓</button>
       </div>
       <aside class="tuning" aria-label="Study options">
         <div class="sections" role="group" aria-label="Study information">
@@ -193,6 +204,58 @@
         </div>
       </aside>
     </div>
+    <section id="review" aria-labelledby="record-title">
+      <div class="review-head">
+        <h3 tabindex="-1" id="record-title"></h3>
+        <button id="return-preview" class="inline-link">Back to preview ↑</button>
+      </div>
+      <div class="record-columns">
+        <div>
+          <div id="credits"></div>
+          <dl id="study-tags"></dl>
+          <details id="baseline"><summary>Separate checks</summary><div id="readiness"></div></details>
+        </div>
+        <div>
+          <h3>Provisional review</h3>
+          <p>Three editorial judgments and one browser measurement. Each stands alone.</p>
+          <div id="observations"></div>
+          <p id="limitation"></p>
+          <details id="trace-evidence">
+            <summary>Test conditions &amp; evidence</summary>
+            <div id="metrics"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </dialog>
+
+  <dialog id="refine" aria-labelledby="refine-title">
+    <div class="dialog-head">
+      <h2 id="refine-title">Filter studies</h2>
+      <button class="circle-button close" aria-label="Cancel filters"><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <form id="criteria">
+      <div class="filter-body">
+        <p>Choose any tag within a group. Results match every group you use, along with your current search, category and saved view.</p>
+        <div class="filter-grid">
+          <label>Design origin<select id="filter-origin" name="origin"><option value="">Any</option></select></label>
+          <label>Intent<select id="filter-intent" name="intent"><option value="">Any</option></select></label>
+        </div>
+        <details id="cutoffs">
+          <summary>Provisional scores · four independent filters</summary>
+          <div class="filter-grid" id="minimums"></div>
+          <p>Each scale runs from 0 to 10. Unknown stays outside numeric thresholds. See a study’s review for the evidence.</p>
+        </details>
+        <label class="narrow-tags">Find a tag<input type="search" id="find-tag" placeholder="Try paper, fold or drag"></label>
+        <p id="tag-empty" hidden>No matching tags. Clear this search to see every option.</p>
+        <div id="tag-fields"></div>
+      </div>
+      <div class="filter-foot">
+        <button type="button" id="reset-draft" class="inline-link">Reset here</button>
+        <output id="draft-count" aria-live="polite"></output>
+        <button class="primary" type="submit" id="apply-filters">Apply</button>
+      </div>
+    </form>
   </dialog>
 
   <dialog id="notebook" aria-labelledby="notes-title">
@@ -203,7 +266,7 @@
     <div class="prose">
       <p>Experiments for a calm desktop widget. Tasks and times are fictional. Saved stars stay in this browser when local storage is available. Other changes last until you reload.</p>
       <h3>Find a study</h3>
-      <p>Press / to focus search. Search by name, number, gesture or use. Paste a shortlist such as 7, 35, 100 and press Enter to open the first match. Search for “original” to return to the first six. Tiles mount up to six at a time. Atlas shows static highlights or a chosen frame for each study. Atlas and List open one study at a time. Star favorites, then select Saved to compare them. The inspector arrows follow your filtered results. Copy the URL to revisit a specific study.</p>
+      <p>Press / to focus search. Search by name, number, gesture, tag or creator. Use Filters to choose tags or set independent score thresholds. Sort by one dimension to show the corresponding provisional score. Paste a shortlist such as 7, 35, 100 and press Enter to open the first match. Search for “original” to return to the first six. Use “origin:original” for project originals. Tiles mount up to six at a time. Atlas shows static highlights or a chosen frame for each study. Atlas and List open one study at a time. Star favorites, then select Saved to compare them. The inspector arrows follow your filtered results. Copy the URL to revisit a specific study.</p>
       <h3>Try a reversal</h3>
       <p>Press Play page twice in quick succession. Slow playback to see how a spring changes course. Use Tab to reach a preview and Enter or Space to try it. Open the caption for controls and keyboard shortcuts. Trace lets you scrub the frames captured while the study is open.</p>
       <h3>Motion preferences</h3>
@@ -215,7 +278,7 @@ button.addEventListener("aria-motion-change", e =&gt; {
   console.log(e.detail.value);
 });</code></pre>
       <h3>Credits</h3>
-      <p>The implementations and artwork are original. Design notes link to the references behind each study. The code is available under the repository's MIT license.</p>
+      <p>Each study links to its implementation and identifies any documented influences and comparison works. All lab drawings and code are independently made under MIT. External references retain their own terms. The review gives provisional editorial observations and describes one browser test.</p>
       <a href="https://github.com/youqing-tju/daylight-widget/tree/research/motion-lab/experiments/motion-lab" target="_blank" rel="noreferrer">Browse the source on GitHub ↗</a>
     </div>
   </dialog>
@@ -246,6 +309,9 @@ button.addEventListener("aria-motion-change", e =&gt; {
   <script src="src/runtime.js"></script>
   <script src="src/trace.js"></script>
   <script src="src/atlas.js"></script>
+  <script src="src/metadata.js"></script>
+  <script src="src/discovery.js"></script>
+  <script src="src/research.js"></script>
   <script src="src/gallery.js"></script>
 </body>
 </html>

@@ -4,6 +4,10 @@ Reviewed on 29 December 2026. The gallery, formulas as implemented, control draw
 
 The references below informed design choices. No source files, screenshots, videos, textures, typefaces, logos, private images or code snippets from them are included. A public demonstration conveys an idea. This project claims no license to redistribute its media. Any third-party license listed below belongs to the cited upstream project.
 
+The [source registry](collection/sources.json) and [per-study records](collection/studies/) distinguish external inspirations, general context, technical sources and later comparisons. The [inventory](collection/README.md) counts both studies and reference records. The six studies below were the first six by date. The term “original” in older gallery shortcuts refers to that batch.
+
+The X embed was viewed in the first round. A text-only recheck could not replay the clip. Apoorv Darshan's repository has an [MIT notice](https://github.com/apoorvdarshan/eclipse-toggle/blob/main/LICENSE). His credit to @matteodotsui is an indirect attribution. The Codrops article credits Luis Goncalves while the [repository credits Luis Manuel](https://github.com/codrops/ParticleEffectsButtons/blob/master/README.md#license) and restricts redistribution as-is. These findings affect attribution and link scope only. No media, code or port from those projects ships here.
+
 ## Collection extensions
 
 The additional studies in the [index](CATALOG.md) are original motion sketches. Their physical references include a rubber stamp, rocker switch, zipper, lamp cord, interlock, ticket, magnetic connector and folded paper. The soft selector uses an independently constructed union of circular paths and a tapered neck. The engineering references below apply across the collection. No new third-party assets or runtime libraries were used. Contact sheets are rendered directly from these study definitions. Generated colors, noise and paths use the same MIT license as the study code.
@@ -24,7 +28,7 @@ The additional studies in the [index](CATALOG.md) are original motion sketches. 
 - [MathWorld on Rule 30](https://mathworld.wolfram.com/Rule30.html) describes elementary cellular automata. Cell garden interprets an even rule number one neighborhood at a time.
 - [Joel Yliluoma on dithering](https://bisqwit.iki.fi/story/howto/dither/jy/) discusses alternatives to ordered thresholding. Two-ink press uses the standard small Bayer matrix with an original procedural landscape. No external image, font, color sample or implementation is included. The van, cat, fish and status letters are drawn from original cell definitions or procedural formulas.
 
-## Six original studies
+## First six studies
 
 | Study | Reference and observation | Independent implementation and rights |
 | --- | --- | --- |

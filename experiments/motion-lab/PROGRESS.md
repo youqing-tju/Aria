@@ -15,6 +15,12 @@ The first six studies are preserved in [413088c0](https://github.com/youqing-tju
 | [09](https://github.com/youqing-tju/daylight-widget/commit/4bb24424cc111b5bccb018921a6f9038fe9f72e0) | [Atmosphere](preview/atmosphere.jpg) | 9 | 90 | 10 passed | 107 passed |
 | [10](https://github.com/youqing-tju/daylight-widget/commit/70c1a0f97ae5193a5b844e4116ff0055d6302958) | [Playground](preview/playground.jpg) | 10 | 100 | 10 passed | 118 passed |
 
+## Catalog review
+
+On 29 December 2026, the [recovered offline gallery](https://github.com/youqing-tju/daylight-widget/commit/2deebfb14a210f14012fac5c3f87babcface6546) matched the previous delivery byte for byte. The [calibration](https://github.com/youqing-tju/daylight-widget/commit/b952e73be903fd752a87a3cce818d982ff181757) preceded the [100 structured records](https://github.com/youqing-tju/daylight-widget/commit/d9e4b24248e2b31acc792017d1d13f50404bd47f). Read [review evidence](ASSESSMENT.md) for the 300 commands, 100 direct probes and 500 additional gestures.
+
+The next offline build passed all 100 interaction cases, the research audit of all records on both entries, 124 Node tests, 23-width layout checks, 700 inspector steps and the original desktop and emulated touch scenarios. In the same browser, 1,200 RGBA pose samples and 400 Atlas encodings matched the reference. Automated accessibility checks found no violations in the tested states and left some contrast and accessible-name checks inconclusive.
+
 ## What was checked
 
 The paint probe exercises both palettes and both parameter limits on one reusable canvas. It checks finite drawing coordinates, save/restore balance, distinct initial renders, and different pixels at the two extreme values of each added control. At the navigation checkpoint it drew 3,556 frames for 52 studies.

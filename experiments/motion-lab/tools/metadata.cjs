@@ -102,6 +102,19 @@ for (const [index, row] of records.entries()) {
   studies[id] = { ...row, performance: measure(data[id]) };
 }
 assert.deepEqual([...allSources].sort(), Object.keys(references).sort(), "Unlinked citations");
+const followUp = json("evidence/releases.json");
+assert.equal(followUp.engine_sha256, environment.engine_sha256, "Check the pointer retest build");
+assert.deepEqual(followUp.viewport, environment.environment.viewport);
+assert.equal("Chromium " + followUp.chromium, environment.environment.browser);
+assert.equal(followUp.rate, environment.environment.rate);
+assert.equal(followUp.dpr, environment.environment.dpr);
+for (const [id, values] of Object.entries(followUp.pointerup_to_draw_ms)) {
+  assert(studies[id] && values.length >= 3 && values.length % 2 === 1, id);
+  assert(values.every(x => Number.isFinite(x) && x >= 0), id);
+  const ordered = values.slice().sort((a,b) => a - b);
+  studies[id].performance.followUp = { n: ordered.length,
+    low: ordered[0], median: ordered[Math.floor(ordered.length / 2)], high: ordered.at(-1) };
+}
 const themes = [];
 const collection = { sources, tags, environment, studies, themes };
 const serialize = value => JSON.stringify(value).replace(/</g, "\\u003c");

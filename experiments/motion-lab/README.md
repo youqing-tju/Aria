@@ -14,6 +14,12 @@ Open [index.html](index.html) in a local checkout. No build, server, account or 
 
 Press `/` to focus search. Try `#35`, `drag`, `time` or `original`. Paste `1, 9, 24, 29, 35, 47, 64, 69, 80, 83, 91, 100` for a short tour. Press Enter to open the first match. Combine search and category filters. Star studies, then select **Saved**. Stars stay in this browser when local storage is available. Switching layouts preserves the current values and tuning until reload. The inspector arrows follow the filtered selection. A URL ending in `#whale` opens the last study directly.
 
+## Find a motion by feel
+
+Use **Filters** to select several styles, inputs, techniques, use cases and rendering tags. Choose any term inside one group and combine groups to narrow the result. Try `style:paper`, `motion:fold`, `Sergi Zal` or `origin:original`. The older `original` shortcut still opens the first six. The filter editor can search its tags without changing the gallery. Apply accepts the draft and Escape discards it.
+
+Open **Credits, tags & review** below a demo for creator links, implementation history, separate upstream rights, concrete strengths and limitations and measured timings. See the [portable records](collection/), [review protocol](RUBRIC.md) and [full assessment](ASSESSMENT.md). Filter or sort each provisional scale independently. Visual craft and creativity, rhythm, interaction, and browser performance have no total or shared point budget. Unknown sorts last. Number order and an empty filter return the default tour.
+
 ## A first tour
 
 | Study | Try this | What to watch |

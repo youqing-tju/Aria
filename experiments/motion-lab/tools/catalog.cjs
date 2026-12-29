@@ -9,13 +9,16 @@ for (const [, script] of html.matchAll(/<script src="(src\/[a-z/]+\.js)">/g)) {
 }
 const A = globalThis.AriaMotion;
 const lines = ["# Motion index", "",
-  "Search by number or name in the [local gallery](index.html). Append the ID after a hash to open a study directly. Each name links to its renderer or definition. The state column shows the default and the result of one Try it command. Inspect the corresponding source for every stop.", "",
-  "The [integration notes](INTEGRATION.md) explain host values, presets and scheduling boundaries. See [references](REFERENCES.md) for design influences and licensing.", ""];
+  "Search by number, name, creator or tag in the [local gallery](index.html). Append the ID after a hash to open a study directly. Each name links to its renderer or definition. The state column shows the default and the result of one Try it command. Inspect the corresponding source for every stop.", "",
+  "The origin links open an individual [collection record](collection/) with tags, references and review notes. The [assessment](ASSESSMENT.md) explains timings. The [integration notes](INTEGRATION.md) explain host values, presets and scheduling boundaries. See [references](REFERENCES.md) for design influences and licensing.", ""];
 const groups = [...new Set(A.catalog.map(s => s.group))].sort();
 lines.push(A.catalog.length + " interactive studies in " + groups.length + " categories.", "");
 for (const group of groups) {
-  lines.push("## " + group, "", "| No. | Study | ID | Gesture | Initial → next | Tuning |",
-    "| --- | --- | --- | --- | --- | --- |");
+  const fileName = "collection/studies/" + group.toLowerCase() + ".json";
+  const manifest = fs.readFileSync(path.join(root, fileName), "utf8");
+  const records = JSON.parse(manifest);
+  lines.push("## " + group, "", "| No. | Study | ID | Gesture | Initial → next | Tuning | Origin |",
+    "| --- | --- | --- | --- | --- | --- | --- |");
   A.catalog.forEach((s, i) => {
     if (s.group !== group) return;
     const params = Object.fromEntries(Object.entries(s.parameters).map(([key,p]) => [key,p.initial]));
@@ -30,8 +33,12 @@ for (const group of groups) {
     const line = source.findIndex(row => row.match(/^\s*id:\s*"([^"]+)"/)?.[1] === s.id) + 1;
     if (!line && !s.original) throw Error("Missing definition for " + s.id);
     const anchor = line > 0 ? "#L" + line : "";
+    const record = records.find(row => row.id === s.id);
+    const start = manifest.split("\n").findIndex(row => row.includes('"id": "' + s.id + '"')) + 1;
+    if (!start || record?.no !== i+1) throw Error("Missing review for " + s.id);
+    const origin = "[" + record.relationship + "](" + fileName + "#L" + start + ")";
     const fields = [String(i+1).padStart(2,"0"), "[" + s.name + "](" + file + anchor + ")",
-      "`#" + s.id + "`", s.hint, before + " → " + after, Object.values(s.parameters).map(p=>p.label).join(", ")];
+      "`#" + s.id + "`", s.hint, before + " → " + after, Object.values(s.parameters).map(p=>p.label).join(", "), origin];
     lines.push("| " + fields.join(" | ") + " |");
   });
   lines.push("");
