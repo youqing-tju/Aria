@@ -27,7 +27,7 @@ const lines = [
     ["Permissive notice or public domain dedication", "permissive", "Playback or gesture observed", "interaction"],
     ["Project declaration", "declared", "Page or shell checked", "page"],
     ["Conflicting terms", "conflict", "Creator link only", "author-link"],
-    ["Restricted or no grant", "limited"], ["Unknown", "unknown"]
+    ["Copyleft", "copyleft"], ["Restricted or no grant", "limited"], ["Unknown", "unknown"]
   ].map(([label, status, check, kind]) => "| " + label + " | " + bucket(status) + " | " +
     (check || "") + " | " + (kind ? themes.filter(t => t.previewCheck === kind).length : "") + " |"), ""
 ];

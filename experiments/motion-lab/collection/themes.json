@@ -600,6 +600,195 @@
     "reviewed": "2026-12-29"
   },
   {
+    "id": "fluid-wake",
+    "kind": "scene",
+    "title": "WebGL Fluid Simulation",
+    "creators": [
+      "Pavel Dobryakov"
+    ],
+    "preview": "https://paveldogreat.github.io/WebGL-Fluid-Simulation/",
+    "previewCheck": "page",
+    "source": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation",
+    "sourceLabel": "Project repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · simulation code",
+      "media": "Unknown · linked apps and media",
+      "scope": "The author credits several fluid solvers. The code notice covers this implementation. It does not license the linked apps or all cited work.",
+      "terms": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation/blob/a2d292931f19d9b3b9f564e23e6c32729d2121c3/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "luminous",
+        "ambient"
+      ],
+      "interaction": [
+        "drag",
+        "two-axis",
+        "automatic"
+      ],
+      "motion": [
+        "flow",
+        "inertia",
+        "illumination"
+      ],
+      "use": [
+        "simulation",
+        "illustration",
+        "color"
+      ],
+      "technology": [
+        "webgl",
+        "shading",
+        "procedural"
+      ]
+    },
+    "observe": "Draw one fast curve, then lift. Lower vorticity and repeat. Pause while the color is still visible to examine the trail.",
+    "mechanism": "The brush injects dye and momentum. Adjusting how velocity and dye fade independently can leave a readable path even as the surrounding field continues to curl.",
+    "connection": "Contour field isolates the point of influence. Aurora curtain shows the lag behind it. Three-ink mixer isolates the color decision. Compare when the gesture stops with when the image stops.",
+    "related": [
+      "contours",
+      "aurora",
+      "triad"
+    ],
+    "evidence": [
+      {
+        "label": "Input, simulation and shading",
+        "url": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation/blob/a2d292931f19d9b3b9f564e23e6c32729d2121c3/script.js"
+      },
+      {
+        "label": "Author credits",
+        "url": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation/blob/a2d292931f19d9b3b9f564e23e6c32729d2121c3/README.md"
+      }
+    ],
+    "advisory": "The external simulation can be bright and GPU-intensive. It runs continuously until paused.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "id": "pieces-menagerie",
+    "kind": "scene",
+    "title": "In Pieces",
+    "creators": [
+      "Bryan James · design and development"
+    ],
+    "preview": "https://www.species-in-pieces.com/",
+    "previewCheck": "author-link",
+    "source": "https://www.smashingmagazine.com/2015/06/the-making-of-in-pieces/",
+    "sourceLabel": "Creator’s build journal",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown",
+      "media": "Unknown · artwork and sound",
+      "scope": "The creator explains the original workflow and shows excerpts. An explanation of the technique does not establish a license for the site or the artwork."
+    },
+    "tags": {
+      "style": [
+        "geometric",
+        "sculptural",
+        "natural"
+      ],
+      "interaction": [
+        "pick",
+        "automatic"
+      ],
+      "motion": [
+        "morph",
+        "masking",
+        "stagger"
+      ],
+      "use": [
+        "illustration",
+        "storytelling"
+      ],
+      "technology": [
+        "css",
+        "clipping",
+        "layers-dom"
+      ]
+    },
+    "observe": "In the journal, look for the frog’s vocal sac, then the shimmer. Compare movement contained inside one animal with the change to another silhouette.",
+    "mechanism": "A fixed set of 30 clipped shapes does three jobs. Vertices redraw the species, subsets carry local breathing and a traveling highlight briefly reveals the facets.",
+    "connection": "Cohort morph lets you track parts across compositions. Origami heart turns facets into volume. Starlight ferry tests the moment a silhouette becomes recognizable.",
+    "related": [
+      "cohort",
+      "heart",
+      "whale"
+    ],
+    "evidence": [],
+    "advisory": "The original exhibition may play sound. The creator’s illustrated breakdown was accessible.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "id": "population-relief",
+    "kind": "scene",
+    "title": "Human Terrain",
+    "creators": [
+      "Matt Daniels · visualization",
+      "The Pudding · publisher"
+    ],
+    "preview": "https://pudding.cool/2018/10/city_3d/",
+    "previewCheck": "page",
+    "source": "https://github.com/the-pudding/cities_interactive",
+    "sourceLabel": "Interactive map repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · repository notice",
+      "media": "Separate · data and map services",
+      "scope": "The repository carries a 2016 MIT notice for Russell Goldenberg and the starter project. Its terms alone cannot clear the later story, population data, map styles or third-party tiles.",
+      "terms": "https://github.com/the-pudding/cities_interactive/blob/11c488acbff17f1af47327eda8cc75f307737c9b/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "diagram",
+        "landscape",
+        "editorial"
+      ],
+      "interaction": [
+        "drag",
+        "pick"
+      ],
+      "motion": [
+        "projection",
+        "depth",
+        "tracking"
+      ],
+      "use": [
+        "comparison",
+        "data",
+        "navigation"
+      ],
+      "technology": [
+        "webgl",
+        "projection",
+        "grid"
+      ]
+    },
+    "observe": "Choose Compare to 1990 and follow one ridge across the boundary. Then switch to the growth and decline view without changing city.",
+    "mechanism": "Elevation gives population a silhouette. Synchronizing the camera across historical views lets the comparison edge move without moving the street under inspection.",
+    "connection": "Isometric week keeps its camera fixed as values rise. Ripple compare keeps two images registered. Document minimap tests the overview that helps a reader return to the same point.",
+    "related": [
+      "voxel",
+      "compare",
+      "minimap"
+    ],
+    "evidence": [
+      {
+        "label": "Map controls",
+        "url": "https://github.com/the-pudding/cities_interactive/blob/11c488acbff17f1af47327eda8cc75f307737c9b/src/js/graphic.js"
+      },
+      {
+        "label": "Starter metadata",
+        "url": "https://github.com/the-pudding/cities_interactive/blob/11c488acbff17f1af47327eda8cc75f307737c9b/package.json"
+      },
+      {
+        "label": "Companion visual essay",
+        "url": "https://pudding.cool/2018/12/3d-cities-story/"
+      }
+    ],
+    "advisory": "The shell and comparison controls were checked. Live tiles and historical map availability were not tested.",
+    "reviewed": "2026-12-29"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -1287,6 +1476,215 @@
       }
     ],
     "advisory": "The preview opens the project README and its recorded terminal examples. No installation is required.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "id": "kando-radial",
+    "kind": "system",
+    "title": "Kando · radial menus",
+    "creators": [
+      "Simon Schneegans",
+      "Kando contributors"
+    ],
+    "preview": "https://kando.menu/menu-themes/",
+    "previewCheck": "page",
+    "source": "https://github.com/kando-menu/kando",
+    "sourceLabel": "Application repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · application code",
+      "media": "CC BY 4.0 · documentation only",
+      "scope": "Kando uses file-level notices. Check icon packs, sound, menu themes and third-party examples individually. Its code license does not settle those rights.",
+      "terms": "https://github.com/kando-menu/kando/blob/0800f012c60acf30b5753134d6e6adc32a960444/LICENSE.md"
+    },
+    "tags": {
+      "style": [
+        "geometric",
+        "luminous"
+      ],
+      "interaction": [
+        "hover",
+        "drag",
+        "pick"
+      ],
+      "motion": [
+        "rotation",
+        "magnetic",
+        "choreography"
+      ],
+      "use": [
+        "navigation",
+        "selection"
+      ],
+      "technology": [
+        "css",
+        "layers-dom"
+      ]
+    },
+    "observe": "Compare Clean Circle with Neon Lights. In the theme guide, trace how the center, adjacent items and selected child respond as the pointer changes sector.",
+    "mechanism": "A single bearing can steer the wedge, icon emphasis and connecting line. Styling the active item, siblings and descendants separately keeps the next level visible without changing the selection geometry.",
+    "connection": "Marking menu tracks the angle. Magnetic dock lends space to a neighbor. Swatch fan reveals the next set of choices. Follow the target as emphasis passes between siblings.",
+    "related": [
+      "marking",
+      "dock",
+      "fan"
+    ],
+    "evidence": [
+      {
+        "label": "Theme layers and angles",
+        "url": "https://kando.menu/create-menu-themes/"
+      },
+      {
+        "label": "Application terms",
+        "url": "https://github.com/kando-menu/kando/blob/0800f012c60acf30b5753134d6e6adc32a960444/LICENSES/MIT.txt"
+      },
+      {
+        "label": "Documentation notice",
+        "url": "https://github.com/kando-menu/kando/blob/0800f012c60acf30b5753134d6e6adc32a960444/README.md"
+      }
+    ],
+    "advisory": "The linked page shows examples. No desktop utility or community theme has been installed.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "id": "pixel-departures",
+    "kind": "system",
+    "title": "Burn My Windows · pixel transitions",
+    "creators": [
+      "Simon Schneegans · selected shaders",
+      "Burn My Windows contributors"
+    ],
+    "preview": "https://github.com/Schneegans/Burn-My-Windows",
+    "previewCheck": "page",
+    "source": "https://github.com/Schneegans/Burn-My-Windows/blob/32997d88249d86102ceaa5daabf4d05824d51afa/resources/shaders/pixel-wipe.frag",
+    "sourceLabel": "Pixel Wipe shader",
+    "license": {
+      "status": "copyleft",
+      "code": "GPL-3.0-or-later · selected shaders",
+      "media": "CC BY 4.0 · README text",
+      "scope": "Both linked shaders carry explicit SPDX notices. The README has different terms. Check each effect, capture and asset separately.",
+      "terms": "https://github.com/Schneegans/Burn-My-Windows/blob/32997d88249d86102ceaa5daabf4d05824d51afa/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "pixel",
+        "retro"
+      ],
+      "interaction": [
+        "automatic",
+        "tap"
+      ],
+      "motion": [
+        "masking",
+        "aperture",
+        "rotation",
+        "threshold"
+      ],
+      "use": [
+        "navigation",
+        "display",
+        "feedback"
+      ],
+      "technology": [
+        "shading",
+        "compositing"
+      ]
+    },
+    "observe": "Find Pixelate, Pixel Wheel and Pixel Wipe in the preview table. Compare the edge that disappears first and how long you can still identify the source window.",
+    "mechanism": "The fragment grid is a common unit of disappearance. Changing which cells go first gives the same window three different exits. A pointer-centered wave can preserve the last point of contact.",
+    "connection": "Two-ink press exposes the threshold order. Koi decoder changes cell size. Pixel bloom shows what happens when a scatter can be reversed back into its source.",
+    "related": [
+      "dither",
+      "mosaic",
+      "bloom"
+    ],
+    "evidence": [
+      {
+        "label": "Pixel Wheel shader",
+        "url": "https://github.com/Schneegans/Burn-My-Windows/blob/32997d88249d86102ceaa5daabf4d05824d51afa/resources/shaders/pixel-wheel.frag"
+      },
+      {
+        "label": "Preview descriptions",
+        "url": "https://github.com/Schneegans/Burn-My-Windows/blob/32997d88249d86102ceaa5daabf4d05824d51afa/README.md"
+      },
+      {
+        "label": "GNOME project page",
+        "url": "https://extensions.gnome.org/extension/4679/burn-my-windows/"
+      }
+    ],
+    "advisory": "External previews include bright, rapid effects. This is a Linux desktop reference. No system extension was installed.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "id": "view-timelines",
+    "kind": "system",
+    "title": "Scroll-driven Animations · view timelines",
+    "creators": [
+      "Bramus · Chrome Developer Relations",
+      "CodyHouse · cited stacking card example"
+    ],
+    "preview": "https://scroll-driven-animations.style/demos/cover-flow/css/",
+    "previewCheck": "page",
+    "source": "https://scroll-driven-animations.style/",
+    "sourceLabel": "Author’s demo index",
+    "license": {
+      "status": "permissive",
+      "code": "Apache-2.0 · site code",
+      "media": "Separate · cover artwork and demo images",
+      "scope": "Bramus identifies the page source and confirms there is no public site repository. The extension is a separate project. The demo credits Apple’s Cover Flow and albums on Loci Records. Check the earlier CodyHouse treatment separately.",
+      "terms": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "tags": {
+      "style": [
+        "editorial",
+        "geometric"
+      ],
+      "interaction": [
+        "scroll",
+        "swipe"
+      ],
+      "motion": [
+        "depth",
+        "projection",
+        "snap",
+        "tracking"
+      ],
+      "use": [
+        "reading",
+        "navigation",
+        "layout"
+      ],
+      "technology": [
+        "css",
+        "layers-dom"
+      ]
+    },
+    "observe": "Stop a cover just before the center. Compare how its angle and stacking order change as it passes through. Try the vertical card stack and reverse midway.",
+    "mechanism": "Each item has a timeline derived from its passage through the viewport. An image can rotate continuously while its front-to-back order switches at a single point. The same coordinate can also shrink a pinned card.",
+    "connection": "Rack focus transfers clarity between layers. Ribbon reorder yields space at a boundary. Reading lens spreads neighboring lines. Which changes can stay continuous, and which need a threshold?",
+    "related": [
+      "focus",
+      "ribbon",
+      "line"
+    ],
+    "evidence": [
+      {
+        "label": "Stacking cards",
+        "url": "https://scroll-driven-animations.style/demos/stacking-cards/css/"
+      },
+      {
+        "label": "Web Animations variant",
+        "url": "https://scroll-driven-animations.style/demos/cover-flow/waapi/"
+      },
+      {
+        "label": "Author’s repository clarification",
+        "url": "https://github.com/bramus/scroll-driven-animations-debugger-extension/issues/36"
+      },
+      {
+        "label": "Earlier stacking treatment",
+        "url": "https://codyhouse.co/tutorials/how-stacking-cards"
+      }
+    ],
     "reviewed": "2026-12-29"
   }
 ]

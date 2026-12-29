@@ -1,6 +1,6 @@
 # Theme field guide
 
-10 whole animated scenes and 11 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+13 whole animated scenes and 14 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,11 +8,12 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 10 | Playback or gesture observed | 3 |
-| Project declaration | 1 | Page or shell checked | 18 |
-| Conflicting terms | 1 | Creator link only | 0 |
+| Permissive notice or public domain dedication | 14 | Playback or gesture observed | 3 |
+| Project declaration | 1 | Page or shell checked | 23 |
+| Conflicting terms | 1 | Creator link only | 1 |
+| Copyleft | 1 |  |  |
 | Restricted or no grant | 4 |  |  |
-| Unknown | 5 |  |  |
+| Unknown | 6 |  |  |
 
 ## Animated scenes
 
@@ -28,6 +29,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [deep-column](#deep-column) | The Deep Sea | Unknown |
 | [watch-train](#watch-train) | Mechanical Watch | Unknown |
 | [polygon-neighbors](#polygon-neighbors) | Parable of the Polygons | CC0-1.0 · playable post |
+| [fluid-wake](#fluid-wake) | WebGL Fluid Simulation | MIT · simulation code |
+| [pieces-menagerie](#pieces-menagerie) | In Pieces | Unknown |
+| [population-relief](#population-relief) | Human Terrain | MIT · repository notice |
 
 ## UI motion sets
 
@@ -44,6 +48,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [spinkit-tempo](#spinkit-tempo) | SpinKit · waiting in place | MIT · SpinKit |
 | [reveal-continuity](#reveal-continuity) | reveal.js · continuity across slides | MIT · reveal.js |
 | [charm-cells](#charm-cells) | Bubbles · terminal feedback | MIT · Bubbles |
+| [kando-radial](#kando-radial) | Kando · radial menus | MIT · application code |
+| [pixel-departures](#pixel-departures) | Burn My Windows · pixel transitions | GPL-3.0-or-later · selected shaders |
+| [view-timelines](#view-timelines) | Scroll-driven Animations · view timelines | Apache-2.0 · site code |
 
 ## canvas-cycle
 
@@ -392,6 +399,116 @@ The authors explicitly dedicate the playable post to the public domain. External
 - Motion · Threshold, Reflow, Sequence
 - Use · Simulation, Grouping, Data
 - Technology · Canvas 2D, Grid
+
+## fluid-wake
+
+**WebGL Fluid Simulation** · Animated scenes
+
+Pavel Dobryakov
+
+[Local guide](index.html#theme/fluid-wake) · [External preview](https://paveldogreat.github.io/WebGL-Fluid-Simulation/) · [Project repository](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation) · [Input, simulation and shading](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation/blob/a2d292931f19d9b3b9f564e23e6c32729d2121c3/script.js) · [Author credits](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation/blob/a2d292931f19d9b3b9f564e23e6c32729d2121c3/README.md) · [License evidence](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation/blob/a2d292931f19d9b3b9f564e23e6c32729d2121c3/LICENSE)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+The external simulation can be bright and GPU-intensive. It runs continuously until paused.
+
+**Watch**
+
+Draw one fast curve, then lift. Lower vorticity and repeat. Pause while the color is still visible to examine the trail.
+
+The brush injects dye and momentum. Adjusting how velocity and dye fade independently can leave a readable path even as the surrounding field continues to curl.
+
+**Compare locally**
+
+Contour field isolates the point of influence. Aurora curtain shows the lag behind it. Three-ink mixer isolates the color decision. Compare when the gesture stops with when the image stops.
+
+[89 · Contour field](index.html#contours) · [84 · Aurora curtain](index.html#aurora) · [99 · Three-ink mixer](index.html#triad)
+
+**Rights**
+
+Code · MIT · simulation code / Media · Unknown · linked apps and media
+
+The author credits several fluid solvers. The code notice covers this implementation. It does not license the linked apps or all cited work.
+
+- Style · Luminous, Ambient
+- Input · Drag, Two axes, Automatic
+- Motion · Flow, Inertia, Illumination
+- Use · Simulation, Illustration, Color
+- Technology · WebGL, Shading, Procedural
+
+## pieces-menagerie
+
+**In Pieces** · Animated scenes
+
+Bryan James · design and development
+
+[Local guide](index.html#theme/pieces-menagerie) · [External preview](https://www.species-in-pieces.com/) · [Creator’s build journal](https://www.smashingmagazine.com/2015/06/the-making-of-in-pieces/)
+
+Reviewed 2026-12-29 UTC · Creator link checked.
+
+Preview supplied by the creator. The live page was unavailable to the text reader.
+
+The original exhibition may play sound. The creator’s illustrated breakdown was accessible.
+
+**Watch**
+
+In the journal, look for the frog’s vocal sac, then the shimmer. Compare movement contained inside one animal with the change to another silhouette.
+
+A fixed set of 30 clipped shapes does three jobs. Vertices redraw the species, subsets carry local breathing and a traveling highlight briefly reveals the facets.
+
+**Compare locally**
+
+Cohort morph lets you track parts across compositions. Origami heart turns facets into volume. Starlight ferry tests the moment a silhouette becomes recognizable.
+
+[34 · Cohort morph](index.html#cohort) · [15 · Origami heart](index.html#heart) · [100 · Starlight ferry](index.html#whale)
+
+**Rights**
+
+Code · Unknown / Media · Unknown · artwork and sound
+
+The creator explains the original workflow and shows excerpts. An explanation of the technique does not establish a license for the site or the artwork.
+
+- Style · Geometric, Sculptural, Natural
+- Input · Pick, Automatic
+- Motion · Morph, Masking, Stagger
+- Use · Illustration, Storytelling
+- Technology · CSS, Clipping, DOM layers
+
+## population-relief
+
+**Human Terrain** · Animated scenes
+
+Matt Daniels · visualization / The Pudding · publisher
+
+[Local guide](index.html#theme/population-relief) · [External preview](https://pudding.cool/2018/10/city_3d/) · [Interactive map repository](https://github.com/the-pudding/cities_interactive) · [Map controls](https://github.com/the-pudding/cities_interactive/blob/11c488acbff17f1af47327eda8cc75f307737c9b/src/js/graphic.js) · [Starter metadata](https://github.com/the-pudding/cities_interactive/blob/11c488acbff17f1af47327eda8cc75f307737c9b/package.json) · [Companion visual essay](https://pudding.cool/2018/12/3d-cities-story/) · [License evidence](https://github.com/the-pudding/cities_interactive/blob/11c488acbff17f1af47327eda8cc75f307737c9b/LICENSE)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+The shell and comparison controls were checked. Live tiles and historical map availability were not tested.
+
+**Watch**
+
+Choose Compare to 1990 and follow one ridge across the boundary. Then switch to the growth and decline view without changing city.
+
+Elevation gives population a silhouette. Synchronizing the camera across historical views lets the comparison edge move without moving the street under inspection.
+
+**Compare locally**
+
+Isometric week keeps its camera fixed as values rise. Ripple compare keeps two images registered. Document minimap tests the overview that helps a reader return to the same point.
+
+[79 · Isometric week](index.html#voxel) · [32 · Ripple compare](index.html#compare) · [50 · Document minimap](index.html#minimap)
+
+**Rights**
+
+Code · MIT · repository notice / Media · Separate · data and map services
+
+The repository carries a 2016 MIT notice for Russell Goldenberg and the starter project. Its terms alone cannot clear the later story, population data, map styles or third-party tiles.
+
+- Style · Diagram, Landscape, Editorial
+- Input · Drag, Pick
+- Motion · Projection, Depth, Tracking
+- Use · Comparison, Data, Navigation
+- Technology · WebGL, Projection, Grid
 
 ## mochi-clay
 
@@ -770,3 +887,109 @@ The license applies to the Bubbles package. The README links to examples and rem
 - Motion · Sequence, Elastic, Threshold
 - Use · Feedback, Progress, Forms
 - Technology · Terminal cells, Text, Grid
+
+## kando-radial
+
+**Kando · radial menus** · UI motion sets
+
+Simon Schneegans / Kando contributors
+
+[Local guide](index.html#theme/kando-radial) · [External preview](https://kando.menu/menu-themes/) · [Application repository](https://github.com/kando-menu/kando) · [Theme layers and angles](https://kando.menu/create-menu-themes/) · [Application terms](https://github.com/kando-menu/kando/blob/0800f012c60acf30b5753134d6e6adc32a960444/LICENSES/MIT.txt) · [Documentation notice](https://github.com/kando-menu/kando/blob/0800f012c60acf30b5753134d6e6adc32a960444/README.md) · [License evidence](https://github.com/kando-menu/kando/blob/0800f012c60acf30b5753134d6e6adc32a960444/LICENSE.md)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+The linked page shows examples. No desktop utility or community theme has been installed.
+
+**Watch**
+
+Compare Clean Circle with Neon Lights. In the theme guide, trace how the center, adjacent items and selected child respond as the pointer changes sector.
+
+A single bearing can steer the wedge, icon emphasis and connecting line. Styling the active item, siblings and descendants separately keeps the next level visible without changing the selection geometry.
+
+**Compare locally**
+
+Marking menu tracks the angle. Magnetic dock lends space to a neighbor. Swatch fan reveals the next set of choices. Follow the target as emphasis passes between siblings.
+
+[94 · Marking menu](index.html#marking) · [42 · Magnetic dock](index.html#dock) · [31 · Swatch fan](index.html#fan)
+
+**Rights**
+
+Code · MIT · application code / Media · CC BY 4.0 · documentation only
+
+Kando uses file-level notices. Check icon packs, sound, menu themes and third-party examples individually. Its code license does not settle those rights.
+
+- Style · Geometric, Luminous
+- Input · Hover, Drag, Pick
+- Motion · Rotation, Magnetic, Choreography
+- Use · Navigation, Selection
+- Technology · CSS, DOM layers
+
+## pixel-departures
+
+**Burn My Windows · pixel transitions** · UI motion sets
+
+Simon Schneegans · selected shaders / Burn My Windows contributors
+
+[Local guide](index.html#theme/pixel-departures) · [External preview](https://github.com/Schneegans/Burn-My-Windows) · [Pixel Wipe shader](https://github.com/Schneegans/Burn-My-Windows/blob/32997d88249d86102ceaa5daabf4d05824d51afa/resources/shaders/pixel-wipe.frag) · [Pixel Wheel shader](https://github.com/Schneegans/Burn-My-Windows/blob/32997d88249d86102ceaa5daabf4d05824d51afa/resources/shaders/pixel-wheel.frag) · [Preview descriptions](https://github.com/Schneegans/Burn-My-Windows/blob/32997d88249d86102ceaa5daabf4d05824d51afa/README.md) · [GNOME project page](https://extensions.gnome.org/extension/4679/burn-my-windows/) · [License evidence](https://github.com/Schneegans/Burn-My-Windows/blob/32997d88249d86102ceaa5daabf4d05824d51afa/LICENSE)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+External previews include bright, rapid effects. This is a Linux desktop reference. No system extension was installed.
+
+**Watch**
+
+Find Pixelate, Pixel Wheel and Pixel Wipe in the preview table. Compare the edge that disappears first and how long you can still identify the source window.
+
+The fragment grid is a common unit of disappearance. Changing which cells go first gives the same window three different exits. A pointer-centered wave can preserve the last point of contact.
+
+**Compare locally**
+
+Two-ink press exposes the threshold order. Koi decoder changes cell size. Pixel bloom shows what happens when a scatter can be reversed back into its source.
+
+[74 · Two-ink press](index.html#dither) · [81 · Koi decoder](index.html#mosaic) · [5 · Pixel bloom](index.html#bloom)
+
+**Rights**
+
+Code · GPL-3.0-or-later · selected shaders / Media · CC BY 4.0 · README text
+
+Both linked shaders carry explicit SPDX notices. The README has different terms. Check each effect, capture and asset separately.
+
+- Style · Pixel, Retro
+- Input · Automatic, Tap
+- Motion · Masking, Aperture, Rotation, Threshold
+- Use · Navigation, Display, Feedback
+- Technology · Shading, Compositing
+
+## view-timelines
+
+**Scroll-driven Animations · view timelines** · UI motion sets
+
+Bramus · Chrome Developer Relations / CodyHouse · cited stacking card example
+
+[Local guide](index.html#theme/view-timelines) · [External preview](https://scroll-driven-animations.style/demos/cover-flow/css/) · [Author’s demo index](https://scroll-driven-animations.style/) · [Stacking cards](https://scroll-driven-animations.style/demos/stacking-cards/css/) · [Web Animations variant](https://scroll-driven-animations.style/demos/cover-flow/waapi/) · [Author’s repository clarification](https://github.com/bramus/scroll-driven-animations-debugger-extension/issues/36) · [Earlier stacking treatment](https://codyhouse.co/tutorials/how-stacking-cards) · [License evidence](https://www.apache.org/licenses/LICENSE-2.0)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+**Watch**
+
+Stop a cover just before the center. Compare how its angle and stacking order change as it passes through. Try the vertical card stack and reverse midway.
+
+Each item has a timeline derived from its passage through the viewport. An image can rotate continuously while its front-to-back order switches at a single point. The same coordinate can also shrink a pinned card.
+
+**Compare locally**
+
+Rack focus transfers clarity between layers. Ribbon reorder yields space at a boundary. Reading lens spreads neighboring lines. Which changes can stay continuous, and which need a threshold?
+
+[95 · Rack focus](index.html#focus) · [35 · Ribbon reorder](index.html#ribbon) · [52 · Reading lens](index.html#line)
+
+**Rights**
+
+Code · Apache-2.0 · site code / Media · Separate · cover artwork and demo images
+
+Bramus identifies the page source and confirms there is no public site repository. The extension is a separate project. The demo credits Apple’s Cover Flow and albums on Loci Records. Check the earlier CodyHouse treatment separately.
+
+- Style · Editorial, Geometric
+- Input · Scroll, Swipe
+- Motion · Depth, Projection, Snap, Tracking
+- Use · Reading, Navigation, Layout
+- Technology · CSS, DOM layers

@@ -13,3 +13,13 @@ Compare depth as a scroll coordinate, energy in a mechanical train and neighborh
 10 scenes and 11 UI sets. 128 Node tests passed. Browser coverage included Chromium 21, Firefox 6, Playwright WebKit 6. Each browser checked 98 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/1cd3599c9f8c4eb36964bcd8bf7b3e93d9420fa8) · 574595 bytes · SHA-256 `97bcb01f61a68c433b639c42edd2ee37c6d732286e04e33dcbe82cfc7b2df39c`
+
+## 27 references · Moving fields and desktop gestures
+
+[fluid-wake](THEMES.md#fluid-wake) · [pieces-menagerie](THEMES.md#pieces-menagerie) · [population-relief](THEMES.md#population-relief) · [kando-radial](THEMES.md#kando-radial) · [pixel-departures](THEMES.md#pixel-departures) · [view-timelines](THEMES.md#view-timelines)
+
+Compare dye and momentum, clipped animal facets, registered population maps, radial menu selection, pixel shaders and scroll timelines. The Burn My Windows shader headers specify GPL-3.0-or-later, distinct from the documentation notice. The creator of Scroll-driven Animations confirms that the demo site has no public repository. In Pieces is an author link with a verified illustrated walkthrough. The live exhibition could not be assessed.
+
+13 scenes and 14 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 27, Playwright WebKit 6. Each browser checked 107 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/9b31ba50560487d4e5c532fbb145b1b6c6f957a1) · 586199 bytes · SHA-256 `15dd9213e8b8bcae4fef2607d8571f2d7cf56b9ec6dce591e10cdb25d8e979c6`

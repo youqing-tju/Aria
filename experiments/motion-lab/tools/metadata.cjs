@@ -133,7 +133,7 @@ for (const theme of themes) {
   assert.notEqual(theme.preview, theme.source, id + " needs a separate primary source");
   unique(theme.evidence.map(e => e.label), id + " repeats a link label");
   assert(license.code && license.media && license.scope, id);
-  assert(["permissive", "limited", "declared", "conflict", "unknown"].includes(license.status), id);
+  assert(["permissive", "copyleft", "limited", "declared", "conflict", "unknown"].includes(license.status), id);
   if (license.terms || license.status !== "unknown") link(license.terms);
   for (const item of theme.evidence) { assert(item.label); link(item.url); }
   checkTags(theme);
