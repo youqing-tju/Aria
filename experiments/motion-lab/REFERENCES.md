@@ -18,6 +18,12 @@ The additional studies in the [index](CATALOG.md) are original motion sketches. 
 
 [Wolfram MathWorld on the catenary](https://mathworld.wolfram.com/Catenary.html) provides the ideal cable shape used in Slack line. [Glenn Fiedler on spring physics](https://gafferongames.com/post/spring_physics/) provides a reference for force, damping and equilibrium. The studio retains the lab's own analytical solver. The other mechanical studies use original projections of elementary geometry, free fall, volume balance and contact separation. Their phase is a reversible parameter. A viewer-controlled spring maps elapsed time to that parameter. The sketches illustrate motion principles and are unsuitable for instrument calibration. No external source code or artwork was copied.
 
+### Programmed pixels
+
+- [Red Blob Games on graph search](https://www.redblobgames.com/pathfinding/a-star/introduction.html) illustrates a frontier, distances and paths. Route finder uses unit steps and its own grid, queue and predecessor map.
+- [MathWorld on Rule 30](https://mathworld.wolfram.com/Rule30.html) describes elementary cellular automata. Cell garden interprets an even rule number one neighborhood at a time.
+- [Joel Yliluoma on dithering](https://bisqwit.iki.fi/story/howto/dither/jy/) discusses alternatives to ordered thresholding. Two-ink press uses the standard small Bayer matrix with an original procedural landscape. No external image, font, color sample or implementation is included. The van, cat, fish and status letters are drawn from original cell definitions or procedural formulas.
+
 ## Six original studies
 
 | Study | Reference and observation | Independent implementation and rights |

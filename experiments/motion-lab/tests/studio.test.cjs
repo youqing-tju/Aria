@@ -218,3 +218,18 @@ test("Mechanical bounds, restitution, length, volume, projected radius and separ
     }
   }
 });
+
+test("Map solution stays on open neighbors and Rule 90 evolves deterministically", () => {
+  const {cells, walls, width, distance} = A.pixelRoute;
+  assert.equal(distance.get(cells.at(-1)),cells.length-1);
+  for (let i=0;i<cells.length;i++) {
+    const u=cells[i], v=cells[i-1];
+    assert.ok(!walls.has(u));
+    if (i) assert.equal(Math.abs(u%width-v%width)+Math.abs(Math.floor(u/width)-Math.floor(v/width)),1);
+  }
+  const generations=A.cellRows(90,3);
+  assert.deepEqual([...generations[1]],[-1,1]);
+  assert.deepEqual([...generations[2]],[-2,2]);
+  assert.deepEqual([...generations[3]],[-3,-1,1,3]);
+  assert.equal(gesture("mosaic",80,203,343,0),3);
+});

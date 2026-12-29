@@ -4,7 +4,7 @@ Search by number or name in the [local gallery](index.html). Append the ID after
 
 The [integration notes](INTEGRATION.md) explain host values, presets and scheduling boundaries. See [references](REFERENCES.md) for design influences and licensing.
 
-72 interactive studies in 9 categories.
+81 interactive studies in 9 categories.
 
 ## Atmosphere
 
@@ -77,6 +77,15 @@ The [integration notes](INTEGRATION.md) explain host values, presets and schedul
 | No. | Study | ID | Gesture | Initial → next | Tuning |
 | --- | --- | --- | --- | --- | --- |
 | 05 | [Pixel bloom](src/views/bloom.js) | `#bloom` | Tap to bloom or undo | Complete → Reopened | Spring period, Scatter |
+| 73 | [Pixel courier](src/studies/pixels.js) | `#courier` | Drive the dispatch van | Queued → Delivered | Spring period, Exhaust pixels |
+| 74 | [Two-ink press](src/studies/pixels.js) | `#dither` | Scrub the exposure | 30% exposure → 75% exposure | Spring period, Dot pitch |
+| 75 | [Route finder](src/studies/pixels.js) | `#pathfinder` | Sweep through a grid search | Unexplored → Path found | Spring period, Trail opacity |
+| 76 | [Cell garden](src/studies/pixels.js) | `#automaton` | Grow one generation at a time | Generation 9 → Generation 21 | Spring period, Even rule |
+| 77 | [Pocket loom](src/studies/pixels.js) | `#loom` | Weave in the pattern | Warp → Woven | Spring period, Weave repeat |
+| 78 | [Flip-dot status](src/studies/pixels.js) | `#flipdot` | Change the matrix sign | Open → Away | Spring period, Dot radius |
+| 79 | [Isometric week](src/studies/pixels.js) | `#voxel` | Extrude task totals | Mon → Fri | Spring period, Unit height |
+| 80 | [Cat nap](src/studies/pixels.js) | `#nap` | Wake the desk companion | Napping → Available | Spring period, Tail reach |
+| 81 | [Koi decoder](src/studies/pixels.js) | `#mosaic` | Resolve a tiled picture | 32 px → 8 px | Spring period, Ripple pitch |
 
 ## Tactile
 
