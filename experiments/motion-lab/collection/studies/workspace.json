@@ -1,0 +1,340 @@
+[
+  {
+    "id": "orbit",
+    "no": 3,
+    "name": "Task orbit",
+    "group": "Workspace",
+    "intent": "functional",
+    "tags": {
+      "style": ["glass","luminous","playful"],
+      "interaction": ["pick","drag","swipe","keyboard"],
+      "motion": ["orbit","depth","inertia","snap"],
+      "use": ["selection","focus"],
+      "technology": ["canvas-2d","gradients","layers","text"]
+    },
+    "relationship": "original",
+    "introduced": "413088c0d8df70d4f9af44b6888ddbc8c3f5bd70",
+    "source": "src/views/orbit.js",
+    "references": {
+      "context": ["freiberg-gesture"],
+      "comparison": ["d3-collide"]
+    },
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "The foreground orb reads as selected through both size and lettering."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The rear arc makes the turn easy to follow until two bubbles pass close together."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Direct selection and a short swipe both bring a neighbor forward."
+      },
+      "limitation": "Tapping the current choice advances to another task, a shortcut that takes explanation."
+    }
+  },
+  {
+    "id": "ribbon",
+    "no": 35,
+    "name": "Ribbon reorder",
+    "group": "Workspace",
+    "intent": "functional",
+    "tags": {
+      "style": ["paper","minimal"],
+      "interaction": ["drag","pick","keyboard"],
+      "motion": ["reflow","threshold","follow-through"],
+      "use": ["layout","grouping"],
+      "technology": ["canvas-2d","layers","text","shading"]
+    },
+    "relationship": "original",
+    "introduced": "8c40b463a71f434f7a0064b4654ccb1ae9cbec7a",
+    "source": "src/studies/workspace.js#L16",
+    "references": {
+      "technical": ["lewis-flip"],
+      "comparison": ["bostock-identity"]
+    },
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "One colored row and fixed slot numbers keep a familiar list legible."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Each neighbor waits until its center is crossed, then yields a single place."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "A continuous lift and release makes insertion predictable. Returning to the original slot is easy."
+      },
+      "limitation": "Only Write moves even though each row carries a handle."
+    }
+  },
+  {
+    "id": "handoff",
+    "no": 36,
+    "name": "Window handoff",
+    "group": "Workspace",
+    "intent": "functional",
+    "tags": {
+      "style": ["editorial","paper"],
+      "interaction": ["drag","tap","keyboard"],
+      "motion": ["transfer","snap","shared-element"],
+      "use": ["transfer","layout"],
+      "technology": ["canvas-2d","layers","paths","text"]
+    },
+    "relationship": "original",
+    "introduced": "8c40b463a71f434f7a0064b4654ccb1ae9cbec7a",
+    "source": "src/studies/workspace.js#L59",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "The warm note stands out across two dark panes. Matched outlines show both ends."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The note lifts across the gutter before the receiving outline tightens around it."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "The ghost slot makes a tentative crossing reversible right up to release."
+      },
+      "limitation": "Both windows are simulated and the small target labels need a larger view."
+    }
+  },
+  {
+    "id": "bento",
+    "no": 37,
+    "name": "Bento resize",
+    "group": "Workspace",
+    "intent": "functional",
+    "tags": {
+      "style": ["geometric","editorial"],
+      "interaction": ["drag","keyboard"],
+      "motion": ["reflow","snap","threshold"],
+      "use": ["layout","data"],
+      "technology": ["canvas-2d","paths","text","clipping"]
+    },
+    "relationship": "original",
+    "introduced": "8c40b463a71f434f7a0064b4654ccb1ae9cbec7a",
+    "source": "src/studies/workspace.js#L136",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "The bold chart balances the two smaller cards at all three widths."
+      },
+      "motion": {
+        "value": 8,
+        "note": "Bars redistribute continuously while text drops out in discrete steps."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "Sliding the seam gives simultaneous feedback from both columns and snaps reliably."
+      },
+      "limitation": "A narrow divider offers less visual guidance than the much larger panels around it."
+    }
+  },
+  {
+    "id": "receipt",
+    "no": 38,
+    "name": "Reflow receipt",
+    "group": "Workspace",
+    "intent": "functional",
+    "tags": {
+      "style": ["paper","retro"],
+      "interaction": ["pull","drag","tap","keyboard"],
+      "motion": ["reveal","reflow","elastic"],
+      "use": ["data","display"],
+      "technology": ["canvas-2d","clipping","paths","text"]
+    },
+    "relationship": "original",
+    "introduced": "8c40b463a71f434f7a0064b4654ccb1ae9cbec7a",
+    "source": "src/studies/workspace.js#L186",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "The dark printer mouth and constant-size perforations make the short slip convincing."
+      },
+      "motion": {
+        "value": 8,
+        "note": "Lines emerge in reading order as the total travels down. The last few lines arrive close together."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Pulling the marked lower edge reveals the breakdown while keeping the total in view."
+      },
+      "limitation": "Individual time entries are small in Atlas and can be covered by a finger."
+    }
+  },
+  {
+    "id": "cascade",
+    "no": 39,
+    "name": "Schedule cascade",
+    "group": "Workspace",
+    "intent": "functional",
+    "tags": {
+      "style": ["diagram","minimal"],
+      "interaction": ["drag","scrub","keyboard"],
+      "motion": ["reflow","threshold","displacement"],
+      "use": ["scheduling","time"],
+      "technology": ["canvas-2d","text","grid","layers"]
+    },
+    "relationship": "original",
+    "introduced": "8c40b463a71f434f7a0064b4654ccb1ae9cbec7a",
+    "source": "src/studies/workspace.js#L231",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "Faint origins and colored task blocks distinguish the request from its consequences."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Each gap disappears before the next appointment moves, making cause and effect clear."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "Five-minute stops and visible downstream movement reward small deliberate changes."
+      },
+      "limitation": "The bars show a simplified schedule with no way to protect an individual later slot."
+    }
+  },
+  {
+    "id": "lasso",
+    "no": 40,
+    "name": "Lasso bundle",
+    "group": "Workspace",
+    "intent": "functional",
+    "tags": {
+      "style": ["paper","playful"],
+      "interaction": ["drag","swipe","keyboard"],
+      "motion": ["drawing","stagger","reflow"],
+      "use": ["selection","grouping"],
+      "technology": ["canvas-2d","paths","layers","shading"]
+    },
+    "relationship": "original",
+    "introduced": "8c40b463a71f434f7a0064b4654ccb1ae9cbec7a",
+    "source": "src/studies/workspace.js#L290",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "Three colored notes and two white ones make the chosen set easy to remember."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The loop closes before the stack forms, then the count appears on top."
+      },
+      "interaction": {
+        "value": 6,
+        "note": "Reversing restores the original locations of the grouped notes."
+      },
+      "limitation": "The loop follows a fixed route. A visitor expecting a freehand lasso cannot choose different notes."
+    }
+  },
+  {
+    "id": "archive",
+    "no": 41,
+    "name": "Archive slot",
+    "group": "Workspace",
+    "intent": "functional",
+    "tags": {
+      "style": ["paper","playful"],
+      "interaction": ["drag","pull","tap","keyboard"],
+      "motion": ["masking","transfer","sequence"],
+      "use": ["storage","confirmation"],
+      "technology": ["canvas-2d","layers","paths","text"]
+    },
+    "relationship": "original",
+    "introduced": "8c40b463a71f434f7a0064b4654ccb1ae9cbec7a",
+    "source": "src/studies/workspace.js#L343",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "The bright tray lip gives the paper a convincing destination and a large check confirms storage."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The count changes only after the page clears the rim. Returning the note retraces the trip."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Pulling the page back out is a satisfying and safe recovery gesture."
+      },
+      "limitation": "The empty space above the tray gives little clue that the note can be retrieved."
+    }
+  },
+  {
+    "id": "dock",
+    "no": 42,
+    "name": "Magnetic dock",
+    "group": "Workspace",
+    "intent": "functional",
+    "tags": {
+      "style": ["playful","geometric"],
+      "interaction": ["drag","tap","pick","keyboard"],
+      "motion": ["magnetic","reflow","growth"],
+      "use": ["selection","navigation"],
+      "technology": ["canvas-2d","layers","paths","text"]
+    },
+    "relationship": "original",
+    "introduced": "8c40b463a71f434f7a0064b4654ccb1ae9cbec7a",
+    "source": "src/studies/workspace.js#L402",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "Distinctive symbols and a raised selected tile keep a busy dock readable."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Neighboring widths give way smoothly as the emphasis passes along the strip."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "A fixed hit map keeps growing icons from stealing the next selection."
+      },
+      "limitation": "Gliding requires contact. Moving an idle mouse across the artwork alone has no effect."
+    }
+  },
+  {
+    "id": "wrap",
+    "no": 43,
+    "name": "Flow around",
+    "group": "Workspace",
+    "intent": "functional",
+    "tags": {
+      "style": ["editorial","paper"],
+      "interaction": ["drag","scrub","keyboard"],
+      "motion": ["reflow","displacement"],
+      "use": ["layout","reading"],
+      "technology": ["canvas-2d","paths","clipping","text"]
+    },
+    "relationship": "original",
+    "introduced": "8c40b463a71f434f7a0064b4654ccb1ae9cbec7a",
+    "source": "src/studies/workspace.js#L485",
+    "references": {
+      "comparison": ["mdn-shape"]
+    },
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "The round landscape provides a clear boundary against a field of horizontal lines."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Each line contracts and reappears separately as the circle crosses the page."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Parking the figure in the middle exposes the text flow on both sides."
+      },
+      "limitation": "The lines are geometric stand-ins. Actual glyph spacing and reading order need a separate test."
+    }
+  }
+]

@@ -1,0 +1,168 @@
+{
+  "reviewed": "2026-12-29",
+  "implementation": {
+    "creator": "Aria Motion Lab contributors",
+    "assistance": "AI-assisted",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/youqing-tju/daylight-widget/blob/2deebfb14a210f14012fac5c3f87babcface6546/LICENSE",
+    "revision": "2deebfb14a210f14012fac5c3f87babcface6546",
+    "project": "https://github.com/youqing-tju/daylight-widget",
+    "folder": "experiments/motion-lab",
+    "history": "https://github.com/youqing-tju/daylight-widget/blob/2deebfb14a210f14012fac5c3f87babcface6546/experiments/motion-lab/REFERENCES.md"
+  },
+  "references": {
+    "zal-eclipse": {
+      "title": "Dark / light toggle",
+      "creator": "Sergi Zal",
+      "url": "https://x.com/sergizal/status/2137166712927592644",
+      "license": "Unknown",
+      "note": "Moon crossing, light loss and emerging stars. The first review viewed the 12-second embed. The current text crawler could not replay it.",
+      "preview": "https://platform.twitter.com/embed/Tweet.html?id=2137166712927592644",
+      "verification": "archived-observation"
+    },
+    "darshan-eclipse": {
+      "title": "Eclipse Toggle",
+      "creator": "Apoorv Darshan",
+      "url": "https://apoorvdarshan.com/projects/eclipse-toggle",
+      "license": "Unknown",
+      "note": "Continuous dragging with coordinated light. The author credits @matteodotsui for an earlier idea. That attribution is indirect.",
+      "code": "https://github.com/apoorvdarshan/eclipse-toggle",
+      "codeLicense": "MIT",
+      "terms": "https://github.com/apoorvdarshan/eclipse-toggle/blob/main/LICENSE"
+    },
+    "larose-magnet": {
+      "title": "Magnetic button",
+      "creator": "Olivier Larose",
+      "url": "https://blog.olivierlarose.com/tutorials/magnetic-button",
+      "license": "Unknown",
+      "note": "Pointer distance drives attraction. The lab keeps the hit area still."
+    },
+    "comeau-key": {
+      "title": "Building a magical 3D button",
+      "creator": "Josh W. Comeau",
+      "url": "https://www.joshwcomeau.com/animation/3d-button/",
+      "license": "Unknown",
+      "note": "A moving face and a separate base communicate travel."
+    },
+    "comeau-shadows": {
+      "title": "Designing beautiful shadows",
+      "creator": "Josh W. Comeau",
+      "url": "https://www.joshwcomeau.com/css/designing-shadows/",
+      "license": "Unknown",
+      "note": "Layered shadows help distinguish rest from contact."
+    },
+    "freiberg-gesture": {
+      "title": "Invisible details of interaction design",
+      "creator": "Rauno Freiberg",
+      "url": "https://rauno.me/craft/interaction-design",
+      "license": "Unknown",
+      "note": "General gesture and intent reference. No matching four-slot orbit design is claimed."
+    },
+    "d3-collide": {
+      "title": "Collision constraints",
+      "creator": "D3 contributors · Mike Bostock",
+      "url": "https://github.com/d3/d3/blob/main/docs/d3-force/collide.md",
+      "license": "Unknown",
+      "note": "D3 separates circles. Task orbit uses fixed angular slots instead.",
+      "code": "https://github.com/d3/d3-force",
+      "codeLicense": "ISC",
+      "terms": "https://github.com/d3/d3-force/blob/main/LICENSE"
+    },
+    "bostock-fisheye": {
+      "title": "Fisheye distortion",
+      "creator": "Mike Bostock",
+      "url": "https://bost.ocks.org/mike/fisheye/",
+      "license": "Unknown",
+      "note": "Local magnification preserves context. The time ruler uses a separate inverse mapping."
+    },
+    "wai-slider": {
+      "title": "Slider pattern",
+      "creator": "W3C WAI · APG Task Force",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/slider/",
+      "license": "W3C Software and Document License",
+      "note": "Keyboard model for an adjustable value.",
+      "terms": "https://www.w3.org/copyright/software-license/"
+    },
+    "codrops-particles": {
+      "title": "Particle effects for buttons",
+      "creator": "Luis Goncalves · Codrops",
+      "url": "https://tympanus.net/codrops/2018/04/25/particle-effects-for-buttons/",
+      "license": "Unknown",
+      "note": "The article shows a solid shape breaking into particles. The repository credits Luis Manuel. Its specific terms restrict redistribution as-is.",
+      "code": "https://github.com/codrops/ParticleEffectsButtons",
+      "codeCredit": "Luis Manuel · @lmgonzalves",
+      "codeLicense": "Custom · restricted redistribution",
+      "terms": "https://github.com/codrops/ParticleEffectsButtons/blob/master/README.md#license",
+      "restricted": true
+    },
+    "kowalski-drawer": {
+      "title": "Building a drawer component",
+      "creator": "Emil Kowalski",
+      "url": "https://emilkowal.ski/ui/building-a-drawer-component",
+      "license": "Unknown",
+      "note": "Resistance and release velocity inform the gesture. The paper folds are drawn here.",
+      "code": "https://github.com/emilkowalski/vaul",
+      "codeLicense": "MIT",
+      "terms": "https://github.com/emilkowalski/vaul/blob/main/LICENSE.md"
+    },
+    "bostock-identity": {
+      "title": "Object constancy",
+      "creator": "Mike Bostock",
+      "url": "https://bost.ocks.org/mike/constancy/",
+      "license": "Unknown",
+      "note": "Follow the same data item between layouts."
+    },
+    "lewis-flip": {
+      "title": "FLIP your animations",
+      "creator": "Paul Lewis",
+      "url": "https://aerotwist.com/blog/flip-your-animations/",
+      "license": "CC BY 3.0 · article",
+      "note": "A DOM alternative to direct interpolation in the canvas model.",
+      "terms": "https://aerotwist.com/blog/flip-your-animations/"
+    },
+    "chrome-transitions": {
+      "title": "View Transition API",
+      "creator": "Bramus · Chrome for Developers",
+      "url": "https://developer.chrome.com/docs/web-platform/view-transitions/",
+      "license": "CC BY 4.0 · article",
+      "note": "Snapshot-based alternative for shared elements in web pages.",
+      "terms": "https://developer.chrome.com/docs/web-platform/view-transitions/"
+    },
+    "mdn-shape": {
+      "title": "CSS shape-outside",
+      "creator": "MDN contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/shape-outside",
+      "license": "CC BY-SA 2.5+ · article",
+      "note": "Compare CSS exclusion shapes with a two-sided line layout.",
+      "terms": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license"
+    },
+    "weisstein-catenary": {
+      "title": "Catenary",
+      "creator": "Eric W. Weisstein · MathWorld",
+      "url": "https://mathworld.wolfram.com/Catenary.html",
+      "license": "Unknown",
+      "note": "Shape of an ideal hanging cable."
+    },
+    "patel-pathfinding": {
+      "title": "Introduction to A*",
+      "creator": "Amit Patel · Red Blob Games",
+      "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+      "license": "Unknown",
+      "note": "The breadth-first frontier is the relevant part. This study uses unit steps."
+    },
+    "weisstein-automaton": {
+      "title": "Rule 30",
+      "creator": "Eric W. Weisstein · MathWorld",
+      "url": "https://mathworld.wolfram.com/Rule30.html",
+      "license": "Unknown",
+      "note": "An elementary rule for growing a row of cells."
+    },
+    "yliluoma-dither": {
+      "title": "Positional dithering",
+      "creator": "Joel Yliluoma",
+      "url": "https://bisqwit.iki.fi/story/howto/dither/jy/",
+      "license": "Unknown",
+      "note": "A comparison with other threshold methods. The lab uses a small Bayer matrix."
+    }
+  }
+}

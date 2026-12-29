@@ -1,0 +1,2927 @@
+{
+  "environment": {
+    "browser": "Chromium 152.0.7977.0",
+    "system": "Linux",
+    "arch": "x86_64",
+    "viewport": {
+      "width": 1440,
+      "height": 1040
+    },
+    "dpr": 1,
+    "rate": 1,
+    "headless": true,
+    "controllers": 1
+  },
+  "engine_sha256": "29271967432bfe3c8630b7345bdccfa59951f07c9fc1258cce1e83f188251195",
+  "trial_columns": [
+    "click_to_draw_ms",
+    "draw_p95_ms",
+    "gap_p95_ms",
+    "settled_ms",
+    "draws"
+  ],
+  "idle_window_ms": 220,
+  "synthetic_pagehide_ms": 95,
+  "studies": {
+    "eclipse": {
+      "trials": [
+        [
+          8.5,
+          1.6,
+          16.8,
+          625,
+          38
+        ],
+        [
+          9.1,
+          4.3,
+          16.8,
+          624.1,
+          37
+        ],
+        [
+          8.7,
+          2,
+          16.7,
+          625.7,
+          38
+        ]
+      ],
+      "release_ms": 8.8,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "keycap": {
+      "trials": [
+        [
+          5.9,
+          1,
+          16.7,
+          591.7,
+          36
+        ],
+        [
+          1.6,
+          0.8,
+          16.7,
+          583.4,
+          36
+        ],
+        [
+          2.2,
+          0.9,
+          16.7,
+          585.6,
+          36
+        ]
+      ],
+      "release_ms": 2.6,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "orbit": {
+      "trials": [
+        [
+          2.1,
+          3.3,
+          33.27,
+          599.2,
+          36
+        ],
+        [
+          10.4,
+          2.5,
+          16.7,
+          610.3,
+          37
+        ],
+        [
+          11,
+          1.6,
+          16.7,
+          610.4,
+          37
+        ]
+      ],
+      "release_ms": 5.1,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "timeline": {
+      "trials": [
+        [
+          6.2,
+          10,
+          50,
+          288.3,
+          16
+        ],
+        [
+          2.7,
+          1.9,
+          16.8,
+          278.3,
+          18
+        ],
+        [
+          7.8,
+          1.2,
+          16.7,
+          290.6,
+          18
+        ]
+      ],
+      "release_ms": 2.5,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "bloom": {
+      "trials": [
+        [
+          11.1,
+          0.8,
+          16.7,
+          877.2,
+          53
+        ],
+        [
+          9.6,
+          0.4,
+          16.8,
+          876.9,
+          53
+        ],
+        [
+          10.7,
+          0.5,
+          16.7,
+          877.4,
+          53
+        ]
+      ],
+      "release_ms": 4.1,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "pocket": {
+      "trials": [
+        [
+          4.6,
+          2.6,
+          16.8,
+          537.5,
+          33
+        ],
+        [
+          10.1,
+          1,
+          16.8,
+          543.6,
+          33
+        ],
+        [
+          2.4,
+          2.5,
+          50,
+          566.9,
+          25
+        ]
+      ],
+      "release_ms": 67.5,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "seal": {
+      "trials": [
+        [
+          5.7,
+          1.2,
+          16.8,
+          771.8,
+          47
+        ],
+        [
+          10.5,
+          1,
+          16.8,
+          810.2,
+          43
+        ],
+        [
+          7,
+          1.4,
+          16.8,
+          774.2,
+          47
+        ]
+      ],
+      "release_ms": 12.3,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "rocker": {
+      "trials": [
+        [
+          6.9,
+          1,
+          33.3,
+          664.1,
+          38
+        ],
+        [
+          8.3,
+          0.7,
+          16.7,
+          657.9,
+          40
+        ],
+        [
+          7.4,
+          0.5,
+          16.8,
+          656.7,
+          40
+        ]
+      ],
+      "release_ms": 2,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "zip": {
+      "trials": [
+        [
+          10.9,
+          1.6,
+          16.8,
+          1077.5,
+          65
+        ],
+        [
+          10.9,
+          2,
+          16.8,
+          1077.5,
+          63
+        ],
+        [
+          5,
+          1,
+          16.7,
+          1076.1,
+          65
+        ]
+      ],
+      "release_ms": 8.8,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "membrane": {
+      "trials": [
+        [
+          6.6,
+          1.6,
+          16.8,
+          1257.2,
+          71
+        ],
+        [
+          8.1,
+          1,
+          16.8,
+          1260.3,
+          74
+        ],
+        [
+          7.3,
+          0.9,
+          16.7,
+          1257.1,
+          76
+        ]
+      ],
+      "release_ms": 13.6,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "cord": {
+      "trials": [
+        [
+          10.8,
+          2.3,
+          16.8,
+          2104.7,
+          124
+        ],
+        [
+          1.4,
+          1.9,
+          16.7,
+          2077.9,
+          126
+        ],
+        [
+          11.2,
+          1.1,
+          16.7,
+          2094.5,
+          126
+        ]
+      ],
+      "release_ms": 11.3,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "guard": {
+      "trials": [
+        [
+          1.7,
+          1.9,
+          16.7,
+          684.8,
+          42
+        ],
+        [
+          7.2,
+          1.2,
+          16.7,
+          684.9,
+          42
+        ],
+        [
+          2.7,
+          1.7,
+          33.3,
+          677.8,
+          40
+        ]
+      ],
+      "release_ms": 3.6,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "ticket": {
+      "trials": [
+        [
+          8.1,
+          0.7,
+          16.7,
+          911.3,
+          55
+        ],
+        [
+          8.8,
+          0.8,
+          16.7,
+          908.6,
+          55
+        ],
+        [
+          10.5,
+          0.5,
+          16.7,
+          904,
+          55
+        ]
+      ],
+      "release_ms": 9.8,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "clasp": {
+      "trials": [
+        [
+          10.7,
+          0.9,
+          16.7,
+          1010.4,
+          61
+        ],
+        [
+          4.3,
+          1,
+          16.8,
+          1004.5,
+          60
+        ],
+        [
+          5,
+          1,
+          16.7,
+          1004.6,
+          61
+        ]
+      ],
+      "release_ms": 11.4,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "heart": {
+      "trials": [
+        [
+          2.9,
+          0.9,
+          16.8,
+          848.2,
+          52
+        ],
+        [
+          10,
+          2.4,
+          49.9,
+          860.1,
+          45
+        ],
+        [
+          8.3,
+          0.7,
+          16.7,
+          858.3,
+          52
+        ]
+      ],
+      "release_ms": 6.9,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "detent": {
+      "trials": [
+        [
+          6,
+          0.8,
+          16.7,
+          570.7,
+          35
+        ],
+        [
+          6.4,
+          1.1,
+          16.8,
+          573.5,
+          35
+        ],
+        [
+          10,
+          3.1,
+          16.8,
+          576.9,
+          33
+        ]
+      ],
+      "release_ms": 12.2,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "silk": {
+      "trials": [
+        [
+          10.9,
+          1.4,
+          16.8,
+          1791.5,
+          103
+        ],
+        [
+          18.1,
+          1.9,
+          16.8,
+          1822.8,
+          102
+        ],
+        [
+          11.2,
+          1.7,
+          16.8,
+          1809.8,
+          104
+        ]
+      ],
+      "release_ms": 25.6,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "elastic": {
+      "trials": [
+        [
+          5,
+          1.7,
+          16.8,
+          1155,
+          67
+        ],
+        [
+          3.8,
+          2.5,
+          33.3,
+          1189.6,
+          67
+        ],
+        [
+          4.3,
+          2.7,
+          16.8,
+          1204.1,
+          66
+        ]
+      ],
+      "release_ms": 3,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "carry": {
+      "trials": [
+        [
+          2.6,
+          0.7,
+          16.7,
+          652.4,
+          40
+        ],
+        [
+          9.9,
+          0.7,
+          16.7,
+          660.4,
+          40
+        ],
+        [
+          5.2,
+          1.1,
+          33.3,
+          654.8,
+          38
+        ]
+      ],
+      "release_ms": 8.6,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "prism": {
+      "trials": [
+        [
+          10.8,
+          0.7,
+          16.8,
+          769.8,
+          43
+        ],
+        [
+          5.6,
+          1,
+          16.7,
+          739.2,
+          45
+        ],
+        [
+          5,
+          2,
+          33.3,
+          728.6,
+          40
+        ]
+      ],
+      "release_ms": 7.3,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "bracket": {
+      "trials": [
+        [
+          7.9,
+          1.2,
+          16.8,
+          707.2,
+          43
+        ],
+        [
+          1.6,
+          1,
+          16.7,
+          701.1,
+          43
+        ],
+        [
+          10.4,
+          2.7,
+          33.3,
+          711,
+          40
+        ]
+      ],
+      "release_ms": 2.2,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "curve": {
+      "trials": [
+        [
+          2,
+          1.8,
+          16.7,
+          936.6,
+          58
+        ],
+        [
+          10.5,
+          2.8,
+          16.7,
+          961.9,
+          58
+        ],
+        [
+          9.3,
+          2.3,
+          16.7,
+          959.7,
+          57
+        ]
+      ],
+      "release_ms": 12.7,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "anchor": {
+      "trials": [
+        [
+          8,
+          0.9,
+          16.7,
+          725.1,
+          44
+        ],
+        [
+          6.3,
+          1.7,
+          16.8,
+          740.1,
+          41
+        ],
+        [
+          4.9,
+          1.1,
+          16.7,
+          720.3,
+          43
+        ]
+      ],
+      "release_ms": 4.8,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "constellation": {
+      "trials": [
+        [
+          10.8,
+          2.1,
+          16.8,
+          710.7,
+          42
+        ],
+        [
+          10.4,
+          1.3,
+          16.7,
+          711,
+          43
+        ],
+        [
+          8.8,
+          0.9,
+          16.7,
+          708.2,
+          42
+        ]
+      ],
+      "release_ms": 5.2,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "hinge": {
+      "trials": [
+        [
+          7.7,
+          2.4,
+          16.8,
+          857.5,
+          52
+        ],
+        [
+          9.2,
+          0.8,
+          16.8,
+          876,
+          53
+        ],
+        [
+          3.3,
+          1,
+          16.7,
+          870,
+          51
+        ]
+      ],
+      "release_ms": 6.8,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "hero": {
+      "trials": [
+        [
+          7.7,
+          3.7,
+          16.7,
+          1407,
+          83
+        ],
+        [
+          7.9,
+          1.5,
+          16.8,
+          1408.4,
+          85
+        ],
+        [
+          10.9,
+          1.3,
+          16.8,
+          1410.2,
+          83
+        ]
+      ],
+      "release_ms": 11.6,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "portal": {
+      "trials": [
+        [
+          9.7,
+          1.3,
+          16.8,
+          1149,
+          69
+        ],
+        [
+          9,
+          1,
+          16.7,
+          1142.1,
+          69
+        ],
+        [
+          10.6,
+          1,
+          16.8,
+          1144.4,
+          69
+        ]
+      ],
+      "release_ms": 1.5,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "shutter": {
+      "trials": [
+        [
+          8.4,
+          2.3,
+          16.7,
+          1024.9,
+          62
+        ],
+        [
+          11.8,
+          1.3,
+          16.8,
+          1027.9,
+          62
+        ],
+        [
+          9.6,
+          1.4,
+          16.8,
+          1025.9,
+          62
+        ]
+      ],
+      "release_ms": 8.8,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "peel": {
+      "trials": [
+        [
+          9,
+          0.7,
+          16.8,
+          909,
+          55
+        ],
+        [
+          7,
+          1.6,
+          16.8,
+          905.2,
+          55
+        ],
+        [
+          5.2,
+          2.2,
+          16.7,
+          905.6,
+          54
+        ]
+      ],
+      "release_ms": 11.8,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "glyph": {
+      "trials": [
+        [
+          9.6,
+          0.8,
+          16.7,
+          842.7,
+          51
+        ],
+        [
+          3.3,
+          1,
+          16.8,
+          838.3,
+          50
+        ],
+        [
+          12,
+          0.7,
+          16.8,
+          845.7,
+          48
+        ]
+      ],
+      "release_ms": 1.1,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "fan": {
+      "trials": [
+        [
+          4.4,
+          0.8,
+          16.8,
+          1239.1,
+          75
+        ],
+        [
+          10.5,
+          0.9,
+          16.7,
+          1243.4,
+          73
+        ],
+        [
+          12.1,
+          0.8,
+          16.8,
+          1244.9,
+          74
+        ]
+      ],
+      "release_ms": 13.3,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "compare": {
+      "trials": [
+        [
+          10.2,
+          0.8,
+          16.8,
+          1876.8,
+          112
+        ],
+        [
+          8.1,
+          1.1,
+          16.7,
+          1874.7,
+          109
+        ],
+        [
+          11.5,
+          1.6,
+          16.7,
+          1878.3,
+          111
+        ]
+      ],
+      "release_ms": 8.9,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "concertina": {
+      "trials": [
+        [
+          9,
+          0.9,
+          16.8,
+          876.2,
+          52
+        ],
+        [
+          9.2,
+          1.3,
+          16.8,
+          875.9,
+          51
+        ],
+        [
+          7.7,
+          1.4,
+          33.3,
+          874.5,
+          50
+        ]
+      ],
+      "release_ms": 15.3,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "cohort": {
+      "trials": [
+        [
+          7.8,
+          1.8,
+          16.7,
+          925,
+          56
+        ],
+        [
+          11.1,
+          3.1,
+          16.8,
+          929.8,
+          54
+        ],
+        [
+          8.4,
+          2.2,
+          16.7,
+          925.5,
+          56
+        ]
+      ],
+      "release_ms": 9.3,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "ribbon": {
+      "trials": [
+        [
+          10.8,
+          1.2,
+          16.7,
+          960.2,
+          58
+        ],
+        [
+          11.1,
+          1.2,
+          16.8,
+          960.1,
+          57
+        ],
+        [
+          0.8,
+          4.5,
+          16.7,
+          947.7,
+          58
+        ]
+      ],
+      "release_ms": 8.3,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "handoff": {
+      "trials": [
+        [
+          7.4,
+          1.1,
+          16.8,
+          1040.4,
+          63
+        ],
+        [
+          9.8,
+          1.1,
+          16.8,
+          1159.8,
+          60
+        ],
+        [
+          7.2,
+          1.2,
+          16.7,
+          1040.5,
+          63
+        ]
+      ],
+      "release_ms": 8,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "bento": {
+      "trials": [
+        [
+          6.1,
+          1.2,
+          16.8,
+          672.8,
+          40
+        ],
+        [
+          6.2,
+          3.4,
+          33.4,
+          663.1,
+          35
+        ],
+        [
+          9.8,
+          0.8,
+          16.7,
+          677.2,
+          41
+        ]
+      ],
+      "release_ms": 11.2,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "receipt": {
+      "trials": [
+        [
+          8.8,
+          1.9,
+          16.7,
+          864.5,
+          53
+        ],
+        [
+          8.6,
+          1.3,
+          16.7,
+          875.6,
+          52
+        ],
+        [
+          9.6,
+          2.1,
+          16.7,
+          871.9,
+          51
+        ]
+      ],
+      "release_ms": 12.2,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "cascade": {
+      "trials": [
+        [
+          2.7,
+          2.1,
+          16.8,
+          705.7,
+          42
+        ],
+        [
+          6.6,
+          1.1,
+          16.8,
+          723.1,
+          42
+        ],
+        [
+          5.3,
+          2.3,
+          49.9,
+          718.2,
+          39
+        ]
+      ],
+      "release_ms": 7,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "lasso": {
+      "trials": [
+        [
+          13.2,
+          0.9,
+          16.7,
+          1208.8,
+          73
+        ],
+        [
+          8.2,
+          1.3,
+          16.7,
+          1207.9,
+          73
+        ],
+        [
+          8.8,
+          1,
+          16.8,
+          1225.1,
+          70
+        ]
+      ],
+      "release_ms": 10.3,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "archive": {
+      "trials": [
+        [
+          9,
+          1.2,
+          16.8,
+          1037.6,
+          60
+        ],
+        [
+          1.3,
+          0.8,
+          16.7,
+          1014.7,
+          62
+        ],
+        [
+          8.7,
+          0.9,
+          16.8,
+          1023.5,
+          62
+        ]
+      ],
+      "release_ms": 7.3,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "dock": {
+      "trials": [
+        [
+          9.3,
+          0.7,
+          16.7,
+          809.3,
+          49
+        ],
+        [
+          9.9,
+          0.8,
+          16.8,
+          810,
+          48
+        ],
+        [
+          10.8,
+          0.6,
+          16.7,
+          810.6,
+          49
+        ]
+      ],
+      "release_ms": 10.4,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "wrap": {
+      "trials": [
+        [
+          7.5,
+          1.4,
+          33.2,
+          780.7,
+          43
+        ],
+        [
+          5.9,
+          1.1,
+          16.7,
+          790.4,
+          48
+        ],
+        [
+          1.3,
+          1.7,
+          16.7,
+          784.6,
+          47
+        ]
+      ],
+      "release_ms": 9.2,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "direction": {
+      "trials": [
+        [
+          3.4,
+          2.2,
+          16.8,
+          859.9,
+          51
+        ],
+        [
+          2,
+          1.7,
+          16.7,
+          873.9,
+          52
+        ],
+        [
+          4.7,
+          2.3,
+          16.8,
+          866.5,
+          50
+        ]
+      ],
+      "release_ms": 8.4,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "chapter": {
+      "trials": [
+        [
+          9.8,
+          2.8,
+          16.7,
+          1046.2,
+          62
+        ],
+        [
+          2.3,
+          2.6,
+          16.8,
+          1043.4,
+          63
+        ],
+        [
+          3.6,
+          2.1,
+          16.7,
+          1070.2,
+          61
+        ]
+      ],
+      "release_ms": 9.5,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "tide": {
+      "trials": [
+        [
+          11.6,
+          1.4,
+          16.8,
+          2127.6,
+          124
+        ],
+        [
+          9,
+          1.8,
+          16.7,
+          2142.6,
+          123
+        ],
+        [
+          1.5,
+          1.7,
+          16.8,
+          2142.6,
+          122
+        ]
+      ],
+      "release_ms": 9.4,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "pendulum": {
+      "trials": [
+        [
+          3.8,
+          1.1,
+          16.7,
+          1920.3,
+          111
+        ],
+        [
+          11.4,
+          2.3,
+          16.8,
+          1892,
+          110
+        ],
+        [
+          2.1,
+          1.5,
+          16.8,
+          1920,
+          110
+        ]
+      ],
+      "release_ms": 5.3,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "alphabet": {
+      "trials": [
+        [
+          7.5,
+          1.6,
+          16.7,
+          489.7,
+          30
+        ],
+        [
+          9.1,
+          2.7,
+          16.7,
+          498.7,
+          30
+        ],
+        [
+          2.7,
+          3.7,
+          33.3,
+          492.5,
+          27
+        ]
+      ],
+      "release_ms": 4.2,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "underline": {
+      "trials": [
+        [
+          10.3,
+          2,
+          33.3,
+          1221.8,
+          69
+        ],
+        [
+          3,
+          0.9,
+          16.7,
+          1210.2,
+          74
+        ],
+        [
+          6.2,
+          1.4,
+          16.7,
+          1222.8,
+          73
+        ]
+      ],
+      "release_ms": 12.9,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "minimap": {
+      "trials": [
+        [
+          4.8,
+          5.2,
+          33.4,
+          569,
+          32
+        ],
+        [
+          1.9,
+          1.9,
+          16.7,
+          569,
+          35
+        ],
+        [
+          2.5,
+          2.5,
+          16.7,
+          567.4,
+          35
+        ]
+      ],
+      "release_ms": 13.8,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "tunnel": {
+      "trials": [
+        [
+          4.4,
+          2.3,
+          16.8,
+          830.2,
+          46
+        ],
+        [
+          2.4,
+          1.6,
+          16.8,
+          829.9,
+          48
+        ],
+        [
+          7.2,
+          2.1,
+          16.8,
+          840.2,
+          51
+        ]
+      ],
+      "release_ms": 7.8,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "line": {
+      "trials": [
+        [
+          10.9,
+          4.6,
+          16.7,
+          627.6,
+          38
+        ],
+        [
+          6.1,
+          2,
+          16.7,
+          620.5,
+          38
+        ],
+        [
+          12,
+          3.5,
+          16.8,
+          626.3,
+          35
+        ]
+      ],
+      "release_ms": 11.7,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "echo": {
+      "trials": [
+        [
+          9.9,
+          2.2,
+          33.4,
+          826.1,
+          41
+        ],
+        [
+          8.2,
+          2.1,
+          16.8,
+          791.2,
+          46
+        ],
+        [
+          4.3,
+          2.3,
+          50.1,
+          793.9,
+          38
+        ]
+      ],
+      "release_ms": 8.9,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "finish": {
+      "trials": [
+        [
+          4.3,
+          1.3,
+          16.8,
+          1071.5,
+          62
+        ],
+        [
+          10.9,
+          1.8,
+          16.7,
+          1078.1,
+          65
+        ],
+        [
+          11.6,
+          1.6,
+          16.7,
+          1192.6,
+          62
+        ]
+      ],
+      "release_ms": 11.2,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "hush": {
+      "trials": [
+        [
+          12.4,
+          2.1,
+          16.8,
+          2073,
+          118
+        ],
+        [
+          6,
+          1.5,
+          16.8,
+          2070.2,
+          122
+        ],
+        [
+          1.8,
+          1.3,
+          16.8,
+          2080,
+          122
+        ]
+      ],
+      "release_ms": 11.4,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "beacon": {
+      "trials": [
+        [
+          4.9,
+          2.5,
+          16.8,
+          1256.9,
+          75
+        ],
+        [
+          10.4,
+          0.9,
+          16.8,
+          1277.1,
+          76
+        ],
+        [
+          6.6,
+          0.8,
+          16.7,
+          1273.2,
+          77
+        ]
+      ],
+      "release_ms": 3.7,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "validation": {
+      "trials": [
+        [
+          10.3,
+          2.8,
+          16.7,
+          511.2,
+          31
+        ],
+        [
+          6.9,
+          1,
+          16.7,
+          506.8,
+          31
+        ],
+        [
+          5.4,
+          0.7,
+          16.8,
+          505.4,
+          31
+        ]
+      ],
+      "release_ms": 2.5,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "notices": {
+      "trials": [
+        [
+          12.9,
+          0.7,
+          16.7,
+          628,
+          38
+        ],
+        [
+          9.6,
+          1.1,
+          16.7,
+          626.3,
+          38
+        ],
+        [
+          9.3,
+          1.6,
+          16.7,
+          622.7,
+          38
+        ]
+      ],
+      "release_ms": 9.8,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "carbon": {
+      "trials": [
+        [
+          5.9,
+          1.2,
+          16.8,
+          990,
+          60
+        ],
+        [
+          2.2,
+          1.3,
+          16.7,
+          986.2,
+          60
+        ],
+        [
+          9.3,
+          0.5,
+          16.8,
+          992.7,
+          60
+        ]
+      ],
+      "release_ms": 2,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "download": {
+      "trials": [
+        [
+          9,
+          1,
+          16.7,
+          1275.4,
+          76
+        ],
+        [
+          9.6,
+          0.8,
+          16.8,
+          1280.4,
+          77
+        ],
+        [
+          9.6,
+          0.8,
+          16.8,
+          1276.9,
+          75
+        ]
+      ],
+      "release_ms": 11.5,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "proof": {
+      "trials": [
+        [
+          10.9,
+          4.4,
+          16.8,
+          1163,
+          69
+        ],
+        [
+          10.7,
+          2.4,
+          16.7,
+          1160.9,
+          68
+        ],
+        [
+          9.2,
+          1.6,
+          33.3,
+          1158.3,
+          63
+        ]
+      ],
+      "release_ms": 2.5,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "medal": {
+      "trials": [
+        [
+          7.4,
+          1.5,
+          16.7,
+          1406.3,
+          85
+        ],
+        [
+          9.5,
+          1.4,
+          16.8,
+          1408.1,
+          85
+        ],
+        [
+          10,
+          1.6,
+          16.7,
+          1409.4,
+          85
+        ]
+      ],
+      "release_ms": 1.5,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "gyro": {
+      "trials": [
+        [
+          9.7,
+          3.1,
+          16.8,
+          978,
+          59
+        ],
+        [
+          9.8,
+          1.6,
+          16.8,
+          976.4,
+          59
+        ],
+        [
+          10.8,
+          2.7,
+          16.8,
+          975.3,
+          58
+        ]
+      ],
+      "release_ms": 9.5,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "globe": {
+      "trials": [
+        [
+          9.9,
+          1.3,
+          16.8,
+          1556.2,
+          92
+        ],
+        [
+          6.4,
+          1.2,
+          16.8,
+          1522.1,
+          91
+        ],
+        [
+          10.7,
+          1.3,
+          16.7,
+          1526.4,
+          92
+        ]
+      ],
+      "release_ms": 3.2,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "cradle": {
+      "trials": [
+        [
+          8.9,
+          0.7,
+          16.8,
+          1225.2,
+          74
+        ],
+        [
+          8.8,
+          2.3,
+          16.8,
+          1223.8,
+          71
+        ],
+        [
+          2.2,
+          2.9,
+          33.3,
+          1234.2,
+          65
+        ]
+      ],
+      "release_ms": 8.9,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "scale": {
+      "trials": [
+        [
+          8.2,
+          0.9,
+          16.7,
+          1208.7,
+          70
+        ],
+        [
+          8.5,
+          0.6,
+          16.7,
+          1208,
+          73
+        ],
+        [
+          8.9,
+          0.8,
+          16.7,
+          1209.6,
+          71
+        ]
+      ],
+      "release_ms": 9.4,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "bounce": {
+      "trials": [
+        [
+          10.3,
+          0.9,
+          16.8,
+          1542.9,
+          93
+        ],
+        [
+          8,
+          1.7,
+          16.8,
+          1540.6,
+          92
+        ],
+        [
+          8.7,
+          0.6,
+          16.7,
+          1542.1,
+          93
+        ]
+      ],
+      "release_ms": 9.2,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "vessels": {
+      "trials": [
+        [
+          11.6,
+          1.1,
+          16.8,
+          1281.8,
+          77
+        ],
+        [
+          3.6,
+          2.6,
+          33.2,
+          1269.6,
+          73
+        ],
+        [
+          8.5,
+          1.9,
+          16.8,
+          1358.2,
+          74
+        ]
+      ],
+      "release_ms": 12.1,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "cable": {
+      "trials": [
+        [
+          5.1,
+          0.9,
+          16.7,
+          870.7,
+          53
+        ],
+        [
+          9.5,
+          2.6,
+          16.8,
+          875.3,
+          52
+        ],
+        [
+          17.4,
+          3.2,
+          16.8,
+          879.5,
+          51
+        ]
+      ],
+      "release_ms": 12.3,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "gears": {
+      "trials": [
+        [
+          5.7,
+          1.8,
+          16.8,
+          972.6,
+          57
+        ],
+        [
+          1.4,
+          1.2,
+          16.7,
+          956,
+          59
+        ],
+        [
+          5.4,
+          2.7,
+          16.7,
+          1139,
+          57
+        ]
+      ],
+      "release_ms": 11.1,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "lift": {
+      "trials": [
+        [
+          8.8,
+          1.7,
+          16.8,
+          841.2,
+          51
+        ],
+        [
+          9.7,
+          1,
+          16.8,
+          842.9,
+          51
+        ],
+        [
+          7,
+          1,
+          16.8,
+          839.4,
+          51
+        ]
+      ],
+      "release_ms": 14,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "packing": {
+      "trials": [
+        [
+          3.2,
+          2.6,
+          16.8,
+          979.4,
+          55
+        ],
+        [
+          6.3,
+          1.4,
+          16.8,
+          905.9,
+          55
+        ],
+        [
+          1.8,
+          1.6,
+          16.8,
+          987.2,
+          55
+        ]
+      ],
+      "release_ms": 10.6,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "courier": {
+      "trials": [
+        [
+          11,
+          0.7,
+          16.8,
+          1242.6,
+          74
+        ],
+        [
+          5.2,
+          1.1,
+          16.8,
+          1243.2,
+          75
+        ],
+        [
+          11.4,
+          1.4,
+          16.8,
+          1244.5,
+          72
+        ]
+      ],
+      "release_ms": 15,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "dither": {
+      "trials": [
+        [
+          11.9,
+          3.3,
+          16.8,
+          827.9,
+          49
+        ],
+        [
+          7.9,
+          3.2,
+          16.73,
+          824.5,
+          49
+        ],
+        [
+          9.3,
+          4.9,
+          16.8,
+          895,
+          47
+        ]
+      ],
+      "release_ms": 17.9,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "pathfinder": {
+      "trials": [
+        [
+          6.4,
+          4.3,
+          16.8,
+          1385.9,
+          74
+        ],
+        [
+          1.7,
+          2.5,
+          16.8,
+          1365.7,
+          74
+        ],
+        [
+          2.2,
+          2.1,
+          16.8,
+          1267.8,
+          76
+        ]
+      ],
+      "release_ms": 10.3,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "automaton": {
+      "trials": [
+        [
+          4.7,
+          2.5,
+          16.7,
+          1029.9,
+          62
+        ],
+        [
+          10.2,
+          1.2,
+          16.8,
+          1044.1,
+          62
+        ],
+        [
+          6.8,
+          1.6,
+          16.8,
+          1037.6,
+          63
+        ]
+      ],
+      "release_ms": 11.3,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "loom": {
+      "trials": [
+        [
+          9.9,
+          1.1,
+          16.8,
+          1460.1,
+          84
+        ],
+        [
+          8.3,
+          2.2,
+          33.3,
+          1442.2,
+          82
+        ],
+        [
+          8.6,
+          1.7,
+          16.7,
+          1442.1,
+          86
+        ]
+      ],
+      "release_ms": 8.4,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "flipdot": {
+      "trials": [
+        [
+          5.1,
+          2,
+          16.8,
+          1081.7,
+          67
+        ],
+        [
+          6.7,
+          2.3,
+          16.7,
+          1109.6,
+          63
+        ],
+        [
+          4.8,
+          2.5,
+          16.7,
+          1089.9,
+          66
+        ]
+      ],
+      "release_ms": 8.7,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "voxel": {
+      "trials": [
+        [
+          4.8,
+          1.8,
+          16.7,
+          922.2,
+          56
+        ],
+        [
+          6.7,
+          2.7,
+          16.8,
+          924.6,
+          53
+        ],
+        [
+          2.5,
+          1.8,
+          16.8,
+          916,
+          56
+        ]
+      ],
+      "release_ms": 9.7,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "nap": {
+      "trials": [
+        [
+          4.3,
+          1.2,
+          16.7,
+          1321.3,
+          75
+        ],
+        [
+          2,
+          1.1,
+          16.7,
+          1267.2,
+          77
+        ],
+        [
+          4.4,
+          1.4,
+          33.3,
+          1285.7,
+          72
+        ]
+      ],
+      "release_ms": 3.2,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "mosaic": {
+      "trials": [
+        [
+          1.4,
+          1.7,
+          16.8,
+          779.4,
+          48
+        ],
+        [
+          4,
+          3,
+          16.7,
+          795.4,
+          48
+        ],
+        [
+          7.3,
+          4.1,
+          16.8,
+          797.5,
+          47
+        ]
+      ],
+      "release_ms": 7.6,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "weather": {
+      "trials": [
+        [
+          5.7,
+          5.3,
+          33.4,
+          1270.1,
+          66
+        ],
+        [
+          5.6,
+          6.8,
+          33.4,
+          1272.9,
+          53
+        ],
+        [
+          2.4,
+          5.3,
+          33.3,
+          1217.5,
+          70
+        ]
+      ],
+      "release_ms": 8.3,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "lantern": {
+      "trials": [
+        [
+          4,
+          4.2,
+          33.4,
+          2070,
+          110
+        ],
+        [
+          2.5,
+          3.5,
+          33.4,
+          2075.8,
+          111
+        ],
+        [
+          5,
+          4.7,
+          33.3,
+          2063.6,
+          110
+        ]
+      ],
+      "release_ms": 4.8,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "aurora": {
+      "trials": [
+        [
+          6.3,
+          3.7,
+          33.5,
+          1868.9,
+          79
+        ],
+        [
+          9.5,
+          4.8,
+          33.4,
+          1865.5,
+          78
+        ],
+        [
+          6.5,
+          3,
+          33.4,
+          1840.2,
+          79
+        ]
+      ],
+      "release_ms": 4.8,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "wiper": {
+      "trials": [
+        [
+          4.7,
+          3,
+          16.8,
+          1088.3,
+          65
+        ],
+        [
+          5.8,
+          3.5,
+          16.7,
+          1081.7,
+          63
+        ],
+        [
+          3.2,
+          2.7,
+          16.8,
+          1092.9,
+          66
+        ]
+      ],
+      "release_ms": 8.2,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "sunroom": {
+      "trials": [
+        [
+          2.4,
+          1.9,
+          50,
+          1102.8,
+          56
+        ],
+        [
+          5.2,
+          2.8,
+          16.7,
+          1110.9,
+          66
+        ],
+        [
+          3.7,
+          2.2,
+          16.8,
+          1109.7,
+          65
+        ]
+      ],
+      "release_ms": 8,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "vista": {
+      "trials": [
+        [
+          7.6,
+          1.6,
+          16.8,
+          1443.9,
+          85
+        ],
+        [
+          4.5,
+          1.3,
+          16.8,
+          1437.5,
+          83
+        ],
+        [
+          9.8,
+          1.9,
+          16.7,
+          1466.6,
+          84
+        ]
+      ],
+      "release_ms": 10.2,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "breeze": {
+      "trials": [
+        [
+          8.4,
+          3.6,
+          16.7,
+          2009.1,
+          119
+        ],
+        [
+          3.9,
+          4.5,
+          33.3,
+          1984.8,
+          108
+        ],
+        [
+          9.8,
+          5,
+          33.4,
+          2016.5,
+          97
+        ]
+      ],
+      "release_ms": 3.2,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "contours": {
+      "trials": [
+        [
+          3.6,
+          2.6,
+          33.4,
+          1451.3,
+          75
+        ],
+        [
+          3.7,
+          1.7,
+          16.8,
+          1445.9,
+          86
+        ],
+        [
+          2.5,
+          1,
+          16.8,
+          1452,
+          88
+        ]
+      ],
+      "release_ms": 5.3,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "steep": {
+      "trials": [
+        [
+          10.9,
+          1.4,
+          16.8,
+          1677.3,
+          100
+        ],
+        [
+          4.2,
+          1,
+          16.7,
+          1667.9,
+          101
+        ],
+        [
+          9.7,
+          1.5,
+          16.8,
+          1676.9,
+          99
+        ]
+      ],
+      "release_ms": 3.2,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "kaleidoscope": {
+      "trials": [
+        [
+          7.3,
+          3.6,
+          33.3,
+          1036.3,
+          59
+        ],
+        [
+          11.8,
+          1.3,
+          16.73,
+          1028.4,
+          61
+        ],
+        [
+          8.7,
+          1.4,
+          16.7,
+          1025.1,
+          62
+        ]
+      ],
+      "release_ms": 3.9,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "bridge": {
+      "trials": [
+        [
+          3.1,
+          1.3,
+          16.8,
+          969.9,
+          58
+        ],
+        [
+          7.1,
+          1,
+          16.8,
+          973.7,
+          57
+        ],
+        [
+          10.5,
+          0.8,
+          16.8,
+          975.9,
+          59
+        ]
+      ],
+      "release_ms": 11.6,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "plotter": {
+      "trials": [
+        [
+          3.4,
+          3.2,
+          16.8,
+          1251,
+          76
+        ],
+        [
+          11.7,
+          2.3,
+          16.8,
+          1278.3,
+          77
+        ],
+        [
+          9,
+          2.3,
+          16.8,
+          1276,
+          74
+        ]
+      ],
+      "release_ms": 11.6,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "marking": {
+      "trials": [
+        [
+          11.3,
+          1,
+          16.8,
+          594.8,
+          36
+        ],
+        [
+          11.2,
+          0.5,
+          16.7,
+          595,
+          36
+        ],
+        [
+          8.8,
+          0.7,
+          16.7,
+          592,
+          36
+        ]
+      ],
+      "release_ms": 6.9,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "focus": {
+      "trials": [
+        [
+          11.5,
+          1.8,
+          16.7,
+          978.7,
+          59
+        ],
+        [
+          7.8,
+          1.9,
+          16.7,
+          973.8,
+          59
+        ],
+        [
+          8.9,
+          1.6,
+          16.8,
+          974.7,
+          59
+        ]
+      ],
+      "release_ms": 8.9,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "hourglass": {
+      "trials": [
+        [
+          11.1,
+          0.9,
+          16.7,
+          1311.2,
+          79
+        ],
+        [
+          10.4,
+          1.4,
+          16.8,
+          1309.8,
+          78
+        ],
+        [
+          10.7,
+          0.7,
+          16.8,
+          1310.9,
+          78
+        ]
+      ],
+      "release_ms": 10.9,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "level": {
+      "trials": [
+        [
+          9.9,
+          0.9,
+          16.8,
+          1940.3,
+          117
+        ],
+        [
+          11.8,
+          0.9,
+          16.7,
+          1945.2,
+          117
+        ],
+        [
+          8.1,
+          0.7,
+          16.7,
+          1941.7,
+          116
+        ]
+      ],
+      "release_ms": 13.4,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "walker": {
+      "trials": [
+        [
+          12.5,
+          0.7,
+          16.7,
+          1446.5,
+          87
+        ],
+        [
+          10.6,
+          0.7,
+          16.7,
+          1447.1,
+          87
+        ],
+        [
+          10.3,
+          1.1,
+          16.8,
+          1443.3,
+          87
+        ]
+      ],
+      "release_ms": 11.4,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "triad": {
+      "trials": [
+        [
+          6.1,
+          2.8,
+          16.8,
+          1049.9,
+          59
+        ],
+        [
+          8.3,
+          1.9,
+          16.7,
+          1006.4,
+          61
+        ],
+        [
+          9.9,
+          2.4,
+          16.7,
+          1009.6,
+          58
+        ]
+      ],
+      "release_ms": 7.9,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    },
+    "whale": {
+      "trials": [
+        [
+          8.7,
+          2.9,
+          16.7,
+          1542.3,
+          92
+        ],
+        [
+          8.7,
+          2.6,
+          16.7,
+          1541,
+          91
+        ],
+        [
+          3.9,
+          3.8,
+          16.8,
+          1543.3,
+          91
+        ]
+      ],
+      "release_ms": 7.5,
+      "idle_draws": 0,
+      "hidden_draws": 0,
+      "reduced_pixels": true
+    }
+  }
+}

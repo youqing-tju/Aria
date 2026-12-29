@@ -1,0 +1,334 @@
+[
+  {
+    "id": "gyro",
+    "no": 63,
+    "name": "Paper gyroscope",
+    "group": "Physics",
+    "intent": "playful",
+    "tags": {
+      "style": ["geometric","paper"],
+      "interaction": ["drag","scrub","keyboard"],
+      "motion": ["projection","rotation","depth"],
+      "use": ["simulation","illustration"],
+      "technology": ["canvas-2d","projection","paths","layers"]
+    },
+    "relationship": "original",
+    "introduced": "bee406e199b69cc70e5d06d865e6e4bfb111aeab",
+    "source": "src/studies/physics.js#L52",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "Three colored hoops clearly describe depth around a folded needle."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Segments pass in front of and behind the central form with convincing continuity."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Rolling sideways lets the viewer stop at delicate edge-on alignments."
+      },
+      "limitation": "The three axes share one input path, so dragging vertically cannot independently tilt a ring."
+    }
+  },
+  {
+    "id": "globe",
+    "no": 64,
+    "name": "Snow globe",
+    "group": "Physics",
+    "intent": "playful",
+    "tags": {
+      "style": ["glass","landscape","playful"],
+      "interaction": ["tap","swipe","drag","keyboard"],
+      "motion": ["gravity","particles","follow-through"],
+      "use": ["illustration","reward"],
+      "technology": ["canvas-2d","clipping","gradients","procedural"]
+    },
+    "relationship": "original",
+    "introduced": "bee406e199b69cc70e5d06d865e6e4bfb111aeab",
+    "source": "src/studies/physics.js#L147",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "Reflections, tiny pines and a lit cabin make a convincing object in miniature."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Snow rises as the globe tips, then drops into a changed sky and still banks."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "A tap produces the whole shake and a reverse sweep retrieves individual flakes."
+      },
+      "limitation": "Dawn and dusk are easier to distinguish by the sun color than the nearly unchanged snow."
+    }
+  },
+  {
+    "id": "cradle",
+    "no": 65,
+    "name": "Impulse relay",
+    "group": "Physics",
+    "intent": "playful",
+    "tags": {
+      "style": ["mechanical","minimal"],
+      "interaction": ["drag","scrub","keyboard"],
+      "motion": ["collision","transfer","gravity"],
+      "use": ["simulation","illustration"],
+      "technology": ["canvas-2d","gradients","paths","shading"]
+    },
+    "relationship": "original",
+    "introduced": "bee406e199b69cc70e5d06d865e6e4bfb111aeab",
+    "source": "src/studies/physics.js#L222",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "The two gold outer balls cleanly isolate the source and destination of the impulse."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The handoff occurs at the lowest point and preserves an exact string length."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Slow scrubbing makes contact inspectable and a reversed drag swaps the active side."
+      },
+      "limitation": "The receiving ball remains held at the far side after a single transfer."
+    }
+  },
+  {
+    "id": "scale",
+    "no": 66,
+    "name": "Spring scale",
+    "group": "Physics",
+    "intent": "functional",
+    "tags": {
+      "style": ["diagram","mechanical"],
+      "interaction": ["drag","pick","tap","keyboard"],
+      "motion": ["gravity","elastic","balance"],
+      "use": ["simulation","forms"],
+      "technology": ["canvas-2d","paths","text"]
+    },
+    "relationship": "original",
+    "introduced": "bee406e199b69cc70e5d06d865e6e4bfb111aeab",
+    "source": "src/studies/physics.js#L263",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 7,
+        "note": "The coil and side pointer show extension clearly even when the scale labels are tiny."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The fixed number of turns and small overshoot make the spring feel loaded."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Tapping a level and varying compliance produce comparable rest positions."
+      },
+      "limitation": "Grams and tick spacing illustrate the mechanism only and need calibration before use as an instrument."
+    }
+  },
+  {
+    "id": "bounce",
+    "no": 67,
+    "name": "Bounce drop",
+    "group": "Physics",
+    "intent": "playful",
+    "tags": {
+      "style": ["diagram","minimal"],
+      "interaction": ["drag","scrub","tap","keyboard"],
+      "motion": ["gravity","bounce","compression"],
+      "use": ["simulation","illustration"],
+      "technology": ["canvas-2d","paths","gradients"]
+    },
+    "relationship": "original",
+    "introduced": "bee406e199b69cc70e5d06d865e6e4bfb111aeab",
+    "source": "src/studies/physics.js#L316",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 7,
+        "note": "A jewel-like token stands apart from the faint trajectory and heavy floor."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Each impact gets shorter, with a small flattening that distinguishes contact from flight."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "Direct scrubbing and the restitution knob make the series of impacts easy to compare."
+      },
+      "limitation": "The last shallow arcs are difficult to separate from the floor at preview size."
+    }
+  },
+  {
+    "id": "vessels",
+    "no": 68,
+    "name": "Linked vessels",
+    "group": "Physics",
+    "intent": "functional",
+    "tags": {
+      "style": ["glass","diagram"],
+      "interaction": ["drag","scrub","keyboard"],
+      "motion": ["balance","flow","wave"],
+      "use": ["simulation","comparison"],
+      "technology": ["canvas-2d","gradients","paths","text"]
+    },
+    "relationship": "original",
+    "introduced": "bee406e199b69cc70e5d06d865e6e4bfb111aeab",
+    "source": "src/studies/physics.js#L368",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "Opposing menisci and a central gauge connect two otherwise separate quantities."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Both surfaces tilt and settle while the two levels retain a constant sum."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Stopping at the center gives an easy check on the equal split."
+      },
+      "limitation": "Dragging to the right fills the left vessel, a mapping that takes a first attempt to learn."
+    }
+  },
+  {
+    "id": "cable",
+    "no": 69,
+    "name": "Slack line",
+    "group": "Physics",
+    "intent": "decorative",
+    "tags": {
+      "style": ["luminous","ambient"],
+      "interaction": ["pull","drag","keyboard"],
+      "motion": ["gravity","stretch","projection"],
+      "use": ["illustration","simulation"],
+      "technology": ["canvas-2d","gradients","paths","procedural"]
+    },
+    "relationship": "original",
+    "introduced": "bee406e199b69cc70e5d06d865e6e4bfb111aeab",
+    "source": "src/studies/physics.js#L430",
+    "references": {
+      "technical": ["weisstein-catenary"]
+    },
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "Small pools of light trace a clean hanging arc between two bright supports."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The curve tightens more quickly near full extension while bulb spacing stays believable."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "Either support can alter the span and slow reversals reveal the change in tension."
+      },
+      "limitation": "The numeric span is a secondary detail and can be lost against the lights."
+    }
+  },
+  {
+    "id": "gears",
+    "no": 70,
+    "name": "Gear ratio",
+    "group": "Physics",
+    "intent": "playful",
+    "tags": {
+      "style": ["geometric","mechanical"],
+      "interaction": ["drag","scrub","keyboard"],
+      "motion": ["rotation","transfer"],
+      "use": ["simulation","comparison"],
+      "technology": ["canvas-2d","paths","procedural","text"]
+    },
+    "relationship": "original",
+    "introduced": "bee406e199b69cc70e5d06d865e6e4bfb111aeab",
+    "source": "src/studies/physics.js#L484",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "Two contrasting wheels and marked teeth give the rotation a readable direction."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The larger gear counters the smaller gear at a different speed with no idle spinning."
+      },
+      "interaction": {
+        "value": 7,
+        "note": "Dragging sideways lets the viewer count turns and inspect the effect of the ratio."
+      },
+      "limitation": "The wheel shape invites circular input, but only horizontal travel drives it."
+    }
+  },
+  {
+    "id": "lift",
+    "no": 71,
+    "name": "Scissor lift",
+    "group": "Physics",
+    "intent": "functional",
+    "tags": {
+      "style": ["diagram","mechanical"],
+      "interaction": ["drag","pick","keyboard"],
+      "motion": ["projection","displacement"],
+      "use": ["layout","settings"],
+      "technology": ["canvas-2d","paths","projection","shading"]
+    },
+    "relationship": "original",
+    "introduced": "bee406e199b69cc70e5d06d865e6e4bfb111aeab",
+    "source": "src/studies/physics.js#L540",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "Two contrasting sets of links make the small floating toolbar feel supported."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The crossed bars narrow as they rise without changing length. The top stays level."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Pulling the bar up is direct and the discrete levels are easy to revisit."
+      },
+      "limitation": "The recognizable toolbar icons suggest commands even though the entire strip controls height."
+    }
+  },
+  {
+    "id": "packing",
+    "no": 72,
+    "name": "Breathing room",
+    "group": "Physics",
+    "intent": "functional",
+    "tags": {
+      "style": ["playful","sculptural"],
+      "interaction": ["drag","tap","keyboard"],
+      "motion": ["collision","growth","reflow"],
+      "use": ["focus","layout"],
+      "technology": ["canvas-2d","gradients","paths","text"]
+    },
+    "relationship": "original",
+    "introduced": "bee406e199b69cc70e5d06d865e6e4bfb111aeab",
+    "source": "src/studies/physics.js#L618",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "A large central bubble resolves into a task while smaller neighbors keep their distinct colors."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The nearest discs move first and the rest redistribute just far enough to avoid collisions."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Expanding and retracting the center leaves the original arrangement intact."
+      },
+      "limitation": "The outer bubbles look selectable but only the center gets focus."
+    }
+  }
+]

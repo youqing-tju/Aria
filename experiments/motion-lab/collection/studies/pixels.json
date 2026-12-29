@@ -1,0 +1,340 @@
+[
+  {
+    "id": "bloom",
+    "no": 5,
+    "name": "Pixel bloom",
+    "group": "Pixels",
+    "intent": "playful",
+    "tags": {
+      "style": ["pixel","playful","natural"],
+      "interaction": ["tap","keyboard"],
+      "motion": ["particles","growth","stagger"],
+      "use": ["completion","reward"],
+      "technology": ["canvas-2d","pixel-art","grid","procedural"]
+    },
+    "relationship": "independent",
+    "introduced": "413088c0d8df70d4f9af44b6888ddbc8c3f5bd70",
+    "source": "src/views/bloom.js",
+    "references": {
+      "inspiration": ["codrops-particles"]
+    },
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "The flower and bud have distinct silhouettes even in the cool palette."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The stem stays planted while scattered petals find the same cells on reversal."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "A second tap can recover the whole flower during the burst."
+      },
+      "limitation": "The bud alone does not tell a visitor that the task has reopened."
+    }
+  },
+  {
+    "id": "courier",
+    "no": 73,
+    "name": "Pixel courier",
+    "group": "Pixels",
+    "intent": "playful",
+    "tags": {
+      "style": ["pixel","retro","playful"],
+      "interaction": ["drag","tap","keyboard"],
+      "motion": ["parallax","transfer","sequence"],
+      "use": ["communication","confirmation"],
+      "technology": ["canvas-2d","grid","pixel-art","layers"]
+    },
+    "relationship": "original",
+    "introduced": "9ffcd0817b40db064958010b3877312d329aa435",
+    "source": "src/studies/pixels.js#L26",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "The tiny truck, letter and mailbox tell a full story in a narrow strip."
+      },
+      "motion": {
+        "value": 9,
+        "note": "A slow skyline supports the stepped drive. A final airborne envelope gives delivery a second beat."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "The truck follows the delivery path in both directions and the letter visibly returns to it."
+      },
+      "limitation": "The envelope is especially small at the handoff. The text alone can suggest delivery too early."
+    }
+  },
+  {
+    "id": "dither",
+    "no": 74,
+    "name": "Two-ink press",
+    "group": "Pixels",
+    "intent": "decorative",
+    "tags": {
+      "style": ["pixel","ink","landscape"],
+      "interaction": ["drag","scrub","keyboard"],
+      "motion": ["threshold","reveal"],
+      "use": ["illustration","comparison"],
+      "technology": ["canvas-2d","grid","procedural","pixel-art"]
+    },
+    "relationship": "original",
+    "introduced": "9ffcd0817b40db064958010b3877312d329aa435",
+    "source": "src/studies/pixels.js#L120",
+    "references": {
+      "comparison": ["yliluoma-dither"]
+    },
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "Two inks produce a surprisingly clear sun, mountain and reflection."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The threshold lattice reveals tone in crisp jumps. Large nearby regions can change at once."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Moving the exposure thumb makes tonal tradeoffs easy to inspect at a fixed location."
+      },
+      "limitation": "Fine patterns can shimmer when the preview is scaled down."
+    }
+  },
+  {
+    "id": "pathfinder",
+    "no": 75,
+    "name": "Route finder",
+    "group": "Pixels",
+    "intent": "playful",
+    "tags": {
+      "style": ["pixel","diagram"],
+      "interaction": ["drag","scrub","keyboard"],
+      "motion": ["wave","drawing","sequence"],
+      "use": ["simulation","navigation"],
+      "technology": ["canvas-2d","grid","pixel-art","procedural"]
+    },
+    "relationship": "original",
+    "introduced": "9ffcd0817b40db064958010b3877312d329aa435",
+    "source": "src/studies/pixels.js#L200",
+    "references": {
+      "technical": ["patel-pathfinding"]
+    },
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "Distinct wall, frontier and solution colors separate exploration from the route."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The wave bends around barriers before a single path traces back across visited cells."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "A slow drag can isolate the moment the frontier reaches a narrow opening."
+      },
+      "limitation": "The maze and endpoints are fixed. Touching another square cannot move the destination."
+    }
+  },
+  {
+    "id": "automaton",
+    "no": 76,
+    "name": "Cell garden",
+    "group": "Pixels",
+    "intent": "playful",
+    "tags": {
+      "style": ["pixel","geometric"],
+      "interaction": ["drag","scrub","keyboard"],
+      "motion": ["growth","sequence"],
+      "use": ["simulation","illustration"],
+      "technology": ["canvas-2d","grid","procedural","pixel-art"]
+    },
+    "relationship": "original",
+    "introduced": "9ffcd0817b40db064958010b3877312d329aa435",
+    "source": "src/studies/pixels.js#L262",
+    "references": {
+      "technical": ["weisstein-automaton"]
+    },
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "A contrasting last row makes a dense field of cells read as a growing triangle."
+      },
+      "motion": {
+        "value": 8,
+        "note": "Rows appear in discrete generations with an easily tracked leading edge."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "One-line keyboard movement and a rule control reward close comparisons."
+      },
+      "limitation": "The rule number alone gives little guidance about the pattern it will create."
+    }
+  },
+  {
+    "id": "loom",
+    "no": 77,
+    "name": "Pocket loom",
+    "group": "Pixels",
+    "intent": "playful",
+    "tags": {
+      "style": ["textile","pixel","retro"],
+      "interaction": ["drag","scrub","keyboard"],
+      "motion": ["drawing","sequence","masking"],
+      "use": ["illustration","progress"],
+      "technology": ["canvas-2d","grid","pixel-art","procedural"]
+    },
+    "relationship": "original",
+    "introduced": "9ffcd0817b40db064958010b3877312d329aa435",
+    "source": "src/studies/pixels.js#L313",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "The colored warp stays distinct as the twill resolves into a dense patterned fabric."
+      },
+      "motion": {
+        "value": 9,
+        "note": "A shuttle reverses at each border and individual crossings unwind in the opposite order."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Scrubbing backward lets a visitor inspect a single half-finished row."
+      },
+      "limitation": "The shuttle can travel much farther than the pointer during a short horizontal drag."
+    }
+  },
+  {
+    "id": "flipdot",
+    "no": 78,
+    "name": "Flip-dot status",
+    "group": "Pixels",
+    "intent": "functional",
+    "tags": {
+      "style": ["pixel","mechanical","retro"],
+      "interaction": ["tap","drag","keyboard"],
+      "motion": ["rotation","projection","stagger"],
+      "use": ["availability","display"],
+      "technology": ["canvas-2d","grid","projection","pixel-art"]
+    },
+    "relationship": "original",
+    "introduced": "9ffcd0817b40db064958010b3877312d329aa435",
+    "source": "src/studies/pixels.js#L392",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "The lit matrix and dim unlit discs evoke a physical station sign in either palette."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Only changed dots narrow edge-on, timed in a wave across the letters."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "A tap switches messages and a slow sweep exposes each step of the flip."
+      },
+      "limitation": "Half-flipped letters can spell an unreadable hybrid until the last column lands."
+    }
+  },
+  {
+    "id": "voxel",
+    "no": 79,
+    "name": "Isometric week",
+    "group": "Pixels",
+    "intent": "functional",
+    "tags": {
+      "style": ["pixel","geometric","sculptural"],
+      "interaction": ["drag","pick","keyboard"],
+      "motion": ["projection","growth","shared-element"],
+      "use": ["data","comparison"],
+      "technology": ["canvas-2d","grid","paths","projection"]
+    },
+    "relationship": "original",
+    "introduced": "9ffcd0817b40db064958010b3877312d329aa435",
+    "source": "src/studies/pixels.js#L430",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "Faceted blocks and consistent footprints give the day strip a convincing little skyline."
+      },
+      "motion": {
+        "value": 8,
+        "note": "Heights glide between days with a steady camera. Several fronts can rise together."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Directly selecting a weekday makes comparing two separated points straightforward."
+      },
+      "limitation": "Foreground blocks can conceal smaller values in the back row."
+    }
+  },
+  {
+    "id": "nap",
+    "no": 80,
+    "name": "Cat nap",
+    "group": "Pixels",
+    "intent": "playful",
+    "tags": {
+      "style": ["pixel","playful"],
+      "interaction": ["tap","keyboard"],
+      "motion": ["follow-through","sequence","morph"],
+      "use": ["availability","reward"],
+      "technology": ["canvas-2d","pixel-art","grid","procedural"]
+    },
+    "relationship": "original",
+    "introduced": "9ffcd0817b40db064958010b3877312d329aa435",
+    "source": "src/studies/pixels.js#L503",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "The tucked paws, bright eyes and tiny heart communicate a complete change of mood."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The ears lift before the tail finishes curling. Stepped poses keep the outline crisp."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "One tap wakes the companion and a second can settle it immediately back toward sleep."
+      },
+      "limitation": "An awake cat still needs a text label to mean Available unambiguously."
+    }
+  },
+  {
+    "id": "mosaic",
+    "no": 81,
+    "name": "Koi decoder",
+    "group": "Pixels",
+    "intent": "playful",
+    "tags": {
+      "style": ["pixel","natural"],
+      "interaction": ["drag","scrub","keyboard"],
+      "motion": ["threshold","reveal","stagger"],
+      "use": ["illustration","progress"],
+      "technology": ["canvas-2d","pixel-art","grid","procedural"]
+    },
+    "relationship": "original",
+    "introduced": "9ffcd0817b40db064958010b3877312d329aa435",
+    "source": "src/studies/pixels.js#L607",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "A few white and orange blocks resolve into a koi among lily pads and ripples."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Neighboring blocks subdivide at different moments so each pass adds local detail."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "A measured sweep lets the visitor stop where the subject first becomes recognizable."
+      },
+      "limitation": "At the coarsest level the image gives few clues about which subject is being revealed."
+    }
+  }
+]

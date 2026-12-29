@@ -1,0 +1,334 @@
+[
+  {
+    "id": "pocket",
+    "no": 6,
+    "name": "Edge pocket",
+    "group": "Navigation",
+    "intent": "functional",
+    "tags": {
+      "style": ["paper","editorial"],
+      "interaction": ["pull","drag","flick","tap","keyboard"],
+      "motion": ["fold","elastic","inertia"],
+      "use": ["navigation","scheduling"],
+      "technology": ["canvas-2d","clipping","layers","shading","text"]
+    },
+    "relationship": "independent",
+    "introduced": "413088c0d8df70d4f9af44b6888ddbc8c3f5bd70",
+    "source": "src/views/pocket.js",
+    "references": {
+      "inspiration": ["kowalski-drawer"]
+    },
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "A curved paper edge frames the agenda without hiding the clock."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Pleats flatten into readable rows and refold toward the same grip."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "A quick flick finishes a pull. Arrow keys offer a precise alternative."
+      },
+      "limitation": "The grip is small and the middle of the fold briefly compresses appointment text."
+    }
+  },
+  {
+    "id": "direction",
+    "no": 44,
+    "name": "Direction ribbon",
+    "group": "Navigation",
+    "intent": "functional",
+    "tags": {
+      "style": ["diagram","paper"],
+      "interaction": ["drag","pick","keyboard"],
+      "motion": ["rotation","drawing","follow-through"],
+      "use": ["navigation","progress"],
+      "technology": ["canvas-2d","paths","text"]
+    },
+    "relationship": "original",
+    "introduced": "111d5a1eabf04afba430a273eb2fe2f5fb7381e6",
+    "source": "src/studies/navigation.js#L16",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 7,
+        "note": "A dark pointer separates the traveled path from the pale route ahead."
+      },
+      "motion": {
+        "value": 8,
+        "note": "Turns anticipate each corner and straighten out over the next segment."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Picking a stop is direct and the colored trail keeps earlier progress visible."
+      },
+      "limitation": "The input runs horizontally even where the route itself slopes steeply."
+    }
+  },
+  {
+    "id": "chapter",
+    "no": 45,
+    "name": "Pixel chapter map",
+    "group": "Navigation",
+    "intent": "functional",
+    "tags": {
+      "style": ["pixel","diagram"],
+      "interaction": ["drag","tap","scrub","keyboard"],
+      "motion": ["sequence","follow-through"],
+      "use": ["reading","progress"],
+      "technology": ["canvas-2d","grid","pixel-art","text"]
+    },
+    "relationship": "original",
+    "introduced": "111d5a1eabf04afba430a273eb2fe2f5fb7381e6",
+    "source": "src/studies/navigation.js#L89",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "An illuminated column and a separate title flag mark the current chapter."
+      },
+      "motion": {
+        "value": 8,
+        "note": "Cells advance before the flag catches up, separating progress from chapter identity."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "A broad sweep covers all six chapters and a tap selects a group precisely."
+      },
+      "limitation": "The flag can still name an earlier chapter during a quick sweep."
+    }
+  },
+  {
+    "id": "tide",
+    "no": 46,
+    "name": "Scroll tide",
+    "group": "Navigation",
+    "intent": "functional",
+    "tags": {
+      "style": ["playful","natural"],
+      "interaction": ["drag","scrub","pick","keyboard"],
+      "motion": ["wave","masking","follow-through"],
+      "use": ["reading","progress"],
+      "technology": ["canvas-2d","clipping","paths","text"]
+    },
+    "relationship": "original",
+    "introduced": "111d5a1eabf04afba430a273eb2fe2f5fb7381e6",
+    "source": "src/studies/navigation.js#L136",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "A small boat gives scale to the water and the digits switch ink at the surface."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Opposing waves settle around the target after the percentage has become readable."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Picking a height sets progress directly and arrow keys support finer changes."
+      },
+      "limitation": "The lingering wave can suggest that progress is still changing after the value has settled."
+    }
+  },
+  {
+    "id": "pendulum",
+    "no": 47,
+    "name": "Pendulum bookmark",
+    "group": "Navigation",
+    "intent": "playful",
+    "tags": {
+      "style": ["paper","editorial"],
+      "interaction": ["drag","tap","keyboard"],
+      "motion": ["gravity","follow-through","snap"],
+      "use": ["bookmark","reading"],
+      "technology": ["canvas-2d","paths","shading","gradients"]
+    },
+    "relationship": "original",
+    "introduced": "111d5a1eabf04afba430a273eb2fe2f5fb7381e6",
+    "source": "src/studies/navigation.js#L214",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "The book gutter and weighted charm anchor a recognizable little reading scene."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The pin changes pages first. The charm lifts, trails and hangs vertically again."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "A tentative drag can change sides before the pin is released."
+      },
+      "limitation": "The charm may swing across the gutter again after the page choice is already final."
+    }
+  },
+  {
+    "id": "alphabet",
+    "no": 48,
+    "name": "Alphabet rail",
+    "group": "Navigation",
+    "intent": "functional",
+    "tags": {
+      "style": ["minimal","editorial"],
+      "interaction": ["drag","scrub","type","tap","keyboard"],
+      "motion": ["distortion","reflow"],
+      "use": ["navigation","search"],
+      "technology": ["canvas-2d","clipping","paths","text"]
+    },
+    "relationship": "original",
+    "introduced": "111d5a1eabf04afba430a273eb2fe2f5fb7381e6",
+    "source": "src/studies/navigation.js#L292",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 7,
+        "note": "The enlarged letter sits clear of the finger and the selected list section is easy to recognize."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The rail stretches locally while whole sections pass through the viewport."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "Letter keys provide an excellent alternative to scrubbing a narrow rail."
+      },
+      "limitation": "The five-letter sample does not establish legibility at full alphabet density."
+    }
+  },
+  {
+    "id": "underline",
+    "no": 49,
+    "name": "Elastic underline",
+    "group": "Navigation",
+    "intent": "functional",
+    "tags": {
+      "style": ["minimal","typographic"],
+      "interaction": ["drag","tap","keyboard"],
+      "motion": ["stretch","elastic","follow-through"],
+      "use": ["navigation","selection"],
+      "technology": ["canvas-2d","paths","text"]
+    },
+    "relationship": "original",
+    "introduced": "111d5a1eabf04afba430a273eb2fe2f5fb7381e6",
+    "source": "src/studies/navigation.js#L355",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 7,
+        "note": "A single underline and a highlighted label carry the selection economically."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The trailing edge catches the lead even after a reversal across several tabs."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "Taps and drags land at the same tab with a clear change in content."
+      },
+      "limitation": "Intermediate labels briefly light up when skipping over multiple tabs."
+    }
+  },
+  {
+    "id": "minimap",
+    "no": 50,
+    "name": "Document minimap",
+    "group": "Navigation",
+    "intent": "functional",
+    "tags": {
+      "style": ["diagram","minimal"],
+      "interaction": ["drag","scrub","keyboard"],
+      "motion": ["projection","displacement"],
+      "use": ["reading","navigation"],
+      "technology": ["canvas-2d","grid","paths","text"]
+    },
+    "relationship": "original",
+    "introduced": "111d5a1eabf04afba430a273eb2fe2f5fb7381e6",
+    "source": "src/studies/navigation.js#L401",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "Matching indentation patterns connect a ten-line viewport to the document outline."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The two scales scroll together while the outline retains its shape."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "Dragging the window gives broad movement and arrow keys provide one-line corrections."
+      },
+      "limitation": "The miniature lines are too fine for content recognition without the enlarged pane."
+    }
+  },
+  {
+    "id": "tunnel",
+    "no": 51,
+    "name": "Folder tunnel",
+    "group": "Navigation",
+    "intent": "functional",
+    "tags": {
+      "style": ["geometric","retro"],
+      "interaction": ["drag","tap","swipe","keyboard"],
+      "motion": ["depth","projection","growth"],
+      "use": ["navigation","storage"],
+      "technology": ["canvas-2d","projection","clipping","text"]
+    },
+    "relationship": "original",
+    "introduced": "111d5a1eabf04afba430a273eb2fe2f5fb7381e6",
+    "source": "src/studies/navigation.js#L452",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "Nested frames and repeating folder silhouettes give depth to a flat browser."
+      },
+      "motion": {
+        "value": 8,
+        "note": "A continuous zoom promotes the child to a new viewport. Deep levels briefly become tiny."
+      },
+      "interaction": {
+        "value": 7,
+        "note": "Left and right travel through the tree and Home is a reliable escape."
+      },
+      "limitation": "Only one branch opens. Several surrounding folder icons look equally plausible."
+    }
+  },
+  {
+    "id": "line",
+    "no": 52,
+    "name": "Reading lens",
+    "group": "Navigation",
+    "intent": "functional",
+    "tags": {
+      "style": ["editorial","typographic"],
+      "interaction": ["drag","scrub","keyboard"],
+      "motion": ["distortion","reflow"],
+      "use": ["reading","focus"],
+      "technology": ["canvas-2d","text","paths"]
+    },
+    "relationship": "original",
+    "introduced": "111d5a1eabf04afba430a273eb2fe2f5fb7381e6",
+    "source": "src/studies/navigation.js#L518",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "A margin pointer and warm highlight reinforce the enlarged text without dimming everything else."
+      },
+      "motion": {
+        "value": 8,
+        "note": "Adjacent baselines move apart just enough to let the emphasized words grow."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "Arrow keys keep the line choice precise and a vertical drag scans the whole passage."
+      },
+      "limitation": "The short fixed passage cannot reveal line-wrap problems in longer text."
+    }
+  }
+]

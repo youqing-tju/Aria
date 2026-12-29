@@ -1,0 +1,334 @@
+[
+  {
+    "id": "eclipse",
+    "no": 1,
+    "name": "Eclipse switch",
+    "group": "Atmosphere",
+    "intent": "functional",
+    "tags": {
+      "style": ["cinematic","landscape","luminous"],
+      "interaction": ["tap","drag","keyboard"],
+      "motion": ["masking","illumination","elastic"],
+      "use": ["theme","settings"],
+      "technology": ["canvas-2d","gradients","layers","compositing","procedural"]
+    },
+    "relationship": "independent",
+    "introduced": "413088c0d8df70d4f9af44b6888ddbc8c3f5bd70",
+    "source": "src/views/eclipse.js",
+    "references": {
+      "inspiration": ["zal-eclipse","darshan-eclipse"]
+    },
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "The bright rim survives at thumbnail size against three layers of hills."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The last crescent, darkening lake and emerging stars share one convincing beat."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Grabbing the moon again reverses the same path without losing the selected side."
+      },
+      "limitation": "The detailed horizon can draw the eye away from the draggable moon."
+    }
+  },
+  {
+    "id": "weather",
+    "no": 82,
+    "name": "Weather postcard",
+    "group": "Atmosphere",
+    "intent": "decorative",
+    "tags": {
+      "style": ["landscape","atmospheric","paper"],
+      "interaction": ["drag","pull","tap","keyboard"],
+      "motion": ["illumination","particles","masking"],
+      "use": ["illustration","display"],
+      "technology": ["canvas-2d","layers","procedural","gradients"]
+    },
+    "relationship": "original",
+    "introduced": "4bb24424cc111b5bccb018921a6f9038fe9f72e0",
+    "source": "src/studies/atmosphere.js#L33",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "Warm windows against a cooling village make a clear second weather state."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Cloud cover advances before the roofs darken and rain moves only while the front changes."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Reversing restores the earlier lighting at the same point in the sweep."
+      },
+      "limitation": "The tiny forecast text changes sooner than the sky and can lead the visible weather."
+    }
+  },
+  {
+    "id": "lantern",
+    "no": 83,
+    "name": "Lantern hours",
+    "group": "Atmosphere",
+    "intent": "functional",
+    "tags": {
+      "style": ["luminous","paper","landscape"],
+      "interaction": ["drag","pick","keyboard"],
+      "motion": ["threshold","stagger","illumination"],
+      "use": ["time","scheduling"],
+      "technology": ["canvas-2d","gradients","layers","text"]
+    },
+    "relationship": "original",
+    "introduced": "4bb24424cc111b5bccb018921a6f9038fe9f72e0",
+    "source": "src/studies/atmosphere.js#L107",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "Glowing ribbed lanterns count out an evening over dark mountain ridges."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Lights switch on in sequence as the cable supports a faint delayed sway."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "The time chip and lit count provide two immediate ways to check a chosen hour."
+      },
+      "limitation": "The one-hour steps work for dusk but offer no finer time choice."
+    }
+  },
+  {
+    "id": "aurora",
+    "no": 84,
+    "name": "Aurora curtain",
+    "group": "Atmosphere",
+    "intent": "decorative",
+    "tags": {
+      "style": ["atmospheric","luminous","landscape"],
+      "interaction": ["drag","pick","keyboard"],
+      "motion": ["wave","follow-through","flow"],
+      "use": ["theme","illustration"],
+      "technology": ["canvas-2d","compositing","procedural","layers"]
+    },
+    "relationship": "original",
+    "introduced": "4bb24424cc111b5bccb018921a6f9038fe9f72e0",
+    "source": "src/studies/atmosphere.js#L186",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "Fine streaks lift off two luminous folds over the tree line. Both palettes retain depth."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The second band follows the first like a slow echo and then becomes completely still."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "A quick sweep draws a visible trail while small changes can be placed deliberately."
+      },
+      "limitation": "The eastward position is easier to read in the status value than in the sky."
+    }
+  },
+  {
+    "id": "wiper",
+    "no": 85,
+    "name": "Mist wiper",
+    "group": "Atmosphere",
+    "intent": "playful",
+    "tags": {
+      "style": ["landscape","glass"],
+      "interaction": ["drag","tap","keyboard"],
+      "motion": ["masking","rotation","reveal"],
+      "use": ["illustration","comparison"],
+      "technology": ["canvas-2d","clipping","paths","layers"]
+    },
+    "relationship": "original",
+    "introduced": "4bb24424cc111b5bccb018921a6f9038fe9f72e0",
+    "source": "src/studies/atmosphere.js#L259",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "The vivid lighthouse inside a muted fogged pane gives the clean arc a clear edge."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The blade and revealed arc share a pivot so the scene never leaks ahead of the sweep."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "A sideways drag clears the exact sector behind the blade and reversal restores the fog."
+      },
+      "limitation": "The upper corners stay misty even at full travel, which can suggest an unfinished wipe."
+    }
+  },
+  {
+    "id": "sunroom",
+    "no": 86,
+    "name": "Sunroom desk",
+    "group": "Atmosphere",
+    "intent": "decorative",
+    "tags": {
+      "style": ["editorial","ambient","paper"],
+      "interaction": ["drag","scrub","keyboard"],
+      "motion": ["illumination","projection"],
+      "use": ["time","illustration"],
+      "technology": ["canvas-2d","clipping","shading","paths","text"]
+    },
+    "relationship": "original",
+    "introduced": "4bb24424cc111b5bccb018921a6f9038fe9f72e0",
+    "source": "src/studies/atmosphere.js#L340",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "A coffee cup, pencil and notebook turn a numeric time into a quiet desk scene."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The shadow bands straighten at noon and lean away as afternoon passes."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "A single horizontal scrub makes morning and afternoon views easy to compare."
+      },
+      "limitation": "Repeating dark bands cross the hour digits and can distract from precise reading."
+    }
+  },
+  {
+    "id": "vista",
+    "no": 87,
+    "name": "Passing coast",
+    "group": "Atmosphere",
+    "intent": "decorative",
+    "tags": {
+      "style": ["cinematic","landscape","retro"],
+      "interaction": ["swipe","drag","tap","keyboard"],
+      "motion": ["parallax","depth","displacement"],
+      "use": ["progress","illustration"],
+      "technology": ["canvas-2d","layers","clipping","paths"]
+    },
+    "relationship": "original",
+    "introduced": "4bb24424cc111b5bccb018921a6f9038fe9f72e0",
+    "source": "src/studies/atmosphere.js#L429",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "The rounded window frames an entire shoreline with a strong foreground silhouette."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Fast poles against a slow village convey travel convincingly with a finite camera move."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Reversing the swipe returns to the same buildings and the small track preserves position."
+      },
+      "limitation": "A foreground post can temporarily cover the sun or a house of interest."
+    }
+  },
+  {
+    "id": "breeze",
+    "no": 88,
+    "name": "Reed breeze",
+    "group": "Atmosphere",
+    "intent": "decorative",
+    "tags": {
+      "style": ["natural","landscape","ambient"],
+      "interaction": ["pull","drag","keyboard"],
+      "motion": ["wave","follow-through","displacement"],
+      "use": ["illustration","display"],
+      "technology": ["canvas-2d","paths","procedural","layers"]
+    },
+    "relationship": "original",
+    "introduced": "4bb24424cc111b5bccb018921a6f9038fe9f72e0",
+    "source": "src/studies/atmosphere.js#L512",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "Gold seed heads and varied stems read as an irregular meadow instead of a repeated motif."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Each tip lags its root by a different amount, making the central lull especially legible."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "Crossing the calm point gives a perceptible change of direction before the wind strengthens."
+      },
+      "limitation": "The subtle speed label and slowest stems are easy to overlook during a strong gust."
+    }
+  },
+  {
+    "id": "contours",
+    "no": 89,
+    "name": "Contour field",
+    "group": "Atmosphere",
+    "intent": "decorative",
+    "tags": {
+      "style": ["geometric","luminous"],
+      "interaction": ["drag","pick","two-axis","keyboard"],
+      "motion": ["distortion","flow"],
+      "use": ["theme","illustration"],
+      "technology": ["canvas-2d","paths","procedural","gradients"]
+    },
+    "relationship": "original",
+    "introduced": "4bb24424cc111b5bccb018921a6f9038fe9f72e0",
+    "source": "src/studies/atmosphere.js#L597",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "Nested contour lines turn an abstract field into a graphic surface with a small white source."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The lines bend together with a short lag, though fine spacing is harder to follow near the edges."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Dragging diagonally changes the entire field and tapping jumps to a new anchor."
+      },
+      "limitation": "Dense contours can merge or shimmer in the small preview."
+    }
+  },
+  {
+    "id": "steep",
+    "no": 90,
+    "name": "Tea infusion",
+    "group": "Atmosphere",
+    "intent": "playful",
+    "tags": {
+      "style": ["glass","ambient","playful"],
+      "interaction": ["drag","pull","keyboard"],
+      "motion": ["flow","illumination","follow-through"],
+      "use": ["time","illustration"],
+      "technology": ["canvas-2d","gradients","clipping","compositing"]
+    },
+    "relationship": "original",
+    "introduced": "4bb24424cc111b5bccb018921a6f9038fe9f72e0",
+    "source": "src/studies/atmosphere.js#L641",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "The transparent cup and string retain their outlines while tea changes from clear to richly colored."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The bag dips first and translucent plumes collect around it as the tag follows."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "The duration can be wound back by lifting the bag, with a readable color change at each step."
+      },
+      "limitation": "The small hanging tag is easy to miss, especially in the pale early stages."
+    }
+  }
+]

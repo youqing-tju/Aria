@@ -1,0 +1,335 @@
+[
+  {
+    "id": "keycap",
+    "no": 2,
+    "name": "Focus key",
+    "group": "Tactile",
+    "intent": "functional",
+    "tags": {
+      "style": ["mechanical","sculptural"],
+      "interaction": ["hover","press","hold","keyboard"],
+      "motion": ["magnetic","compression","morph"],
+      "use": ["focus","playback"],
+      "technology": ["canvas-2d","gradients","paths","shading"]
+    },
+    "relationship": "independent",
+    "introduced": "413088c0d8df70d4f9af44b6888ddbc8c3f5bd70",
+    "source": "src/views/keycap.js",
+    "references": {
+      "inspiration": ["larose-magnet","comeau-key"],
+      "technical": ["comeau-shadows"]
+    },
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "A bright bevel and dark socket make a convincing key even before it moves."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Compression, glyph change and the light below the key resolve in distinct beats."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "The cap follows the pointer while the hit target stays put. Releasing outside cancels cleanly."
+      },
+      "limitation": "The small lamp is easy to miss and touch has no approach cue."
+    }
+  },
+  {
+    "id": "seal",
+    "no": 7,
+    "name": "Ink seal",
+    "group": "Tactile",
+    "intent": "functional",
+    "tags": {
+      "style": ["paper","ink","sculptural"],
+      "interaction": ["press","hold","keyboard"],
+      "motion": ["impact","compression","reveal"],
+      "use": ["confirmation","completion"],
+      "technology": ["canvas-2d","clipping","procedural","paths","shading"]
+    },
+    "relationship": "original",
+    "introduced": "d2f6fbae22a85b2d32132f8a79b7b67ef3921593",
+    "source": "src/studies/tactile.js#L14",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "Scalloped ink and a tilted note make the review stamp instantly recognizable."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The foot meets the paper before ink spreads. The lifted handle reveals a lasting check."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Pressing the note is forgiving and dragging off it keeps the draft."
+      },
+      "limitation": "Undo lifts a printed mark, which is easier to discover from the hint than the illustration."
+    }
+  },
+  {
+    "id": "rocker",
+    "no": 8,
+    "name": "Rocker relay",
+    "group": "Tactile",
+    "intent": "functional",
+    "tags": {
+      "style": ["mechanical","minimal"],
+      "interaction": ["press","pick","keyboard"],
+      "motion": ["rotation","illumination"],
+      "use": ["settings","availability"],
+      "technology": ["canvas-2d","gradients","shading","paths"]
+    },
+    "relationship": "original",
+    "introduced": "d2f6fbae22a85b2d32132f8a79b7b67ef3921593",
+    "source": "src/studies/tactile.js#L95",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "The recessed black frame and raised edge convey the position better than the tiny lamp."
+      },
+      "motion": {
+        "value": 8,
+        "note": "One side falls as the other rises, with a small contact light at the end."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Each side selects an explicit state and the center can toggle it."
+      },
+      "limitation": "A press close to the fulcrum may mean either a side choice or a reversal."
+    }
+  },
+  {
+    "id": "zip",
+    "no": 9,
+    "name": "Privacy zip",
+    "group": "Tactile",
+    "intent": "functional",
+    "tags": {
+      "style": ["textile","playful"],
+      "interaction": ["drag","pull","tap","keyboard"],
+      "motion": ["reveal","sequence","masking"],
+      "use": ["settings","forms"],
+      "technology": ["canvas-2d","paths","text","procedural"]
+    },
+    "relationship": "original",
+    "introduced": "d2f6fbae22a85b2d32132f8a79b7b67ef3921593",
+    "source": "src/studies/tactile.js#L163",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "The pale teeth clearly separate the two fabric lips from the hidden number."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Each tooth opens behind the slider, making direction legible on a slow drag back."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Dragging exposes the sample progressively and a tap completes the same action."
+      },
+      "limitation": "Even a partial opening exposes digits. The visual mask offers no data protection."
+    }
+  },
+  {
+    "id": "membrane",
+    "no": 10,
+    "name": "Soft radio",
+    "group": "Tactile",
+    "intent": "functional",
+    "tags": {
+      "style": ["minimal","playful"],
+      "interaction": ["drag","pick","tap","keyboard"],
+      "motion": ["stretch","follow-through","morph","snap"],
+      "use": ["selection","settings"],
+      "technology": ["canvas-2d","clipping","paths"]
+    },
+    "relationship": "original",
+    "introduced": "d2f6fbae22a85b2d32132f8a79b7b67ef3921593",
+    "source": "src/studies/tactile.js#L215",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "A single connected shape keeps three small weather symbols visually related."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The neck trails the leading disc and collapses as the selected icon settles."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "Tapping a stop or gliding across two choices gives clear control of the final selection."
+      },
+      "limitation": "At mid-travel the contrast boundary cuts through an icon for a moment."
+    }
+  },
+  {
+    "id": "cord",
+    "no": 11,
+    "name": "Night pull",
+    "group": "Tactile",
+    "intent": "playful",
+    "tags": {
+      "style": ["ambient","luminous","playful"],
+      "interaction": ["drag","pull","tap","keyboard"],
+      "motion": ["threshold","illumination","follow-through"],
+      "use": ["theme","settings"],
+      "technology": ["canvas-2d","gradients","clipping","paths"]
+    },
+    "relationship": "original",
+    "introduced": "d2f6fbae22a85b2d32132f8a79b7b67ef3921593",
+    "source": "src/studies/tactile.js#L310",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "A tiny stack of books gives scale to a beautifully isolated cone of light."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Light fills the cone while the weight is still swinging. The cord takes longer to rest than the lamp."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "A short tug rebounds and a committed pull feels deliberate. A tap skips the threshold."
+      },
+      "limitation": "The required pull distance is hidden until the visitor tries it."
+    }
+  },
+  {
+    "id": "guard",
+    "no": 12,
+    "name": "Safety hatch",
+    "group": "Tactile",
+    "intent": "functional",
+    "tags": {
+      "style": ["mechanical","retro"],
+      "interaction": ["tap","press","keyboard"],
+      "motion": ["fold","sequence","rotation"],
+      "use": ["confirmation","settings"],
+      "technology": ["canvas-2d","paths","projection","shading"]
+    },
+    "relationship": "original",
+    "introduced": "d2f6fbae22a85b2d32132f8a79b7b67ef3921593",
+    "source": "src/studies/tactile.js#L393",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "Hazard stripes and the deep recess distinguish protected and exposed states."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The cover clears the lever before the switch can move. Closing restores the lever first."
+      },
+      "interaction": {
+        "value": 7,
+        "note": "A separate arming step makes a second tap consequential. Home recovers safely."
+      },
+      "limitation": "The exposed lever looks actionable before the meaning of Ready has been read."
+    }
+  },
+  {
+    "id": "ticket",
+    "no": 13,
+    "name": "Tear ticket",
+    "group": "Tactile",
+    "intent": "functional",
+    "tags": {
+      "style": ["paper","retro","typographic"],
+      "interaction": ["pull","drag","tap","keyboard"],
+      "motion": ["threshold","sequence","displacement"],
+      "use": ["confirmation","completion"],
+      "technology": ["canvas-2d","paths","clipping","text"]
+    },
+    "relationship": "original",
+    "introduced": "d2f6fbae22a85b2d32132f8a79b7b67ef3921593",
+    "source": "src/studies/tactile.js#L460",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "A bright stub and serrated edge read clearly against the dark field."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The seam opens from one end, then the check arrives on the part that stays."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Reversing before release lets the visitor reconsider a tear."
+      },
+      "limitation": "The two-thirds commitment point is hard to judge from the perforation."
+    }
+  },
+  {
+    "id": "clasp",
+    "no": 14,
+    "name": "Magnet clasp",
+    "group": "Tactile",
+    "intent": "functional",
+    "tags": {
+      "style": ["mechanical","diagram"],
+      "interaction": ["drag","pull","tap","keyboard"],
+      "motion": ["magnetic","snap","threshold"],
+      "use": ["communication","settings"],
+      "technology": ["canvas-2d","paths","gradients"]
+    },
+    "relationship": "original",
+    "introduced": "d2f6fbae22a85b2d32132f8a79b7b67ef3921593",
+    "source": "src/studies/tactile.js#L536",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "Paired plugs and opposite poles explain the connection better than the fine field lines."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The field contracts into a short, definite snap. Unplugging has its own resistance."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Either side can initiate a link and the different release thresholds discourage accidental changes."
+      },
+      "limitation": "The faint field is a weak guide to the range of attraction on small screens."
+    }
+  },
+  {
+    "id": "heart",
+    "no": 15,
+    "name": "Origami heart",
+    "group": "Tactile",
+    "intent": "playful",
+    "tags": {
+      "style": ["paper","geometric","playful"],
+      "interaction": ["drag","tap","keyboard"],
+      "motion": ["fold","stagger","morph"],
+      "use": ["bookmark","reward"],
+      "technology": ["canvas-2d","paths","shading"]
+    },
+    "relationship": "original",
+    "introduced": "d2f6fbae22a85b2d32132f8a79b7b67ef3921593",
+    "source": "src/studies/tactile.js#L622",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "A faceted diamond turns into a heart with a clear central crease in both palettes."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The two wings unfold just far enough apart in time to make the paper feel articulated."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "An upward stroke follows the printed arrow. Reversing restores the intact sheet."
+      },
+      "limitation": "Once folded, the arrow disappears and the downward return becomes implicit."
+    }
+  }
+]

@@ -1,0 +1,335 @@
+[
+  {
+    "id": "timeline",
+    "no": 4,
+    "name": "Time lens",
+    "group": "Controls",
+    "intent": "functional",
+    "tags": {
+      "style": ["diagram","minimal"],
+      "interaction": ["drag","scrub","two-axis","keyboard"],
+      "motion": ["distortion","snap"],
+      "use": ["scheduling","time"],
+      "technology": ["canvas-2d","paths","text"]
+    },
+    "relationship": "independent",
+    "introduced": "413088c0d8df70d4f9af44b6888ddbc8c3f5bd70",
+    "source": "src/views/timeline.js",
+    "references": {
+      "inspiration": ["bostock-fisheye"],
+      "technical": ["wai-slider"]
+    },
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "A blue time chip holds attention while the lower ruler keeps the whole morning visible."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The focus ticks spread without moving the outer bounds. A keyboard jump is quite abrupt."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "Lifting the pointer buys fine control and arrow keys reach exact stops."
+      },
+      "limitation": "Only 08:00–12:00 is shown. A host must keep its full value and persist only a committed gesture."
+    }
+  },
+  {
+    "id": "detent",
+    "no": 16,
+    "name": "Detent dial",
+    "group": "Controls",
+    "intent": "functional",
+    "tags": {
+      "style": ["mechanical","retro"],
+      "interaction": ["rotate","drag","keyboard"],
+      "motion": ["rotation","snap"],
+      "use": ["time","focus"],
+      "technology": ["canvas-2d","gradients","paths","text"]
+    },
+    "relationship": "original",
+    "introduced": "d3225f98a237a292db0b6d73d3f540705bd08583",
+    "source": "src/studies/controls.js#L15",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "A knurled outer ring and lit needle frame the central minute count without crowding it."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Highlights stay fixed while the grooves turn and the needle seats at a notch."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "The rim gives a large control path and arrows provide precise five-minute changes."
+      },
+      "limitation": "Crossing the lower gap needs care because the two physical stops are neighbors."
+    }
+  },
+  {
+    "id": "silk",
+    "no": 17,
+    "name": "Silk slider",
+    "group": "Controls",
+    "intent": "functional",
+    "tags": {
+      "style": ["textile","minimal"],
+      "interaction": ["drag","scrub","keyboard"],
+      "motion": ["stretch","wave","elastic"],
+      "use": ["forms","settings"],
+      "technology": ["canvas-2d","paths","gradients","text"]
+    },
+    "relationship": "original",
+    "introduced": "d3225f98a237a292db0b6d73d3f540705bd08583",
+    "source": "src/studies/controls.js#L74",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "A jewel-like knot on a fine string gives a sparse percentage slider a clear contact point."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The ripple outlives the drag without changing the final value."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "The bubble follows the knot closely and the percentage is retained when tension falls."
+      },
+      "limitation": "On a small tile the last oscillations are barely visible against the pale track."
+    }
+  },
+  {
+    "id": "elastic",
+    "no": 18,
+    "name": "Elastic scrub",
+    "group": "Controls",
+    "intent": "functional",
+    "tags": {
+      "style": ["minimal","diagram"],
+      "interaction": ["drag","two-axis","scrub","tap","keyboard"],
+      "motion": ["stretch","distortion"],
+      "use": ["time","forms"],
+      "technology": ["canvas-2d","paths","text"]
+    },
+    "relationship": "original",
+    "introduced": "d3225f98a237a292db0b6d73d3f540705bd08583",
+    "source": "src/studies/controls.js#L140",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 7,
+        "note": "The solid cursor stands out from a fan of translucent guides. The fine subdivisions get dense."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The trailing marks stretch with the offset but small edits barely separate them."
+      },
+      "interaction": {
+        "value": 7,
+        "note": "Relative travel supports fine adjustments away from the thumb."
+      },
+      "limitation": "The upward precision gesture has no persistent on-screen cue."
+    }
+  },
+  {
+    "id": "carry",
+    "no": 19,
+    "name": "Carry counter",
+    "group": "Controls",
+    "intent": "functional",
+    "tags": {
+      "style": ["retro","mechanical","typographic"],
+      "interaction": ["drag","scrub","keyboard"],
+      "motion": ["rotation","threshold","sequence"],
+      "use": ["reading","forms"],
+      "technology": ["canvas-2d","clipping","gradients","text"]
+    },
+    "relationship": "original",
+    "introduced": "d3225f98a237a292db0b6d73d3f540705bd08583",
+    "source": "src/studies/controls.js#L204",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "Slotted drums and a slashed zero keep three large digits distinct."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The higher drums wait through 098 and then roll together at the carry, including on the way back."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Rolling a column gives either coarse or fine control within a compact area."
+      },
+      "limitation": "The leading wheel looks as adjustable as the units wheel but its step size is unmarked."
+    }
+  },
+  {
+    "id": "prism",
+    "no": 20,
+    "name": "Prism picker",
+    "group": "Controls",
+    "intent": "functional",
+    "tags": {
+      "style": ["glass","luminous","geometric"],
+      "interaction": ["drag","pick","keyboard"],
+      "motion": ["illumination","snap"],
+      "use": ["color","selection"],
+      "technology": ["canvas-2d","paths","gradients","text"]
+    },
+    "relationship": "original",
+    "introduced": "d3225f98a237a292db0b6d73d3f540705bd08583",
+    "source": "src/studies/controls.js#L262",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "A white ray becomes seven distinct color paths. The thick selected beam is a useful non-color cue."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The large sample moves smoothly while emphasis hands off discretely between rays."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "A horizontal sweep makes swatches easy to compare and the hex value confirms the stop."
+      },
+      "limitation": "The small code is hard to read in a tile and sits close to the pointer path."
+    }
+  },
+  {
+    "id": "bracket",
+    "no": 21,
+    "name": "Twin brackets",
+    "group": "Controls",
+    "intent": "functional",
+    "tags": {
+      "style": ["diagram","minimal"],
+      "interaction": ["drag","pull","keyboard"],
+      "motion": ["threshold","masking"],
+      "use": ["scheduling","settings"],
+      "technology": ["canvas-2d","paths","text","procedural"]
+    },
+    "relationship": "original",
+    "introduced": "d3225f98a237a292db0b6d73d3f540705bd08583",
+    "source": "src/studies/controls.js#L333",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "Shorter waveform bars inside the brackets make the quiet interval visible in either palette."
+      },
+      "motion": {
+        "value": 8,
+        "note": "Attenuation travels with both edges and the center remains firmly at noon."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "Either handle reaches the same span. A single value keeps the two edges in sync."
+      },
+      "limitation": "There is no independent start or end adjustment for an asymmetric window."
+    }
+  },
+  {
+    "id": "curve",
+    "no": 22,
+    "name": "Curve handle",
+    "group": "Controls",
+    "intent": "functional",
+    "tags": {
+      "style": ["diagram","luminous"],
+      "interaction": ["drag","scrub","keyboard"],
+      "motion": ["distortion","projection"],
+      "use": ["forms","simulation"],
+      "technology": ["canvas-2d","paths","grid","projection"]
+    },
+    "relationship": "original",
+    "introduced": "d3225f98a237a292db0b6d73d3f540705bd08583",
+    "source": "src/studies/controls.js#L400",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "The lit curve and lower dot strip reveal the same timing in two different ways."
+      },
+      "motion": {
+        "value": 8,
+        "note": "As the handle rises, changes in sample spacing are clearer than the small shift in the curve."
+      },
+      "interaction": {
+        "value": 7,
+        "note": "Vertical movement supports careful comparisons without moving the time axis."
+      },
+      "limitation": "The equal-time dots need explanation and only the first handle is adjustable."
+    }
+  },
+  {
+    "id": "anchor",
+    "no": 23,
+    "name": "Anchor grid",
+    "group": "Controls",
+    "intent": "functional",
+    "tags": {
+      "style": ["geometric","landscape"],
+      "interaction": ["drag","pick","two-axis","keyboard"],
+      "motion": ["snap","projection"],
+      "use": ["layout","selection"],
+      "technology": ["canvas-2d","grid","layers","paths"]
+    },
+    "relationship": "original",
+    "introduced": "d3225f98a237a292db0b6d73d3f540705bd08583",
+    "source": "src/studies/controls.js#L459",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "Nine subtle targets keep a light widget in focus against the landscape."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The card cuts diagonally to its destination without stepping through neighboring cells."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "Direct picks and a two-axis drag both land exactly on the chosen anchor."
+      },
+      "limitation": "The selected widget covers the destination dot at rest."
+    }
+  },
+  {
+    "id": "constellation",
+    "no": 24,
+    "name": "Constellation search",
+    "group": "Controls",
+    "intent": "functional",
+    "tags": {
+      "style": ["luminous","atmospheric"],
+      "interaction": ["type","tap","keyboard"],
+      "motion": ["reflow","shared-element"],
+      "use": ["search","selection"],
+      "technology": ["canvas-2d","paths","text","gradients"]
+    },
+    "relationship": "original",
+    "introduced": "d3225f98a237a292db0b6d73d3f540705bd08583",
+    "source": "src/studies/controls.js#L552",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "Star points and dark label tabs give the filtered set a memorable silhouette."
+      },
+      "motion": {
+        "value": 8,
+        "note": "Surviving names gather toward the center while other nodes drift to the edge."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Typing and Backspace let a visitor narrow and widen the result set predictably."
+      },
+      "limitation": "Only prefixes of SKY work and the smallest labels need the full inspector."
+    }
+  }
+]

@@ -1,0 +1,332 @@
+[
+  {
+    "id": "echo",
+    "no": 53,
+    "name": "Echo undo",
+    "group": "Feedback",
+    "intent": "functional",
+    "tags": {
+      "style": ["minimal","editorial"],
+      "interaction": ["drag","pull","tap","keyboard"],
+      "motion": ["transfer","follow-through","shared-element"],
+      "use": ["undo","confirmation"],
+      "technology": ["canvas-2d","layers","text","paths"]
+    },
+    "relationship": "original",
+    "introduced": "6b7098120f22c871afb164125c3ad2a435c2967a",
+    "source": "src/studies/feedback.js#L14",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "A reserved gap and a contrasting task make the result of undo visible before the card lands."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The task curves from the message toward its own slot. A short trail carries the direction."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "A visible Undo command and a leftward pull both recover the same task."
+      },
+      "limitation": "The return trip is much easier to discover than the gesture to dismiss it again."
+    }
+  },
+  {
+    "id": "finish",
+    "no": 54,
+    "name": "Finish loop",
+    "group": "Feedback",
+    "intent": "functional",
+    "tags": {
+      "style": ["minimal","geometric"],
+      "interaction": ["drag","scrub","pick","keyboard"],
+      "motion": ["drawing","morph","threshold"],
+      "use": ["progress","completion"],
+      "technology": ["canvas-2d","paths","text","color-mixing"]
+    },
+    "relationship": "original",
+    "introduced": "6b7098120f22c871afb164125c3ad2a435c2967a",
+    "source": "src/studies/feedback.js#L79",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "A single ring and large central check make a clean final state."
+      },
+      "motion": {
+        "value": 7,
+        "note": "The ring contracts behind a two-part stroke. Fading digits still overlap the rising check."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Dragging just below completion brings the number back without restarting the exercise."
+      },
+      "limitation": "The check can appear before the animated percentage catches up with a committed 100%."
+    }
+  },
+  {
+    "id": "hush",
+    "no": 55,
+    "name": "Hush bell",
+    "group": "Feedback",
+    "intent": "functional",
+    "tags": {
+      "style": ["playful","sculptural"],
+      "interaction": ["tap","keyboard"],
+      "motion": ["rotation","follow-through","masking"],
+      "use": ["notification","settings"],
+      "technology": ["canvas-2d","gradients","paths"]
+    },
+    "relationship": "original",
+    "introduced": "6b7098120f22c871afb164125c3ad2a435c2967a",
+    "source": "src/studies/feedback.js#L118",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "A strong diagonal remains legible across both bell colors and uses more than a color change."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Clapper and shell lag one another as the wave marks collapse, making a silent bell expressive."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "One tap changes the state with an unambiguous slash and a second restores it."
+      },
+      "limitation": "The bell takes appreciably longer to settle than the mute mark takes to appear."
+    }
+  },
+  {
+    "id": "beacon",
+    "no": 56,
+    "name": "Find beacon",
+    "group": "Feedback",
+    "intent": "functional",
+    "tags": {
+      "style": ["diagram","luminous"],
+      "interaction": ["pick","tap","keyboard"],
+      "motion": ["wave","displacement"],
+      "use": ["search","selection"],
+      "technology": ["canvas-2d","paths","gradients","text"]
+    },
+    "relationship": "original",
+    "introduced": "6b7098120f22c871afb164125c3ad2a435c2967a",
+    "source": "src/studies/feedback.js#L204",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "A small amber locator stays readable on dark, faintly drawn terrain."
+      },
+      "motion": {
+        "value": 8,
+        "note": "A brief radial echo identifies the new location before the label finishes moving."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "A direct point choice leaves a stable marker without repeated pulses."
+      },
+      "limitation": "The label travels from the previous position and briefly looks detached from the new ping."
+    }
+  },
+  {
+    "id": "validation",
+    "no": 57,
+    "name": "Tag validation",
+    "group": "Feedback",
+    "intent": "functional",
+    "tags": {
+      "style": ["typographic","textile"],
+      "interaction": ["type","tap","keyboard"],
+      "motion": ["drawing","sequence"],
+      "use": ["forms","confirmation"],
+      "technology": ["canvas-2d","paths","text"]
+    },
+    "relationship": "original",
+    "introduced": "6b7098120f22c871afb164125c3ad2a435c2967a",
+    "source": "src/studies/feedback.js#L264",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 7,
+        "note": "Four pale cells and a threaded join make the length of the code apparent."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The rising character and passing thread make Backspace feel like unpicking one stitch."
+      },
+      "interaction": {
+        "value": 7,
+        "note": "Accepted characters stay in place while a visitor repairs the last step."
+      },
+      "limitation": "A wrong letter produces little feedback and only the sample MINT is accepted."
+    }
+  },
+  {
+    "id": "notices",
+    "no": 58,
+    "name": "Notice queue",
+    "group": "Feedback",
+    "intent": "functional",
+    "tags": {
+      "style": ["editorial","playful"],
+      "interaction": ["swipe","flick","drag","tap","keyboard"],
+      "motion": ["threshold","depth","reflow"],
+      "use": ["notification","undo"],
+      "technology": ["canvas-2d","layers","text","clipping"]
+    },
+    "relationship": "original",
+    "introduced": "6b7098120f22c871afb164125c3ad2a435c2967a",
+    "source": "src/studies/feedback.js#L324",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "Staggered card tops and colored rails suggest a queue without exposing too much detail."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The departing reminder tilts away as the next grows to fill its place."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "A left flick dismisses one item and reversing brings the previous card back into view."
+      },
+      "limitation": "The small dots become the main clue to queue depth once the back cards disappear."
+    }
+  },
+  {
+    "id": "carbon",
+    "no": 59,
+    "name": "Carbon copy",
+    "group": "Feedback",
+    "intent": "functional",
+    "tags": {
+      "style": ["paper","playful"],
+      "interaction": ["tap","keyboard"],
+      "motion": ["transfer","depth","shared-element"],
+      "use": ["color","confirmation"],
+      "technology": ["canvas-2d","layers","shading","text"]
+    },
+    "relationship": "original",
+    "introduced": "6b7098120f22c871afb164125c3ad2a435c2967a",
+    "source": "src/studies/feedback.js#L382",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "Two identical printed swatches and a dashed target distinguish copying from moving."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The duplicate rises, arcs and lands with a second shadow while the original stays still."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "An immediate second tap neatly retracts the duplicate."
+      },
+      "limitation": "The resulting check confirms a local board action only. It could be read as a system clipboard confirmation."
+    }
+  },
+  {
+    "id": "download",
+    "no": 60,
+    "name": "Packet chute",
+    "group": "Feedback",
+    "intent": "functional",
+    "tags": {
+      "style": ["pixel","geometric"],
+      "interaction": ["drag","pull","tap","keyboard"],
+      "motion": ["particles","stagger","transfer"],
+      "use": ["transfer","storage"],
+      "technology": ["canvas-2d","grid","procedural","paths"]
+    },
+    "relationship": "original",
+    "introduced": "6b7098120f22c871afb164125c3ad2a435c2967a",
+    "source": "src/studies/feedback.js#L421",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "The striped block and bright tray give the scattered packets clear endpoints."
+      },
+      "motion": {
+        "value": 9,
+        "note": "A tight stream funnels many colored pieces into an orderly meter and reverses convincingly."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "Pulling the pieces back lets the visitor inspect packing in either direction."
+      },
+      "limitation": "Packet motion illustrates a stored file but has no live byte count or network state."
+    }
+  },
+  {
+    "id": "proof",
+    "no": 61,
+    "name": "Proof mark",
+    "group": "Feedback",
+    "intent": "functional",
+    "tags": {
+      "style": ["paper","ink","typographic"],
+      "interaction": ["tap","keyboard"],
+      "motion": ["drawing","transfer","sequence"],
+      "use": ["confirmation","reading"],
+      "technology": ["canvas-2d","text","paths"]
+    },
+    "relationship": "original",
+    "introduced": "6b7098120f22c871afb164125c3ad2a435c2967a",
+    "source": "src/studies/feedback.js#L498",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "A handwritten strike and marginal suggestion read as a small editorial intervention."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The old word is crossed out before the correction drops to its baseline."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "A second tap recovers the suggested edit for comparison."
+      },
+      "limitation": "The words overlap briefly and differ by just two transposed letters."
+    }
+  },
+  {
+    "id": "medal",
+    "no": 62,
+    "name": "Milestone medal",
+    "group": "Feedback",
+    "intent": "playful",
+    "tags": {
+      "style": ["sculptural","playful"],
+      "interaction": ["tap","keyboard"],
+      "motion": ["fold","particles","growth"],
+      "use": ["completion","reward"],
+      "technology": ["canvas-2d","gradients","procedural","paths"]
+    },
+    "relationship": "original",
+    "introduced": "6b7098120f22c871afb164125c3ad2a435c2967a",
+    "source": "src/studies/feedback.js#L559",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "A small numbered seal becomes a sharply folded gold rosette with a strong silhouette."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The burst is short enough to clear the medal before the ribbons finish unfurling."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "A tap during the celebration folds the spray and ribbons back into the badge."
+      },
+      "limitation": "The awarded face trades away the numeric progress readout."
+    }
+  }
+]

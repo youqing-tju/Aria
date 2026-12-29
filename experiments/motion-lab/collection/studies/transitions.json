@@ -1,0 +1,336 @@
+[
+  {
+    "id": "hinge",
+    "no": 25,
+    "name": "Hinge tile",
+    "group": "Transitions",
+    "intent": "functional",
+    "tags": {
+      "style": ["sculptural","minimal"],
+      "interaction": ["drag","tap","keyboard"],
+      "motion": ["rotation","projection","depth"],
+      "use": ["navigation","display"],
+      "technology": ["canvas-2d","projection","shading","text"]
+    },
+    "relationship": "original",
+    "introduced": "e44f936e22a5b4d3881a7301b0b38fafbb0123ed",
+    "source": "src/studies/transitions.js#L52",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "The colored spine keeps the tile visible even when both faces are edge-on."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The ground shadow narrows as the face turns. The new side arrives with a brief settle."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "A horizontal drag gives exact control of the turn and a tap completes it."
+      },
+      "limitation": "Nothing on the forecast face clearly advertises the reverse side."
+    }
+  },
+  {
+    "id": "hero",
+    "no": 26,
+    "name": "Shared horizon",
+    "group": "Transitions",
+    "intent": "functional",
+    "tags": {
+      "style": ["editorial","landscape"],
+      "interaction": ["drag","tap","pull","keyboard"],
+      "motion": ["shared-element","reflow"],
+      "use": ["navigation","reading"],
+      "technology": ["canvas-2d","clipping","layers","paths","text"]
+    },
+    "relationship": "original",
+    "introduced": "e44f936e22a5b4d3881a7301b0b38fafbb0123ed",
+    "source": "src/studies/transitions.js#L116",
+    "references": {
+      "comparison": ["chrome-transitions","lewis-flip"]
+    },
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "The sun and mountain contours identify one illustration across radically different crops."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The heading makes room as the thumbnail grows and neighboring rows leave the page."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "A downward return leads the eye directly back to the original item."
+      },
+      "limitation": "Only the mountain entry opens even though the two other rows also look selectable."
+    }
+  },
+  {
+    "id": "portal",
+    "no": 27,
+    "name": "Origin portal",
+    "group": "Transitions",
+    "intent": "functional",
+    "tags": {
+      "style": ["geometric","minimal"],
+      "interaction": ["tap","pick","keyboard"],
+      "motion": ["aperture","reveal","masking"],
+      "use": ["theme","reading"],
+      "technology": ["canvas-2d","clipping","layers","text"]
+    },
+    "relationship": "original",
+    "introduced": "e44f936e22a5b4d3881a7301b0b38fafbb0123ed",
+    "source": "src/studies/transitions.js#L185",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "The fixed headline and sun-to-moon change make an expanding theme boundary easy to read."
+      },
+      "motion": {
+        "value": 9,
+        "note": "A single circle covers even the far corner and retracts along the same path."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "Touching a corner visibly changes the reveal. A second tap immediately reverses it."
+      },
+      "limitation": "A second touch during travel keeps the old center even if the new point is far away."
+    }
+  },
+  {
+    "id": "shutter",
+    "no": 28,
+    "name": "Shutter change",
+    "group": "Transitions",
+    "intent": "functional",
+    "tags": {
+      "style": ["retro","mechanical","typographic"],
+      "interaction": ["drag","tap","keyboard"],
+      "motion": ["rotation","stagger","projection"],
+      "use": ["display","time"],
+      "technology": ["canvas-2d","clipping","text","projection"]
+    },
+    "relationship": "original",
+    "introduced": "e44f936e22a5b4d3881a7301b0b38fafbb0123ed",
+    "source": "src/studies/transitions.js#L244",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "The broad station-board numerals contrast well with the narrow slats."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The glint travels across the board while the two times trade places in strips."
+      },
+      "interaction": {
+        "value": 7,
+        "note": "Scrubbing exposes the order of the flip and a tap jumps between departure and arrival."
+      },
+      "limitation": "During the wave several digits are unreadable or belong to different times."
+    }
+  },
+  {
+    "id": "peel",
+    "no": 29,
+    "name": "Layer peel",
+    "group": "Transitions",
+    "intent": "functional",
+    "tags": {
+      "style": ["paper","editorial"],
+      "interaction": ["drag","pull","tap","keyboard"],
+      "motion": ["fold","masking","reveal"],
+      "use": ["data","comparison"],
+      "technology": ["canvas-2d","clipping","gradients","text"]
+    },
+    "relationship": "original",
+    "introduced": "e44f936e22a5b4d3881a7301b0b38fafbb0123ed",
+    "source": "src/studies/transitions.js#L302",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "The lifted corner makes a compact summary feel like the top of a paper stack."
+      },
+      "motion": {
+        "value": 9,
+        "note": "A thin traveling shadow separates the two surfaces all the way across the diagonal."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "The corner invites a diagonal pull and reversing lays the same sheet down."
+      },
+      "limitation": "Near the midpoint the diagonal cuts through both the headline and the chart."
+    }
+  },
+  {
+    "id": "glyph",
+    "no": 30,
+    "name": "Stroke grammar",
+    "group": "Transitions",
+    "intent": "functional",
+    "tags": {
+      "style": ["minimal","geometric"],
+      "interaction": ["tap","keyboard"],
+      "motion": ["morph","rotation"],
+      "use": ["navigation","selection"],
+      "technology": ["canvas-2d","paths","shading"]
+    },
+    "relationship": "original",
+    "introduced": "e44f936e22a5b4d3881a7301b0b38fafbb0123ed",
+    "source": "src/studies/transitions.js#L370",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 7,
+        "note": "Three clean strokes stay recognizable at small size. The tile is otherwise familiar."
+      },
+      "motion": {
+        "value": 8,
+        "note": "The chevron emerges from the same lines and the middle stroke recedes into the cross."
+      },
+      "interaction": {
+        "value": 7,
+        "note": "The arrow keys let a visitor revisit the previous symbol without cycling through all three."
+      },
+      "limitation": "A standalone back icon suggests navigation even though tapping it only cycles states."
+    }
+  },
+  {
+    "id": "fan",
+    "no": 31,
+    "name": "Swatch fan",
+    "group": "Transitions",
+    "intent": "playful",
+    "tags": {
+      "style": ["paper","geometric"],
+      "interaction": ["pull","drag","tap","keyboard"],
+      "motion": ["rotation","stagger","depth"],
+      "use": ["color","comparison"],
+      "technology": ["canvas-2d","layers","shading","paths"]
+    },
+    "relationship": "original",
+    "introduced": "e44f936e22a5b4d3881a7301b0b38fafbb0123ed",
+    "source": "src/studies/transitions.js#L432",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "A visible pivot and white gutters give each sample its own edge."
+      },
+      "motion": {
+        "value": 9,
+        "note": "Unequal travel lets the rear colors appear in sequence before the deck settles."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "An interrupted spread neatly packs the same cards around the pin."
+      },
+      "limitation": "The open fan invites individual swatch selection, but this study only spreads the deck."
+    }
+  },
+  {
+    "id": "compare",
+    "no": 32,
+    "name": "Ripple compare",
+    "group": "Transitions",
+    "intent": "functional",
+    "tags": {
+      "style": ["ink","editorial","natural"],
+      "interaction": ["drag","scrub","keyboard"],
+      "motion": ["wave","masking","follow-through"],
+      "use": ["comparison","illustration"],
+      "technology": ["canvas-2d","clipping","paths","layers"]
+    },
+    "relationship": "original",
+    "introduced": "e44f936e22a5b4d3881a7301b0b38fafbb0123ed",
+    "source": "src/studies/transitions.js#L474",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "The flower outlines align precisely with their painted counterparts at the boundary."
+      },
+      "motion": {
+        "value": 9,
+        "note": "A brief ripple follows the thumb and disappears at rest, leaving a straight comparison line."
+      },
+      "interaction": {
+        "value": 9,
+        "note": "It is easy to park the split on one petal and compare its line work and color."
+      },
+      "limitation": "During fast drags the wavy border briefly shifts the apparent split away from the handle."
+    }
+  },
+  {
+    "id": "concertina",
+    "no": 33,
+    "name": "Concertina map",
+    "group": "Transitions",
+    "intent": "functional",
+    "tags": {
+      "style": ["paper","geometric"],
+      "interaction": ["drag","pull","tap","keyboard"],
+      "motion": ["fold","projection","reveal"],
+      "use": ["navigation","illustration"],
+      "technology": ["canvas-2d","projection","clipping","paths"]
+    },
+    "relationship": "original",
+    "introduced": "e44f936e22a5b4d3881a7301b0b38fafbb0123ed",
+    "source": "src/studies/transitions.js#L559",
+    "references": {},
+    "review": {
+      "visual": {
+        "value": 9,
+        "note": "The compact pin cover resolves into a route with strongly marked turns."
+      },
+      "motion": {
+        "value": 9,
+        "note": "The route stays connected as alternating pleats widen. The last fold lands flat."
+      },
+      "interaction": {
+        "value": 8,
+        "note": "A slow pull exposes each seam and a tap reaches the entire route."
+      },
+      "limitation": "The closed pass gives little indication of which direction opens it."
+    }
+  },
+  {
+    "id": "cohort",
+    "no": 34,
+    "name": "Cohort morph",
+    "group": "Transitions",
+    "intent": "functional",
+    "tags": {
+      "style": ["diagram","geometric"],
+      "interaction": ["drag","tap","keyboard"],
+      "motion": ["shared-element","morph","stagger"],
+      "use": ["data","comparison"],
+      "technology": ["canvas-2d","grid","projection","paths"]
+    },
+    "relationship": "original",
+    "introduced": "e44f936e22a5b4d3881a7301b0b38fafbb0123ed",
+    "source": "src/studies/transitions.js#L650",
+    "references": {
+      "comparison": ["bostock-identity"]
+    },
+    "review": {
+      "visual": {
+        "value": 8,
+        "note": "Colored blocks stay identifiable by group across a bar chart, ring and calendar."
+      },
+      "motion": {
+        "value": 8,
+        "note": "Alternating arcs separate most paths, although the center gets crowded during the first exchange."
+      },
+      "interaction": {
+        "value": 7,
+        "note": "Scrubbing helps compare corresponding groups and taps move between full layouts."
+      },
+      "limitation": "Tracking a single session through the crossing is difficult without a highlight."
+    }
+  }
+]
