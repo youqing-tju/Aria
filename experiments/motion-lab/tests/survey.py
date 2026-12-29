@@ -1,7 +1,9 @@
 """Survey all tile pages and browse modes in fresh, headless Chromium sessions."""
 
 import argparse
+import hashlib
 import json
+from pathlib import Path
 import platform
 import statistics
 from playwright.sync_api import sync_playwright
@@ -51,13 +53,15 @@ def profile(pw, args, mode):
     def idle():
         before = summaries(page)
         images = page.locator("#gallery img[src]").count()
+        guide = page.locator("#theme-guide img[src]").count()
         points = [take()]
         for _ in range(3):
             page.wait_for_timeout(800)
             points.append(take())
         assert images == page.locator("#gallery img[src]").count()
+        assert guide == page.locator("#theme-guide img[src]").count()
         assert before == summaries(page)
-        return {**interval(points), "controllers": len(before), "images": images,
+        return {**interval(points), "controllers": len(before), "images": images, "theme_images": guide,
                 "extra_study_draws": 0}
 
     data = {"chromium": browser.version}
@@ -80,6 +84,28 @@ def profile(pw, args, mode):
         page.click("#list")
         page.wait_for_timeout(350)
         data["back_to_list"] = idle()
+        if page.locator("#theme-library").count():
+            points = [take()]
+            page.click("#theme-library")
+            count = page.locator("#theme-results button").count()
+            for i in range(count):
+                if i:
+                    page.click("#theme-next")
+                page.wait_for_function("""() => {
+                    const images = [...document.querySelectorAll(".theme-studies img")];
+                    return images.length && images.every(el => el.complete && el.naturalWidth === 328);
+                }""")
+                points.append(take())
+            data["theme_traversal"] = {**interval(points), "references": count}
+            page.wait_for_timeout(350)
+            data["theme_at_rest"] = idle()
+            page.click("#theme-guide .close")
+            page.locator(".caption").first.click()
+            page.click("#review-jump")
+            page.click("#trace-evidence summary")
+            wait_idle(page)
+            page.wait_for_timeout(350)
+            data["review_at_rest"] = idle()
     else:
         points, by_id = [take()], {}
         for i in range(page.locator("#page option").count()):
@@ -132,7 +158,9 @@ def main():
             }
     print(json.dumps({
         "environment": {"os": platform.system(), "machine": platform.machine(),
-                        "viewport": DESKTOP, "dpr": 1, "rounds": args.rounds},
+                        "viewport": DESKTOP, "dpr": 1, "rounds": args.rounds,
+                        "entry_sha256": hashlib.sha256(Path(args.entry).read_bytes()).hexdigest()
+                        if Path(args.entry).is_file() else None},
         "study_metrics_columns": ["draw_count", "draw_p95_ms", "frame_gap_p95_ms"],
         "median": summary, "runs": rows,
     }, indent=2))

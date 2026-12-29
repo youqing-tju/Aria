@@ -59,7 +59,8 @@
         "label": "Experiment credit",
         "url": "https://experiments.withgoogle.com/canvas-cycle"
       }
-    ]
+    ],
+    "reviewed": "2026-12-29"
   },
   {
     "id": "short-trip",
@@ -112,7 +113,8 @@
       "direction"
     ],
     "evidence": [],
-    "advisory": "The external work may play sound."
+    "advisory": "The external work may play sound.",
+    "reviewed": "2026-12-29"
   },
   {
     "id": "rain-window",
@@ -171,7 +173,8 @@
         "label": "Project manifest",
         "url": "https://github.com/codrops/RainEffect/blob/5270be663903883ae585858216b656120d8d4cd5/package.json"
       }
-    ]
+    ],
+    "reviewed": "2026-12-29"
   },
   {
     "id": "earth-wind",
@@ -235,7 +238,8 @@
         "label": "Deployment distinction",
         "url": "https://github.com/cambecc/earth/blob/5f091f0c3b60aa38a996a886985bacb3673d16c3/README.md"
       }
-    ]
+    ],
+    "reviewed": "2026-12-29"
   },
   {
     "id": "folio-drive",
@@ -298,7 +302,8 @@
         "url": "https://github.com/brunosimon/folio-2025/blob/70764a94756cc4de564e493c8ba46c4b5fe03ed1/readme.md"
       }
     ],
-    "advisory": "The external experience is graphically intensive and may play sound."
+    "advisory": "The external experience is graphically intensive and may play sound.",
+    "reviewed": "2026-12-29"
   },
   {
     "id": "boat-ink",
@@ -358,7 +363,8 @@
         "url": "https://www.sbs.com.au/whats-on/article/the-sound-and-vision-of-the-boat/67xsuhjh5"
       }
     ],
-    "advisory": "External narrative about displacement and loss, with strong motion, storm imagery and sound."
+    "advisory": "External narrative about displacement and loss, with strong motion, storm imagery and sound.",
+    "reviewed": "2026-12-29"
   },
   {
     "id": "scroll-dusk",
@@ -368,7 +374,7 @@
       "Artclick · article and demonstration"
     ],
     "preview": "https://jsfiddle.net/artclick/zsxfd5u3/5/",
-    "previewCheck": "author-link",
+    "previewCheck": "interaction",
     "source": "https://dev.to/_artclick/build-a-scroll-driven-day-to-night-animation-using-pure-css-1o3p",
     "sourceLabel": "Creator’s article and code",
     "license": {
@@ -410,7 +416,9 @@
       "lantern",
       "sunroom"
     ],
-    "evidence": []
+    "evidence": [],
+    "reviewed": "2026-12-29",
+    "checkNote": "Scrolled the creator’s live preview from daylight to a starry night, then back to daylight. The foreground and headings changed in both directions."
   },
   {
     "id": "mochi-clay",
@@ -474,7 +482,8 @@
         "label": "Button source",
         "url": "https://github.com/MelodicBloom/mochi-ui/blob/f4c272eaacc8668ee3057210c932ae15d774ae47/src/components/clay/ClayButton.tsx"
       }
-    ]
+    ],
+    "reviewed": "2026-12-29"
   },
   {
     "id": "retro-desktop",
@@ -544,7 +553,8 @@
         "label": "Desktop manifest",
         "url": "https://github.com/1j01/98/blob/5245105214cee90ab984fc15bece6c92db15ca7d/package.json"
       }
-    ]
+    ],
+    "reviewed": "2026-12-29"
   },
   {
     "id": "material-springs",
@@ -602,7 +612,8 @@
         "url": "https://design.google/library/expressive-material-design-google-research"
       }
     ],
-    "advisory": "The external motion guide requires JavaScript. The accessible technical reference describes the spring slots."
+    "advisory": "The external motion guide requires JavaScript. The accessible technical reference describes the spring slots.",
+    "reviewed": "2026-12-29"
   },
   {
     "id": "carbon-tempo",
@@ -659,7 +670,8 @@
         "label": "Choreography",
         "url": "https://www.carbondesignsystem.com/building-blocks/foundations/motion/choreography"
       }
-    ]
+    ],
+    "reviewed": "2026-12-29"
   },
   {
     "id": "fluent-hierarchy",
@@ -711,7 +723,8 @@
       "receipt",
       "notices"
     ],
-    "evidence": []
+    "evidence": [],
+    "reviewed": "2026-12-29"
   },
   {
     "id": "animate-disclosure",
@@ -767,7 +780,8 @@
         "label": "Accordion demo",
         "url": "https://animate-ui.com/docs/primitives/radix-ui/accordion"
       }
-    ]
+    ],
+    "reviewed": "2026-12-29"
   },
   {
     "id": "lucide-gestures",
@@ -833,7 +847,8 @@
         "label": "Arrow implementation",
         "url": "https://github.com/pqoqubbw/icons/blob/c7324af9a2c391b3f9e99694ba6e2b9650603e44/icons/arrow-right.tsx"
       }
-    ]
+    ],
+    "reviewed": "2026-12-29"
   },
   {
     "id": "bits-type",
@@ -894,6 +909,7 @@
         "label": "Scroll Float",
         "url": "https://reactbits.dev/text-animations/scroll-float"
       }
-    ]
+    ],
+    "reviewed": "2026-12-29"
   }
 ]

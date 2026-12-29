@@ -18,7 +18,15 @@ Press `/` to focus search. Try `#35`, `drag`, `time` or `original`. Paste `1, 9,
 
 Use **Filters** to select several styles, inputs, techniques, use cases and rendering tags. Choose any term inside one group and combine groups to narrow the result. Try `style:paper`, `motion:fold`, `Sergi Zal` or `origin:original`. The older `original` shortcut still opens the first six. The filter editor can search its tags without changing the gallery. Apply accepts the draft and Escape discards it.
 
-Open **Credits, tags & review** below a demo for creator links, implementation history, separate upstream rights, concrete strengths and limitations and measured timings. See the [portable records](collection/), [review protocol](RUBRIC.md) and [full assessment](ASSESSMENT.md). Filter or sort each provisional scale independently. Visual craft and creativity, rhythm, interaction, and browser performance have no total or shared point budget. Unknown sorts last. Number order and an empty filter return the default tour.
+Open [**Credits, tags & review**](preview/credits.jpg) below a demo for creator links, implementation history, separate upstream rights, concrete strengths and limitations and measured timings. See the [portable records](collection/), [review protocol](RUBRIC.md) and [full assessment](ASSESSMENT.md). Filter or sort each provisional scale independently. Visual craft and creativity, rhythm, interaction, and browser performance have no total or shared point budget. Unknown sorts last. Number order and an empty filter return the default tour.
+
+## Compare a theme
+
+Choose **Themes** to explore [animated scenes and coordinated UI motion sets](THEMES.md). Search by creator, tag, name or related study number. Try `clay`, `#1` or `motion:palette-cycling`. Open a local picture, then use the inspector arrows to cycle through that theme's comparisons. Close to return to the guide. Your study filters, saved list and order stay in place.
+
+Direct links such as [#theme/canvas-cycle](index.html#theme/canvas-cycle) select the local record. These later comparisons are separate from design credits. The guide contains our own observations and locally rendered highlights. External previews open only on request. Check code and artwork permissions independently.
+
+[![Theme guide with three local motion comparisons](preview/themes.jpg)](THEMES.md)
 
 ## A first tour
 

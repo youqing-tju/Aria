@@ -61,6 +61,7 @@ def verify_content(page, args):
         assert work["project"] + "/commit/" + row["introduced"] in audit["links"]
         source = work["project"] + "/blob/" + work["revision"] + "/" + work["folder"] + "/" + row["source"]
         assert source in audit["links"], name
+        assert page.locator("#sources a").first.get_attribute("href") == source.split("#")[0], name
         assert audit["tags"] == [k + ":" + tag for k, tags in row["tags"].items() for tag in tags], name
         assert audit["credits"] == [[role, key] for role, keys in row["references"].items() for key in keys]
         for _, key in audit["credits"]:
@@ -216,10 +217,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--entry", default=str(LAB / "index.html"))
     parser.add_argument("--executable")
+    parser.add_argument("--engine", choices=("chromium", "firefox", "webkit"), default="chromium")
     parser.add_argument("--axe", type=Path)
     args = parser.parse_args()
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=args.executable)
+        browser = getattr(pw, args.engine).launch(executable_path=args.executable)
+        print("Engine", args.engine, browser.version, flush=True)
         page = browser.new_page(viewport=DESKTOP)
         errors = []
         page.set_default_timeout(6000)

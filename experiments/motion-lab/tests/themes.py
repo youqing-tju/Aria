@@ -1,0 +1,298 @@
+"""Verify the offline theme guide, links, local comparisons and reversible navigation."""
+import argparse
+import json
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+from browser import LAB, DESKTOP, check_axe, entry, no_overflow, summaries, wait_idle
+
+
+THEMES = json.loads((LAB / "collection/themes.json").read_text(encoding="utf-8"))
+INDEX = {item["id"]: item for item in THEMES}
+RELATED = set(key for row in THEMES for key in row["related"])
+WATCH = """() => {
+  window.stills = 0;
+  const encode = HTMLCanvasElement.prototype.toDataURL;
+  HTMLCanvasElement.prototype.toDataURL = function (...args) {
+    if (this.width === 328 && this.height === 205 && args[0] === 'image/jpeg') ++window.stills;
+    return encode.apply(this, args);
+  };
+}"""
+
+
+def theme_ids(page):
+    return page.locator("#theme-results button").evaluate_all("els => els.map(el => el.dataset.reference)")
+
+
+def current(page, theme):
+    expect(page.locator("#theme-guide")).to_be_visible()
+    expect(page.locator("#theme-entry")).to_have_attribute("data-theme-id", theme)
+    expect(page.locator("#theme-title")).to_have_text(INDEX[theme]["title"])
+    assert page.url.endswith("#theme/" + theme), page.url
+
+
+def ready(page):
+    # A slow render can defer the second and third JPEG to the next frame.
+    page.wait_for_function("""() => {
+        const images = [...document.querySelectorAll('.theme-studies img')];
+        return images.length && images.every(img => img.complete &&
+            img.naturalWidth === 328 && img.naturalHeight === 205);
+    }""")
+
+
+def local_images(page):
+    page.click("#atlas")
+    images = {}
+    cards = page.locator("#gallery article")
+    for i in range(0, cards.count(), 4):
+        cards.nth(i).scroll_into_view_if_needed()
+        page.wait_for_function("""i => [...document.querySelectorAll('#gallery img')].slice(i,i+4)
+            .every(el => el.naturalWidth === 328)""", arg=i)
+        for key, src in cards.evaluate_all("""(els, i) => els.slice(i,i+4).map(card =>
+            [card.querySelector('.caption').dataset.id, card.querySelector('img').src])""", i):
+            if key in RELATED:
+                images[key] = src
+    assert set(images) == RELATED
+    page.click("#list")
+    assert not summaries(page)
+    return images
+
+
+def verify_all(page, args):
+    images = local_images(page)
+    page.check("#reduced")
+    page.click("#theme-library")
+    assert theme_ids(page) == list(INDEX)
+    for i, row in enumerate(THEMES):
+        key = row["id"]
+        if i:
+            page.click(f'button[data-reference="{key}"]')
+        current(page, key)
+        ready(page)
+        record = page.locator("#theme-entry").evaluate("""root => ({
+            links: [...root.querySelectorAll('a')].map(a => [a.href, a.target, a.rel]),
+            tags: [...root.querySelectorAll('button.token')].map(el => el.dataset.tag),
+            text: root.innerText,
+            comparisons: [...root.querySelectorAll('.theme-studies button')].map(el =>
+                [el.dataset.study, el.querySelector('img').src])
+        })""")
+        assert record["comparisons"] == [[sid, images[sid]] for sid in row["related"]], key
+        urls = [row["preview"], row["source"]]
+        if "terms" in row["license"]:
+            urls.append(row["license"]["terms"])
+        urls.extend(e["url"] for e in row["evidence"])
+        assert record["links"] == [[url, "_blank", "noreferrer noopener"] for url in urls], key
+        assert record["tags"] == [facet + ":" + tag for facet, ids in row["tags"].items() for tag in ids]
+        for text in [key, row["title"], *row["creators"], row["observe"], row["mechanism"], row["connection"],
+                     row["license"]["code"], row["license"]["media"], row["license"]["scope"],
+                     row["reviewed"], row.get("checkNote", ""), row.get("advisory", "")]:
+            assert text in record["text"], (key, text)
+        assert ("Live page unavailable" in record["text"]) == (row["previewCheck"] == "author-link")
+        assert page.locator("#theme-guide canvas").count() == 0
+        assert not summaries(page)
+        no_overflow(page)
+        if not i:
+            check_axe(page, args.axe, "theme guide")
+        for j, study in enumerate(row["related"]):
+            trigger = page.locator(f'.theme-studies button[data-study="{study}"]')
+            trigger.click()
+            expect(page.locator("#stage .surface")).to_have_attribute("data-study", study)
+            page.wait_for_function("id => AriaMotion.samples()[id]?.present", arg=study)
+            assert page.url.endswith("#" + study)
+            assert list(summaries(page)) == [study]
+            assert page.locator("#theme-comparisons button").evaluate_all(
+                "els => els.map(el => el.dataset.themeId)") == [r["id"] for r in THEMES if study in r["related"]]
+            if not i and not j:
+                check_axe(page, args.axe, "local comparison over guide")
+            page.click("#reset-study")
+            before = page.locator("#result").inner_text()
+            page.click("#play-study")
+            wait_idle(page)
+            assert page.locator("#result").inner_text() != before, study
+            if not j:
+                page.click("#previous")
+                assert page.url.endswith("#" + row["related"][-1])
+                page.click("#next")
+                assert page.url.endswith("#" + study)
+            page.keyboard.press("Escape")
+            current(page, key)
+            expect(trigger).to_be_focused()
+            assert not summaries(page)
+    count = sum(len(row["related"]) for row in THEMES)
+    print("PASS", len(THEMES), "theme records,", count, "preview and inspector round trips,",
+          len(RELATED), "distinct local studies with matching Atlas highlights", flush=True)
+
+
+def verify_search(page):
+    page.select_option("#theme-kind", "scene")
+    assert theme_ids(page) == [item["id"] for item in THEMES if item["kind"] == "scene"]
+    page.fill("#theme-search", "ferrari")
+    assert theme_ids(page) == ["canvas-cycle"]
+    page.select_option("#theme-kind", "system")
+    expect(page.locator("#theme-empty")).to_be_visible()
+    expect(page.locator("#theme-next")).to_be_disabled()
+    assert not theme_ids(page)
+    assert not page.locator("#theme-entry img").count()
+    page.click("#theme-clear")
+    assert theme_ids(page) == list(INDEX)
+    page.fill("#theme-search", "Eclipse switch")
+    current(page, "scroll-dusk")
+    page.fill("#theme-search", "#1")
+    assert theme_ids(page) == ["scroll-dusk"]
+    page.fill("#theme-search", "Mochi")
+    page.press("#theme-search", "Enter")
+    expect(page.locator("#theme-entry")).to_be_focused()
+    page.click('#theme-entry button[data-tag="style:clay"]')
+    expect(page.locator("#theme-search")).to_have_value("style:clay")
+    assert theme_ids(page) == ["mochi-clay"]
+    pairs = sorted({(key, tag) for row in THEMES for key, tags in row["tags"].items() for tag in tags})
+    for key, tag in pairs:
+        page.fill("#theme-search", key + ":" + tag)
+        assert theme_ids(page) == [row["id"] for row in THEMES if tag in row["tags"][key]], (key, tag)
+    page.click("#theme-reset")
+    nav = page.locator('#theme-results [aria-pressed="true"]')
+    nav.press("Home")
+    current(page, THEMES[0]["id"])
+    nav.press("ArrowUp")
+    current(page, THEMES[-1]["id"])
+    expect(nav).to_be_focused()
+    nav.press("ArrowDown")
+    current(page, THEMES[0]["id"])
+    nav.press("End")
+    current(page, THEMES[-1]["id"])
+    page.click("#theme-next")
+    current(page, THEMES[0]["id"])
+    page.keyboard.press("/")
+    expect(page.locator("#search")).not_to_be_focused()
+    page.click("#theme-guide .close")
+    expect(page.locator("#theme-library")).to_be_focused()
+    print("PASS", len(pairs), "theme tag queries, keyboard, creator and study search, kind and empty states", flush=True)
+
+
+def verify_navigation(page, args):
+    page.fill("#search", "sergi zal")
+    page.select_option("#sort-by", "motion")
+    page.locator("#gallery .pin").first.click()
+    page.click("#saved")
+    page.click("#theme-library")
+    page.click('[data-reference="mochi-clay"]')
+    page.locator(".theme-studies button").first.click()
+    page.click("#bookmark")
+    expect(page.locator("#bookmark")).to_have_attribute("aria-pressed", "true")
+    page.go_back()
+    current(page, "mochi-clay")
+    expect(page.locator("#inspector")).not_to_be_visible()
+    page.go_forward()
+    expect(page.locator("#review")).to_have_attribute("data-id", "keycap")
+    page.click("#inspector .close")
+    current(page, "mochi-clay")
+    page.click("#theme-guide .close")
+    expect(page.locator("#search")).to_have_value("sergi zal")
+    expect(page.locator("#sort-by")).to_have_value("motion")
+    expect(page.locator("#saved")).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("#saved")).to_have_text("Saved 2")
+    expect(page.locator("#gallery .caption")).to_have_count(1)
+    page.locator("#gallery .caption").click()
+    page.click("#review-jump")
+    page.click("#theme-comparisons button")
+    current(page, "scroll-dusk")
+    page.keyboard.press("Escape")
+    page.fill("#search", "")
+    expect(page.locator("#gallery .caption")).to_have_count(2)
+    page.click("#saved")
+    page.uncheck("#reduced")
+    page.click("#tiles")
+    page.click("#play-all")
+    page.click("#theme-library")
+    page.wait_for_function("Object.values(AriaMotion.samples()).every(v => !v.present && !v.pending)")
+    ready(page)
+    counts = summaries(page), page.evaluate("stills")
+    page.wait_for_timeout(240)
+    assert counts == (summaries(page), page.evaluate("stills"))
+    page.evaluate("""() => {
+        window.dispatchEvent(new Event('pagehide'));
+        for (let i=0;i<25;i++) document.querySelector('#theme-next').click();
+    }""")
+    page.wait_for_timeout(160)
+    assert counts == (summaries(page), page.evaluate("stills"))
+    page.evaluate("window.dispatchEvent(new Event('pageshow'))")
+    ready(page)
+    page.keyboard.press("Escape")
+    wait_idle(page)
+    assert page.locator("#theme-guide img").count() == 0
+    assert page.locator("#gallery canvas").count() == 6
+    page.goto(entry(args.entry) + "#theme/retro-desktop")
+    current(page, "retro-desktop")
+    page.reload()
+    current(page, "retro-desktop")
+    page.keyboard.press("Escape")
+    expect(page.locator("#theme-guide")).not_to_be_visible()
+    print("PASS deep links, history, filters, saved state, reverse links, covered, idle and page suspension", flush=True)
+
+
+def verify_responsive(page, args):
+    page.tap("#theme")
+    for width, height in [(320, 736), (375, 812), (405, 760), (417, 760), (700, 438),
+                          (750, 840), (751, 780), (950, 820), (1220, 900)]:
+        page.set_viewport_size({"width": width, "height": height})
+        no_overflow(page)
+        if width < 400:
+            assert page.evaluate("""Math.abs(document.querySelector('#theme-library').getBoundingClientRect().y -
+                document.querySelector('#filter-button').getBoundingClientRect().y) < 4""")
+        page.tap("#theme-library")
+        if width <= 750:
+            page.select_option("#theme-pick", "boat-ink")
+        else:
+            page.tap('[data-reference="boat-ink"]')
+        current(page, "boat-ink")
+        page.locator(".guide-note").scroll_into_view_if_needed()
+        page.tap("#theme-next")
+        current(page, "scroll-dusk")
+        no_overflow(page)
+        assert page.evaluate("""[...document.querySelectorAll(
+           '#theme-guide,#theme-body,#theme-entry,#theme-tools,.theme-studies,.theme-links,#theme-index'
+           )].every(e => e.scrollWidth <= e.clientWidth+1)"""), width
+        if width == 375:
+            check_axe(page, args.axe, "touch theme guide")
+        page.locator(".theme-studies button").first.tap()
+        expect(page.locator("#stage .surface")).to_have_attribute("data-study", "eclipse")
+        page.tap("#inspector .close")
+        current(page, "scroll-dusk")
+        page.tap("#theme-guide .close")
+    print("PASS touch comparison and dark layout from 320 to 1220 CSS pixels", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--entry", default=str(LAB / "index.html"))
+    parser.add_argument("--executable")
+    parser.add_argument("--engine", choices=("chromium", "firefox", "webkit"), default="chromium")
+    parser.add_argument("--axe", type=Path)
+    args = parser.parse_args()
+    with sync_playwright() as pw:
+        browser = getattr(pw, args.engine).launch(executable_path=args.executable)
+        print("Engine", args.engine, browser.version, flush=True)
+        errors = []
+        for touch in (False, True):
+            page = browser.new_page(viewport=DESKTOP, has_touch=touch)
+            page.set_default_timeout(6500)
+            page.on("pageerror", lambda exc: errors.append(exc.stack))
+            page.on("requestfailed", lambda req: errors.append(req.url))
+            page.on("request", lambda req: errors.append(req.url) if req.url.startswith(("https:", "http:"))
+                    and not args.entry.startswith(("https:", "http:")) else None)
+            page.goto(entry(args.entry))
+            page.evaluate(WATCH)
+            if touch:
+                verify_responsive(page, args)
+            else:
+                verify_all(page, args)
+                verify_search(page)
+                verify_navigation(page, args)
+            page.close()
+        browser.close()
+        assert not errors, errors
+    print("PASS no unexpected requests or script errors")
+
+
+if __name__ == "__main__":
+    main()

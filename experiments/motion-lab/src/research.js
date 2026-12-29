@@ -54,15 +54,15 @@
       link("Study data", docs("collection/studies/" + row.group.toLowerCase() + ".json")));
     root.append(trail);
   }
-  function metadata(row) {
-    const info = $("study-tags");
+  function metadata(row, info = $("study-tags"), choose) {
     info.replaceChildren();
     for (const [key, label] of Object.entries(D.facets)) {
       const line = element("div");
       const values = element("dd");
       for (const id of row.tags[key]) {
-        const tag = element("span", R.tags[key][id], "token");
+        const tag = element(choose ? "button" : "span", R.tags[key][id], "token");
         tag.dataset.tag = key + ":" + id;
+        if (choose) tag.addEventListener("click", () => choose(tag.dataset.tag));
         values.append(tag);
       }
       line.append(element("dt", label), values);
@@ -266,5 +266,5 @@
       }
     };
   }
-  AriaMotion.reviews = { inspect, filters };
+  AriaMotion.reviews = { inspect, filters, element, link, metadata };
 })();

@@ -4,7 +4,7 @@ The independent [review anchors](RUBRIC.md) and four-study pilot were recorded b
 
 ## What was observed
 
-The [recovered HTML source](https://github.com/youqing-tju/daylight-widget/commit/2deebfb14a210f14012fac5c3f87babcface6546) produced a 371,120-byte offline file. It matched the earlier delivery byte for byte (SHA-256 `92e1a8dc61d0d926e9cf1a55b18bc3f2eeeda3d235aad73602391585554b39ae`). This recording point precedes the research UI so the observations do not measure their own display.
+The [recovered HTML source](https://github.com/youqing-tju/Aria/commit/2deebfb14a210f14012fac5c3f87babcface6546) produced a 371,120-byte offline file. It matched the earlier delivery byte for byte (SHA-256 `92e1a8dc61d0d926e9cf1a55b18bc3f2eeeda3d235aad73602391585554b39ae`). This recording point precedes the research UI so the observations do not measure their own display.
 
 The review covered the initial thumbnail, gesture, rendered stages and resulting state of each study. The six-pose strips use the actual study model at rest, after 5, 10, 19 and 32 steps at 60 Hz, and at the settled endpoint, for each of two palettes. [Fidelity checks](tests/fidelity.py) repeat the same poses at 480 × 300 and also check the four real Atlas modes. Natural-speed browser commands and pointer gestures supplied timing and recovery observations. The first three axes are editorial readings of those observations, without a human preference survey. Examples include the disappearing drag cue on Origami heart, the locked selection on Lasso bundle and the overlap between fading numbers and a forming check on Finish loop.
 
@@ -41,6 +41,7 @@ python3 -B tests/assess.py --entry "$work/before.html" --output "$work/commands.
 python3 -B tests/releases.py --entry "$work/before.html" --output "$work/pointer.json"
 python3 -B tests/fidelity.py --baseline "$work/before.html" --entry "$work/after.html"
 python3 -B tests/research.py --entry "$work/after.html"
+python3 -B tests/themes.py --entry "$work/after.html"
 python3 -B tests/collection.py --entry "$work/after.html"
 python3 -B tests/atlas.py --entry "$work/after.html"
 ```

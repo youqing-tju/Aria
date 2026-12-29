@@ -5,6 +5,8 @@
   const all = selector => [...document.querySelectorAll(selector)];
   const A = AriaMotion;
   const inspector = $("#inspector"), notebook = $("#notebook"), refine = $("#refine");
+  const guide = $("#theme-guide");
+  let comparisons = null;
   const number = index => String(index + 1).padStart(2, "0");
   const gallery = $("#gallery"), search = $("#search"), category = $("#category");
   const pageSize = 6, storageKey = "aria-motion-stars";
@@ -157,9 +159,17 @@
     return studies.filter(s => (!onlySaved || starred.has(s.spec.id)) &&
       (!category.value || s.spec.group === category.value) &&
       (numbers ? numbers.has(s.index + 1) : words.every(word =>
-        word === "original" ? s.spec.original : s.terms.includes(word))));
+        word === "original" ? s.spec.original : A.discovery.matchesWord(A.research.studies[s.spec.id], s.terms, word))));
   }
   const filters = A.reviews.filters({ changed: () => filter(), visibility: applyVisibility, eligible });
+  // A comparison tour borrows the inspector without replacing the visitor's gallery.
+  const themes = A.themeBrowser({
+    visibility: applyVisibility, address,
+    openStudy(id) {
+      address(id, true);
+      show(studies.find(item => item.spec.id === id));
+    }
+  });
   function filter(reset = true) {
     matches = filters.apply(eligible());
     if (reset) {
@@ -182,7 +192,8 @@
   }
   window.addEventListener("keydown", e => {
     if (e.key !== "/" || e.ctrlKey || e.altKey || e.metaKey || e.isComposing ||
-        e.target.matches?.("textarea,input,select,[contenteditable]") || inspector.open || notebook.open || refine.open) return;
+        e.target.matches?.("textarea,input,select,[contenteditable]") ||
+        inspector.open || notebook.open || refine.open || guide.open) return;
     e.preventDefault();
     firstResult();
     search.focus();
@@ -344,7 +355,8 @@
   });
 
   function applyVisibility() {
-    const covered = notebook.open || refine.open;
+    const covered = notebook.open || refine.open || (guide.open && !active);
+    themes.pause(Boolean(active));
     atlas.pause(covered || active);
     for (const study of live()) study.control.pause(covered || (active && study !== active));
   }
@@ -362,8 +374,19 @@
     if (notebook.open) notebook.close();
     if (refine.open) refine.close();
     restore();
-    if (!matches.includes(study)) clear();
-    if (layout === "tiles" && !study.slot) {
+    if (guide.open && !comparisons?.includes(study)) {
+      // Browser Forward can reopen a comparison without clicking its thumbnail.
+      const context = themes.context(study.spec.id);
+      if (context) {
+        returnTo = context.button;
+        comparisons = context.ids.map(id => studies.find(item => item.spec.id === id));
+      } else {
+        comparisons = null;
+        guide.close();
+      }
+    }
+    if (!comparisons && !matches.includes(study)) clear();
+    if (!comparisons && layout === "tiles" && !study.slot) {
       page = Math.floor(matches.indexOf(study) / pageSize);
       render();
     }
@@ -378,9 +401,12 @@
     $("#study-group").textContent = spec.group;
     $("#action").textContent = spec.action;
     A.reviews.inspect(spec.id);
+    themes.comparisonsFor(spec.id, dismissStudy);
     $("#use").textContent = spec.use;
     $("#principle").textContent = spec.principle;
-    const links = [{ label: spec.name + " · MIT source", url: spec.code }, ...spec.sources];
+    const work = A.research.sources.implementation;
+    const url = work.project + "/blob/" + work.revision + "/" + work.folder + "/src/" + spec.file;
+    const links = [{ label: spec.name + " · MIT source", url }, ...spec.sources];
     $("#sources").replaceChildren(...links.map(({ label, url }) => {
       const link = document.createElement("a");
       Object.assign(link, { href: url, textContent: label + " ↗", target: "_blank", rel: "noreferrer" });
@@ -416,10 +442,21 @@
     const study = studies.find(s => s.spec.id === location.hash.slice(1));
     if (study) {
       if (active !== study || !inspector.open) show(study);
-    } else if (inspector.open) dismissStudy();
+    } else {
+      if (inspector.open) dismissStudy();
+      const id = location.hash.match(/^#theme\/([a-z0-9-]+)$/)?.[1];
+      if (id && A.research.themes.some(row => row.id === id)) {
+        if (!guide.open || themes.current() !== "theme/" + id) {
+          if (notebook.open) notebook.close();
+          if (refine.open) refine.close();
+          themes.open(id);
+        }
+      } else if (guide.open) guide.close();
+    }
   }
   function step(n) {
-    const next = matches[(matches.indexOf(active) + n + matches.length) % matches.length];
+    const choices = comparisons ?? matches;
+    const next = choices[(choices.indexOf(active) + n + choices.length) % choices.length];
     address(next.spec.id);
     show(next);
   }
@@ -428,17 +465,18 @@
   function finishClose() {
     if (inspector.open || !active) return;
     if (active && location.hash === "#" + active.spec.id) {
-      address("");
+      address(comparisons && guide.open ? themes.current() : "");
     }
+    comparisons = null;
     const previous = active;
     const focus = returnTo?.isConnected ? returnTo : active?.caption;
     returnTo = null;
     restore();
-    applyVisibility();
     if (savedChanged) {
       if (onlySaved) filter(false);
       savedChanged = false;
     }
+    applyVisibility();
     (focus?.isConnected ? focus : previous?.caption ?? search).focus({ preventScroll: true });
   }
   function dismissStudy() {
@@ -452,7 +490,7 @@
   });
   $("#notes-button").addEventListener("click", () => { notebook.showModal(); applyVisibility(); });
   notebook.addEventListener("close", applyVisibility);
-  for (const dialog of [inspector, notebook, refine]) {
+  for (const dialog of [inspector, notebook, refine, guide]) {
     const dismiss = dialog === inspector ? dismissStudy : () => dialog.close();
     dialog.querySelector(".close").addEventListener("click", dismiss);
     dialog.addEventListener("click", event => {

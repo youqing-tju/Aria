@@ -44,7 +44,7 @@ Use the highest tier whose three limits all hold. A fast paint cannot offset a l
 3. Measure on an isolated browser using the same viewport, device scale and playback rate. Keep separate evidence for batch CPU, process RSS, V8 heap, individual draws and animation gaps. Do not attribute process totals to a study. Changing the renderer, runtime or test setup calls for a fresh review.
 4. Track rights, functionality, accessibility and integration as validation checks. A passing keyboard test is limited evidence. Manual assistive technology checks, target hardware and native host behavior can remain Unknown.
 
-Before catalog-wide evaluation, the [recovered atlas](https://github.com/youqing-tju/daylight-widget/commit/2deebfb14a210f14012fac5c3f87babcface6546), its interaction tests and its three-pose sheets supplied these calibration examples. Performance was pending the isolated run at calibration time.
+Before catalog-wide evaluation, the [recovered atlas](https://github.com/youqing-tju/Aria/commit/2deebfb14a210f14012fac5c3f87babcface6546), its interaction tests and its three-pose sheets supplied these calibration examples. Performance was pending the isolated run at calibration time.
 
 | Example | Provisional reading | Evidence and reservation |
 | --- | --- | --- |

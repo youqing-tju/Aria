@@ -14,9 +14,9 @@ const md = (title, url) => "[" + title + "](" + url + ")";
 const lines = [
   "# Theme field guide", "",
   count("scene") + " whole animated scenes and " + count("system") + " coordinated sets of UI motion. " +
-    "These are separately curated references, reviewed on 29 December 2026. They add no demos to the 100 local studies. " +
+    "These are separately curated references. They add no demos to the 100 local studies. " +
     "The connections below are comparisons made after the studies were built. They are not claims of inspiration.", "",
-  "Explore the [structured records](collection/themes.json) alongside the [local study index](CATALOG.md). " +
+  "Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). " +
     "All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. " +
     "We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. " +
     "An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.", "",
@@ -37,7 +37,10 @@ for (const t of themes) {
     ...t.evidence.map(e => md(e.label, e.url))];
   if (t.license.terms) links.push(md("License evidence", t.license.terms));
   lines.push("## " + t.id, "", "**" + t.title + "** · " + kinds[t.kind], "",
-    t.creators.join(" / "), "", links.join(" · "), "");
+    t.creators.join(" / "), "", md("Local guide", "index.html#theme/" + t.id) + " · " + links.join(" · "), "");
+  lines.push("Reviewed " + t.reviewed + " UTC · " +
+    (t.previewCheck === "interaction" ? t.checkNote :
+      t.previewCheck === "page" ? "Preview page or application shell checked." : "Creator link checked."), "");
   if (t.previewCheck === "author-link") {
     lines.push("Preview supplied by the creator. The live page was unavailable to the text reader.", "");
   }

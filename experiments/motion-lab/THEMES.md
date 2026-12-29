@@ -1,8 +1,8 @@
 # Theme field guide
 
-7 whole animated scenes and 8 coordinated sets of UI motion. These are separately curated references, reviewed on 29 December 2026. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+7 whole animated scenes and 8 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
-Explore the [structured records](collection/themes.json) alongside the [local study index](CATALOG.md). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
+Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
 The license column concerns only the stated code scope. 6 have permissive notices, 1 has a project declaration without a confirmed standalone license file, 1 has conflicting notices, 4 have restrictions or no grant, and 3 have unknown terms. Treat all works as link-only. No external artwork, software, audio or video is distributed.
 
@@ -37,7 +37,9 @@ The license column concerns only the stated code scope. 6 have permissive notice
 
 Joseph Huckaby · engine / Mark Ferrari · artwork
 
-[External preview](https://www.effectgames.com/demos/canvascycle/?sound=0) · [Engine repository](https://github.com/jhuckaby/canvascycle) · [Artwork exclusion](https://github.com/jhuckaby/canvascycle/blob/a7744fb2c1b75f8181d707e88a0eda5d5fc06dbd/README.md) · [Experiment credit](https://experiments.withgoogle.com/canvas-cycle) · [License evidence](https://github.com/jhuckaby/canvascycle/blob/a7744fb2c1b75f8181d707e88a0eda5d5fc06dbd/LICENSE.md)
+[Local guide](index.html#theme/canvas-cycle) · [External preview](https://www.effectgames.com/demos/canvascycle/?sound=0) · [Engine repository](https://github.com/jhuckaby/canvascycle) · [Artwork exclusion](https://github.com/jhuckaby/canvascycle/blob/a7744fb2c1b75f8181d707e88a0eda5d5fc06dbd/README.md) · [Experiment credit](https://experiments.withgoogle.com/canvas-cycle) · [License evidence](https://github.com/jhuckaby/canvascycle/blob/a7744fb2c1b75f8181d707e88a0eda5d5fc06dbd/LICENSE.md)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
 
 **Watch**
 
@@ -69,7 +71,9 @@ The engine license explicitly excludes the displayed paintings. The preview link
 
 Alexander Perrin · illustration and development
 
-[External preview](https://alexanderperrin.com.au/paper/shorttrip/) · [Artist’s project notes](https://alexanderperrin.com.au/portfolio/short-trip/)
+[Local guide](index.html#theme/short-trip) · [External preview](https://alexanderperrin.com.au/paper/shorttrip/) · [Artist’s project notes](https://alexanderperrin.com.au/portfolio/short-trip/)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
 
 The external work may play sound.
 
@@ -103,7 +107,9 @@ The artist identifies Three.js and the graphite process. No reusable project sou
 
 Lucas Bebber · experiment / Codrops · publisher
 
-[External preview](https://tympanus.net/Development/RainEffect/) · [Experiment repository](https://github.com/codrops/RainEffect) · [Project manifest](https://github.com/codrops/RainEffect/blob/5270be663903883ae585858216b656120d8d4cd5/package.json) · [License evidence](https://github.com/codrops/RainEffect/blob/5270be663903883ae585858216b656120d8d4cd5/README.md#license)
+[Local guide](index.html#theme/rain-window) · [External preview](https://tympanus.net/Development/RainEffect/) · [Experiment repository](https://github.com/codrops/RainEffect) · [Project manifest](https://github.com/codrops/RainEffect/blob/5270be663903883ae585858216b656120d8d4cd5/package.json) · [License evidence](https://github.com/codrops/RainEffect/blob/5270be663903883ae585858216b656120d8d4cd5/README.md#license)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
 
 **Watch**
 
@@ -135,7 +141,9 @@ The project allows integration but disallows republication, redistribution or re
 
 Cameron Beccario · creator / Nullschool · service
 
-[External preview](https://earth.nullschool.net/) · [Original public code](https://github.com/cambecc/earth) · [Attribution and data sources](https://earth.nullschool.net/about) · [Deployment distinction](https://github.com/cambecc/earth/blob/5f091f0c3b60aa38a996a886985bacb3673d16c3/README.md) · [License evidence](https://github.com/cambecc/earth/blob/5f091f0c3b60aa38a996a886985bacb3673d16c3/LICENSE.md)
+[Local guide](index.html#theme/earth-wind) · [External preview](https://earth.nullschool.net/) · [Original public code](https://github.com/cambecc/earth) · [Attribution and data sources](https://earth.nullschool.net/about) · [Deployment distinction](https://github.com/cambecc/earth/blob/5f091f0c3b60aa38a996a886985bacb3673d16c3/README.md) · [License evidence](https://github.com/cambecc/earth/blob/5f091f0c3b60aa38a996a886985bacb3673d16c3/LICENSE.md)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
 
 **Watch**
 
@@ -167,7 +175,9 @@ The live deployment is customized. Its current code and geographic data are outs
 
 Bruno Simon · design and development
 
-[External preview](https://bruno-simon.com/) · [Client repository](https://github.com/brunosimon/folio-2025) · [Package manifest · ISC](https://github.com/brunosimon/folio-2025/blob/70764a94756cc4de564e493c8ba46c4b5fe03ed1/package.json) · [Physics and camera order](https://github.com/brunosimon/folio-2025/blob/70764a94756cc4de564e493c8ba46c4b5fe03ed1/readme.md) · [License evidence](https://github.com/brunosimon/folio-2025/blob/70764a94756cc4de564e493c8ba46c4b5fe03ed1/license.md)
+[Local guide](index.html#theme/folio-drive) · [External preview](https://bruno-simon.com/) · [Client repository](https://github.com/brunosimon/folio-2025) · [Package manifest · ISC](https://github.com/brunosimon/folio-2025/blob/70764a94756cc4de564e493c8ba46c4b5fe03ed1/package.json) · [Physics and camera order](https://github.com/brunosimon/folio-2025/blob/70764a94756cc4de564e493c8ba46c4b5fe03ed1/readme.md) · [License evidence](https://github.com/brunosimon/folio-2025/blob/70764a94756cc4de564e493c8ba46c4b5fe03ed1/license.md)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
 
 The external experience is graphically intensive and may play sound.
 
@@ -201,7 +211,9 @@ The license file says MIT but the package manifest says ISC at the same revision
 
 Nam Le · story / Matt Huynh · adaptation and illustration / Matt Smith · animation and interaction / Kylie Boltin and SBS Online · production
 
-[External preview](https://www.sbs.com.au/theboat/) · [Publisher’s production credits](https://www.sbs.com.au/aboutus/2015/04/29/sbs-online-releases-first-ever-interactive-graphic-novel/) · [Publisher’s account of motion](https://www.sbs.com.au/whats-on/article/the-sound-and-vision-of-the-boat/67xsuhjh5)
+[Local guide](index.html#theme/boat-ink) · [External preview](https://www.sbs.com.au/theboat/) · [Publisher’s production credits](https://www.sbs.com.au/aboutus/2015/04/29/sbs-online-releases-first-ever-interactive-graphic-novel/) · [Publisher’s account of motion](https://www.sbs.com.au/whats-on/article/the-sound-and-vision-of-the-boat/67xsuhjh5)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
 
 External narrative about displacement and loss, with strong motion, storm imagery and sound.
 
@@ -235,9 +247,9 @@ Publisher documents the work and credits. No project code or media redistributio
 
 Artclick · article and demonstration
 
-[External preview](https://jsfiddle.net/artclick/zsxfd5u3/5/) · [Creator’s article and code](https://dev.to/_artclick/build-a-scroll-driven-day-to-night-animation-using-pure-css-1o3p)
+[Local guide](index.html#theme/scroll-dusk) · [External preview](https://jsfiddle.net/artclick/zsxfd5u3/5/) · [Creator’s article and code](https://dev.to/_artclick/build-a-scroll-driven-day-to-night-animation-using-pure-css-1o3p)
 
-Preview supplied by the creator. The live page was unavailable to the text reader.
+Reviewed 2026-12-29 UTC · Scrolled the creator’s live preview from daylight to a starry night, then back to daylight. The foreground and headings changed in both directions.
 
 **Watch**
 
@@ -269,7 +281,9 @@ The article includes the code and links to the fiddle. Its independent redistrib
 
 MelodicBloom · Mochi UI project
 
-[External preview](https://melodicbloom.github.io/mochi-ui/) · [Showcase repository](https://github.com/MelodicBloom/mochi-ui) · [Showcase inventory](https://github.com/MelodicBloom/mochi-ui/blob/f4c272eaacc8668ee3057210c932ae15d774ae47/src/components/ShowcasePage.tsx) · [Button source](https://github.com/MelodicBloom/mochi-ui/blob/f4c272eaacc8668ee3057210c932ae15d774ae47/src/components/clay/ClayButton.tsx) · [License evidence](https://github.com/MelodicBloom/mochi-ui/blob/f4c272eaacc8668ee3057210c932ae15d774ae47/README.md)
+[Local guide](index.html#theme/mochi-clay) · [External preview](https://melodicbloom.github.io/mochi-ui/) · [Showcase repository](https://github.com/MelodicBloom/mochi-ui) · [Showcase inventory](https://github.com/MelodicBloom/mochi-ui/blob/f4c272eaacc8668ee3057210c932ae15d774ae47/src/components/ShowcasePage.tsx) · [Button source](https://github.com/MelodicBloom/mochi-ui/blob/f4c272eaacc8668ee3057210c932ae15d774ae47/src/components/clay/ClayButton.tsx) · [License evidence](https://github.com/MelodicBloom/mochi-ui/blob/f4c272eaacc8668ee3057210c932ae15d774ae47/README.md)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
 
 **Watch**
 
@@ -301,7 +315,9 @@ The project declares MIT in its README. A separate full license file was not con
 
 Isaiah Odhner · 1j01 and contributors
 
-[External preview](https://98.js.org/) · [Desktop repository](https://github.com/1j01/98) · [Window library demo](https://os-gui.js.org/) · [Separate library license](https://github.com/1j01/os-gui/blob/2c26e5f4bf3821ca2538d85d23dbb56b08b13a77/LICENSE) · [Author profile](https://github.com/1j01) · [Desktop manifest](https://github.com/1j01/98/blob/5245105214cee90ab984fc15bece6c92db15ca7d/package.json) · [License evidence](https://github.com/1j01/98/blob/5245105214cee90ab984fc15bece6c92db15ca7d/README.md#license)
+[Local guide](index.html#theme/retro-desktop) · [External preview](https://98.js.org/) · [Desktop repository](https://github.com/1j01/98) · [Window library demo](https://os-gui.js.org/) · [Separate library license](https://github.com/1j01/os-gui/blob/2c26e5f4bf3821ca2538d85d23dbb56b08b13a77/LICENSE) · [Author profile](https://github.com/1j01) · [Desktop manifest](https://github.com/1j01/98/blob/5245105214cee90ab984fc15bece6c92db15ca7d/package.json) · [License evidence](https://github.com/1j01/98/blob/5245105214cee90ab984fc15bece6c92db15ca7d/README.md#license)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
 
 **Watch**
 
@@ -333,7 +349,9 @@ The desktop is explicitly unlicensed. Its separate OS GUI library is MIT. That g
 
 Google · Material Design and Material Components teams
 
-[External preview](https://m3.material.io/styles/motion/overview/how-it-works) · [Android motion reference](https://github.com/material-components/material-components-android/blob/5f5a738da40765b5d945d028651831f22303cc1a/docs/theming/Motion.md) · [Design research](https://design.google/library/expressive-material-design-google-research) · [License evidence](https://github.com/material-components/material-components-android/blob/5f5a738da40765b5d945d028651831f22303cc1a/LICENSE)
+[Local guide](index.html#theme/material-springs) · [External preview](https://m3.material.io/styles/motion/overview/how-it-works) · [Android motion reference](https://github.com/material-components/material-components-android/blob/5f5a738da40765b5d945d028651831f22303cc1a/docs/theming/Motion.md) · [Design research](https://design.google/library/expressive-material-design-google-research) · [License evidence](https://github.com/material-components/material-components-android/blob/5f5a738da40765b5d945d028651831f22303cc1a/LICENSE)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
 
 The external motion guide requires JavaScript. The accessible technical reference describes the spring slots.
 
@@ -367,7 +385,9 @@ The code license applies to the Android project. It makes no blanket grant for t
 
 IBM · Carbon Design System team
 
-[External preview](https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview) · [Motion package](https://github.com/carbon-design-system/carbon/blob/af9ad5b48eceac0812cd6d9dc62c969d1921e69d/packages/motion/README.md) · [Choreography](https://www.carbondesignsystem.com/building-blocks/foundations/motion/choreography) · [License evidence](https://github.com/carbon-design-system/carbon/blob/af9ad5b48eceac0812cd6d9dc62c969d1921e69d/LICENSE)
+[Local guide](index.html#theme/carbon-tempo) · [External preview](https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview) · [Motion package](https://github.com/carbon-design-system/carbon/blob/af9ad5b48eceac0812cd6d9dc62c969d1921e69d/packages/motion/README.md) · [Choreography](https://www.carbondesignsystem.com/building-blocks/foundations/motion/choreography) · [License evidence](https://github.com/carbon-design-system/carbon/blob/af9ad5b48eceac0812cd6d9dc62c969d1921e69d/LICENSE)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
 
 **Watch**
 
@@ -399,7 +419,9 @@ Apache terms cover the Carbon repository. Check the guide, branding and any exam
 
 Microsoft · Fluent Design team
 
-[External preview](https://fluent2.microsoft.design/motion) · [React motion components](https://github.com/microsoft/fluentui/blob/95441fe3a9da5aab6a6bdf21a4418885a20d8818/packages/react-components/react-motion-components-preview/library/README.md) · [License evidence](https://github.com/microsoft/fluentui/blob/95441fe3a9da5aab6a6bdf21a4418885a20d8818/LICENSE)
+[Local guide](index.html#theme/fluent-hierarchy) · [External preview](https://fluent2.microsoft.design/motion) · [React motion components](https://github.com/microsoft/fluentui/blob/95441fe3a9da5aab6a6bdf21a4418885a20d8818/packages/react-components/react-motion-components-preview/library/README.md) · [License evidence](https://github.com/microsoft/fluentui/blob/95441fe3a9da5aab6a6bdf21a4418885a20d8818/LICENSE)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
 
 **Watch**
 
@@ -431,7 +453,9 @@ The linked React package is marked preview. It illustrates component patterns an
 
 Elliot Sutton · imskyleen and contributors
 
-[External preview](https://animate-ui.com/docs/primitives/radix-ui/popover) · [Component repository](https://github.com/imskyleen/animate-ui) · [Accordion demo](https://animate-ui.com/docs/primitives/radix-ui/accordion) · [License evidence](https://github.com/imskyleen/animate-ui/blob/43ac1f4d356eb0c2fd162a45d0b4e735a948a5fb/LICENSE.md)
+[Local guide](index.html#theme/animate-disclosure) · [External preview](https://animate-ui.com/docs/primitives/radix-ui/popover) · [Component repository](https://github.com/imskyleen/animate-ui) · [Accordion demo](https://animate-ui.com/docs/primitives/radix-ui/accordion) · [License evidence](https://github.com/imskyleen/animate-ui/blob/43ac1f4d356eb0c2fd162a45d0b4e735a948a5fb/LICENSE.md)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
 
 **Watch**
 
@@ -463,7 +487,9 @@ The license restricts selling or redistributing the components themselves in the
 
 pqoqubbw · animation / Lucide and Feather contributors · icon sources
 
-[External preview](https://lucide-animated.com/) · [Animated icon repository](https://github.com/pqoqubbw/icons) · [Base icon notices](https://github.com/lucide-icons/lucide/blob/1d16b099be8dbc5d60722aa19c073d429769e5ca/LICENSE) · [Bell implementation](https://github.com/pqoqubbw/icons/blob/c7324af9a2c391b3f9e99694ba6e2b9650603e44/icons/bell.tsx) · [Arrow implementation](https://github.com/pqoqubbw/icons/blob/c7324af9a2c391b3f9e99694ba6e2b9650603e44/icons/arrow-right.tsx) · [License evidence](https://github.com/pqoqubbw/icons/blob/c7324af9a2c391b3f9e99694ba6e2b9650603e44/LICENSE)
+[Local guide](index.html#theme/lucide-gestures) · [External preview](https://lucide-animated.com/) · [Animated icon repository](https://github.com/pqoqubbw/icons) · [Base icon notices](https://github.com/lucide-icons/lucide/blob/1d16b099be8dbc5d60722aa19c073d429769e5ca/LICENSE) · [Bell implementation](https://github.com/pqoqubbw/icons/blob/c7324af9a2c391b3f9e99694ba6e2b9650603e44/icons/bell.tsx) · [Arrow implementation](https://github.com/pqoqubbw/icons/blob/c7324af9a2c391b3f9e99694ba6e2b9650603e44/icons/arrow-right.tsx) · [License evidence](https://github.com/pqoqubbw/icons/blob/c7324af9a2c391b3f9e99694ba6e2b9650603e44/LICENSE)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
 
 **Watch**
 
@@ -495,7 +521,9 @@ Original symbol sources have their own notices. The Lucide license identifies th
 
 David Haz · DavidHDev and contributors
 
-[External preview](https://reactbits.dev/text-animations/split-text) · [Project repository](https://github.com/DavidHDev/react-bits) · [Decrypted Text](https://reactbits.dev/text-animations/decrypted-text) · [Scroll Float](https://reactbits.dev/text-animations/scroll-float) · [License evidence](https://github.com/DavidHDev/react-bits/blob/7b3b7c299dcb84a213443be19245cbdf9df617a4/LICENSE.md)
+[Local guide](index.html#theme/bits-type) · [External preview](https://reactbits.dev/text-animations/split-text) · [Project repository](https://github.com/DavidHDev/react-bits) · [Decrypted Text](https://reactbits.dev/text-animations/decrypted-text) · [Scroll Float](https://reactbits.dev/text-animations/scroll-float) · [License evidence](https://github.com/DavidHDev/react-bits/blob/7b3b7c299dcb84a213443be19245cbdf9df617a4/LICENSE.md)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
 
 **Watch**
 

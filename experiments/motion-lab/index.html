@@ -74,6 +74,11 @@
         <label class="sort-control">Sort <select id="sort-by" aria-label="Sort studies by"></select></label>
         <button class="circle-button" id="direction-order" aria-label="Reverse order">↑</button>
         <span id="score-note" hidden>Provisional · individual scale</span>
+        <button class="secondary" id="theme-library" aria-haspopup="dialog" aria-controls="theme-guide">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+          </svg>Themes<span id="theme-count"></span>
+        </button>
       </div>
       <div id="applied" hidden>
         <span id="filter-summary"></span>
@@ -212,7 +217,8 @@
       <div class="record-columns">
         <div>
           <div id="credits"></div>
-          <dl id="study-tags"></dl>
+          <dl id="study-tags" class="tag-rows"></dl>
+          <div id="theme-comparisons" hidden></div>
           <details id="baseline"><summary>Separate checks</summary><div id="readiness"></div></details>
         </div>
         <div>
@@ -227,6 +233,34 @@
         </div>
       </div>
     </section>
+  </dialog>
+
+  <dialog id="theme-guide" aria-labelledby="guide-title">
+    <div class="dialog-head">
+      <h2 id="guide-title">Theme guide</h2>
+      <output id="theme-position" aria-live="polite" aria-label="Theme position"></output>
+      <div class="stepper">
+        <button id="theme-prev" class="circle-button" aria-label="Previous theme"><svg class="icon"><use href="#left"/></svg></button>
+        <button id="theme-next" class="circle-button" aria-label="Next theme"><svg class="icon"><use href="#right"/></svg></button>
+        <button class="circle-button close" aria-label="Close theme guide"><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+    </div>
+    <div id="theme-body">
+      <div id="theme-index">
+        <div id="theme-tools">
+          <input type="search" id="theme-search" placeholder="Title, creator, tag or study" aria-label="Find a theme">
+          <select id="theme-kind" aria-label="Kind of reference"></select>
+          <button id="theme-reset" class="inline-link">Reset</button>
+          <select id="theme-pick" aria-label="Choose a reference"></select>
+        </div>
+        <div id="theme-results" role="group" aria-label="References"></div>
+      </div>
+      <div id="theme-empty" hidden>
+        <p>No themes match this search.</p>
+        <button id="theme-clear" class="inline-link">Show all themes</button>
+      </div>
+      <section id="theme-entry" aria-labelledby="theme-title" tabindex="0"></section>
+    </div>
   </dialog>
 
   <dialog id="refine" aria-labelledby="refine-title">
@@ -267,6 +301,8 @@
       <p>Experiments for a calm desktop widget. Tasks and times are fictional. Saved stars stay in this browser when local storage is available. Other changes last until you reload.</p>
       <h3>Find a study</h3>
       <p>Press / to focus search. Search by name, number, gesture, tag or creator. Use Filters to choose tags or set independent score thresholds. Sort by one dimension to show the corresponding provisional score. Paste a shortlist such as 7, 35, 100 and press Enter to open the first match. Search for “original” to return to the first six. Use “origin:original” for project originals. Tiles mount up to six at a time. Atlas shows static highlights or a chosen frame for each study. Atlas and List open one study at a time. Star favorites, then select Saved to compare them. The inspector arrows follow your filtered results. Copy the URL to revisit a specific study.</p>
+      <h3>Browse themes</h3>
+      <p>Themes opens a guide to external animated scenes and UI motion sets. Try a creator, a tag such as clay, or a related study name. Select a local picture to try that comparison. The study arrows stay within its set and closing returns to the theme. External preview and evidence links require a connection.</p>
       <h3>Try a reversal</h3>
       <p>Press Play page twice in quick succession. Slow playback to see how a spring changes course. Use Tab to reach a preview and Enter or Space to try it. Open the caption for controls and keyboard shortcuts. Trace lets you scrub the frames captured while the study is open.</p>
       <h3>Motion preferences</h3>
@@ -279,7 +315,7 @@ button.addEventListener("aria-motion-change", e =&gt; {
 });</code></pre>
       <h3>Credits</h3>
       <p>Each study links to its implementation and identifies any documented influences and comparison works. All lab drawings and code are independently made under MIT. External references retain their own terms. The review gives provisional editorial observations and describes one browser test.</p>
-      <a href="https://github.com/youqing-tju/daylight-widget/tree/research/motion-lab/experiments/motion-lab" target="_blank" rel="noreferrer">Browse the source on GitHub ↗</a>
+      <a href="https://github.com/youqing-tju/Aria/tree/research/motion-lab/experiments/motion-lab" target="_blank" rel="noreferrer">Browse the source on GitHub ↗</a>
     </div>
   </dialog>
 
@@ -312,6 +348,7 @@ button.addEventListener("aria-motion-change", e =&gt; {
   <script src="src/metadata.js"></script>
   <script src="src/discovery.js"></script>
   <script src="src/research.js"></script>
+  <script src="src/themes.js"></script>
   <script src="src/gallery.js"></script>
 </body>
 </html>

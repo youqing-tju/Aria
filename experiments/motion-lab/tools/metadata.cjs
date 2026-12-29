@@ -60,6 +60,7 @@ unique(records.map(s => s.no), "Duplicate study numbers");
 const allSources = new Set();
 for (const [key, ref] of Object.entries(references)) {
   assert(slug.test(key) && ref.creator && ref.title && ref.license && ref.note, key);
+  assert(["primary", "playback"].includes(ref.verification), key);
   link(ref.url);
   for (const url of [ref.code, ref.preview, ref.terms]) if (url) link(url);
   if (ref.code) assert(ref.codeLicense && ref.terms, key);
@@ -122,7 +123,9 @@ for (const theme of themes) {
   const { id, kind, title, creators, previewCheck, license, related } = theme;
   assert(slug.test(id) && !Object.hasOwn(studies, id), id);
   assert(["scene", "system"].includes(kind) && title && creators.length && creators.every(Boolean), id);
-  assert(["page", "author-link"].includes(previewCheck) && theme.sourceLabel, id);
+  assert(["page", "interaction", "author-link"].includes(previewCheck) && theme.sourceLabel, id);
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(theme.reviewed), id);
+  if (previewCheck === "interaction") assert(theme.checkNote?.length, id);
   link(theme.preview);
   link(theme.source);
   assert(license.code && license.media && license.scope, id);

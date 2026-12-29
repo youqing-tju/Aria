@@ -77,9 +77,11 @@ def main():
     parser.add_argument("--entry", default=str(LAB / "index.html"))
     parser.add_argument("--baseline", required=True)
     parser.add_argument("--executable")
+    parser.add_argument("--engine", choices=("chromium", "firefox", "webkit"), default="chromium")
     args = parser.parse_args()
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=args.executable)
+        browser = getattr(pw, args.engine).launch(executable_path=args.executable)
+        print("Engine", args.engine, browser.version, flush=True)
         before = capture(browser, args.baseline)
         after = capture(browser, args.entry)
         browser.close()

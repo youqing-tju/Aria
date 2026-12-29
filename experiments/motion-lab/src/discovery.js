@@ -17,6 +17,13 @@
   const normalize = value => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const tagTerms = row => Object.entries(row.tags).flatMap(([key, values]) =>
     values.flatMap(v => [v, tags[key][v], key + ":" + v]));
+  function matchesWord(row, terms, word) {
+    const [facet, tag] = word.split(":");
+    if (Object.hasOwn(facets, facet) && tag && Object.hasOwn(tags[facet], tag)) {
+      return row.tags[facet].includes(tag);
+    }
+    return terms.includes(word);
+  }
   function words(id) {
     const row = studies[id];
     const credits = Object.values(row.references).flat().flatMap(key => {
@@ -48,5 +55,5 @@
     return direction * (y - x);
   }
   AriaMotion.discovery = { axes, short, facets, relationships, intents, roles, score, normalize, words,
-    tagTerms, accepts, compare };
+    tagTerms, matchesWord, accepts, compare };
 })();

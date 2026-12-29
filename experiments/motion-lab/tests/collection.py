@@ -152,13 +152,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--entry", default=str(LAB / "index.html"))
     parser.add_argument("--executable")
+    parser.add_argument("--engine", choices=("chromium", "firefox", "webkit"), default="chromium")
     parser.add_argument("--group", help="Limit detailed interaction checks to one category")
     parser.add_argument("--fast", action="store_true", help="Double the simulation rate for development checks")
     parser.add_argument("--axe", type=Path)
     args = parser.parse_args()
     errors = []
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=args.executable)
+        browser = getattr(pw, args.engine).launch(executable_path=args.executable)
+        print("Engine", args.engine, browser.version, flush=True)
         page = browser.new_page(viewport=DESKTOP)
         page.set_default_timeout(6000)
         page.on("pageerror", lambda exc: errors.append(str(exc)))
