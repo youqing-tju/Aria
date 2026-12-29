@@ -1,0 +1,118 @@
+// Run with node --test tests/studio.test.cjs. No DOM or packages required.
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const root = path.resolve(__dirname, "..");
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+for (const [, script] of html.matchAll(/<script src="(src\/[a-z/]+\.js)">/g)) {
+  if (script === "src/runtime.js") break;
+  require(path.join(root, script));
+}
+const A = globalThis.AriaMotion;
+const specs = A.catalog.filter(s => !s.original);
+
+function model(id, field = "initial") {
+  const spec = A.catalog.find(s => s.id === id);
+  const setup = Object.fromEntries(Object.entries(spec.parameters).map(([key, p]) => [key, p[field]]));
+  const model = A.models.create(id, setup);
+  model.tune();
+  return model;
+}
+
+function settle(m) {
+  for (let i = 0; i < 420; i++) {
+    if (!m.advance(1 / 60, false)) return;
+  }
+  assert.fail("Model did not settle");
+}
+
+test("Unique, complete manifests with registered source, skins and renderer", () => {
+  for (const field of ["id", "name"]) {
+    assert.equal(new Set(A.catalog.map(s => s[field])).size, A.catalog.length);
+  }
+  for (const s of A.catalog) {
+    assert.ok(fs.existsSync(path.join(root, "src", s.file)), s.id);
+    assert.equal(typeof A.views[s.id], "function");
+    assert.ok(Object.values(A.skins[s.id]).length >= 2);
+    assert.ok(Object.values(A.skins[s.id]).every(Boolean));
+    for (const p of Object.values(s.parameters)) {
+      assert.ok(p.min < p.max && p.initial >= p.min && p.initial <= p.max && p.step > 0, s.id);
+      assert.equal((p.initial - p.min) % p.step, 0, s.id + " parameter step");
+    }
+  }
+});
+
+for (const spec of specs) {
+  test(spec.id + " reverses, cancels, validates incoming values and reaches every integer stop", () => {
+    for (const field of ["min", "initial", "max"]) {
+      const m = model(spec.id, field);
+      const direct = model(spec.id, field);
+      assert.equal(m.value(), spec.initial);
+      for (const invalid of [-1, NaN, true, 0.5, spec.max + 1]) {
+        assert.throws(() => m.apply(invalid));
+        assert.equal(m.value(), spec.initial);
+      }
+      for (let i = 0; i < 80; i++) {
+        m.activate();
+        direct.activate();
+        m.advance((i % 7) * 0.006, false);
+        direct.advance(0, true);
+        assert.equal(m.value(), direct.value());
+        assert.ok(Object.values(m.state()).every(Number.isFinite));
+      }
+      settle(m);
+      assert.deepEqual(m.state(), direct.state());
+      const old = m.value();
+      m.down({ x: 170, y: 128, inside: true });
+      for (const dx of [-800, 150, -20, 300, 0]) {
+        m.move({ x: 170+dx, y: 128-dx, dx, dy: -dx, moved: true, vx: dx*3, inside: false });
+        m.advance(0.014, false);
+        assert.equal(m.value(), old);
+        assert.ok(Object.values(m.state()).every(Number.isFinite));
+      }
+      m.cancel();
+      settle(m);
+      assert.equal(m.value(), old);
+      assert.equal(m.state().f, old / spec.max);
+      m.key("Home");
+      for (let n = 0; n <= spec.max; n++) {
+        assert.equal(m.value(), n);
+        m.advance(0, true);
+        assert.equal(m.state().f, n / spec.max);
+        assert.ok(spec.status(m.state()).length > 0);
+        assert.ok(m.key("ArrowRight"));
+      }
+      assert.equal(m.value(), spec.max);
+      m.key("End");
+      m.key("ArrowLeft");
+      assert.equal(m.value(), spec.max - 1);
+      assert.equal(m.key("Escape"), false);
+    }
+  });
+}
+
+function gesture(id, x, y, dx, dy, start = 0) {
+  const m = model(id);
+  m.apply(start);
+  m.advance(0, true);
+  m.down({ x, y, inside: true });
+  const p = { x:x+dx, y:y+dy, dx, dy, moved:true, inside:true, vx:0 };
+  m.move(p);
+  assert.equal(m.value(), start);
+  m.up(p);
+  settle(m);
+  return m.value();
+}
+
+test("Pull thresholds, tearing and asymmetric latching", () => {
+  assert.equal(gesture("cord",291,190,0,37), 0);
+  assert.equal(gesture("cord",291,190,0,42), 1);
+  assert.equal(gesture("cord",291,190,0,42,1), 0);
+  assert.equal(gesture("ticket",286,83,0,79), 0);
+  assert.equal(gesture("ticket",286,83,0,90), 1);
+  assert.equal(gesture("clasp",135,148,38,0), 0);
+  assert.equal(gesture("clasp",345,148,-55,0), 1);
+  assert.equal(gesture("clasp",260,148,55,0,1), 1);
+  assert.equal(gesture("clasp",260,148,72,0,1), 0);
+});

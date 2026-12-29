@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Six tactile motion studies for Aria. Play, tune and reuse the interactions offline.">
+  <meta name="description" content="Interactive motion studies for Aria. Play, tune and reuse the interactions offline.">
   <title>Motion Lab · Aria</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="lab.css">
@@ -49,7 +49,7 @@
     <section class="intro" aria-labelledby="title">
       <div>
         <h1 id="title">Motion Lab</h1>
-        <p>Play with each study, then open it to tune the motion.</p>
+        <p><span id="count"></span> studies. Try a tile or open its controls.</p>
       </div>
       <div class="transport">
         <div id="rates" role="group" aria-label="Playback speed">
@@ -57,10 +57,26 @@
           <button data-rate="0.5" aria-pressed="false">0.5×</button>
           <button data-rate="1" aria-pressed="true">1×</button>
         </div>
-        <button class="primary" id="play-all"><svg class="icon"><use href="#play"/></svg>Play all</button>
+        <button class="primary" id="play-all"><svg class="icon"><use href="#play"/></svg>Play page</button>
       </div>
     </section>
     <noscript>Enable JavaScript in this browser to run the studies.</noscript>
+    <div class="filters" role="search" aria-label="Find studies">
+      <input type="search" id="search" placeholder="Search name, number or gesture" aria-label="Search studies">
+      <select id="category" aria-label="Category"></select>
+      <button id="saved" class="secondary" aria-pressed="false">Saved</button>
+      <div class="layout" role="group" aria-label="Layout">
+        <button id="tiles" aria-pressed="true">Tiles</button>
+        <button id="list" aria-pressed="false">List</button>
+      </div>
+      <span id="matches" role="status"></span>
+      <div class="pagination">
+        <button id="back-page" class="circle-button" aria-label="Previous page"><svg class="icon"><use href="#left"/></svg></button>
+        <select id="page" aria-label="Page"></select>
+        <button id="next-page" class="circle-button" aria-label="Next page"><svg class="icon"><use href="#right"/></svg></button>
+      </div>
+    </div>
+    <div id="empty" hidden>No matching studies. <button id="clear-filters">Clear filters</button></div>
     <section class="gallery" id="gallery" aria-label="Interactive motion studies"></section>
   </main>
 
@@ -71,6 +87,7 @@
 
   <template id="card">
     <article>
+      <button class="pin" type="button" aria-pressed="false"></button>
       <div class="slot"><button class="surface"></button></div>
       <h2><button class="caption" aria-haspopup="dialog">
         <span class="index"></span>
@@ -83,7 +100,8 @@
   <dialog id="inspector" aria-labelledby="study-name">
     <div class="dialog-head">
       <span class="index" id="study-number"></span>
-      <h2 id="study-name"></h2>
+      <div class="study-title"><span id="study-group"></span><h2 id="study-name"></h2></div>
+      <button class="circle-button pin" id="bookmark" aria-pressed="false"></button>
       <div class="stepper">
         <button class="circle-button" id="previous" aria-label="Previous study" title="Previous study"><svg class="icon"><use href="#left"/></svg></button>
         <button class="circle-button" id="next" aria-label="Next study" title="Next study"><svg class="icon"><use href="#right"/></svg></button>
@@ -155,7 +173,7 @@
           <p id="use"></p>
           <h3>How it works</h3>
           <p id="principle"></p>
-          <h3>References</h3>
+          <h3>Source and references</h3>
           <div id="sources"></div>
         </section>
         <div class="export">
@@ -173,9 +191,11 @@
       <button class="circle-button close" aria-label="Close field notes"><svg class="icon"><use href="#close"/></svg></button>
     </div>
     <div class="prose">
-      <p>Six small experiments for a calm desktop widget. The tasks and times are fictional. All interaction stays on this page.</p>
+      <p>Experiments for a calm desktop widget. Tasks and times are fictional. Saved stars stay in this browser when local storage is available. Other changes last until you reload.</p>
+      <h3>Find a study</h3>
+      <p>Search by name, number, gesture or use. Search for “original” to return to the first six. Tiles mount six at a time. List opens one at a time. Star favorites, then select Saved to compare them. The inspector arrows follow your filtered results. Copy the URL to revisit a specific study.</p>
       <h3>Try a reversal</h3>
-      <p>Press Play all twice in quick succession. Slow playback to see how a spring changes course. Use Tab to reach a preview and Enter or Space to try it. Open the caption for controls and keyboard shortcuts. Trace lets you scrub the frames captured while the study is open.</p>
+      <p>Press Play page twice in quick succession. Slow playback to see how a spring changes course. Use Tab to reach a preview and Enter or Space to try it. Open the caption for controls and keyboard shortcuts. Trace lets you scrub the frames captured while the study is open.</p>
       <h3>Motion preferences</h3>
       <p>Reduced motion follows your device. The switch can also reduce motion just for this visit. Hidden and offscreen studies pause, and settled studies stop requesting frames.</p>
       <h3>Reuse a study</h3>
@@ -202,6 +222,8 @@ button.addEventListener("aria-motion-change", e =&gt; {
   <script src="src/views/timeline.js"></script>
   <script src="src/views/bloom.js"></script>
   <script src="src/views/pocket.js"></script>
+  <script src="src/studio.js"></script>
+  <script src="src/studies/tactile.js"></script>
   <script src="src/runtime.js"></script>
   <script src="src/trace.js"></script>
   <script src="src/gallery.js"></script>

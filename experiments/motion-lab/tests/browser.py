@@ -157,6 +157,7 @@ def gestures(page, args):
 
 def inspector(page, args):
     page.goto(args.url)
+    page.locator("#search").fill("original")
     page.locator(".caption").first.click()
     expect(page.locator("#inspector")).to_be_visible()
     for index, study in enumerate(IDS):

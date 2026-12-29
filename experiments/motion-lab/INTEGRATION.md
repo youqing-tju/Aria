@@ -47,6 +47,16 @@ User actions, `activate()`, and resets or reconfiguration that change the value 
 | `bloom` | Boolean completion | `true` |
 | `pocket` | Boolean agenda expansion | `false` |
 
+## Scheduling boundary
+
+Time lens is a four-hour ruler from 08:00 through 12:00. Keep the full date, time zone, duration and original minute in the host. Never round-trip a whole schedule through this demo. Build its preview from a copy inside the visible window. Keep out-of-window entries intact. A `configure` call that changes the snap interval can round a value and emit a change. Treat `aria-motion-change` as preview state. Persist a proposed edit only following an explicit user commit, such as a host Apply button, after host validation. Cancel, Escape, lost capture, reset, palette and tuning changes must leave the appointment untouched.
+
+## Additional studies
+
+Load the core files through `paint.js` in [index order](index.html), then [studio.js](src/studio.js), the chosen file from [studies](src/studies) and [runtime.js](src/runtime.js). The studio registers metadata and draw functions only. A mount creates the input adapter and a spring bank. Each new study accepts a bounded integer from zero through its manifest's `max`. Read the initial value from `initial`. The local states or formatter map the integer to a label. Use a focusable div for a slider and a button otherwise. Give a dragging surface the CSS `touch-action` from its manifest's `touch` field. Provide a scroll margin for vertical and two-dimensional gestures.
+
+The studio keeps a separate committed integer, direct drag position, delayed follower, pressure and impact. Each study supplies its own geometry, gesture mapping and optional release rule. `parameters.period` is the spring period in milliseconds. `parameters.detail` controls a named feature of that study. The coordinates supplied to a drag function are in the same 480 by 300 space as the painter. The studio shares palette tokens while the six original renderers keep their own skins. No study needs the gallery or a network request.
+
 ## Where to change things
 
 1. [Domain](src/domain.js) owns canonical values, ranges and fictional data. There is no dependence on frame time.

@@ -98,7 +98,7 @@
       capture, live, reset, display,
       attach(next) {
         study = next;
-        const [name, key] = channels[study.spec.id];
+        const [name, key] = channels[study.spec.id] ?? [study.spec.channel, "phase"];
         field = key;
         $("#channel").textContent = name;
         reset();

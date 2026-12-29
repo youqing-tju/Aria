@@ -1,0 +1,27 @@
+# Collection checks
+
+The first six studies are preserved in [413088c0](https://github.com/youqing-tju/daylight-widget/commit/413088c0d8df70d4f9af44b6888ddbc8c3f5bd70). Numbering in the [index](CATALOG.md) stays stable as the collection grows. A row below counts only registered, working studies. Open a category to compare the default, an intermediate spring sample and the result of one command. These sheets render deterministic model snapshots. The browser tests exercise the interactive page separately.
+
+| Batch | Contact sheet | New | Running total | Browser checks on this category | Model suite |
+| --- | --- | ---: | ---: | --- | --- |
+| 01 | [Tactile](preview/tactile.jpg) | 9 | 15 | 10 passed | 24 passed |
+
+## What was checked
+
+Each batch uses Chromium 152 on Linux. The collection test opens real captions, starts movement, reads trace frames, compares final canvas pixels with reduced motion, checks keyboard activation, cancels a drag with Escape and changes the palette and final parameter. It checks filtering, saved selections, empty results, page boundaries, deep links, disposal and an idle interval. Node tests cover retargeting, invalid inputs, all integer stops and parameter extremes. The first batch also passed the six original desktop and mobile browser scenarios, including system motion preference changes and hidden tab handling.
+
+A first contact sheet showed a sliver of the sample code behind the closed zipper. A second clip now bounds the reveal to the left of the head. The test data is fictional. No actual security, device or calendar action occurs.
+
+## Reproduce
+
+Use the optional test environment in [verification](VERIFICATION.md). Run from this directory. Pass `--executable /path/to/chromium` to use a locally installed browser. Remove `--group Tactile` to include the entire collection.
+
+```sh
+node --test tests/*.test.cjs
+node tools/catalog.cjs
+python3 -B tests/browser.py
+python3 -B tests/collection.py --group Tactile
+python3 -B tests/sheets.py --group Tactile --output /tmp/aria-sheets
+```
+
+These are browser experiments. Draw timings exclude compositing. No Windows build, power budget or in-game FPS was measured.

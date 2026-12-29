@@ -4,6 +4,7 @@
   const { clamp, bank, tau } = AriaMotion;
   const { tasks, timeText, snapTime } = AriaMotion.domain;
   function model(id, settings) {
+    if (AriaMotion.studio?.has(id)) return AriaMotion.studio.create(id, settings);
     const motion = bank();
     const data = AriaMotion.domain.create(id, settings);
     const control = factories[id](motion.spring, settings, data);

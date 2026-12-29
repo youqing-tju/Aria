@@ -1,0 +1,52 @@
+# Motion index
+
+Search by number or name in the [local gallery](index.html). Append the ID after a hash to open a study directly. Each name links to its renderer or definition. The state column shows the default and the result of one Try it command. Inspect the corresponding source for every stop.
+
+The [integration notes](INTEGRATION.md) explain host values, presets and scheduling boundaries. See [references](REFERENCES.md) for design influences and licensing.
+
+15 interactive studies in 6 categories.
+
+## Atmosphere
+
+| No. | Study | ID | Gesture | Initial → next | Tuning |
+| --- | --- | --- | --- | --- | --- |
+| 01 | [Eclipse switch](src/views/eclipse.js) | `#eclipse` | Tap or drag the moon | Day → Night | Spring period, Corona |
+
+## Controls
+
+| No. | Study | ID | Gesture | Initial → next | Tuning |
+| --- | --- | --- | --- | --- | --- |
+| 04 | [Time lens](src/views/timeline.js) | `#timeline` | Drag to scrub time | 10:15 → 11:15 | Magnification, Snap interval |
+
+## Navigation
+
+| No. | Study | ID | Gesture | Initial → next | Tuning |
+| --- | --- | --- | --- | --- | --- |
+| 06 | [Edge pocket](src/views/pocket.js) | `#pocket` | Pull from the right | Tucked → Open | Edge flex, Damping |
+
+## Pixels
+
+| No. | Study | ID | Gesture | Initial → next | Tuning |
+| --- | --- | --- | --- | --- | --- |
+| 05 | [Pixel bloom](src/views/bloom.js) | `#bloom` | Tap to bloom or undo | Complete → Reopened | Spring period, Scatter |
+
+## Tactile
+
+| No. | Study | ID | Gesture | Initial → next | Tuning |
+| --- | --- | --- | --- | --- | --- |
+| 02 | [Focus key](src/views/keycap.js) | `#keycap` | Press and release | Ready → Focusing | Magnetic pull, Damping |
+| 07 | [Ink seal](src/studies/tactile.js#L13) | `#seal` | Press to stamp the note | Draft → Sealed | Spring period, Ink flecks |
+| 08 | [Rocker relay](src/studies/tactile.js#L62) | `#rocker` | Press either end | Offline → Online | Spring period, Travel |
+| 09 | [Privacy zip](src/studies/tactile.js#L97) | `#zip` | Unzip to reveal a code | Concealed → Revealed | Spring period, Opening |
+| 10 | [Soft radio](src/studies/tactile.js#L138) | `#membrane` | Pick a scene or glide | Rain → Sun | Spring period, Neck width |
+| 11 | [Night pull](src/studies/tactile.js#L191) | `#cord` | Tug and release the cord | Asleep → Reading | Spring period, Light spread |
+| 12 | [Safety hatch](src/studies/tactile.js#L233) | `#guard` | Lift, arm, then cover | Guarded → Ready | Spring period, Hinge rise |
+| 13 | [Tear ticket](src/studies/tactile.js#L267) | `#ticket` | Tear down the seam | Available → Redeemed | Spring period, Tooth count |
+| 14 | [Magnet clasp](src/studies/tactile.js#L307) | `#clasp` | Bring two ends together | Separate → Linked | Spring period, Capture zone |
+| 15 | [Origami heart](src/studies/tactile.js#L346) | `#heart` | Fold a bookmark | Flat → Saved | Spring period, Wing span |
+
+## Workspace
+
+| No. | Study | ID | Gesture | Initial → next | Tuning |
+| --- | --- | --- | --- | --- | --- |
+| 03 | [Task orbit](src/views/orbit.js) | `#orbit` | Pick a bubble or swipe | Write → Read | Orbit radius, Damping |

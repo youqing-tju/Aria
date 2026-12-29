@@ -56,7 +56,7 @@ def main():
         for batch in range(6):
             page.evaluate("""async () => {
               for (let i = 0; i < 12; i++) {
-                const controls = AriaMotion.catalog.map(({ id, role }) => {
+                const controls = AriaMotion.catalog.slice(0, 6).map(({ id, role }) => {
                   const element = document.createElement(role === "slider" ? "div" : "button");
                   element.style.cssText = "position:fixed;top:0;left:0;width:160px;height:100px;padding:0";
                   document.body.append(element);

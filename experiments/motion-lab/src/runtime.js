@@ -102,7 +102,7 @@
     const children = [...button.childNodes];
     const owned = ["type", "role", "aria-label", "aria-pressed", "aria-checked", "aria-expanded",
       "aria-valuemin", "aria-valuemax", "aria-valuenow", "aria-valuetext",
-      "data-value", "data-dragging", "data-study"];
+      "data-value", "data-dragging", "data-study", "data-touch"];
     const before = owned.map(name => [name, button.getAttribute(name)]);
     attached.add(button);
     const canvas = document.createElement("canvas");
@@ -114,9 +114,10 @@
     button.setAttribute("aria-label", spec.label);
     button.setAttribute("role", spec.role);
     button.dataset.study = id;
+    if (spec.touch) button.dataset.touch = spec.touch;
     if (spec.role === "slider") {
-      button.setAttribute("aria-valuemin", "480");
-      button.setAttribute("aria-valuemax", "720");
+      button.setAttribute("aria-valuemin", spec.max === undefined ? "480" : "0");
+      button.setAttribute("aria-valuemax", spec.max ?? "720");
     }
     const controller = new AbortController();
     const listen = (event, handler) => button.addEventListener(event, handler, { signal: controller.signal });
@@ -133,7 +134,7 @@
       lastValue = model.value();
       button.dataset.value = status;
       if (spec.role === "slider") {
-        button.setAttribute("aria-valuenow", state.minutes);
+        button.setAttribute("aria-valuenow", state.minutes ?? state.value);
         button.setAttribute("aria-valuetext", status);
       } else if (spec.checked) {
         const attribute = spec.role === "switch" ? "aria-checked" : "aria-pressed";

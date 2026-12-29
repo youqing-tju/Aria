@@ -1,5 +1,9 @@
 # Browser verification
 
+See [collection checks](PROGRESS.md) for the expansion, category-level results and contact sheets. The first-round numbers below describe the six original studies at commit `413088c0`.
+
+## Original gallery
+
 Checked on 29 December 2026 against the local gallery and the packed HTML. The Windows widget was outside this experiment. No game, desktop shell integration, real reminder or personal schedule was exercised.
 
 ## Reproduce

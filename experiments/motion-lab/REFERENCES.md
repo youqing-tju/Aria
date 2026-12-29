@@ -4,7 +4,11 @@ Reviewed on 29 December 2026. The gallery, formulas as implemented, control draw
 
 The references below informed design choices. No source files, screenshots, videos, textures, typefaces, logos, private images or code snippets from them are included. A public demonstration conveys an idea. This project claims no license to redistribute its media. Any third-party license listed below belongs to the cited upstream project.
 
-## Six studies
+## Collection extensions
+
+The additional studies in the [index](CATALOG.md) are original motion sketches. Their physical references include a rubber stamp, rocker switch, zipper, lamp cord, interlock, ticket, magnetic connector and folded paper. The soft selector uses an independently constructed union of circular paths and a tapered neck. The engineering references below apply across the collection. No new third-party assets or runtime libraries were used. Contact sheets are rendered directly from these study definitions. Generated colors, noise and paths use the same MIT license as the study code.
+
+## Six original studies
 
 | Study | Reference and observation | Independent implementation and rights |
 | --- | --- | --- |
