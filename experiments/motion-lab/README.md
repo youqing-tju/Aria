@@ -52,7 +52,7 @@ Use Tab to reach a preview. Buttons accept Space and Enter. Sliders accept arrow
 
 - [Theme field guide](THEMES.md) connects independent references for whole scenes and coordinated UI motion to individual local studies. Code and media permissions are listed separately.
 - [Full source index](CATALOG.md) lists gestures, endpoints, settings and code for every study.
-- [Contact sheets and checks](PROGRESS.md) cover all ten batches. [Browser verification](VERIFICATION.md) includes the test setup and the original six-study baseline.
+- [Contact sheets and checks](PROGRESS.md) cover all ten batches. [Collection checks](COLLECTION-CHECKS.md) cover interaction, idle and resource use. [Browser verification](VERIFICATION.md) includes the test setup and the original six-study baseline.
 - [Standalone switch](examples/switch.html) demonstrates two-way updates outside the gallery. [Draft time editor](examples/agenda.html) demonstrates why only a validated Apply action should update a full-day schedule.
 - [Integration guide](INTEGRATION.md) describes the runtime, plug-in boundaries, tradeoffs and a possible Windows adapter.
 - [References and rights](REFERENCES.md) records the design sources and licensing decisions.

@@ -1,6 +1,6 @@
 # Browser verification
 
-See [collection checks](PROGRESS.md) for the expansion, category-level results and contact sheets. The first-round numbers below describe the six original studies at commit `413088c0`.
+See the [100-study browser matrix, idle measurements and reproduction steps](COLLECTION-CHECKS.md) for the offline guide. See [collection checks](PROGRESS.md) for the expansion, category-level results and contact sheets. The first-round numbers below describe the six original studies at commit `413088c0`.
 
 ## Original gallery
 

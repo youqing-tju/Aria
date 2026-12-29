@@ -1,0 +1,3784 @@
+{
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "viewport": {
+      "width": 1440,
+      "height": 1040
+    },
+    "dpr": 1,
+    "rounds": 3,
+    "entry_sha256": "0fd0d103fd97fe326cc81be5d427b8c372476f7694ec0b24e6726e784925d919"
+  },
+  "study_metrics_columns": [
+    "draw_count",
+    "draw_p95_ms",
+    "frame_gap_p95_ms"
+  ],
+  "median": {
+    "normal": {
+      "traversal": {
+        "seconds": 32.811,
+        "cpu_one_core_percent": 99.3,
+        "rss_mib_high_sample": 643.9,
+        "used_heap_mib_high_sample": 8.92
+      },
+      "last_page_at_rest": {
+        "seconds": 2.465,
+        "cpu_one_core_percent": 1.6,
+        "rss_mib_high_sample": 455.7,
+        "used_heap_mib_high_sample": 8.17
+      }
+    },
+    "reduced": {
+      "traversal": {
+        "seconds": 4.985,
+        "cpu_one_core_percent": 100.5,
+        "rss_mib_high_sample": 617.8,
+        "used_heap_mib_high_sample": 6.32
+      },
+      "last_page_at_rest": {
+        "seconds": 2.437,
+        "cpu_one_core_percent": 0.4,
+        "rss_mib_high_sample": 619.3,
+        "used_heap_mib_high_sample": 6.35
+      }
+    },
+    "browse": {
+      "tiles_at_rest": {
+        "seconds": 2.491,
+        "cpu_one_core_percent": 0.8,
+        "rss_mib_high_sample": 346.9,
+        "used_heap_mib_high_sample": 4.87
+      },
+      "list_at_rest": {
+        "seconds": 2.477,
+        "cpu_one_core_percent": 2.8,
+        "rss_mib_high_sample": 361.5,
+        "used_heap_mib_high_sample": 4.2
+      },
+      "atlas_traversal": {
+        "seconds": 2.259,
+        "cpu_one_core_percent": 143.3,
+        "rss_mib_high_sample": 476.0,
+        "used_heap_mib_high_sample": 6.3
+      },
+      "atlas_at_rest": {
+        "seconds": 2.487,
+        "cpu_one_core_percent": 2.8,
+        "rss_mib_high_sample": 475.5,
+        "used_heap_mib_high_sample": 5.81
+      },
+      "back_to_list": {
+        "seconds": 2.473,
+        "cpu_one_core_percent": 0.4,
+        "rss_mib_high_sample": 481.4,
+        "used_heap_mib_high_sample": 6.22
+      },
+      "theme_traversal": {
+        "seconds": 1.516,
+        "cpu_one_core_percent": 94.1,
+        "rss_mib_high_sample": 482.0,
+        "used_heap_mib_high_sample": 6.65
+      },
+      "theme_at_rest": {
+        "seconds": 2.473,
+        "cpu_one_core_percent": 1.2,
+        "rss_mib_high_sample": 482.1,
+        "used_heap_mib_high_sample": 6.13
+      },
+      "review_at_rest": {
+        "seconds": 2.463,
+        "cpu_one_core_percent": 0.8,
+        "rss_mib_high_sample": 501.5,
+        "used_heap_mib_high_sample": 6.2
+      }
+    }
+  },
+  "runs": {
+    "normal": [
+      {
+        "chromium": "152.0.7977.0",
+        "traversal": {
+          "seconds": 33.331,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 37.29,
+          "cpu_one_core_percent": 111.9,
+          "rss_mib": [
+            344.0,
+            676.0
+          ],
+          "used_heap_mib": [
+            4.15,
+            9.2
+          ]
+        },
+        "study_metrics": {
+          "eclipse": [
+            31,
+            3.5,
+            49.9
+          ],
+          "keycap": [
+            29,
+            0.7,
+            49.9
+          ],
+          "orbit": [
+            30,
+            3,
+            49.9
+          ],
+          "timeline": [
+            11,
+            4.9,
+            83.4
+          ],
+          "bloom": [
+            46,
+            1.2,
+            33.3
+          ],
+          "pocket": [
+            26,
+            3,
+            49.9
+          ],
+          "seal": [
+            43,
+            6.2,
+            33.4
+          ],
+          "rocker": [
+            39,
+            1.8,
+            16.8
+          ],
+          "zip": [
+            55,
+            2.2,
+            66.8
+          ],
+          "membrane": [
+            66,
+            1,
+            33.4
+          ],
+          "cord": [
+            115,
+            2.3,
+            33.3
+          ],
+          "guard": [
+            41,
+            0.6,
+            16.7
+          ],
+          "ticket": [
+            47,
+            2.1,
+            33.4
+          ],
+          "clasp": [
+            54,
+            2.3,
+            33.4
+          ],
+          "heart": [
+            45,
+            1.3,
+            33.4
+          ],
+          "detent": [
+            28,
+            4.4,
+            116.7
+          ],
+          "silk": [
+            101,
+            1.7,
+            16.8
+          ],
+          "elastic": [
+            62,
+            1.3,
+            33.3
+          ],
+          "carry": [
+            33,
+            5.4,
+            50
+          ],
+          "prism": [
+            35,
+            1.6,
+            50
+          ],
+          "bracket": [
+            34,
+            1.3,
+            50
+          ],
+          "curve": [
+            46,
+            1.5,
+            50
+          ],
+          "anchor": [
+            34,
+            1.4,
+            50
+          ],
+          "constellation": [
+            34,
+            1.9,
+            50
+          ],
+          "hinge": [
+            47,
+            1.9,
+            33.3
+          ],
+          "hero": [
+            79,
+            6.5,
+            33.3
+          ],
+          "portal": [
+            63,
+            1.2,
+            33.3
+          ],
+          "shutter": [
+            56,
+            1.3,
+            33.3
+          ],
+          "peel": [
+            49,
+            1.3,
+            33.3
+          ],
+          "glyph": [
+            45,
+            0.3,
+            33.3
+          ],
+          "fan": [
+            73,
+            1.6,
+            16.8
+          ],
+          "compare": [
+            110,
+            2.8,
+            16.8
+          ],
+          "concertina": [
+            51,
+            1.6,
+            16.8
+          ],
+          "cohort": [
+            54,
+            1.3,
+            16.8
+          ],
+          "ribbon": [
+            56,
+            0.6,
+            16.8
+          ],
+          "handoff": [
+            61,
+            0.5,
+            16.8
+          ],
+          "bento": [
+            35,
+            2.8,
+            50
+          ],
+          "receipt": [
+            45,
+            1.3,
+            49.9
+          ],
+          "cascade": [
+            36,
+            2.8,
+            50
+          ],
+          "lasso": [
+            65,
+            2.6,
+            33.4
+          ],
+          "archive": [
+            54,
+            0.9,
+            49.9
+          ],
+          "dock": [
+            41,
+            3,
+            49.9
+          ],
+          "wrap": [
+            46,
+            2.6,
+            16.8
+          ],
+          "direction": [
+            50,
+            1.4,
+            16.8
+          ],
+          "chapter": [
+            62,
+            5,
+            16.8
+          ],
+          "tide": [
+            124,
+            2,
+            16.8
+          ],
+          "pendulum": [
+            110,
+            1.5,
+            16.8
+          ],
+          "alphabet": [
+            29,
+            0.8,
+            16.8
+          ],
+          "underline": [
+            67,
+            1.8,
+            33.3
+          ],
+          "minimap": [
+            28,
+            5.3,
+            50
+          ],
+          "tunnel": [
+            44,
+            2,
+            50
+          ],
+          "line": [
+            31,
+            18,
+            50
+          ],
+          "echo": [
+            41,
+            2.1,
+            50
+          ],
+          "finish": [
+            58,
+            0.5,
+            50
+          ],
+          "hush": [
+            124,
+            1.5,
+            16.8
+          ],
+          "beacon": [
+            76,
+            0.8,
+            16.8
+          ],
+          "validation": [
+            30,
+            1.1,
+            16.8
+          ],
+          "notices": [
+            37,
+            0.4,
+            16.8
+          ],
+          "carbon": [
+            59,
+            0.4,
+            16.8
+          ],
+          "download": [
+            76,
+            0.5,
+            16.8
+          ],
+          "proof": [
+            50,
+            4.7,
+            66.7
+          ],
+          "medal": [
+            65,
+            4,
+            50
+          ],
+          "gyro": [
+            44,
+            8.2,
+            50
+          ],
+          "globe": [
+            72,
+            2.8,
+            50
+          ],
+          "cradle": [
+            55,
+            0.6,
+            66.7
+          ],
+          "scale": [
+            53,
+            1.3,
+            66.7
+          ],
+          "bounce": [
+            83,
+            2.4,
+            33.4
+          ],
+          "vessels": [
+            67,
+            2.3,
+            33.4
+          ],
+          "cable": [
+            43,
+            2.8,
+            33.4
+          ],
+          "gears": [
+            49,
+            2.9,
+            33.4
+          ],
+          "lift": [
+            41,
+            1.2,
+            33.4
+          ],
+          "packing": [
+            45,
+            2.7,
+            33.4
+          ],
+          "courier": [
+            60,
+            2.4,
+            66.634
+          ],
+          "dither": [
+            41,
+            2.1,
+            49.9
+          ],
+          "pathfinder": [
+            61,
+            0.8,
+            49.9
+          ],
+          "automaton": [
+            47,
+            1.4,
+            66.634
+          ],
+          "loom": [
+            72,
+            2.9,
+            49.9
+          ],
+          "flipdot": [
+            51,
+            4.1,
+            66.634
+          ],
+          "voxel": [
+            36,
+            1.8,
+            33.4
+          ],
+          "nap": [
+            52,
+            0.5,
+            33.4
+          ],
+          "mosaic": [
+            32,
+            2.1,
+            33.4
+          ],
+          "weather": [
+            50,
+            2.2,
+            33.4
+          ],
+          "lantern": [
+            82,
+            4.2,
+            49.9
+          ],
+          "aurora": [
+            67,
+            2.8,
+            49.9
+          ],
+          "wiper": [
+            40,
+            2.8,
+            66.668
+          ],
+          "sunroom": [
+            41,
+            1.5,
+            66.6
+          ],
+          "vista": [
+            52,
+            2.1,
+            133.3
+          ],
+          "breeze": [
+            85,
+            5,
+            66.668
+          ],
+          "contours": [
+            53,
+            5.4,
+            133.3
+          ],
+          "steep": [
+            66,
+            2.1,
+            66.7
+          ],
+          "kaleidoscope": [
+            44,
+            3.1,
+            49.9
+          ],
+          "bridge": [
+            40,
+            2.1,
+            50
+          ],
+          "plotter": [
+            50,
+            3.7,
+            66.6
+          ],
+          "marking": [
+            20,
+            1.3,
+            100
+          ],
+          "focus": [
+            40,
+            2.8,
+            50
+          ],
+          "hourglass": [
+            52,
+            2,
+            66.6
+          ],
+          "level": [
+            116,
+            1.8,
+            16.8
+          ],
+          "walker": [
+            87,
+            0.6,
+            16.8
+          ],
+          "triad": [
+            61,
+            1,
+            16.7
+          ],
+          "whale": [
+            93,
+            2.9,
+            16.8
+          ]
+        },
+        "last_page_at_rest": {
+          "seconds": 2.465,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.04,
+          "cpu_one_core_percent": 1.6,
+          "rss_mib": [
+            432.7,
+            458.4
+          ],
+          "used_heap_mib": [
+            8.17,
+            8.17
+          ],
+          "controllers": 4,
+          "images": 0,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        }
+      },
+      {
+        "chromium": "152.0.7977.0",
+        "traversal": {
+          "seconds": 32.669,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 32.45,
+          "cpu_one_core_percent": 99.3,
+          "rss_mib": [
+            347.2,
+            643.9
+          ],
+          "used_heap_mib": [
+            4.3,
+            8.92
+          ]
+        },
+        "study_metrics": {
+          "eclipse": [
+            37,
+            3,
+            16.8
+          ],
+          "keycap": [
+            35,
+            0.8,
+            16.8
+          ],
+          "orbit": [
+            36,
+            1.3,
+            16.8
+          ],
+          "timeline": [
+            17,
+            1.4,
+            33.4
+          ],
+          "bloom": [
+            49,
+            2.4,
+            33.3
+          ],
+          "pocket": [
+            32,
+            0.8,
+            16.8
+          ],
+          "seal": [
+            41,
+            3.1,
+            33.4
+          ],
+          "rocker": [
+            34,
+            0.4,
+            33.4
+          ],
+          "zip": [
+            59,
+            1.2,
+            33.4
+          ],
+          "membrane": [
+            70,
+            0.6,
+            33.3
+          ],
+          "cord": [
+            109,
+            1.5,
+            33.4
+          ],
+          "guard": [
+            36,
+            0.5,
+            33.4
+          ],
+          "ticket": [
+            55,
+            1.3,
+            16.8
+          ],
+          "clasp": [
+            61,
+            0.5,
+            16.8
+          ],
+          "heart": [
+            52,
+            0.3,
+            16.8
+          ],
+          "detent": [
+            35,
+            1.4,
+            16.8
+          ],
+          "silk": [
+            108,
+            0.7,
+            16.734
+          ],
+          "elastic": [
+            70,
+            0.4,
+            16.8
+          ],
+          "carry": [
+            40,
+            1,
+            16.8
+          ],
+          "prism": [
+            45,
+            0.5,
+            16.8
+          ],
+          "bracket": [
+            43,
+            0.4,
+            16.8
+          ],
+          "curve": [
+            58,
+            0.6,
+            16.8
+          ],
+          "anchor": [
+            44,
+            0.3,
+            16.8
+          ],
+          "constellation": [
+            43,
+            0.5,
+            16.8
+          ],
+          "hinge": [
+            52,
+            1.7,
+            16.8
+          ],
+          "hero": [
+            84,
+            4.3,
+            16.8
+          ],
+          "portal": [
+            68,
+            1.4,
+            16.8
+          ],
+          "shutter": [
+            61,
+            1,
+            16.8
+          ],
+          "peel": [
+            54,
+            0.6,
+            16.8
+          ],
+          "glyph": [
+            50,
+            0.4,
+            16.8
+          ],
+          "fan": [
+            75,
+            1.1,
+            16.7
+          ],
+          "compare": [
+            113,
+            1.1,
+            16.7
+          ],
+          "concertina": [
+            53,
+            0.6,
+            16.7
+          ],
+          "cohort": [
+            56,
+            0.5,
+            16.7
+          ],
+          "ribbon": [
+            58,
+            0.4,
+            16.7
+          ],
+          "handoff": [
+            63,
+            0.3,
+            16.7
+          ],
+          "bento": [
+            41,
+            0.6,
+            16.7
+          ],
+          "receipt": [
+            53,
+            0.9,
+            16.7
+          ],
+          "cascade": [
+            44,
+            0.3,
+            16.7
+          ],
+          "lasso": [
+            73,
+            0.8,
+            16.7
+          ],
+          "archive": [
+            62,
+            0.4,
+            16.7
+          ],
+          "dock": [
+            49,
+            0.4,
+            16.7
+          ],
+          "wrap": [
+            48,
+            0.7,
+            16.7
+          ],
+          "direction": [
+            53,
+            0.4,
+            16.7
+          ],
+          "chapter": [
+            64,
+            1,
+            16.8
+          ],
+          "tide": [
+            128,
+            0.7,
+            16.8
+          ],
+          "pendulum": [
+            114,
+            0.5,
+            16.8
+          ],
+          "alphabet": [
+            30,
+            0.8,
+            16.7
+          ],
+          "underline": [
+            74,
+            0.5,
+            16.7
+          ],
+          "minimap": [
+            35,
+            0.7,
+            16.8
+          ],
+          "tunnel": [
+            51,
+            0.5,
+            16.7
+          ],
+          "line": [
+            38,
+            4.7,
+            16.8
+          ],
+          "echo": [
+            48,
+            0.5,
+            16.7
+          ],
+          "finish": [
+            65,
+            0.4,
+            16.7
+          ],
+          "hush": [
+            124,
+            1.6,
+            16.7
+          ],
+          "beacon": [
+            77,
+            0.3,
+            16.7
+          ],
+          "validation": [
+            31,
+            0.4,
+            16.8
+          ],
+          "notices": [
+            38,
+            1.2,
+            16.8
+          ],
+          "carbon": [
+            60,
+            0.3,
+            16.8
+          ],
+          "download": [
+            77,
+            0.3,
+            16.7
+          ],
+          "proof": [
+            50,
+            7.1,
+            50.1
+          ],
+          "medal": [
+            65,
+            3.9,
+            50
+          ],
+          "gyro": [
+            40,
+            8.8,
+            66.6
+          ],
+          "globe": [
+            72,
+            3.3,
+            50
+          ],
+          "cradle": [
+            54,
+            1.6,
+            50.1
+          ],
+          "scale": [
+            53,
+            2,
+            50.1
+          ],
+          "bounce": [
+            79,
+            4.1,
+            50
+          ],
+          "vessels": [
+            63,
+            1.8,
+            50
+          ],
+          "cable": [
+            43,
+            2.2,
+            50
+          ],
+          "gears": [
+            46,
+            1.6,
+            50.1
+          ],
+          "lift": [
+            43,
+            2.7,
+            50
+          ],
+          "packing": [
+            44,
+            3.5,
+            50.1
+          ],
+          "courier": [
+            69,
+            2.3,
+            33.2
+          ],
+          "dither": [
+            47,
+            2.2,
+            33.2
+          ],
+          "pathfinder": [
+            71,
+            2,
+            33.3
+          ],
+          "automaton": [
+            60,
+            2.7,
+            33.2
+          ],
+          "loom": [
+            79,
+            2.6,
+            33.3
+          ],
+          "flipdot": [
+            63,
+            2.1,
+            16.8
+          ],
+          "voxel": [
+            37,
+            1.3,
+            33.4
+          ],
+          "nap": [
+            55,
+            0.4,
+            33.4
+          ],
+          "mosaic": [
+            31,
+            1.6,
+            33.4
+          ],
+          "weather": [
+            53,
+            1.1,
+            33.4
+          ],
+          "lantern": [
+            91,
+            2.9,
+            33.4
+          ],
+          "aurora": [
+            78,
+            3.1,
+            33.4
+          ],
+          "wiper": [
+            38,
+            3.7,
+            50.1
+          ],
+          "sunroom": [
+            39,
+            0.7,
+            50.1
+          ],
+          "vista": [
+            55,
+            1.2,
+            50.1
+          ],
+          "breeze": [
+            84,
+            3,
+            50
+          ],
+          "contours": [
+            56,
+            2.1,
+            50.1
+          ],
+          "steep": [
+            67,
+            5.4,
+            50.1
+          ],
+          "kaleidoscope": [
+            59,
+            1.4,
+            33.2
+          ],
+          "bridge": [
+            56,
+            0.9,
+            33.2
+          ],
+          "plotter": [
+            74,
+            2.1,
+            16.8
+          ],
+          "marking": [
+            35,
+            0.3,
+            16.8
+          ],
+          "focus": [
+            56,
+            1.8,
+            33.2
+          ],
+          "hourglass": [
+            76,
+            0.6,
+            16.8
+          ],
+          "level": [
+            114,
+            2,
+            16.8
+          ],
+          "walker": [
+            84,
+            1.2,
+            16.8
+          ],
+          "triad": [
+            58,
+            3.3,
+            16.8
+          ],
+          "whale": [
+            91,
+            4.6,
+            16.8
+          ]
+        },
+        "last_page_at_rest": {
+          "seconds": 2.465,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.08,
+          "cpu_one_core_percent": 3.2,
+          "rss_mib": [
+            453.6,
+            455.6
+          ],
+          "used_heap_mib": [
+            5.57,
+            5.57
+          ],
+          "controllers": 4,
+          "images": 0,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        }
+      },
+      {
+        "chromium": "152.0.7977.0",
+        "traversal": {
+          "seconds": 32.811,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 31.06,
+          "cpu_one_core_percent": 94.7,
+          "rss_mib": [
+            346.9,
+            634.2
+          ],
+          "used_heap_mib": [
+            4.21,
+            8.68
+          ]
+        },
+        "study_metrics": {
+          "eclipse": [
+            33,
+            3.7,
+            183.358
+          ],
+          "keycap": [
+            30,
+            0.7,
+            183.358
+          ],
+          "orbit": [
+            31,
+            2.2,
+            183.358
+          ],
+          "timeline": [
+            12,
+            3.8,
+            250
+          ],
+          "bloom": [
+            47,
+            1,
+            16.8
+          ],
+          "pocket": [
+            27,
+            3.9,
+            183.358
+          ],
+          "seal": [
+            47,
+            2,
+            16.8
+          ],
+          "rocker": [
+            40,
+            0.6,
+            16.8
+          ],
+          "zip": [
+            64,
+            1.2,
+            16.8
+          ],
+          "membrane": [
+            67,
+            1.5,
+            50.1
+          ],
+          "cord": [
+            112,
+            1.2,
+            16.8
+          ],
+          "guard": [
+            42,
+            0.2,
+            16.8
+          ],
+          "ticket": [
+            55,
+            0.7,
+            16.7
+          ],
+          "clasp": [
+            61,
+            0.5,
+            16.7
+          ],
+          "heart": [
+            52,
+            0.2,
+            16.7
+          ],
+          "detent": [
+            35,
+            0.8,
+            16.8
+          ],
+          "silk": [
+            99,
+            2.3,
+            33.4
+          ],
+          "elastic": [
+            70,
+            0.4,
+            16.7
+          ],
+          "carry": [
+            39,
+            2.4,
+            16.8
+          ],
+          "prism": [
+            44,
+            0.7,
+            16.8
+          ],
+          "bracket": [
+            42,
+            0.7,
+            16.8
+          ],
+          "curve": [
+            56,
+            0.5,
+            16.8
+          ],
+          "anchor": [
+            43,
+            0.4,
+            16.8
+          ],
+          "constellation": [
+            42,
+            0.7,
+            16.8
+          ],
+          "hinge": [
+            50,
+            4,
+            16.8
+          ],
+          "hero": [
+            82,
+            2.8,
+            16.8
+          ],
+          "portal": [
+            66,
+            1.4,
+            16.8
+          ],
+          "shutter": [
+            59,
+            1,
+            16.8
+          ],
+          "peel": [
+            52,
+            0.4,
+            16.8
+          ],
+          "glyph": [
+            48,
+            0.4,
+            16.8
+          ],
+          "fan": [
+            72,
+            1.6,
+            16.8
+          ],
+          "compare": [
+            110,
+            1.6,
+            16.8
+          ],
+          "concertina": [
+            52,
+            0.5,
+            16.8
+          ],
+          "cohort": [
+            55,
+            1.1,
+            16.8
+          ],
+          "ribbon": [
+            56,
+            0.4,
+            16.8
+          ],
+          "handoff": [
+            60,
+            0.5,
+            16.8
+          ],
+          "bento": [
+            41,
+            0.7,
+            16.7
+          ],
+          "receipt": [
+            53,
+            0.6,
+            16.7
+          ],
+          "cascade": [
+            44,
+            0.5,
+            16.7
+          ],
+          "lasso": [
+            73,
+            0.9,
+            16.8
+          ],
+          "archive": [
+            62,
+            0.5,
+            16.8
+          ],
+          "dock": [
+            49,
+            0.5,
+            16.7
+          ],
+          "wrap": [
+            46,
+            2.2,
+            16.8
+          ],
+          "direction": [
+            50,
+            0.7,
+            16.8
+          ],
+          "chapter": [
+            62,
+            1,
+            16.8
+          ],
+          "tide": [
+            126,
+            0.7,
+            16.8
+          ],
+          "pendulum": [
+            112,
+            0.5,
+            16.8
+          ],
+          "alphabet": [
+            29,
+            0.6,
+            33.3
+          ],
+          "underline": [
+            74,
+            0.6,
+            16.7
+          ],
+          "minimap": [
+            35,
+            0.8,
+            16.7
+          ],
+          "tunnel": [
+            51,
+            0.8,
+            16.7
+          ],
+          "line": [
+            38,
+            4.9,
+            16.7
+          ],
+          "echo": [
+            48,
+            0.6,
+            16.7
+          ],
+          "finish": [
+            65,
+            0.3,
+            16.7
+          ],
+          "hush": [
+            125,
+            0.8,
+            16.7
+          ],
+          "beacon": [
+            77,
+            0.5,
+            16.7
+          ],
+          "validation": [
+            31,
+            1,
+            16.7
+          ],
+          "notices": [
+            38,
+            1.2,
+            16.7
+          ],
+          "carbon": [
+            60,
+            0.6,
+            16.7
+          ],
+          "download": [
+            77,
+            0.6,
+            16.7
+          ],
+          "proof": [
+            65,
+            3.3,
+            16.8
+          ],
+          "medal": [
+            80,
+            1.7,
+            16.8
+          ],
+          "gyro": [
+            54,
+            3.5,
+            33.234
+          ],
+          "globe": [
+            87,
+            1.5,
+            16.8
+          ],
+          "cradle": [
+            69,
+            0.8,
+            16.8
+          ],
+          "scale": [
+            68,
+            0.5,
+            16.8
+          ],
+          "bounce": [
+            86,
+            1.9,
+            16.8
+          ],
+          "vessels": [
+            70,
+            1.8,
+            16.8
+          ],
+          "cable": [
+            46,
+            2.7,
+            33.3
+          ],
+          "gears": [
+            53,
+            0.5,
+            33.3
+          ],
+          "lift": [
+            44,
+            1.5,
+            33.3
+          ],
+          "packing": [
+            48,
+            2,
+            33.3
+          ],
+          "courier": [
+            68,
+            3.2,
+            33.4
+          ],
+          "dither": [
+            48,
+            2.6,
+            16.7
+          ],
+          "pathfinder": [
+            68,
+            1.5,
+            33.4
+          ],
+          "automaton": [
+            61,
+            1.6,
+            16.7
+          ],
+          "loom": [
+            77,
+            1.8,
+            33.4
+          ],
+          "flipdot": [
+            64,
+            2,
+            16.7
+          ],
+          "voxel": [
+            31,
+            2.2,
+            66.6
+          ],
+          "nap": [
+            44,
+            1.2,
+            50.034
+          ],
+          "mosaic": [
+            25,
+            1.4,
+            50.034
+          ],
+          "weather": [
+            42,
+            1.5,
+            50.034
+          ],
+          "lantern": [
+            78,
+            4.6,
+            66.6
+          ],
+          "aurora": [
+            66,
+            3.3,
+            66.6
+          ],
+          "wiper": [
+            39,
+            3.9,
+            50
+          ],
+          "sunroom": [
+            40,
+            1.3,
+            50
+          ],
+          "vista": [
+            59,
+            1.8,
+            50
+          ],
+          "breeze": [
+            88,
+            4,
+            50
+          ],
+          "contours": [
+            59,
+            1.6,
+            50
+          ],
+          "steep": [
+            68,
+            1.7,
+            50
+          ],
+          "kaleidoscope": [
+            61,
+            1.5,
+            16.7
+          ],
+          "bridge": [
+            58,
+            0.9,
+            16.8
+          ],
+          "plotter": [
+            76,
+            1.9,
+            16.7
+          ],
+          "marking": [
+            35,
+            0.3,
+            16.8
+          ],
+          "focus": [
+            58,
+            1.3,
+            16.8
+          ],
+          "hourglass": [
+            78,
+            0.5,
+            16.7
+          ],
+          "level": [
+            117,
+            1.2,
+            16.8
+          ],
+          "walker": [
+            87,
+            0.4,
+            16.7
+          ],
+          "triad": [
+            61,
+            0.9,
+            16.7
+          ],
+          "whale": [
+            93,
+            1.6,
+            16.7
+          ]
+        },
+        "last_page_at_rest": {
+          "seconds": 2.43,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.02,
+          "cpu_one_core_percent": 0.8,
+          "rss_mib": [
+            453.7,
+            455.7
+          ],
+          "used_heap_mib": [
+            8.41,
+            8.41
+          ],
+          "controllers": 4,
+          "images": 0,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        }
+      }
+    ],
+    "reduced": [
+      {
+        "chromium": "152.0.7977.0",
+        "traversal": {
+          "seconds": 4.985,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 5.01,
+          "cpu_one_core_percent": 100.5,
+          "rss_mib": [
+            347.8,
+            619.7
+          ],
+          "used_heap_mib": [
+            3.04,
+            6.81
+          ]
+        },
+        "study_metrics": {
+          "eclipse": [
+            1,
+            5.1,
+            null
+          ],
+          "keycap": [
+            1,
+            0.2,
+            null
+          ],
+          "orbit": [
+            1,
+            0.4,
+            null
+          ],
+          "timeline": [
+            1,
+            0.4,
+            null
+          ],
+          "bloom": [
+            1,
+            0.7,
+            null
+          ],
+          "pocket": [
+            1,
+            7.9,
+            null
+          ],
+          "seal": [
+            1,
+            3.9,
+            null
+          ],
+          "rocker": [
+            1,
+            0.3,
+            null
+          ],
+          "zip": [
+            1,
+            0.6,
+            null
+          ],
+          "membrane": [
+            1,
+            0.2,
+            null
+          ],
+          "cord": [
+            1,
+            0.2,
+            null
+          ],
+          "guard": [
+            1,
+            0,
+            null
+          ],
+          "ticket": [
+            1,
+            3.4,
+            null
+          ],
+          "clasp": [
+            1,
+            1,
+            null
+          ],
+          "heart": [
+            1,
+            0.4,
+            null
+          ],
+          "detent": [
+            1,
+            0.5,
+            null
+          ],
+          "silk": [
+            1,
+            0.4,
+            null
+          ],
+          "elastic": [
+            1,
+            0.5,
+            null
+          ],
+          "carry": [
+            1,
+            0.5,
+            null
+          ],
+          "prism": [
+            1,
+            3.3,
+            null
+          ],
+          "bracket": [
+            1,
+            0.4,
+            null
+          ],
+          "curve": [
+            1,
+            0.2,
+            null
+          ],
+          "anchor": [
+            1,
+            0.8,
+            null
+          ],
+          "constellation": [
+            1,
+            2.2,
+            null
+          ],
+          "hinge": [
+            1,
+            1.9,
+            null
+          ],
+          "hero": [
+            1,
+            1.2,
+            null
+          ],
+          "portal": [
+            1,
+            0.4,
+            null
+          ],
+          "shutter": [
+            1,
+            0.3,
+            null
+          ],
+          "peel": [
+            1,
+            0.1,
+            null
+          ],
+          "glyph": [
+            1,
+            0.1,
+            null
+          ],
+          "fan": [
+            1,
+            0.7,
+            null
+          ],
+          "compare": [
+            1,
+            0.7,
+            null
+          ],
+          "concertina": [
+            1,
+            0.1,
+            null
+          ],
+          "cohort": [
+            1,
+            2.6,
+            null
+          ],
+          "ribbon": [
+            1,
+            0.2,
+            null
+          ],
+          "handoff": [
+            1,
+            0.3,
+            null
+          ],
+          "bento": [
+            1,
+            0.3,
+            null
+          ],
+          "receipt": [
+            1,
+            0.3,
+            null
+          ],
+          "cascade": [
+            1,
+            0.3,
+            null
+          ],
+          "lasso": [
+            1,
+            0.3,
+            null
+          ],
+          "archive": [
+            1,
+            0.1,
+            null
+          ],
+          "dock": [
+            1,
+            0.2,
+            null
+          ],
+          "wrap": [
+            1,
+            0.5,
+            null
+          ],
+          "direction": [
+            1,
+            0.4,
+            null
+          ],
+          "chapter": [
+            1,
+            0.6,
+            null
+          ],
+          "tide": [
+            1,
+            0.2,
+            null
+          ],
+          "pendulum": [
+            1,
+            0.3,
+            null
+          ],
+          "alphabet": [
+            1,
+            0.5,
+            null
+          ],
+          "underline": [
+            1,
+            0.4,
+            null
+          ],
+          "minimap": [
+            1,
+            0.5,
+            null
+          ],
+          "tunnel": [
+            1,
+            0.8,
+            null
+          ],
+          "line": [
+            1,
+            0.3,
+            null
+          ],
+          "echo": [
+            1,
+            1.9,
+            null
+          ],
+          "finish": [
+            1,
+            0,
+            null
+          ],
+          "hush": [
+            1,
+            0.5,
+            null
+          ],
+          "beacon": [
+            1,
+            0.2,
+            null
+          ],
+          "validation": [
+            1,
+            6,
+            null
+          ],
+          "notices": [
+            1,
+            0.1,
+            null
+          ],
+          "carbon": [
+            1,
+            1,
+            null
+          ],
+          "download": [
+            1,
+            8.3,
+            null
+          ],
+          "proof": [
+            1,
+            0.5,
+            null
+          ],
+          "medal": [
+            1,
+            3.1,
+            null
+          ],
+          "gyro": [
+            1,
+            1.8,
+            null
+          ],
+          "globe": [
+            1,
+            1.8,
+            null
+          ],
+          "cradle": [
+            1,
+            0.4,
+            null
+          ],
+          "scale": [
+            1,
+            0.3,
+            null
+          ],
+          "bounce": [
+            1,
+            0.4,
+            null
+          ],
+          "vessels": [
+            1,
+            0.4,
+            null
+          ],
+          "cable": [
+            1,
+            0.6,
+            null
+          ],
+          "gears": [
+            1,
+            0.3,
+            null
+          ],
+          "lift": [
+            1,
+            0.5,
+            null
+          ],
+          "packing": [
+            1,
+            9.3,
+            null
+          ],
+          "courier": [
+            1,
+            0.5,
+            null
+          ],
+          "dither": [
+            1,
+            0.4,
+            null
+          ],
+          "pathfinder": [
+            1,
+            1.2,
+            null
+          ],
+          "automaton": [
+            1,
+            0.6,
+            null
+          ],
+          "loom": [
+            1,
+            1,
+            null
+          ],
+          "flipdot": [
+            1,
+            0.4,
+            null
+          ],
+          "voxel": [
+            1,
+            0.3,
+            null
+          ],
+          "nap": [
+            1,
+            0.6,
+            null
+          ],
+          "mosaic": [
+            1,
+            2.4,
+            null
+          ],
+          "weather": [
+            1,
+            1.1,
+            null
+          ],
+          "lantern": [
+            1,
+            1.6,
+            null
+          ],
+          "aurora": [
+            1,
+            4.1,
+            null
+          ],
+          "wiper": [
+            1,
+            1.3,
+            null
+          ],
+          "sunroom": [
+            1,
+            0.5,
+            null
+          ],
+          "vista": [
+            1,
+            0.2,
+            null
+          ],
+          "breeze": [
+            1,
+            1.2,
+            null
+          ],
+          "contours": [
+            1,
+            0.6,
+            null
+          ],
+          "steep": [
+            1,
+            0.6,
+            null
+          ],
+          "kaleidoscope": [
+            1,
+            1.5,
+            null
+          ],
+          "bridge": [
+            1,
+            0.6,
+            null
+          ],
+          "plotter": [
+            1,
+            4.9,
+            null
+          ],
+          "marking": [
+            1,
+            0.1,
+            null
+          ],
+          "focus": [
+            1,
+            0.6,
+            null
+          ],
+          "hourglass": [
+            1,
+            1.5,
+            null
+          ],
+          "level": [
+            1,
+            0.3,
+            null
+          ],
+          "walker": [
+            1,
+            0.4,
+            null
+          ],
+          "triad": [
+            1,
+            0.9,
+            null
+          ],
+          "whale": [
+            1,
+            1.3,
+            null
+          ]
+        },
+        "last_page_at_rest": {
+          "seconds": 2.437,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.01,
+          "cpu_one_core_percent": 0.4,
+          "rss_mib": [
+            620.0,
+            620.0
+          ],
+          "used_heap_mib": [
+            5.79,
+            5.79
+          ],
+          "controllers": 4,
+          "images": 0,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        }
+      },
+      {
+        "chromium": "152.0.7977.0",
+        "traversal": {
+          "seconds": 5.947,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 6.26,
+          "cpu_one_core_percent": 105.3,
+          "rss_mib": [
+            345.8,
+            617.8
+          ],
+          "used_heap_mib": [
+            3.76,
+            6.31
+          ]
+        },
+        "study_metrics": {
+          "eclipse": [
+            1,
+            13.9,
+            null
+          ],
+          "keycap": [
+            1,
+            0.5,
+            null
+          ],
+          "orbit": [
+            1,
+            2.1,
+            null
+          ],
+          "timeline": [
+            1,
+            1.4,
+            null
+          ],
+          "bloom": [
+            1,
+            0.3,
+            null
+          ],
+          "pocket": [
+            1,
+            20.5,
+            null
+          ],
+          "seal": [
+            1,
+            16.1,
+            null
+          ],
+          "rocker": [
+            1,
+            0.4,
+            null
+          ],
+          "zip": [
+            1,
+            7.3,
+            null
+          ],
+          "membrane": [
+            1,
+            2.5,
+            null
+          ],
+          "cord": [
+            1,
+            5.2,
+            null
+          ],
+          "guard": [
+            1,
+            0.4,
+            null
+          ],
+          "ticket": [
+            1,
+            1.3,
+            null
+          ],
+          "clasp": [
+            1,
+            0.6,
+            null
+          ],
+          "heart": [
+            1,
+            0.3,
+            null
+          ],
+          "detent": [
+            1,
+            2.5,
+            null
+          ],
+          "silk": [
+            1,
+            0.7,
+            null
+          ],
+          "elastic": [
+            1,
+            0.3,
+            null
+          ],
+          "carry": [
+            1,
+            2.2,
+            null
+          ],
+          "prism": [
+            1,
+            1,
+            null
+          ],
+          "bracket": [
+            1,
+            0.8,
+            null
+          ],
+          "curve": [
+            1,
+            0.3,
+            null
+          ],
+          "anchor": [
+            1,
+            2,
+            null
+          ],
+          "constellation": [
+            1,
+            1.6,
+            null
+          ],
+          "hinge": [
+            1,
+            4.1,
+            null
+          ],
+          "hero": [
+            1,
+            0.5,
+            null
+          ],
+          "portal": [
+            1,
+            0.4,
+            null
+          ],
+          "shutter": [
+            1,
+            0.8,
+            null
+          ],
+          "peel": [
+            1,
+            0.2,
+            null
+          ],
+          "glyph": [
+            1,
+            0.2,
+            null
+          ],
+          "fan": [
+            1,
+            0.7,
+            null
+          ],
+          "compare": [
+            1,
+            0.9,
+            null
+          ],
+          "concertina": [
+            1,
+            0.7,
+            null
+          ],
+          "cohort": [
+            1,
+            2.6,
+            null
+          ],
+          "ribbon": [
+            1,
+            0.2,
+            null
+          ],
+          "handoff": [
+            1,
+            0.3,
+            null
+          ],
+          "bento": [
+            1,
+            1.7,
+            null
+          ],
+          "receipt": [
+            1,
+            1.2,
+            null
+          ],
+          "cascade": [
+            1,
+            1,
+            null
+          ],
+          "lasso": [
+            1,
+            0.7,
+            null
+          ],
+          "archive": [
+            1,
+            0.1,
+            null
+          ],
+          "dock": [
+            1,
+            0.2,
+            null
+          ],
+          "wrap": [
+            1,
+            0.4,
+            null
+          ],
+          "direction": [
+            1,
+            0.2,
+            null
+          ],
+          "chapter": [
+            1,
+            1.1,
+            null
+          ],
+          "tide": [
+            1,
+            0.1,
+            null
+          ],
+          "pendulum": [
+            1,
+            0.2,
+            null
+          ],
+          "alphabet": [
+            1,
+            0.6,
+            null
+          ],
+          "underline": [
+            1,
+            0.5,
+            null
+          ],
+          "minimap": [
+            1,
+            1.1,
+            null
+          ],
+          "tunnel": [
+            1,
+            1.3,
+            null
+          ],
+          "line": [
+            1,
+            0.3,
+            null
+          ],
+          "echo": [
+            1,
+            3.7,
+            null
+          ],
+          "finish": [
+            1,
+            0.2,
+            null
+          ],
+          "hush": [
+            1,
+            0.3,
+            null
+          ],
+          "beacon": [
+            1,
+            0.2,
+            null
+          ],
+          "validation": [
+            1,
+            2.2,
+            null
+          ],
+          "notices": [
+            1,
+            0.3,
+            null
+          ],
+          "carbon": [
+            1,
+            0,
+            null
+          ],
+          "download": [
+            1,
+            1.3,
+            null
+          ],
+          "proof": [
+            1,
+            1,
+            null
+          ],
+          "medal": [
+            1,
+            1.2,
+            null
+          ],
+          "gyro": [
+            1,
+            7.3,
+            null
+          ],
+          "globe": [
+            1,
+            1.1,
+            null
+          ],
+          "cradle": [
+            1,
+            0.1,
+            null
+          ],
+          "scale": [
+            1,
+            0.5,
+            null
+          ],
+          "bounce": [
+            1,
+            1,
+            null
+          ],
+          "vessels": [
+            1,
+            0.2,
+            null
+          ],
+          "cable": [
+            1,
+            0.4,
+            null
+          ],
+          "gears": [
+            1,
+            1.7,
+            null
+          ],
+          "lift": [
+            1,
+            0.3,
+            null
+          ],
+          "packing": [
+            1,
+            7.2,
+            null
+          ],
+          "courier": [
+            1,
+            0.7,
+            null
+          ],
+          "dither": [
+            1,
+            0.5,
+            null
+          ],
+          "pathfinder": [
+            1,
+            0.4,
+            null
+          ],
+          "automaton": [
+            1,
+            0.6,
+            null
+          ],
+          "loom": [
+            1,
+            0.8,
+            null
+          ],
+          "flipdot": [
+            1,
+            0.6,
+            null
+          ],
+          "voxel": [
+            1,
+            0.3,
+            null
+          ],
+          "nap": [
+            1,
+            0.5,
+            null
+          ],
+          "mosaic": [
+            1,
+            2.2,
+            null
+          ],
+          "weather": [
+            1,
+            0.8,
+            null
+          ],
+          "lantern": [
+            1,
+            0.7,
+            null
+          ],
+          "aurora": [
+            1,
+            2.7,
+            null
+          ],
+          "wiper": [
+            1,
+            0.6,
+            null
+          ],
+          "sunroom": [
+            1,
+            0.3,
+            null
+          ],
+          "vista": [
+            1,
+            0.3,
+            null
+          ],
+          "breeze": [
+            1,
+            1,
+            null
+          ],
+          "contours": [
+            1,
+            0.4,
+            null
+          ],
+          "steep": [
+            1,
+            0.3,
+            null
+          ],
+          "kaleidoscope": [
+            1,
+            1.1,
+            null
+          ],
+          "bridge": [
+            1,
+            0.5,
+            null
+          ],
+          "plotter": [
+            1,
+            1.2,
+            null
+          ],
+          "marking": [
+            1,
+            0.2,
+            null
+          ],
+          "focus": [
+            1,
+            1.2,
+            null
+          ],
+          "hourglass": [
+            1,
+            0.2,
+            null
+          ],
+          "level": [
+            1,
+            0.4,
+            null
+          ],
+          "walker": [
+            1,
+            0.1,
+            null
+          ],
+          "triad": [
+            1,
+            0.6,
+            null
+          ],
+          "whale": [
+            1,
+            1.6,
+            null
+          ]
+        },
+        "last_page_at_rest": {
+          "seconds": 2.445,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.03,
+          "cpu_one_core_percent": 1.2,
+          "rss_mib": [
+            619.3,
+            619.3
+          ],
+          "used_heap_mib": [
+            6.35,
+            6.35
+          ],
+          "controllers": 4,
+          "images": 0,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        }
+      },
+      {
+        "chromium": "152.0.7977.0",
+        "traversal": {
+          "seconds": 4.238,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 3.89,
+          "cpu_one_core_percent": 91.8,
+          "rss_mib": [
+            347.1,
+            617.1
+          ],
+          "used_heap_mib": [
+            3.82,
+            6.32
+          ]
+        },
+        "study_metrics": {
+          "eclipse": [
+            1,
+            5.6,
+            null
+          ],
+          "keycap": [
+            1,
+            0.3,
+            null
+          ],
+          "orbit": [
+            1,
+            0.6,
+            null
+          ],
+          "timeline": [
+            1,
+            0.3,
+            null
+          ],
+          "bloom": [
+            1,
+            0.3,
+            null
+          ],
+          "pocket": [
+            1,
+            12,
+            null
+          ],
+          "seal": [
+            1,
+            2.2,
+            null
+          ],
+          "rocker": [
+            1,
+            0.1,
+            null
+          ],
+          "zip": [
+            1,
+            0.5,
+            null
+          ],
+          "membrane": [
+            1,
+            0.3,
+            null
+          ],
+          "cord": [
+            1,
+            0.3,
+            null
+          ],
+          "guard": [
+            1,
+            0.1,
+            null
+          ],
+          "ticket": [
+            1,
+            0.7,
+            null
+          ],
+          "clasp": [
+            1,
+            0.3,
+            null
+          ],
+          "heart": [
+            1,
+            0.2,
+            null
+          ],
+          "detent": [
+            1,
+            0.3,
+            null
+          ],
+          "silk": [
+            1,
+            0.2,
+            null
+          ],
+          "elastic": [
+            1,
+            0.3,
+            null
+          ],
+          "carry": [
+            1,
+            0.5,
+            null
+          ],
+          "prism": [
+            1,
+            0.2,
+            null
+          ],
+          "bracket": [
+            1,
+            0.3,
+            null
+          ],
+          "curve": [
+            1,
+            0.3,
+            null
+          ],
+          "anchor": [
+            1,
+            0.1,
+            null
+          ],
+          "constellation": [
+            1,
+            0.5,
+            null
+          ],
+          "hinge": [
+            1,
+            2.1,
+            null
+          ],
+          "hero": [
+            1,
+            0.5,
+            null
+          ],
+          "portal": [
+            1,
+            0.3,
+            null
+          ],
+          "shutter": [
+            1,
+            0.2,
+            null
+          ],
+          "peel": [
+            1,
+            0.2,
+            null
+          ],
+          "glyph": [
+            1,
+            0.1,
+            null
+          ],
+          "fan": [
+            1,
+            0.7,
+            null
+          ],
+          "compare": [
+            1,
+            0.3,
+            null
+          ],
+          "concertina": [
+            1,
+            0.2,
+            null
+          ],
+          "cohort": [
+            1,
+            5,
+            null
+          ],
+          "ribbon": [
+            1,
+            0.6,
+            null
+          ],
+          "handoff": [
+            1,
+            0.2,
+            null
+          ],
+          "bento": [
+            1,
+            0.3,
+            null
+          ],
+          "receipt": [
+            1,
+            0.1,
+            null
+          ],
+          "cascade": [
+            1,
+            0.2,
+            null
+          ],
+          "lasso": [
+            1,
+            0.4,
+            null
+          ],
+          "archive": [
+            1,
+            0.1,
+            null
+          ],
+          "dock": [
+            1,
+            0.2,
+            null
+          ],
+          "wrap": [
+            1,
+            0.6,
+            null
+          ],
+          "direction": [
+            1,
+            0.1,
+            null
+          ],
+          "chapter": [
+            1,
+            1.7,
+            null
+          ],
+          "tide": [
+            1,
+            0.4,
+            null
+          ],
+          "pendulum": [
+            1,
+            0.1,
+            null
+          ],
+          "alphabet": [
+            1,
+            0.3,
+            null
+          ],
+          "underline": [
+            1,
+            0.4,
+            null
+          ],
+          "minimap": [
+            1,
+            0.5,
+            null
+          ],
+          "tunnel": [
+            1,
+            0.3,
+            null
+          ],
+          "line": [
+            1,
+            0.3,
+            null
+          ],
+          "echo": [
+            1,
+            2.1,
+            null
+          ],
+          "finish": [
+            1,
+            0.3,
+            null
+          ],
+          "hush": [
+            1,
+            0.5,
+            null
+          ],
+          "beacon": [
+            1,
+            0.2,
+            null
+          ],
+          "validation": [
+            1,
+            2.3,
+            null
+          ],
+          "notices": [
+            1,
+            0.2,
+            null
+          ],
+          "carbon": [
+            1,
+            0.7,
+            null
+          ],
+          "download": [
+            1,
+            1.3,
+            null
+          ],
+          "proof": [
+            1,
+            0.9,
+            null
+          ],
+          "medal": [
+            1,
+            0.7,
+            null
+          ],
+          "gyro": [
+            1,
+            2.6,
+            null
+          ],
+          "globe": [
+            1,
+            0.5,
+            null
+          ],
+          "cradle": [
+            1,
+            0.1,
+            null
+          ],
+          "scale": [
+            1,
+            0.7,
+            null
+          ],
+          "bounce": [
+            1,
+            0.4,
+            null
+          ],
+          "vessels": [
+            1,
+            0.4,
+            null
+          ],
+          "cable": [
+            1,
+            0.4,
+            null
+          ],
+          "gears": [
+            1,
+            0.4,
+            null
+          ],
+          "lift": [
+            1,
+            0.3,
+            null
+          ],
+          "packing": [
+            1,
+            4.9,
+            null
+          ],
+          "courier": [
+            1,
+            0.8,
+            null
+          ],
+          "dither": [
+            1,
+            0.3,
+            null
+          ],
+          "pathfinder": [
+            1,
+            0.9,
+            null
+          ],
+          "automaton": [
+            1,
+            0.7,
+            null
+          ],
+          "loom": [
+            1,
+            2.2,
+            null
+          ],
+          "flipdot": [
+            1,
+            1.2,
+            null
+          ],
+          "voxel": [
+            1,
+            0.5,
+            null
+          ],
+          "nap": [
+            1,
+            0.3,
+            null
+          ],
+          "mosaic": [
+            1,
+            2.7,
+            null
+          ],
+          "weather": [
+            1,
+            0.7,
+            null
+          ],
+          "lantern": [
+            1,
+            0.8,
+            null
+          ],
+          "aurora": [
+            1,
+            2.5,
+            null
+          ],
+          "wiper": [
+            1,
+            0.7,
+            null
+          ],
+          "sunroom": [
+            1,
+            0.4,
+            null
+          ],
+          "vista": [
+            1,
+            1,
+            null
+          ],
+          "breeze": [
+            1,
+            1.4,
+            null
+          ],
+          "contours": [
+            1,
+            1,
+            null
+          ],
+          "steep": [
+            1,
+            0.5,
+            null
+          ],
+          "kaleidoscope": [
+            1,
+            3.4,
+            null
+          ],
+          "bridge": [
+            1,
+            0.8,
+            null
+          ],
+          "plotter": [
+            1,
+            1.2,
+            null
+          ],
+          "marking": [
+            1,
+            0.1,
+            null
+          ],
+          "focus": [
+            1,
+            0.7,
+            null
+          ],
+          "hourglass": [
+            1,
+            0.7,
+            null
+          ],
+          "level": [
+            1,
+            0.3,
+            null
+          ],
+          "walker": [
+            1,
+            0.2,
+            null
+          ],
+          "triad": [
+            1,
+            0.4,
+            null
+          ],
+          "whale": [
+            1,
+            1.4,
+            null
+          ]
+        },
+        "last_page_at_rest": {
+          "seconds": 2.42,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.01,
+          "cpu_one_core_percent": 0.4,
+          "rss_mib": [
+            617.7,
+            617.7
+          ],
+          "used_heap_mib": [
+            6.42,
+            6.42
+          ],
+          "controllers": 4,
+          "images": 0,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        }
+      }
+    ],
+    "browse": [
+      {
+        "chromium": "152.0.7977.0",
+        "tiles_at_rest": {
+          "seconds": 2.491,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.02,
+          "cpu_one_core_percent": 0.8,
+          "rss_mib": [
+            346.7,
+            346.9
+          ],
+          "used_heap_mib": [
+            4.95,
+            4.95
+          ],
+          "controllers": 6,
+          "images": 0,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        },
+        "list_at_rest": {
+          "seconds": 2.477,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.07,
+          "cpu_one_core_percent": 2.8,
+          "rss_mib": [
+            361.4,
+            361.5
+          ],
+          "used_heap_mib": [
+            4.2,
+            4.2
+          ],
+          "controllers": 0,
+          "images": 0,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        },
+        "atlas_traversal": {
+          "seconds": 2.259,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 2.97,
+          "cpu_one_core_percent": 131.5,
+          "rss_mib": [
+            361.5,
+            477.9
+          ],
+          "used_heap_mib": [
+            4.12,
+            6.65
+          ]
+        },
+        "atlas_at_rest": {
+          "seconds": 2.487,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.07,
+          "cpu_one_core_percent": 2.8,
+          "rss_mib": [
+            477.9,
+            478.0
+          ],
+          "used_heap_mib": [
+            5.55,
+            5.55
+          ],
+          "controllers": 0,
+          "images": 100,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        },
+        "back_to_list": {
+          "seconds": 2.473,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.01,
+          "cpu_one_core_percent": 0.4,
+          "rss_mib": [
+            458.8,
+            484.1
+          ],
+          "used_heap_mib": [
+            6.22,
+            6.22
+          ],
+          "controllers": 0,
+          "images": 0,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        },
+        "theme_traversal": {
+          "seconds": 1.516,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 1.28,
+          "cpu_one_core_percent": 84.4,
+          "rss_mib": [
+            458.4,
+            482.0
+          ],
+          "used_heap_mib": [
+            5.88,
+            7.38
+          ],
+          "references": 15
+        },
+        "theme_at_rest": {
+          "seconds": 2.473,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.03,
+          "cpu_one_core_percent": 1.2,
+          "rss_mib": [
+            474.8,
+            482.1
+          ],
+          "used_heap_mib": [
+            6.63,
+            6.63
+          ],
+          "controllers": 0,
+          "images": 0,
+          "theme_images": 3,
+          "extra_study_draws": 0
+        },
+        "review_at_rest": {
+          "seconds": 2.428,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.02,
+          "cpu_one_core_percent": 0.8,
+          "rss_mib": [
+            501.5,
+            501.5
+          ],
+          "used_heap_mib": [
+            7.42,
+            7.42
+          ],
+          "controllers": 1,
+          "images": 0,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        }
+      },
+      {
+        "chromium": "152.0.7977.0",
+        "tiles_at_rest": {
+          "seconds": 2.76,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.05,
+          "cpu_one_core_percent": 1.8,
+          "rss_mib": [
+            346.8,
+            346.9
+          ],
+          "used_heap_mib": [
+            3.91,
+            3.91
+          ],
+          "controllers": 6,
+          "images": 0,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        },
+        "list_at_rest": {
+          "seconds": 2.448,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.03,
+          "cpu_one_core_percent": 1.2,
+          "rss_mib": [
+            361.4,
+            361.4
+          ],
+          "used_heap_mib": [
+            4.4,
+            4.4
+          ],
+          "controllers": 0,
+          "images": 0,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        },
+        "atlas_traversal": {
+          "seconds": 1.445,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 2.07,
+          "cpu_one_core_percent": 143.3,
+          "rss_mib": [
+            361.4,
+            475.3
+          ],
+          "used_heap_mib": [
+            4.19,
+            6.3
+          ]
+        },
+        "atlas_at_rest": {
+          "seconds": 2.484,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.08,
+          "cpu_one_core_percent": 3.2,
+          "rss_mib": [
+            475.3,
+            475.5
+          ],
+          "used_heap_mib": [
+            5.81,
+            5.81
+          ],
+          "controllers": 0,
+          "images": 100,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        },
+        "back_to_list": {
+          "seconds": 2.965,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.13,
+          "cpu_one_core_percent": 4.4,
+          "rss_mib": [
+            458.0,
+            481.4
+          ],
+          "used_heap_mib": [
+            6.48,
+            6.48
+          ],
+          "controllers": 0,
+          "images": 0,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        },
+        "theme_traversal": {
+          "seconds": 1.461,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 1.45,
+          "cpu_one_core_percent": 99.3,
+          "rss_mib": [
+            457.6,
+            481.5
+          ],
+          "used_heap_mib": [
+            5.41,
+            6.65
+          ],
+          "references": 15
+        },
+        "theme_at_rest": {
+          "seconds": 2.661,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.03,
+          "cpu_one_core_percent": 1.1,
+          "rss_mib": [
+            476.0,
+            478.8
+          ],
+          "used_heap_mib": [
+            5.87,
+            5.87
+          ],
+          "controllers": 0,
+          "images": 0,
+          "theme_images": 3,
+          "extra_study_draws": 0
+        },
+        "review_at_rest": {
+          "seconds": 2.463,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.02,
+          "cpu_one_core_percent": 0.8,
+          "rss_mib": [
+            500.0,
+            500.7
+          ],
+          "used_heap_mib": [
+            5.96,
+            5.96
+          ],
+          "controllers": 1,
+          "images": 0,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        }
+      },
+      {
+        "chromium": "152.0.7977.0",
+        "tiles_at_rest": {
+          "seconds": 2.453,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.01,
+          "cpu_one_core_percent": 0.4,
+          "rss_mib": [
+            347.2,
+            347.3
+          ],
+          "used_heap_mib": [
+            4.87,
+            4.87
+          ],
+          "controllers": 6,
+          "images": 0,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        },
+        "list_at_rest": {
+          "seconds": 2.592,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.27,
+          "cpu_one_core_percent": 10.4,
+          "rss_mib": [
+            362.1,
+            362.2
+          ],
+          "used_heap_mib": [
+            4.14,
+            4.14
+          ],
+          "controllers": 0,
+          "images": 0,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        },
+        "atlas_traversal": {
+          "seconds": 5.097,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 8.52,
+          "cpu_one_core_percent": 167.2,
+          "rss_mib": [
+            362.2,
+            476.0
+          ],
+          "used_heap_mib": [
+            4.25,
+            6.11
+          ]
+        },
+        "atlas_at_rest": {
+          "seconds": 2.491,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.03,
+          "cpu_one_core_percent": 1.2,
+          "rss_mib": [
+            457.6,
+            475.2
+          ],
+          "used_heap_mib": [
+            6.31,
+            6.31
+          ],
+          "controllers": 0,
+          "images": 100,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        },
+        "back_to_list": {
+          "seconds": 2.457,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.0,
+          "cpu_one_core_percent": 0.0,
+          "rss_mib": [
+            459.3,
+            459.3
+          ],
+          "used_heap_mib": [
+            5.46,
+            5.46
+          ],
+          "controllers": 0,
+          "images": 0,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        },
+        "theme_traversal": {
+          "seconds": 1.531,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 1.44,
+          "cpu_one_core_percent": 94.1,
+          "rss_mib": [
+            458.9,
+            483.1
+          ],
+          "used_heap_mib": [
+            5.34,
+            6.17
+          ],
+          "references": 15
+        },
+        "theme_at_rest": {
+          "seconds": 2.441,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.03,
+          "cpu_one_core_percent": 1.2,
+          "rss_mib": [
+            476.4,
+            483.1
+          ],
+          "used_heap_mib": [
+            6.13,
+            6.13
+          ],
+          "controllers": 0,
+          "images": 0,
+          "theme_images": 3,
+          "extra_study_draws": 0
+        },
+        "review_at_rest": {
+          "seconds": 2.471,
+          "shared_processes": 4,
+          "pid_churn": false,
+          "cpu_seconds": 0.06,
+          "cpu_one_core_percent": 2.4,
+          "rss_mib": [
+            501.9,
+            502.0
+          ],
+          "used_heap_mib": [
+            6.2,
+            6.2
+          ],
+          "controllers": 1,
+          "images": 0,
+          "theme_images": 0,
+          "extra_study_draws": 0
+        }
+      }
+    ]
+  }
+}

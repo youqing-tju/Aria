@@ -29,6 +29,8 @@ Chromium 152, Firefox 153 and Playwright WebKit 26.5 on Linux each checked 15 re
 
 Two earlier idle probes sampled too soon. The first comparison image could be ready while the other two were still queued. The check now waits for every visible 328 by 205 image to load before comparing study summaries and JPEG encode counts over 240 ms at rest. That focused check passed on all three engines before the full guide runs. Automated accessibility checks in Chromium reported no violations in the tested guide states, with contrast inconclusive in the overlaid inspector.
 
+The [browser matrix and measured resource use](COLLECTION-CHECKS.md) now include all 100 command endpoints on three engines, Chromium mouse and emulated touch, 5,000 rapid commands, 432 disposals, 8,032 paint probes and three isolated rounds of process measurements.
+
 ## What was checked
 
 The paint probe exercises both palettes and both parameter limits on one reusable canvas. It checks finite drawing coordinates, save/restore balance, distinct initial renders, and different pixels at the two extreme values of each added control. At the navigation checkpoint it drew 3,556 frames for 52 studies.
