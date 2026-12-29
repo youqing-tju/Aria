@@ -43,6 +43,35 @@ test("Unique, complete manifests with registered source, skins and renderer", ()
   }
 });
 
+test("The ten categories preserve the original six and register ten studies each", () => {
+  assert.equal(A.catalog.length, 100);
+  assert.deepEqual(A.catalog.filter(s => s.original).map(s => s.id),
+    ["eclipse", "keycap", "orbit", "timeline", "bloom", "pocket"]);
+  assert.equal(specs.length, 94);
+  const groups = new Set(A.catalog.map(s => s.group));
+  assert.equal(groups.size, 10);
+  for (const name of groups) assert.equal(A.catalog.filter(s => s.group === name).length, 10);
+});
+
+test("Default commands come to rest with only their requested secondary signals", t => {
+  let total = 0, longest = 0;
+  for (const spec of specs) {
+    const m = model(spec.id);
+    m.activate();
+    let count = 0;
+    do {
+      const s = m.state();
+      if (!spec.signals.includes("follower")) assert.equal(s.lag, s.f);
+      if (!spec.signals.includes("pressure")) assert.equal(s.p, 0);
+      if (!spec.signals.includes("impact")) assert.equal(s.kick, 0);
+      assert.ok(++count <= 420, spec.id);
+    } while (m.advance(1 / 60, false));
+    total += count;
+    longest = Math.max(longest, count);
+  }
+  t.diagnostic(total + " simulated 1/60 s steps for " + specs.length + " default commands, longest " + longest);
+});
+
 for (const spec of specs) {
   test(spec.id + " reverses, cancels, validates incoming values and reaches every integer stop", () => {
     for (const field of ["min", "initial", "max"]) {

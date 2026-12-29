@@ -13,7 +13,7 @@ The first six studies are preserved in [413088c0](https://github.com/youqing-tju
 | [07](https://github.com/youqing-tju/daylight-widget/commit/bee406e199b69cc70e5d06d865e6e4bfb111aeab) | [Physics](preview/physics.jpg) | 10 | 72 | 10 passed | 87 passed |
 | [08](https://github.com/youqing-tju/daylight-widget/commit/9ffcd0817b40db064958010b3877312d329aa435) | [Pixels](preview/pixels.jpg) | 9 | 81 | 10 passed | 97 passed |
 | [09](https://github.com/youqing-tju/daylight-widget/commit/4bb24424cc111b5bccb018921a6f9038fe9f72e0) | [Atmosphere](preview/atmosphere.jpg) | 9 | 90 | 10 passed | 107 passed |
-| 10 | [Playground](preview/playground.jpg) | 10 | 100 | 10 passed | 118 passed |
+| [10](https://github.com/youqing-tju/daylight-widget/commit/70c1a0f97ae5193a5b844e4116ff0055d6302958) | [Playground](preview/playground.jpg) | 10 | 100 | 10 passed | 118 passed |
 
 ## What was checked
 

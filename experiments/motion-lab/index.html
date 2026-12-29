@@ -11,6 +11,7 @@
 </head>
 <body>
   <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="favorite" viewBox="0 0 24 24"><path d="m12 2 3 6.5L22 9.6l-5 5 1.2 7L12 18.2l-6.2 3.4 1.2-7-5-5 7-1.1Z"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5Q6 2 8.3 3.4L20 10.5Q22 12 20 13.5L8.3 20.6Q6 22 6 19.5Z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M19.9 15A8.6 8.6 0 0 1 9 4.1 8.6 8.6 0 1 0 19.9 15Z"/></symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2V4 M12 20V22 M2 12H4 M20 12H22 M5 5L6.5 6.5 M17.5 17.5L19 19 M5 19L6.5 17.5 M17.5 6.5L19 5"/></symbol>
@@ -49,7 +50,7 @@
     <section class="intro" aria-labelledby="title">
       <div>
         <h1 id="title">Motion Lab</h1>
-        <p><span id="count"></span> studies. Try a tile or open its controls.</p>
+        <p><span id="count"></span> studies. <span id="intro-note">Play a tile or explore Atlas.</span></p>
       </div>
       <div class="transport">
         <div id="rates" role="group" aria-label="Playback speed">
@@ -57,27 +58,36 @@
           <button data-rate="0.5" aria-pressed="false">0.5×</button>
           <button data-rate="1" aria-pressed="true">1×</button>
         </div>
-        <button class="primary" id="play-all"><svg class="icon"><use href="#play"/></svg>Play page</button>
+        <button class="primary" id="play-all"><svg class="icon"><use href="#play"/></svg><span>Play page</span></button>
+        <select id="pose" aria-label="Atlas frame" hidden>
+          <option value="highlights">Highlights</option>
+          <option value="before">At rest</option>
+          <option value="middle">In motion</option>
+          <option value="after">End state</option>
+        </select>
       </div>
     </section>
     <noscript>Enable JavaScript in this browser to run the studies.</noscript>
-    <div class="filters" role="search" aria-label="Find studies">
-      <input type="search" id="search" placeholder="Search name, number or gesture" aria-label="Search studies">
-      <select id="category" aria-label="Category"></select>
-      <button id="saved" class="secondary" aria-pressed="false">Saved</button>
-      <div class="layout" role="group" aria-label="Layout">
-        <button id="tiles" aria-pressed="true">Tiles</button>
-        <button id="list" aria-pressed="false">List</button>
+    <div class="browse">
+      <div class="filters" role="search" aria-label="Find studies">
+        <input type="search" id="search" placeholder="Search name, gesture or 7, 35, 100" aria-label="Search studies" aria-keyshortcuts="/" title="Use / to search. Separate numbers with commas. Enter opens the first result.">
+        <select id="category" aria-label="Category"></select>
+        <button id="saved" class="secondary" aria-pressed="false">Saved</button>
+        <div class="layout" role="group" aria-label="Layout">
+          <button id="tiles" aria-pressed="true">Tiles</button>
+          <button id="atlas" aria-pressed="false">Atlas</button>
+          <button id="list" aria-pressed="false">List</button>
+        </div>
+        <span id="matches" role="status"></span>
+        <div class="pagination">
+          <button id="back-page" class="circle-button" aria-label="Previous page"><svg class="icon"><use href="#left"/></svg></button>
+          <select id="page" aria-label="Page"></select>
+          <button id="next-page" class="circle-button" aria-label="Next page"><svg class="icon"><use href="#right"/></svg></button>
+        </div>
       </div>
-      <span id="matches" role="status"></span>
-      <div class="pagination">
-        <button id="back-page" class="circle-button" aria-label="Previous page"><svg class="icon"><use href="#left"/></svg></button>
-        <select id="page" aria-label="Page"></select>
-        <button id="next-page" class="circle-button" aria-label="Next page"><svg class="icon"><use href="#right"/></svg></button>
-      </div>
+      <div id="empty" hidden>No matching studies. <button id="clear-filters">Clear filters</button></div>
+      <section class="gallery" id="gallery" aria-label="Interactive motion studies"></section>
     </div>
-    <div id="empty" hidden>No matching studies. <button id="clear-filters">Clear filters</button></div>
-    <section class="gallery" id="gallery" aria-label="Interactive motion studies"></section>
   </main>
 
   <footer class="shell">
@@ -87,7 +97,7 @@
 
   <template id="card">
     <article>
-      <button class="pin" type="button" aria-pressed="false"></button>
+      <button class="pin" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#favorite"/></svg></button>
       <div class="slot"><button class="surface"></button></div>
       <h2><button class="caption" aria-haspopup="dialog">
         <span class="index"></span>
@@ -101,7 +111,7 @@
     <div class="dialog-head">
       <span class="index" id="study-number"></span>
       <div class="study-title"><span id="study-group"></span><h2 id="study-name"></h2></div>
-      <button class="circle-button pin" id="bookmark" aria-pressed="false"></button>
+      <button class="circle-button pin" id="bookmark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#favorite"/></svg></button>
       <div class="stepper">
         <button class="circle-button" id="previous" aria-label="Previous study" title="Previous study"><svg class="icon"><use href="#left"/></svg></button>
         <button class="circle-button" id="next" aria-label="Next study" title="Next study"><svg class="icon"><use href="#right"/></svg></button>
@@ -149,7 +159,7 @@
           <div id="chart">
             <svg viewBox="0 0 280 115" aria-hidden="true">
               <path d="M8 12H272 M8 57.5H272 M8 103H272" stroke="currentColor" stroke-dasharray="3 5" opacity=".2"/>
-              <path id="curve" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="trace-curve" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
               <circle id="probe" cx="8" cy="57.5" r="4" fill="var(--ink)" visibility="hidden"/>
             </svg>
             <p id="no-trace">Try a gesture or press Try it to capture a motion trace.</p>
@@ -193,13 +203,13 @@
     <div class="prose">
       <p>Experiments for a calm desktop widget. Tasks and times are fictional. Saved stars stay in this browser when local storage is available. Other changes last until you reload.</p>
       <h3>Find a study</h3>
-      <p>Search by name, number, gesture or use. Search for “original” to return to the first six. Tiles mount six at a time. List opens one at a time. Star favorites, then select Saved to compare them. The inspector arrows follow your filtered results. Copy the URL to revisit a specific study.</p>
+      <p>Press / to focus search. Search by name, number, gesture or use. Paste a shortlist such as 7, 35, 100 and press Enter to open the first match. Search for “original” to return to the first six. Tiles mount up to six at a time. Atlas shows static highlights or a chosen frame for each study. Atlas and List open one study at a time. Star favorites, then select Saved to compare them. The inspector arrows follow your filtered results. Copy the URL to revisit a specific study.</p>
       <h3>Try a reversal</h3>
       <p>Press Play page twice in quick succession. Slow playback to see how a spring changes course. Use Tab to reach a preview and Enter or Space to try it. Open the caption for controls and keyboard shortcuts. Trace lets you scrub the frames captured while the study is open.</p>
       <h3>Motion preferences</h3>
       <p>Reduced motion follows your device. The switch can also reduce motion just for this visit. Hidden and offscreen studies pause, and settled studies stop requesting frames.</p>
       <h3>Reuse a study</h3>
-      <p>Copy its preset, load the motion runtime and its renderer, and mount it on a button. The README has a complete example. Each study uses its own palette.</p>
+      <p>Copy a preset and mount it with the runtime and renderer. Use a focusable div for sliders and a button for other controls. See the integration guide for load order and host responsibilities.</p>
       <pre><code>const control = AriaMotion.mount(button, preset);
 button.addEventListener("aria-motion-change", e =&gt; {
   console.log(e.detail.value);
@@ -235,6 +245,7 @@ button.addEventListener("aria-motion-change", e =&gt; {
   <script src="src/studies/playground.js"></script>
   <script src="src/runtime.js"></script>
   <script src="src/trace.js"></script>
+  <script src="src/atlas.js"></script>
   <script src="src/gallery.js"></script>
 </body>
 </html>

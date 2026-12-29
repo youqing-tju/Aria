@@ -1,33 +1,45 @@
 # Aria Motion Lab
 
-A searchable collection of hands-on studies for a quiet desktop widget. This branch contains browser experiments with fictional data. It leaves the Windows product, settings and release history alone.
+**100 interactive studies in 10 categories**, including the [first six](preview/gallery.jpg). This is a standalone browser laboratory for a quiet desktop widget. It works offline with fictional data. The product, settings and releases are unchanged.
 
-![Six interactive studies, including an eclipse over a lake, a mechanical focus key, an orbit of task bubbles, a magnifying time ruler, a pixel flower and a folded agenda](preview/gallery.jpg)
+[![Numbered contact sheet of the one hundred studies, from an eclipse over a lake to a whale outlined in stars](preview/atlas.jpg)](preview/atlas.jpg)
 
-## Open the lab
+## Open the gallery
 
-Open [index.html](index.html) from a local checkout in a modern browser. No build, server, account or package install is needed. GitHub's file viewer shows the source. For a single portable file, run `python3 tools/pack.py /path/to/Aria-Motion-Lab.html` with a new output path.
+Open [index.html](index.html) in a local checkout. No build, server, account or package install is needed. GitHub's file viewer shows source. To make a portable copy, run `python3 tools/pack.py /path/to/Aria-Motion-100.html` with a fresh output path.
 
-Browse the [complete index](CATALOG.md) or [category contact sheets](PROGRESS.md). Use search for a name, action or exact number. Use the category menu to narrow results. Stars stay in local storage when available. **List** keeps only text until you open a study. **Tiles** mounts up to six examples. Play page triggers the current page only. The first page keeps the six original studies in their original order.
+- **Tiles** lets you play up to six studies together. Play page acts on this page only. The original six occupy page one.
+- **Atlas** draws static previews near the viewport. Choose Highlights, At rest, In motion or End state. Open any picture to play one study.
+- **List** displays all matching names, gestures and categories without live surfaces. The inspector mounts one study on demand.
 
-Play directly on a tile. Open its caption to change settings and palette, view references or copy a JSON preset. Select [**Trace**](preview/trace.jpg), try a gesture and scrub the captured frames. **Return to live** restores the current view without sending another command.
+Press `/` to focus search. Try `#35`, `drag`, `time` or `original`. Paste `1, 9, 24, 29, 35, 47, 64, 69, 80, 83, 91, 100` for a short tour. Press Enter to open the first match. Combine search and category filters. Star studies, then select **Saved**. Stars stay in this browser when local storage is available. Switching layouts preserves the current values and tuning until reload. The inspector arrows follow the filtered selection. A URL ending in `#whale` opens the last study directly.
 
-| Study | Try this | Intended use |
+## A first tour
+
+| Study | Try this | What to watch |
 | --- | --- | --- |
-| [Eclipse switch](src/views/eclipse.js) | Drag until a sliver of sun remains, then reverse. | Preview a theme before applying it. |
-| [Focus key](src/views/keycap.js) | Approach, hold, slide away and release. | Make a focus action feel deliberate. |
-| [Task orbit](src/views/orbit.js) | Pick a satellite or swipe across the front. | Choose one of four activities. |
-| [Time lens](src/views/timeline.js) | Drag horizontally, then move upward to refine the time. | Retime a task without losing the rest of the morning. |
-| [Pixel bloom](src/views/bloom.js) | Reopen and complete a task during the same burst. | Mark a milestone with a reversible reward. |
-| [Edge pocket](src/views/pocket.js) | Pull the paper tab slowly, then flick it closed. | Peek at an agenda from the desktop edge. |
+| 01 · Eclipse switch | Drag the moon almost across the sun, then reverse. | The corona and stars respond to coverage. |
+| 09 · Privacy zip | Drag the zipper across the sample code. | The slider separates two interlocking rails. |
+| 24 · Constellation search | Focus the preview and type S, K, Y, then Backspace. | Matching stars move while keeping their identity. |
+| 29 · Layer peel | Pull from the lower right toward the upper left. | A diagonal fold reveals the underlying report. |
+| 35 · Ribbon reorder | Pull Write through all four rows and back. | Neighbors open a gap before the drop. |
+| 47 · Pendulum bookmark | Switch pages twice quickly. | The weighted tip trails the bookmark. |
+| 53 · Echo undo | Pull the dismissed item back to the left. | The return path points to its old position. |
+| 69 · Slack line | Pull either post outward. | A fixed length of lights changes sag. |
+| 80 · Cat nap | Tap the sleeping cat. | The pixel pose changes with availability. |
+| 83 · Lantern hours | Move across the lanterns. | Lamps and sky share a time signal. |
+| 100 · Starlight ferry | Scrub the sky or tap beyond the stars. | A chain of points closes into a whale. |
 
-Use Tab to focus a preview. Buttons accept Space and Enter. The ruler accepts arrows, Home, End, Page Up and Page Down. Escape cancels an active drag or closes the inspector. Reduced motion follows the system and can also be enabled in the gallery. Motion and tuning stay local to the page.
+Open a caption to tune two parameters, change palette, slow down playback, read the design notes or copy a JSON preset. Open [**Trace**](preview/trace.jpg), play a gesture and scrub the captured frames. Return to live leaves the committed value alone.
 
-## Reuse and verify
+Use Tab to reach a preview. Buttons accept Space and Enter. Sliders accept arrows, Home and End. Escape cancels an active drag or closes the inspector. Reduced motion follows the system and can also be enabled in the gallery. Settled, hidden and offscreen controls stop requesting frames.
 
-- [Standalone switch](examples/switch.html) demonstrates two-way state updates without the gallery.
-- [Integration notes](INTEGRATION.md) cover the controller, plug-in boundaries, tradeoffs and a possible native port.
-- [References and rights](REFERENCES.md) document each design influence and implementation decision.
-- [Verification](VERIFICATION.md) contains repeatable tests, observations and outstanding Windows checks.
+## Find, reuse and verify
 
-All runtime code and drawings are original to this experiment and covered by the [repository MIT license](../../LICENSE). No external fonts, assets, analytics, audio or animation libraries load at runtime.
+- [Full source index](CATALOG.md) lists gestures, endpoints, settings and code for every study.
+- [Contact sheets and checks](PROGRESS.md) cover all ten batches. [Browser verification](VERIFICATION.md) includes the test setup and the original six-study baseline.
+- [Standalone switch](examples/switch.html) demonstrates two-way updates outside the gallery. [Draft time editor](examples/agenda.html) demonstrates why only a validated Apply action should update a full-day schedule.
+- [Integration guide](INTEGRATION.md) describes the runtime, plug-in boundaries, tradeoffs and a possible Windows adapter.
+- [References and rights](REFERENCES.md) records the design sources and licensing decisions.
+
+The lab's code and drawings are original and covered by the [repository MIT license](../../LICENSE). No third-party fonts, media, analytics, audio or animation libraries load at runtime.

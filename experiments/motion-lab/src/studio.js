@@ -122,9 +122,11 @@
     const { max, initial, jump, drag, tap, release, role } = def;
     const motion = bank();
     const travel = motion.spring(initial / max);
-    const follow = motion.spring(initial / max, 2.5, 0.8);
-    const touch = motion.spring(0, 5, 0.78);
-    const impulse = motion.spring(0, 3, 1);
+    // Do not schedule frames for an invisible follower, press or impulse.
+    const signal = (name, ...args) => def.signals?.includes(name) ? motion.spring(...args) : null;
+    const follow = signal("follower", initial / max, 2.5, 0.8);
+    const touch = signal("pressure", 0, 5, 0.78);
+    const impulse = signal("impact", 0, 3, 1);
     const reject = def.reject && motion.spring(0, 6, 0.28);
     // Spatial choices can cross a row boundary without visiting the intervening slots.
     const position = def.position?.(initial).map(component => motion.spring(component));
@@ -137,13 +139,13 @@
       value = normalize(n);
       travel.aim(value / max);
       position?.forEach((spring, i) => spring.aim(def.position(value)[i]));
-      follow.aim(value / max);
-      touch.aim(0);
+      follow?.aim(value / max);
+      touch?.aim(0);
     }
     function commit(n) {
       if (n !== value) {
-        impulse.v = 50;
-        if (touch.x < 0.2) touch.v = 27;
+        if (impulse) impulse.v = 50;
+        if (touch && touch.x < 0.2) touch.v = 27;
       }
       apply(n);
     }
@@ -157,15 +159,15 @@
       down(p) {
         if (!def.lockOrigin || !travel.active) point = p;
         origin = clamp(travel.x);
-        touch.aim(1);
+        touch?.aim(1);
         if (drag) travel.set(travel.x);
       },
       move(p) {
-        if (!drag) { touch.aim(p.inside ? 1 : 0); return; }
+        if (!drag) { touch?.aim(p.inside ? 1 : 0); return; }
         const t = clamp(drag(p, origin, settings, value / max, point));
         travel.set(t);
         position?.forEach((spring, i) => spring.aim(def.position(index(t))[i]));
-        follow.aim(t);
+        follow?.aim(t);
       },
       up(p) {
         if (!p.inside && !drag) { apply(value); return; }
@@ -198,14 +200,14 @@
       },
       tune() {
         travel.hz = 1000 / settings.period;
-        follow.hz = travel.hz * (def.follow || 0.72);
+        if (follow) follow.hz = travel.hz * (def.follow || 0.72);
         travel.zeta = def.damping || 0.85;
         position?.forEach(spring => { spring.hz = travel.hz; spring.zeta = travel.zeta; });
-        follow.zeta = def.trail || 0.77;
+        if (follow) follow.zeta = def.trail || 0.77;
       },
       state: () => ({
-        value, phase: travel.x, f: clamp(travel.x), lag: clamp(follow.x),
-        tail: follow.x, speed: travel.v, p: clamp(touch.x), kick: clamp(impulse.x),
+        value, phase: travel.x, f: clamp(travel.x), lag: clamp(follow?.x ?? travel.x),
+        tail: follow?.x ?? travel.x, speed: travel.v, p: clamp(touch?.x ?? 0), kick: clamp(impulse?.x ?? 0),
         x: point.x, y: point.y, reject: reject?.x ?? 0,
         u: position?.[0].x ?? 0, v: position?.[1].x ?? 0
       })
@@ -229,7 +231,7 @@
         const script = "studies/" + file + ".js";
         A.catalog.push({
           id, name, group, file: script, code: source + script, hint, use, principle, channel,
-          initial, max, jump, role, status, label: def.label || name,
+          initial, max, jump, role, status, label: def.label || name, signals: def.signals || [],
           action: def.action + (role === "slider"
             ? " Arrows adjust, Home and End reach the limits. Enter cycles."
             : " Enter or Space also works."),
@@ -244,11 +246,16 @@
         A.skins[id] = Object.fromEntries(colors.map(key => [key, palettes[key]]));
         A.views[id] = (c, s, settings, skin, cache) => {
           c.lineCap = c.lineJoin = "round";
-          if (!def.fullBleed) backdrop(c, cache, ctx => {
-            box(ctx, 0, 0, 480, 300, 0, vertical(ctx, 0, 300, skin.top, skin.bottom));
-            grain(ctx, 0.038);
-          });
-          draw(c, s, settings.detail, skin);
+          if (!def.fullBleed) {
+            const paper = ctx => {
+              box(ctx, 0, 0, 480, 300, 0, vertical(ctx, 0, 300, skin.top, skin.bottom));
+              grain(ctx, 0.038);
+            };
+            // A thumbnail is painted exactly once. Only live studies benefit from a cached layer.
+            if (cache.still) paper(c);
+            else backdrop(c, cache, paper);
+          }
+          draw(c, s, settings.detail, skin, cache);
         };
       };
     }

@@ -56,7 +56,11 @@ def main():
         for batch in range(6):
             page.evaluate("""async () => {
               for (let i = 0; i < 12; i++) {
-                const controls = AriaMotion.catalog.slice(0, 6).map(({ id, role }) => {
+                const specs = AriaMotion.catalog;
+                const start = window.nextStudy || 0;
+                window.nextStudy = (start + 6) % specs.length;
+                const batch = Array.from({ length: 6 }, (_, j) => specs[(start + j) % specs.length]);
+                const controls = batch.map(({ id, role }) => {
                   const element = document.createElement(role === "slider" ? "div" : "button");
                   element.style.cssText = "position:fixed;top:0;left:0;width:160px;height:100px;padding:0";
                   document.body.append(element);
@@ -75,6 +79,7 @@ def main():
             page.wait_for_timeout(100)
             counts.append(counters())
         print("DOM counters after each 72 disposals", json.dumps(counts))
+        assert page.evaluate("window.nextStudy") == 432 % page.evaluate("AriaMotion.catalog.length")
         assert counts[-1]["jsEventListeners"] <= counts[0]["jsEventListeners"] + 2
         assert counts[-1]["nodes"] <= counts[0]["nodes"] + 8
         assert not errors, errors

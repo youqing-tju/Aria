@@ -13,7 +13,7 @@
     pocket: ["Panel travel", "slide"]
   };
   AriaMotion.inspectorTrace = function inspectorTrace() {
-    const chart = $("#curve"), dot = $("#probe"), scrub = $("#scrub"), still = $("#still");
+    const chart = $("#trace-curve"), dot = $("#probe"), scrub = $("#scrub"), still = $("#still");
     let study, field, recording = false, cache = {};
     let frames = [], revision = 0, drawn = -1;
     function live() {

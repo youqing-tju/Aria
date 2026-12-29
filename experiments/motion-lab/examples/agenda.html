@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aria · A draft time and a full-day host</title>
+<style>
+  * { box-sizing: border-box; }
+  body { color: #22231f; background: #faf9f6; margin: 0; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 900px; margin: 5vh auto; padding: 0 20px; }
+  h1, h2, p { margin: 0 0 12px; }
+  h1 { letter-spacing: -.045em; font-size: clamp(32px, 6vw, 48px); }
+  h2 { font-size: 18px; }
+  p { color: #5c5e57; }
+  .pair { display: grid; gap: 26px; grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr); margin-top: 28px; }
+  #ruler { aspect-ratio: 8 / 5; border-radius: 20px; overflow: hidden; cursor: ew-resize; touch-action: pan-y; }
+  :focus-visible { outline: 3px solid #245bdc; outline-offset: 4px; }
+  ol { padding: 0; list-style: none; }
+  li { display: flex; gap: 16px; padding: 13px 12px; border-bottom: 1px solid #deded8; }
+  li strong { font-variant-numeric: tabular-nums; }
+  .chosen { background: #eeeae2; border-radius: 10px; }
+  .row, label { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .row { justify-content: space-between; margin: 16px 0; }
+  button, select { color: inherit; font: inherit; background: white; border-radius: 12px; border: 1px solid #dadbd2; padding: 8px 13px; cursor: pointer; }
+  button:disabled { opacity: .46; cursor: default; }
+  #apply { color: white; background: #22231f; }
+  output { display: block; margin: 18px 0; }
+  @media (max-width: 680px) { .pair { grid-template-columns: 1fr; } }
+</style>
+<main>
+  <h1>Draft a start time</h1>
+  <p>Fictional day. Only Apply changes the sample agenda. Reload to start over.</p>
+  <div class="pair">
+    <section>
+      <h2>Preview · Write for 30 minutes</h2>
+      <div id="ruler" tabindex="0" aria-describedby="help"></div>
+      <div class="row">
+        <label>Snap <select id="step"><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option></select></label>
+        <label>Palette <select id="skin"><option>Cobalt</option><option>Plum</option></select></label>
+      </div>
+      <p id="help">Drag or use arrow keys to propose a start. Escape cancels a drag. Changing settings discards the draft. The ruler covers 08:00–12:00 and rounds the preview.</p>
+      <output id="proposal"></output>
+      <div class="row"><button id="cancel">Discard</button><button id="apply" disabled>Apply</button></div>
+    </section>
+    <section>
+      <h2>Host agenda</h2>
+      <p>May 14 · UTC</p>
+      <ol id="agenda"></ol>
+      <p>Outside hours and exact minutes stay with the host. Overlapping draft slots are rejected.</p>
+    </section>
+  </div>
+</main>
+<script src="../src/motion.js"></script>
+<script src="../src/domain.js"></script>
+<script src="../src/models.js"></script>
+<script src="../src/catalog.js"></script>
+<script src="../src/skins.js"></script>
+<script src="../src/paint.js"></script>
+<script src="../src/views/timeline.js"></script>
+<script src="../src/runtime.js"></script>
+<script>
+  "use strict";
+  const $ = selector => document.querySelector(selector);
+  const { timeText } = AriaMotion.domain;
+  const day = {
+    date: "2026-05-14", zone: "UTC",
+    items: [
+      { id: "walk", name: "Walk", start: 432, minutes: 25 },
+      { id: "read", name: "Read", start: 540, minutes: 30 },
+      { id: "write", name: "Write", start: 617, minutes: 30 },
+      { id: "sketch", name: "Sketch", start: 815, minutes: 50 }
+    ]
+  };
+  const item = day.items.find(row => row.id === "write");
+  const host = $("#ruler");
+  const preview = AriaMotion.mount(host, { id: "timeline", value: item.start });
+  let draft = null;
+  let tuning = false;
+
+  function displayDay() {
+    const rows = [...day.items].sort((a, b) => a.start - b.start);
+    $("#agenda").replaceChildren(...rows.map(row => {
+      const li = document.createElement("li");
+      li.dataset.id = row.id;
+      li.classList.toggle("chosen", row === item);
+      const time = document.createElement("strong");
+      time.textContent = timeText(row.start);
+      li.append(time, row.name);
+      return li;
+    }));
+  }
+
+  function allowed(start) {
+    return Number.isInteger(start) && start >= 480 && start <= 720 &&
+      !day.items.some(row => row !== item && start < row.start + row.minutes &&
+        row.start < start + item.minutes);
+  }
+  function displayPreview() {
+    const time = timeText(preview.getValue());
+    $("#apply").disabled = !allowed(draft) || draft === item.start;
+    $("#proposal").textContent = draft === null ? "Preview " + time + " · No pending change" :
+      allowed(draft) ? "Proposed start " + time : time + " overlaps another item";
+  }
+  function discard() {
+    draft = null;
+    preview.setValue(item.start, { instant: true });
+    displayPreview();
+  }
+  function configure() {
+    // An interval change may synchronously emit a rounded preview value.
+    tuning = true;
+    try {
+      preview.configure({ skin: $("#skin").value, parameters: { step: Number($("#step").value) } });
+    } finally {
+      tuning = false;
+    }
+    discard();
+  }
+
+  host.addEventListener("aria-motion-change", event => {
+    if (tuning) return;
+    draft = event.detail.value;
+    displayPreview();
+  });
+  $("#step").addEventListener("change", configure);
+  $("#skin").addEventListener("change", configure);
+  $("#cancel").addEventListener("click", discard);
+  $("#apply").addEventListener("click", () => {
+    if (host.dataset.dragging || !allowed(draft) || draft !== preview.getValue()) return;
+    item.start = draft;
+    displayDay();
+    discard();
+  });
+  displayDay();
+  displayPreview();
+</script>
+</html>

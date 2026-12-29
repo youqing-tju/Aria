@@ -104,7 +104,7 @@ def study(page, item):
       input.value = Math.floor(input.max / 2);
       input.dispatchEvent(new Event('input'));
       return !document.querySelector('#still').hidden && commits.length === 1 &&
-        !document.querySelector('#curve').getAttribute('d').includes('NaN');
+        !document.querySelector('#trace-curve').getAttribute('d').includes('NaN');
     }"""), name
     page.click("#live")
     page.click('[aria-controls="controls"]')
@@ -153,6 +153,7 @@ def main():
     parser.add_argument("--entry", default=str(LAB / "index.html"))
     parser.add_argument("--executable")
     parser.add_argument("--group", help="Limit detailed interaction checks to one category")
+    parser.add_argument("--fast", action="store_true", help="Double the simulation rate for development checks")
     parser.add_argument("--axe", type=Path)
     args = parser.parse_args()
     errors = []
@@ -169,7 +170,8 @@ def main():
         assert chosen
         if args.group:
             page.select_option("#category", args.group)
-        page.evaluate("AriaMotion.policy.setRate(2)")
+        if args.fast:
+            page.evaluate("AriaMotion.policy.setRate(2)")
         for spec in chosen:
             study(page, spec)
             assert not errors, errors

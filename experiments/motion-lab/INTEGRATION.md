@@ -51,11 +51,13 @@ User actions, `activate()`, and resets or reconfiguration that change the value 
 
 Time lens is a four-hour ruler from 08:00 through 12:00. Keep the full date, time zone, duration and original minute in the host. Never round-trip a whole schedule through this demo. Build its preview from a copy inside the visible window. Keep out-of-window entries intact. A `configure` call that changes the snap interval can round a value and emit a change. Treat `aria-motion-change` as preview state. Persist a proposed edit only following an explicit user commit, such as a host Apply button, after host validation. Cancel, Escape, lost capture, reset, palette and tuning changes must leave the appointment untouched.
 
+The [draft time editor](examples/agenda.html) starts with 10:17 in its in-memory agenda. The default five-minute preview shows 10:15. Change the step to ten minutes to see 10:20 while the host retains 10:17. Press Home and Page Up to test a conflict at 09:00, then Page Up once more and Apply to accept 10:00. Only the Apply handler writes a validated draft. It checks the current preview again before updating the selected row. A production host must also handle concurrent changes, dates, time zones and daylight saving.
+
 ## Additional studies
 
 Load the core files through `paint.js` in [index order](index.html), then [studio.js](src/studio.js), the chosen file from [studies](src/studies) and [runtime.js](src/runtime.js). The studio registers metadata and draw functions only. A mount creates the input adapter and a spring bank. Each new study accepts a bounded integer from zero through its manifest's `max`. Read the initial value from `initial`. The local states or formatter map the integer to a label. Use a focusable div for a slider and a button otherwise. Give a dragging surface the CSS `touch-action` from its manifest's `touch` field. Provide a scroll margin for vertical and two-dimensional gestures.
 
-The studio keeps a separate committed integer, direct drag position, delayed follower, pressure and impact. Each study supplies its own geometry, gesture mapping and optional release rule. `parameters.period` is the spring period in milliseconds. `parameters.detail` controls a named feature of that study. The coordinates supplied to a drag function are in the same 480 by 300 space as the painter. The studio shares palette tokens while the six original renderers keep their own skins. No study needs the gallery or a network request.
+The studio separates a committed integer from the direct drag position. A view requests only the extra motion signals it draws. Declare `follower` for lag or tail, `pressure` for press depth and `impact` for a release impulse in the definition's `signals` array. The paint probe checks those declarations. Each study supplies its own geometry, gesture mapping and optional release rule. `parameters.period` is the spring period in milliseconds. `parameters.detail` controls a named feature of that study. The coordinates supplied to a drag function are in the same 480 by 300 space as the painter. The studio shares palette tokens while the six original renderers keep their own skins. No study needs the gallery or a network request.
 
 ## Where to change things
 
@@ -66,6 +68,12 @@ The studio keeps a separate committed integer, direct drag position, delayed fol
 5. To add a study, register a value type, gesture adapter, catalog entry, palettes, painter and trace channel. Load the new view in `index.html` and exercise its extremes and reversals in both test suites. The runtime and other views need no changes for a control following an existing input pattern.
 
 The clock advances only pending, visible studies. The time step is capped at 64 ms before playback scaling. The first resumed frame starts with no elapsed time. The system preference and the gallery reduction switch combine using OR. Reduced motion snaps spring targets, disables magnetic hover, and preserves direct manipulation and the committed result. There is no ambient loop. The backing width is capped at 1,440 pixels and device scale at 2. A palette or size change invalidates the cached artwork.
+
+## Browsing and reuse at scale
+
+[Atlas](src/atlas.js) observes image slots with a 160 px margin. It creates deterministic previews from each manifest's defaults. An iteration starts up to three images, checking a five-millisecond budget between images. A single render can exceed this budget. One 328 by 205 buffer is reused, with temporary layers for the original six. The new renderers skip their reusable paper layer when drawing a single still. The buffer and observation queue are released on layout or filter changes. Atlas pauses in the background and behind modal dialogs.
+
+The List and Atlas render metadata first. Each mounts only the active study, while Tiles mounts one page of at most six. A released controller contributes its typed value and preset to page-local state. The next mount starts at that value. Bookmarks store IDs only in local storage and fall back to the current session. No user schedule or interaction history is saved. A filtered gallery remains the inspector's navigation order.
 
 ## Tradeoffs
 

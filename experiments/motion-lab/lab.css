@@ -334,12 +334,12 @@ article .pin { position: absolute; right: 44px; bottom: 5px; width: 34px; height
   .layout { justify-self: start; }
 }
 @media (max-width: 620px) {
-  .filters { grid-template-columns: minmax(0,1fr) auto; }
+  .filters { grid-template-columns: minmax(0, 1fr) auto auto; }
   #search { grid-column: 1 / -1; }
-  #category { grid-row: 2; min-width: 0; }
+  #category { grid-row: 2; grid-column: 1 / 3; min-width: 0; }
   #matches { grid-column: 1; margin-left: 0; }
-  .layout { grid-row: 3; grid-column: 2; justify-self: end; }
-  #saved { grid-row: 2; grid-column: 2; }
+  .layout { grid-row: 3; grid-column: 2 / 4; justify-self: end; }
+  #saved { grid-row: 2; grid-column: 3; }
   .pagination { grid-row: 4; grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; }
   .list .group { display: none; }
   .list .title-set { width: auto; flex: 1; }
@@ -351,4 +351,82 @@ article .pin { position: absolute; right: 44px; bottom: 5px; width: 34px; height
   .stepper { gap: 4px; }
   .demo .row { flex-wrap: wrap; gap: 10px; }
   .demo .buttons { margin-left: auto; }
+}
+
+/* Static atlas and compact browse layouts share one caption and save control. */
+.pin { display: grid; place-items: center; }
+.pin .icon { width: 18px; height: 18px; }
+.pin[aria-pressed=true] .icon { fill: currentColor; }
+#pose { width: 125px; height: 41px; border-radius: 22px; text-align: center; }
+.gallery.atlas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.atlas .slot { border-radius: 15px; }
+.atlas img { width: 100%; height: 100%; display: block; border-radius: inherit; }
+.atlas .caption { gap: 10px; padding-top: 12px; }
+.atlas .caption::before { content: ""; position: absolute; inset: 0; border-radius: 15px; }
+.atlas .caption:hover::before { box-shadow: 0 0 0 4px var(--faint); }
+.atlas .caption:focus-visible { outline: 0; }
+.atlas .caption:focus-visible::before { outline: 3px solid var(--focus); outline-offset: 5px; }
+.atlas .launch { display: none; }
+.atlas .name { font-size: 16px; }
+.atlas .hint { font-size: 13px; }
+.atlas .pin { right: 0; bottom: 3px; }
+@media (max-width: 1100px) {
+  .gallery.atlas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .layout button { padding-inline: 10px; }
+}
+@media (max-width: 930px) {
+  .filters { grid-template-columns: auto auto minmax(0, 1fr) auto; }
+  #category { min-width: 155px; }
+  .layout button { padding-inline: 13px; }
+  .gallery.atlas { gap: 16px; }
+}
+@media (max-width: 780px) {
+  .gallery.atlas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .filters { grid-template-columns: minmax(0, 1fr) auto auto; }
+  #category { min-width: 0; padding-inline: 8px; }
+  .layout button { padding-inline: 10px; }
+  .transport { flex-wrap: wrap; }
+  #pose { width: 110px; min-width: 0; }
+  #saved { max-width: 148px; justify-self: end; }
+}
+@media (max-width: 490px) {
+  .atlas .name { font-size: 14px; line-height: 1.25; }
+  .atlas .hint { font-size: 12px; }
+  .atlas .title-set { padding-right: 27px; min-width: 0; overflow-wrap: anywhere; }
+  .atlas .caption { gap: 5px; align-items: flex-start; }
+  .atlas .index { font-size: 11px; }
+  .atlas .pin { bottom: -1px; right: 0; width: 27px; height: 32px; }
+  .atlas .pin .icon { width: 15px; height: 15px; }
+  .gallery.atlas { gap: 22px 12px; }
+}
+@media (max-width: 369px) {
+  .atlas .caption { display: grid; gap: 2px; padding-top: 7px; }
+  .atlas .title-set { padding-right: 0; }
+  .atlas .hint { padding-right: 28px; min-height: 22px; line-height: 22px; }
+  .atlas .name { overflow-wrap: anywhere; }
+  #rates button { padding-inline: 4px; min-width: 42px; }
+  .atlas .pin { bottom: -1px; height: 24px; }
+  .gallery.atlas { align-items: start; }
+}
+
+/* Keep filtering within reach as visitors browse a long list. */
+@media (min-height: 650px) {
+  .browse:has(.list, .atlas) .filters {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    background: var(--page);
+    box-shadow: 0 -8px var(--page), 0 8px var(--page);
+    padding-block: 8px;
+    margin-block: -8px 15px;
+  }
+  .gallery:is(.list, .atlas) :is(button, article) { scroll-margin-top: 90px; }
+}
+@media (min-height: 650px) and (max-width: 930px) {
+  .gallery:is(.list, .atlas) :is(button, article) { scroll-margin-top: 122px; }
+}
+@media (min-height: 650px) and (max-width: 620px) {
+  .gallery:is(.list, .atlas) :is(button, article) { scroll-margin-top: 169px; }
 }

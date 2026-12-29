@@ -42,9 +42,16 @@ CHECK = """group => {
         const settings = Object.fromEntries(Object.entries(spec.parameters).map(([key,p])=>[key,p[end]]));
         const model = A.models.create(id,settings);
         model.tune();
-        const cache = {};
+        let cache = {};
         function draw() {
-          const s = model.state();
+          const signal = { lag: "follower", tail: "follower", p: "pressure", kick: "impact" };
+          const s = new Proxy(model.state(), {
+            get(target, key) {
+              if (!spec.original && signal[key] && !spec.signals.includes(signal[key]))
+                throw Error(current + " needs " + signal[key]);
+              return target[key];
+            }
+          });
           c.save();
           c.scale(0.5,0.5);
           A.views[id](c,s,settings,tokens,cache);
@@ -88,6 +95,14 @@ CHECK = """group => {
           model.cancel();
           model.advance(0,true);
           draw();
+          // A retuned renderer with a warm cache must match a fresh mount.
+          settings.detail = spec.parameters.detail[end === "min" ? "max" : "min"];
+          model.tune();
+          draw();
+          const warm = canvas.toDataURL();
+          cache = {};
+          draw();
+          if (warm !== canvas.toDataURL()) throw Error(current + " stale cached geometry");
         }
       }
     }

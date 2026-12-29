@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aria · Preset player</title>
+<style>
+  * { box-sizing: border-box; }
+  body { color: #22231f; background: #faf9f6; margin: 0; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 990px; margin: 6vh auto; padding: 0 22px; }
+  h1, h2, p { margin: 0 0 13px; }
+  h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.15; letter-spacing: -.05em; }
+  h2 { font-size: 18px; }
+  p { color: #5a5b56; }
+  a { color: inherit; text-underline-offset: 3px; }
+  .grid { display: grid; grid-template-columns: 1fr minmax(280px, .7fr); gap: 34px; margin-top: 28px; }
+  section { min-width: 0; }
+  #slot { width: 100%; aspect-ratio: 8 / 5; position: relative; }
+  #slot > * { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 0; border-radius: 20px; cursor: pointer; }
+  button, textarea { font: inherit; color: inherit; border: 1px solid #deded8; padding: 8px 14px; border-radius: 12px; background: white; }
+  button { cursor: pointer; }
+  button:disabled { opacity: .52; cursor: default; }
+  label { display: block; margin-bottom: 13px; font-size: 18px; font-weight: 650; }
+  textarea { width: 100%; font: 14px/1.55 ui-monospace, monospace; padding: 14px; resize: vertical; }
+  .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 14px 0; }
+  #load { color: white; background: #22231f; }
+  #result { margin-right: auto; font-weight: 600; }
+  #source, #error { overflow-wrap: anywhere; font-size: 14px; }
+  #source { font-family: ui-monospace, monospace; }
+  #error { color: #a12712; }
+  :focus-visible { outline: 3px solid #245bdc; outline-offset: 4px; }
+  @media (max-width: 730px) { .grid { grid-template-columns: 1fr; } }
+</style>
+<main>
+  <h1>Preset player</h1>
+  <p>Choose Copy preset in the <a href="../index.html">gallery</a>, paste the JSON here and select Load preset.</p>
+  <div class="grid">
+    <section aria-labelledby="name">
+      <h2 id="name">Preview</h2>
+      <div id="slot"></div>
+      <div class="row">
+        <output id="result"></output>
+        <button id="play" disabled>Try it</button>
+      </div>
+      <p id="action"></p>
+    </section>
+    <section>
+      <label for="preset">Preset JSON</label>
+      <textarea id="preset" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off">{
+  "id": "ribbon",
+  "skin": "Sky",
+  "parameters": {
+    "period": 440,
+    "detail": 26
+  }
+}</textarea>
+      <div class="row">
+        <button id="load">Load preset</button>
+        <button id="example">Use example</button>
+      </div>
+      <p id="error" role="alert"></p>
+      <p id="source"></p>
+      <p>One live control. Loads local renderers on demand. No values are saved.</p>
+    </section>
+  </div>
+</main>
+<script src="../src/motion.js"></script>
+<script src="../src/domain.js"></script>
+<script src="../src/models.js"></script>
+<script src="../src/catalog.js"></script>
+<script src="../src/skins.js"></script>
+<script src="../src/paint.js"></script>
+<script src="../src/studio.js"></script>
+<script src="../src/runtime.js"></script>
+<script src="registry.js"></script>
+<script>
+  "use strict";
+  const $ = selector => document.querySelector(selector);
+  const A = AriaMotion;
+  const record = v => !!v && typeof v === "object" && !Array.isArray(v);
+  let current;
+  async function ensureView(id) {
+    // Files come exclusively from a generated local allowlist. A preset cannot supply a URL.
+    if (typeof id !== "string" || !Object.hasOwn(A.files, id)) throw Error("Unknown study ID.");
+    if (!A.views[id]) {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "../src/" + A.files[id];
+        script.onload = resolve;
+        script.onerror = () => reject(Error("Missing local renderer. Keep the source directory with this page."));
+        document.head.append(script);
+      });
+    }
+    return A.catalog.find(s => s.id === id);
+  }
+
+  async function load() {
+    if ($("#load").disabled) return;
+    $("#load").disabled = $("#example").disabled = true;
+    $("#error").textContent = "";
+    try {
+      const preset = JSON.parse($("#preset").value);
+      if (!record(preset) || Object.keys(preset).some(k => !["id", "skin", "parameters"].includes(k)))
+        throw Error("Use a preset with an ID, optional skin and numeric parameters.");
+      const { id, skin, parameters = {} } = preset;
+      const spec = await ensureView(id);
+      if (skin !== undefined && (typeof skin !== "string" || !Object.hasOwn(A.skins[id], skin)))
+        throw Error("Unknown palette for this study.");
+      if (!record(parameters) || Object.entries(parameters).some(([k, v]) =>
+        !Object.hasOwn(spec.parameters, k) || !Number.isFinite(v)))
+        throw Error("Check the parameter names and numeric values.");
+
+      const element = document.createElement(spec.role === "slider" ? "div" : "button");
+      element.tabIndex = 0;
+      element.style.touchAction = spec.touch || (spec.original ? "pan-y" : "manipulation");
+      element.setAttribute("aria-describedby", "action");
+      const next = A.mount(element, { id, skin, parameters });
+      current?.destroy();
+      current = next;
+      $("#slot").replaceChildren(element);
+      $("#play").disabled = false;
+      $("#name").textContent = spec.name;
+      $("#result").textContent = current.snapshot();
+      $("#action").textContent = spec.action;
+      $("#source").textContent = "src/" + A.files[id];
+      $("#preset").value = JSON.stringify(current.config(), null, 2);
+    } catch (error) {
+      $("#error").textContent = error instanceof SyntaxError ? "Enter valid JSON." : error.message;
+    } finally {
+      $("#load").disabled = $("#example").disabled = false;
+    }
+  }
+  $("#slot").addEventListener("aria-motion-change", e => { $("#result").textContent = e.detail.label; });
+  $("#play").addEventListener("click", () => current.activate());
+  $("#load").addEventListener("click", load);
+  $("#example").addEventListener("click", () => {
+    $("#preset").value = $("#preset").defaultValue;
+    load();
+  });
+  load();
+</script>
+</html>

@@ -8,13 +8,14 @@
   const number = index => String(index + 1).padStart(2, "0");
   const gallery = $("#gallery"), search = $("#search"), category = $("#category");
   const pageSize = 6, storageKey = "aria-motion-stars";
-  let active = null, returnTo = null, page = 0, list = false, onlySaved = false;
+  let active = null, returnTo = null, page = 0, layout = "tiles", onlySaved = false;
+  const atlas = A.atlas();
   const studies = A.catalog.map((spec, index) => ({
     spec, index, saved: { id: spec.id },
     terms: [spec.name, spec.id, spec.hint, spec.action, spec.use, spec.group, spec.channel,
       spec.role, spec.original ? "original" : ""].join(" ").toLowerCase()
   }));
-  let matches = studies, starred;
+  let matches = studies, starred, savedChanged = false;
   try {
     const ids = JSON.parse(localStorage.getItem(storageKey));
     starred = new Set(studies.map(s => s.spec.id).filter(id => Array.isArray(ids) && ids.includes(id)));
@@ -25,7 +26,6 @@
     button.setAttribute("aria-pressed", saved);
     button.title = (saved ? "Unsave " : "Save ") + study.spec.name;
     button.setAttribute("aria-label", button.title);
-    button.textContent = saved ? "★" : "☆";
     $("#saved").textContent = "Saved " + starred.size;
   }
   function toggle(study) {
@@ -34,8 +34,14 @@
     else starred.add(id);
     try { localStorage.setItem(storageKey, JSON.stringify([...starred])); } catch { /* Session only. */ }
     if (study.pin) pin(study.pin, study);
-    if (active) pin($("#bookmark"), active);
-    else if (onlySaved) filter(false);
+    if (active) {
+      pin($("#bookmark"), active);
+      savedChanged = onlySaved;
+    } else if (onlySaved) {
+      const index = matches.indexOf(study);
+      filter(false);
+      (matches[index]?.pin ?? matches[index - 1]?.pin ?? $("#saved")).focus();
+    }
   }
   function mount(study) {
     if (study.control) return;
@@ -64,6 +70,10 @@
     study.control = study.surface = null;
   }
   function render() {
+    // A native close event can arrive after the user has requested a new layout.
+    if (active && !inspector.open) finishClose();
+    atlas.clear();
+    const list = layout === "list", stills = layout === "atlas", tiles = layout === "tiles";
     for (const study of studies) {
       drop(study);
       study.slot = study.caption = study.pin = null;
@@ -71,20 +81,27 @@
     const size = matches.length;
     const pages = Math.ceil(size / pageSize);
     page = Math.max(0, Math.min(page, pages - 1));
-    const first = list ? 0 : page * pageSize;
-    const shown = list ? matches : matches.slice(first, first + pageSize);
+    const first = page * pageSize;
+    const shown = tiles ? matches.slice(first, first + pageSize) : matches;
     gallery.replaceChildren();
     gallery.classList.toggle("list", list);
+    gallery.classList.toggle("atlas", stills);
+    $("#intro-note").textContent = tiles ? "Play a tile or explore Atlas." :
+      stills ? "Open a preview to play." : "Open a study to play or tune it.";
     $("#matches").textContent = size + (size === 1 ? " match" : " matches");
     $("#empty").hidden = Boolean(size);
     $("#page").replaceChildren(...Array.from({ length: pages }, (_, i) =>
       new Option((i + 1) + " / " + pages, String(i))));
     $("#page").value = String(page);
-    $(".pagination").hidden = list || pages < 2;
+    $(".pagination").hidden = !tiles || pages < 2;
     $("#back-page").disabled = page === 0;
     $("#next-page").disabled = page >= pages - 1;
-    $("#play-all").disabled = list || size === 0;
-    $("#tiles").setAttribute("aria-pressed", !list);
+    $("#play-all").hidden = stills;
+    $("#pose").hidden = !stills;
+    $("#play-all span").textContent = list ? "Open first" : "Play page";
+    $("#play-all").disabled = size === 0;
+    $("#tiles").setAttribute("aria-pressed", tiles);
+    $("#atlas").setAttribute("aria-pressed", stills);
     $("#list").setAttribute("aria-pressed", list);
     $("#saved").setAttribute("aria-pressed", onlySaved);
     $("#saved").textContent = "Saved " + starred.size;
@@ -108,23 +125,37 @@
         group.className = "group";
         group.textContent = spec.group;
         caption.querySelector(".launch").before(group);
+      } else if (stills) {
+        atlas.attach(card.querySelector(".slot"), spec, $("#pose").value);
+        hint.textContent = spec.group;
       } else study.slot = card.querySelector(".slot");
       caption.addEventListener("click", () => {
         returnTo = caption;
-        location.hash = spec.id;
+        address(spec.id, true);
+        show(study);
       });
       gallery.append(card);
-      if (!list) mount(study);
+      if (tiles) mount(study);
     }
   }
+  function firstResult() {
+    const container = $(".browse");
+    if (!inspector.open && container.getBoundingClientRect().top < 0) container.scrollIntoView();
+  }
   function filter(reset = true) {
-    const words = search.value.trim().toLowerCase().split(/\s+/);
+    const query = search.value.trim().toLowerCase();
+    const words = query.split(/\s+/);
+    // A pasted shortlist retains stable catalog order and never changes saved stars.
+    const numbers = /^#?\d+(?:\s*[,\uFF0C]\s*#?\d+)*\s*[,\uFF0C]?$/.test(query)
+      ? new Set(query.match(/\d+/g).map(Number)) : null;
     matches = studies.filter(s => (!onlySaved || starred.has(s.spec.id)) &&
       (!category.value || s.spec.group === category.value) &&
-      words.every(word => word === "original" ? s.spec.original : /^#?\d+$/.test(word)
-        ? Number(word.replace("#", "")) === s.index + 1
-        : s.terms.includes(word)));
-    if (reset) page = 0;
+      (numbers ? numbers.has(s.index + 1) : words.every(word =>
+        word === "original" ? s.spec.original : s.terms.includes(word))));
+    if (reset) {
+      firstResult();
+      page = 0;
+    }
     render();
   }
   function clear() {
@@ -138,12 +169,31 @@
     const size = studies.filter(s => s.spec.group === name).length;
     category.add(new Option(name + " · " + size, name));
   }
+  window.addEventListener("keydown", e => {
+    if (e.key !== "/" || e.ctrlKey || e.altKey || e.metaKey || e.isComposing ||
+        e.target.matches?.("textarea,input,select,[contenteditable]") || inspector.open || notebook.open) return;
+    e.preventDefault();
+    firstResult();
+    search.focus();
+    search.select();
+  });
   search.addEventListener("input", () => filter());
+  search.addEventListener("keydown", e => {
+    if (e.key !== "Enter" || e.isComposing || e.repeat) return;
+    e.preventDefault();
+    const first = matches.find(s => s.caption);
+    if (first) {
+      first.caption.click();
+      returnTo = search;
+    }
+  });
   category.addEventListener("change", () => filter());
   $("#clear-filters").addEventListener("click", () => { clear(); search.focus(); });
   $("#saved").addEventListener("click", () => { onlySaved = !onlySaved; filter(); });
-  $("#list").addEventListener("click", () => { list = true; render(); });
-  $("#tiles").addEventListener("click", () => { list = false; render(); });
+  for (const button of all(".layout button")) {
+    button.addEventListener("click", () => { firstResult(); layout = button.id; render(); });
+  }
+  $("#pose").addEventListener("change", render);
   $("#back-page").addEventListener("click", () => { page--; render(); });
   $("#next-page").addEventListener("click", () => { page++; render(); });
   $("#page").addEventListener("change", e => { page = Number(e.target.value); render(); });
@@ -167,7 +217,10 @@
     button.addEventListener("click", () => A.policy.setRate(Number(button.dataset.rate)));
   }
   $("#speed").addEventListener("change", e => A.policy.setRate(Number(e.target.value)));
-  $("#play-all").addEventListener("click", () => live().forEach(s => s.control.activate()));
+  $("#play-all").addEventListener("click", () => {
+    if (layout === "list") matches[0]?.caption.click();
+    else live().forEach(s => s.control.activate());
+  });
   $("#theme").addEventListener("click", () => {
     const dark = document.documentElement.dataset.theme !== "dark";
     document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -280,6 +333,7 @@
   });
 
   function applyVisibility() {
+    atlas.pause(notebook.open || active);
     for (const study of live()) study.control.pause(notebook.open || (active && study !== active));
   }
   function restore() {
@@ -296,7 +350,7 @@
     if (notebook.open) notebook.close();
     restore();
     if (!matches.includes(study)) clear();
-    if (!list && !study.slot) {
+    if (layout === "tiles" && !study.slot) {
       page = Math.floor(matches.indexOf(study) / pageSize);
       render();
     }
@@ -329,42 +383,72 @@
     inspector.scrollTop = 0;
     applyVisibility();
   }
+  // Inline and sandboxed previews may have an opaque origin. Navigation and
+  // cleanup must work even if the host disallows access to browser history.
+  let linkable = ["http:", "https:", "file:"].includes(location.protocol);
+  function address(id, remember = false) {
+    if (!linkable) return;
+    const url = new URL(location.href);
+    url.hash = id;
+    if (url.href === location.href) return;
+    try {
+      if (remember) history.pushState(null, "", url.href);
+      else history.replaceState(null, "", url.href);
+    } catch {
+      linkable = false;
+    }
+  }
   function route() {
     const study = studies.find(s => s.spec.id === location.hash.slice(1));
-    if (study) show(study);
-    else if (inspector.open) inspector.close();
+    if (study) {
+      if (active !== study || !inspector.open) show(study);
+    } else if (inspector.open) dismissStudy();
   }
   function step(n) {
     const next = matches[(matches.indexOf(active) + n + matches.length) % matches.length];
-    history.replaceState(null, "", "#" + next.spec.id);
+    address(next.spec.id);
     show(next);
   }
   $("#next").addEventListener("click", () => step(1));
   $("#previous").addEventListener("click", () => step(-1));
-  inspector.addEventListener("close", () => {
-    if (inspector.open) return;
+  function finishClose() {
+    if (inspector.open || !active) return;
     if (active && location.hash === "#" + active.spec.id) {
-      history.replaceState(null, "", location.pathname + location.search);
+      address("");
     }
     const previous = active;
     const focus = returnTo?.isConnected ? returnTo : active?.caption;
     returnTo = null;
     restore();
     applyVisibility();
-    if (onlySaved) filter(false);
+    if (savedChanged) {
+      if (onlySaved) filter(false);
+      savedChanged = false;
+    }
     (focus?.isConnected ? focus : previous?.caption ?? search).focus({ preventScroll: true });
+  }
+  function dismissStudy() {
+    inspector.close();
+    finishClose();
+  }
+  inspector.addEventListener("close", finishClose);
+  inspector.addEventListener("cancel", event => {
+    event.preventDefault();
+    dismissStudy();
   });
   $("#notes-button").addEventListener("click", () => { notebook.showModal(); applyVisibility(); });
   notebook.addEventListener("close", applyVisibility);
   for (const dialog of [inspector, notebook]) {
-    dialog.querySelector(".close").addEventListener("click", () => dialog.close());
+    const dismiss = dialog === inspector ? dismissStudy : () => dialog.close();
+    dialog.querySelector(".close").addEventListener("click", dismiss);
     dialog.addEventListener("click", event => {
       if (event.target !== dialog) return;
       const r = dialog.getBoundingClientRect();
       if (event.clientX < r.left || event.clientX > r.right ||
-          event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+          event.clientY < r.top || event.clientY > r.bottom) dismiss();
     });
   }
+  window.addEventListener("popstate", route);
   window.addEventListener("hashchange", route);
   render();
   route();
