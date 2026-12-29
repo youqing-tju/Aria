@@ -21,6 +21,8 @@ On 29 December 2026, the [recovered offline gallery](https://github.com/youqing-
 
 The next offline build passed all 100 interaction cases, the research audit of all records on both entries, 124 Node tests, 23-width layout checks, 700 inspector steps and the original desktop and emulated touch scenarios. In the same browser, 1,200 RGBA pose samples and 400 Atlas encodings matched the reference. Automated accessibility checks found no violations in the tested states and left some contrast and accessible-name checks inconclusive.
 
+See the [curation log](CURATION.md) for additions after the guide checkpoint, per-batch tests and offline digests.
+
 ## Theme browser checkpoint
 
 The 15-reference guide keeps the 100 playable studies separate from external works. Its first offline build with canonical GitHub links was 564,372 bytes with SHA-256 `0fd0d103fd97fe326cc81be5d427b8c372476f7694ec0b24e6726e784925d919`. It passed 127 Node tests and first-registration checks for all 100 IDs.

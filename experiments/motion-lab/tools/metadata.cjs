@@ -119,6 +119,8 @@ for (const [id, values] of Object.entries(followUp.pointerup_to_draw_ms)) {
 const themes = json("collection/themes.json");
 unique(themes.map(t => t.id), "Duplicate theme IDs");
 unique(themes.map(t => t.preview), "Duplicate theme preview");
+assert.deepEqual(themes.map(t => t.kind), themes.map(t => t.kind).sort(), "Group scenes before UI sets");
+unique(themes.map(t => t.title), "Duplicate theme title");
 for (const theme of themes) {
   const { id, kind, title, creators, previewCheck, license, related } = theme;
   assert(slug.test(id) && !Object.hasOwn(studies, id), id);
@@ -128,6 +130,8 @@ for (const theme of themes) {
   if (previewCheck === "interaction") assert(theme.checkNote?.length, id);
   link(theme.preview);
   link(theme.source);
+  assert.notEqual(theme.preview, theme.source, id + " needs a separate primary source");
+  unique(theme.evidence.map(e => e.label), id + " repeats a link label");
   assert(license.code && license.media && license.scope, id);
   assert(["permissive", "limited", "declared", "conflict", "unknown"].includes(license.status), id);
   if (license.terms || license.status !== "unknown") link(license.terms);

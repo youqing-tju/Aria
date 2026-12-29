@@ -43,6 +43,8 @@ python3 -B tests/provenance.py
 node --test tests/*.test.cjs
 ```
 
+For a new curation batch, save the previous `themes.json` outside the checkout, then run `python3 -B tests/themes.py --entry /path/to/gallery.html --changes-from /path/to/previous.json`. The browser checks every packed record against the manifest and all tag results. It visits the comparison links of changed records, including additions. A missing prior ID fails the test. Omit the last option to exercise every comparison.
+
 The compiler verifies exact identity and order against the actual gallery, checks source line anchors, retains every previous citation, validates tags and evidence, and refuses to associate old timings with a changed engine. The generated [metadata script](../src/metadata.js) lets the single-file gallery run directly from disk. The `--json` export includes the join tables, not any visitor data.
 
 ## Future portability

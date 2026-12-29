@@ -30,6 +30,16 @@ test("related themes and study references have independent identifiers", () => {
   }
 });
 
+test("comparisons name every linked study and distinguish evidence from the preview", () => {
+  for (const row of themes) {
+    for (const id of row.related) {
+      assert(row.connection.includes(studies[id].name), row.id + " omits " + id);
+    }
+    const urls = [row.preview, row.source, row.license.terms, ...row.evidence.map(e => e.url)].filter(Boolean);
+    assert.equal(urls.length, new Set(urls).size, row.id);
+  }
+});
+
 test("rights records keep scope, conflicting evidence and stable GitHub file revisions", () => {
   const check = url => {
     if (url?.startsWith("https://github.com/") && url.includes("/blob/")) {

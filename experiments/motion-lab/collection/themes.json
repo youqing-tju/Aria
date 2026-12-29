@@ -421,6 +421,185 @@
     "checkNote": "Scrolled the creator’s live preview from daylight to a starry night, then back to daylight. The foreground and headings changed in both directions."
   },
   {
+    "id": "deep-column",
+    "kind": "scene",
+    "title": "The Deep Sea",
+    "creators": [
+      "Neal Agarwal · interactive essay",
+      "Harri Pettitt-Wade · editing and feedback"
+    ],
+    "preview": "https://neal.fun/deep-sea/",
+    "previewCheck": "interaction",
+    "source": "https://neal.fun/",
+    "sourceLabel": "Creator’s project index",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown",
+      "media": "Unknown · species illustrations",
+      "scope": "The live essay identifies its maker and editor. No first-party source repository or redistribution terms verified."
+    },
+    "tags": {
+      "style": [
+        "natural",
+        "editorial",
+        "atmospheric"
+      ],
+      "interaction": [
+        "scroll",
+        "keyboard"
+      ],
+      "motion": [
+        "depth",
+        "tracking",
+        "reveal"
+      ],
+      "use": [
+        "data",
+        "reading",
+        "storytelling"
+      ],
+      "technology": [
+        "layers-dom",
+        "text"
+      ]
+    },
+    "observe": "Page down twice, then up once. Watch the meter while looking for the same animal on the return trip.",
+    "mechanism": "Scroll distance stands for depth. A meter stays with the reader while uneven gaps between animals give empty stretches of water their own duration.",
+    "connection": "Document minimap links two scales. Scroll tide turns progress into water height. Carry counter lets you check a number on the return trip. Which cue preserves your place in a sparse section?",
+    "related": [
+      "minimap",
+      "tide",
+      "carry"
+    ],
+    "evidence": [],
+    "checkNote": "Page Down took the readout from 37 m to 86 m. Page Up restored 37 m and the manatee in this viewport.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "id": "watch-train",
+    "kind": "scene",
+    "title": "Mechanical Watch",
+    "creators": [
+      "Bartosz Ciechanowski · interactive diagrams and writing"
+    ],
+    "preview": "https://ciechanow.ski/mechanical-watch/",
+    "previewCheck": "page",
+    "source": "https://ciechanow.ski/archives/",
+    "sourceLabel": "Author’s archive",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown",
+      "media": "Copyright · Bartosz Ciechanowski",
+      "scope": "The article carries the author’s copyright notice. The suggested actions follow his written instructions. No redistribution grant verified."
+    },
+    "tags": {
+      "style": [
+        "mechanical",
+        "industrial",
+        "diagram"
+      ],
+      "interaction": [
+        "drag",
+        "scrub",
+        "automatic"
+      ],
+      "motion": [
+        "rotation",
+        "projection",
+        "transfer"
+      ],
+      "use": [
+        "simulation",
+        "time",
+        "illustration"
+      ],
+      "technology": [
+        "projection"
+      ]
+    },
+    "observe": "Rotate the complete movement. Use the slider to look inside, then find the wind-and-release example in the mainspring section.",
+    "mechanism": "Separating the view angle from stored energy lets a reader inspect a mechanism from the side without changing what drives it. A global pause gives every diagram the same quiet state.",
+    "connection": "Compare the coupled shafts of Gear ratio, the stored force of Spring scale and the foot contact of Wind-up walker. Identify where energy enters and where movement is metered out.",
+    "related": [
+      "gears",
+      "scale",
+      "walker"
+    ],
+    "evidence": [
+      {
+        "label": "Gear diagrams",
+        "url": "https://ciechanow.ski/gears/"
+      }
+    ],
+    "advisory": "The original essay and control instructions loaded in our cloud browser. The opening diagram stayed blank, so we could not verify its playback.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "id": "polygon-neighbors",
+    "kind": "scene",
+    "title": "Parable of the Polygons",
+    "creators": [
+      "Vi Hart",
+      "Nicky Case"
+    ],
+    "preview": "https://ncase.me/polygons/",
+    "previewCheck": "page",
+    "source": "https://github.com/ncase/polygons",
+    "sourceLabel": "Playable essay repository",
+    "license": {
+      "status": "permissive",
+      "code": "CC0-1.0 · playable post",
+      "media": "CC0 · creators’ contribution",
+      "scope": "The authors explicitly dedicate the playable post to the public domain. External libraries, translations and linked materials require their own checks.",
+      "terms": "https://github.com/ncase/polygons/blob/3ec3fd74a52ce24f74790a47f117d1a3abefbbb7/README.md"
+    },
+    "tags": {
+      "style": [
+        "playful",
+        "geometric",
+        "diagram"
+      ],
+      "interaction": [
+        "drag",
+        "automatic",
+        "pick"
+      ],
+      "motion": [
+        "threshold",
+        "reflow",
+        "sequence"
+      ],
+      "use": [
+        "simulation",
+        "grouping",
+        "data"
+      ],
+      "technology": [
+        "canvas-2d",
+        "grid"
+      ]
+    },
+    "observe": "Move one unhappy shape into an empty space. In the automatic panel, change the preference threshold and compare the chart with the neighborhood.",
+    "mechanism": "The same facial cue explains a single move and a population-wide rule. Switching from a hand drag to a running model changes who is acting while preserving the visual vocabulary.",
+    "connection": "Cell garden shows discrete generations. Breathing room shows how one move alters nearby space. Schedule cascade makes the order of those consequences visible.",
+    "related": [
+      "automaton",
+      "packing",
+      "cascade"
+    ],
+    "evidence": [
+      {
+        "label": "Simulation and chart",
+        "url": "https://github.com/ncase/polygons/blob/3ec3fd74a52ce24f74790a47f117d1a3abefbbb7/play/automatic/automatic.html"
+      },
+      {
+        "label": "CC0 deed",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "reviewed": "2026-12-29"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -910,6 +1089,204 @@
         "url": "https://reactbits.dev/text-animations/scroll-float"
       }
     ],
+    "reviewed": "2026-12-29"
+  },
+  {
+    "id": "spinkit-tempo",
+    "kind": "system",
+    "title": "SpinKit · waiting in place",
+    "creators": [
+      "Tobias Ahlin"
+    ],
+    "preview": "https://tobiasahlin.com/spinkit/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/tobiasahlin/SpinKit",
+    "sourceLabel": "Spinner repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · SpinKit",
+      "media": "Unknown · surrounding site",
+      "scope": "The license covers the spinner project. The original site and current stylesheet present different selections. Do not assume a match by example number.",
+      "terms": "https://github.com/tobiasahlin/SpinKit/blob/742a71277c49b69053b5beb9fad80d720840a2ab/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "geometric"
+      ],
+      "interaction": [
+        "automatic",
+        "keyboard",
+        "tap"
+      ],
+      "motion": [
+        "projection",
+        "stagger",
+        "orbit",
+        "compression"
+      ],
+      "use": [
+        "feedback",
+        "progress"
+      ],
+      "technology": [
+        "css"
+      ]
+    },
+    "observe": "Use Right, then the edge arrow. Compare the instant a square almost vanishes with the pause as the dots bunch together.",
+    "mechanism": "One small footprint hosts several ways to mark time. Rotation changes the silhouette of a single sheet. Relative phase makes a set of dots accelerate as a group even when its center stays fixed.",
+    "connection": "Compare Hinge tile at its thinnest, Task orbit at a crowded turn and Finish loop as the check appears. Notice the extra cue that communicates completion.",
+    "related": [
+      "hinge",
+      "orbit",
+      "finish"
+    ],
+    "evidence": [
+      {
+        "label": "CSS keyframes",
+        "url": "https://github.com/tobiasahlin/SpinKit/blob/742a71277c49b69053b5beb9fad80d720840a2ab/spinkit.css"
+      }
+    ],
+    "checkNote": "Right changed the orange square to moving white dots. The on-screen arrow advanced to a mint panel with a pulsing disc.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "id": "reveal-continuity",
+    "kind": "system",
+    "title": "reveal.js · continuity across slides",
+    "creators": [
+      "Hakim El Hattab",
+      "reveal.js contributors"
+    ],
+    "preview": "https://revealjs.com/auto-animate/",
+    "previewCheck": "page",
+    "source": "https://github.com/hakimel/reveal.js",
+    "sourceLabel": "Presentation engine",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · reveal.js",
+      "media": "Unknown · linked decks and guide media",
+      "scope": "The notice applies to the presentation engine. Independently authored decks, illustrations and hosted services have separate terms.",
+      "terms": "https://github.com/hakimel/reveal.js/blob/e240e175232fa2de660a02bc0d7bf5f655b159bb/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "typographic",
+        "editorial"
+      ],
+      "interaction": [
+        "keyboard",
+        "tap"
+      ],
+      "motion": [
+        "shared-element",
+        "reflow",
+        "choreography",
+        "sequence"
+      ],
+      "use": [
+        "navigation",
+        "reading",
+        "layout"
+      ],
+      "technology": [
+        "layers-dom",
+        "css",
+        "text"
+      ]
+    },
+    "observe": "Step through the code-block pair. Track one line into the next slide, then compare the treatment of a new line with an individually stepped fragment.",
+    "mechanism": "Matching content across slides gives persistent objects a path. Explicit identities disambiguate duplicates. Fragments let one part of a slide advance while the rest waits for the reader.",
+    "connection": "Shared horizon promotes a single image. Cohort morph keeps a group identifiable across layouts. Proof mark changes one word in place. Try following just one object through each.",
+    "related": [
+      "hero",
+      "cohort",
+      "proof"
+    ],
+    "evidence": [
+      {
+        "label": "Matching controller",
+        "url": "https://github.com/hakimel/reveal.js/blob/e240e175232fa2de660a02bc0d7bf5f655b159bb/js/controllers/autoanimate.js"
+      },
+      {
+        "label": "Fragments",
+        "url": "https://revealjs.com/fragments/"
+      },
+      {
+        "label": "Slide transitions",
+        "url": "https://revealjs.com/transitions/"
+      }
+    ],
+    "reviewed": "2026-12-29"
+  },
+  {
+    "id": "charm-cells",
+    "kind": "system",
+    "title": "Bubbles · terminal feedback",
+    "creators": [
+      "Charmbracelet, Inc.",
+      "Bubbles contributors"
+    ],
+    "preview": "https://github.com/charmbracelet/bubbles#spinner",
+    "previewCheck": "page",
+    "source": "https://github.com/charmbracelet/bubbles/blob/e209d47ae15d0c36428dbcff20cd39c95d018267/progress/progress.go",
+    "sourceLabel": "Progress component",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · Bubbles",
+      "media": "Unknown · externally hosted examples",
+      "scope": "The license applies to the Bubbles package. The README links to examples and remote captures. Check their media and dependencies separately.",
+      "terms": "https://github.com/charmbracelet/bubbles/blob/e209d47ae15d0c36428dbcff20cd39c95d018267/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "typographic",
+        "retro",
+        "minimal"
+      ],
+      "interaction": [
+        "automatic",
+        "type"
+      ],
+      "motion": [
+        "sequence",
+        "elastic",
+        "threshold"
+      ],
+      "use": [
+        "feedback",
+        "progress",
+        "forms"
+      ],
+      "technology": [
+        "terminal",
+        "text",
+        "grid"
+      ]
+    },
+    "observe": "Compare Spinner, Progress and the text input in the project README. Watch how a small recurring mark differs from a bar moving toward a destination.",
+    "mechanism": "A sequence of glyphs can keep time inside one cell. A spring drives the filled length of a progress bar, while a cursor blinks on its own schedule. Discrete output still allows several kinds of rhythm.",
+    "connection": "In Flip-dot status, watch which cells change. Compare Packet chute while filling with Pixel courier on arrival. Decide what a single row of text would need to keep.",
+    "related": [
+      "flipdot",
+      "download",
+      "courier"
+    ],
+    "evidence": [
+      {
+        "label": "Spinner frames",
+        "url": "https://github.com/charmbracelet/bubbles/blob/e209d47ae15d0c36428dbcff20cd39c95d018267/spinner/spinner.go"
+      },
+      {
+        "label": "Cursor cadence",
+        "url": "https://github.com/charmbracelet/bubbles/blob/e209d47ae15d0c36428dbcff20cd39c95d018267/cursor/cursor.go"
+      },
+      {
+        "label": "Project guide",
+        "url": "https://github.com/charmbracelet/bubbles/blob/e209d47ae15d0c36428dbcff20cd39c95d018267/README.md"
+      }
+    ],
+    "advisory": "The preview opens the project README and its recorded terminal examples. No installation is required.",
     "reviewed": "2026-12-29"
   }
 ]

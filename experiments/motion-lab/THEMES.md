@@ -1,10 +1,18 @@
 # Theme field guide
 
-7 whole animated scenes and 8 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+10 whole animated scenes and 11 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
-The license column concerns only the stated code scope. 6 have permissive notices, 1 has a project declaration without a confirmed standalone license file, 1 has conflicting notices, 4 have restrictions or no grant, and 3 have unknown terms. Treat all works as link-only. No external artwork, software, audio or video is distributed.
+All references are link-only. No external artwork, software, audio or video is distributed. Check the scope beside each entry before drawing conclusions from a code notice.
+
+| Code evidence | Count | Preview evidence | Count |
+| --- | ---: | --- | ---: |
+| Permissive notice or public domain dedication | 10 | Playback or gesture observed | 3 |
+| Project declaration | 1 | Page or shell checked | 18 |
+| Conflicting terms | 1 | Creator link only | 0 |
+| Restricted or no grant | 4 |  |  |
+| Unknown | 5 |  |  |
 
 ## Animated scenes
 
@@ -17,6 +25,9 @@ The license column concerns only the stated code scope. 6 have permissive notice
 | [folio-drive](#folio-drive) | Folio 2025 | Conflict · MIT / ISC |
 | [boat-ink](#boat-ink) | The Boat | Unknown |
 | [scroll-dusk](#scroll-dusk) | Day to night on scroll | Unknown |
+| [deep-column](#deep-column) | The Deep Sea | Unknown |
+| [watch-train](#watch-train) | Mechanical Watch | Unknown |
+| [polygon-neighbors](#polygon-neighbors) | Parable of the Polygons | CC0-1.0 · playable post |
 
 ## UI motion sets
 
@@ -30,6 +41,9 @@ The license column concerns only the stated code scope. 6 have permissive notice
 | [animate-disclosure](#animate-disclosure) | Animate UI · anchored disclosure | MIT with Commons Clause · custom |
 | [lucide-gestures](#lucide-gestures) | Lucide Animated | MIT · animation repository |
 | [bits-type](#bits-type) | React Bits · kinetic type | MIT with Commons Clause · custom |
+| [spinkit-tempo](#spinkit-tempo) | SpinKit · waiting in place | MIT · SpinKit |
+| [reveal-continuity](#reveal-continuity) | reveal.js · continuity across slides | MIT · reveal.js |
+| [charm-cells](#charm-cells) | Bubbles · terminal feedback | MIT · Bubbles |
 
 ## canvas-cycle
 
@@ -274,6 +288,110 @@ The article includes the code and links to the fiddle. Its independent redistrib
 - Motion · Illumination, Sequence, Choreography
 - Use · Theme, Illustration
 - Technology · CSS, DOM layers, Gradients
+
+## deep-column
+
+**The Deep Sea** · Animated scenes
+
+Neal Agarwal · interactive essay / Harri Pettitt-Wade · editing and feedback
+
+[Local guide](index.html#theme/deep-column) · [External preview](https://neal.fun/deep-sea/) · [Creator’s project index](https://neal.fun/)
+
+Reviewed 2026-12-29 UTC · Page Down took the readout from 37 m to 86 m. Page Up restored 37 m and the manatee in this viewport.
+
+**Watch**
+
+Page down twice, then up once. Watch the meter while looking for the same animal on the return trip.
+
+Scroll distance stands for depth. A meter stays with the reader while uneven gaps between animals give empty stretches of water their own duration.
+
+**Compare locally**
+
+Document minimap links two scales. Scroll tide turns progress into water height. Carry counter lets you check a number on the return trip. Which cue preserves your place in a sparse section?
+
+[50 · Document minimap](index.html#minimap) · [46 · Scroll tide](index.html#tide) · [19 · Carry counter](index.html#carry)
+
+**Rights**
+
+Code · Unknown / Media · Unknown · species illustrations
+
+The live essay identifies its maker and editor. No first-party source repository or redistribution terms verified.
+
+- Style · Natural, Editorial, Atmospheric
+- Input · Scroll, Keyboard
+- Motion · Depth, Tracking, Reveal
+- Use · Data, Reading, Storytelling
+- Technology · DOM layers, Text
+
+## watch-train
+
+**Mechanical Watch** · Animated scenes
+
+Bartosz Ciechanowski · interactive diagrams and writing
+
+[Local guide](index.html#theme/watch-train) · [External preview](https://ciechanow.ski/mechanical-watch/) · [Author’s archive](https://ciechanow.ski/archives/) · [Gear diagrams](https://ciechanow.ski/gears/)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+The original essay and control instructions loaded in our cloud browser. The opening diagram stayed blank, so we could not verify its playback.
+
+**Watch**
+
+Rotate the complete movement. Use the slider to look inside, then find the wind-and-release example in the mainspring section.
+
+Separating the view angle from stored energy lets a reader inspect a mechanism from the side without changing what drives it. A global pause gives every diagram the same quiet state.
+
+**Compare locally**
+
+Compare the coupled shafts of Gear ratio, the stored force of Spring scale and the foot contact of Wind-up walker. Identify where energy enters and where movement is metered out.
+
+[70 · Gear ratio](index.html#gears) · [66 · Spring scale](index.html#scale) · [98 · Wind-up walker](index.html#walker)
+
+**Rights**
+
+Code · Unknown / Media · Copyright · Bartosz Ciechanowski
+
+The article carries the author’s copyright notice. The suggested actions follow his written instructions. No redistribution grant verified.
+
+- Style · Mechanical, Industrial, Diagram
+- Input · Drag, Scrub, Automatic
+- Motion · Rotation, Projection, Transfer
+- Use · Simulation, Time, Illustration
+- Technology · Projection
+
+## polygon-neighbors
+
+**Parable of the Polygons** · Animated scenes
+
+Vi Hart / Nicky Case
+
+[Local guide](index.html#theme/polygon-neighbors) · [External preview](https://ncase.me/polygons/) · [Playable essay repository](https://github.com/ncase/polygons) · [Simulation and chart](https://github.com/ncase/polygons/blob/3ec3fd74a52ce24f74790a47f117d1a3abefbbb7/play/automatic/automatic.html) · [CC0 deed](https://creativecommons.org/publicdomain/zero/1.0/) · [License evidence](https://github.com/ncase/polygons/blob/3ec3fd74a52ce24f74790a47f117d1a3abefbbb7/README.md)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+**Watch**
+
+Move one unhappy shape into an empty space. In the automatic panel, change the preference threshold and compare the chart with the neighborhood.
+
+The same facial cue explains a single move and a population-wide rule. Switching from a hand drag to a running model changes who is acting while preserving the visual vocabulary.
+
+**Compare locally**
+
+Cell garden shows discrete generations. Breathing room shows how one move alters nearby space. Schedule cascade makes the order of those consequences visible.
+
+[76 · Cell garden](index.html#automaton) · [72 · Breathing room](index.html#packing) · [39 · Schedule cascade](index.html#cascade)
+
+**Rights**
+
+Code · CC0-1.0 · playable post / Media · CC0 · creators’ contribution
+
+The authors explicitly dedicate the playable post to the public domain. External libraries, translations and linked materials require their own checks.
+
+- Style · Playful, Geometric, Diagram
+- Input · Drag, Automatic, Pick
+- Motion · Threshold, Reflow, Sequence
+- Use · Simulation, Grouping, Data
+- Technology · Canvas 2D, Grid
 
 ## mochi-clay
 
@@ -548,3 +666,107 @@ The project restricts sale, sublicensing and redistribution of its components, i
 - Motion · Stagger, Reveal, Parallax
 - Use · Reading, Storytelling, Feedback
 - Technology · React, Text
+
+## spinkit-tempo
+
+**SpinKit · waiting in place** · UI motion sets
+
+Tobias Ahlin
+
+[Local guide](index.html#theme/spinkit-tempo) · [External preview](https://tobiasahlin.com/spinkit/) · [Spinner repository](https://github.com/tobiasahlin/SpinKit) · [CSS keyframes](https://github.com/tobiasahlin/SpinKit/blob/742a71277c49b69053b5beb9fad80d720840a2ab/spinkit.css) · [License evidence](https://github.com/tobiasahlin/SpinKit/blob/742a71277c49b69053b5beb9fad80d720840a2ab/LICENSE)
+
+Reviewed 2026-12-29 UTC · Right changed the orange square to moving white dots. The on-screen arrow advanced to a mint panel with a pulsing disc.
+
+**Watch**
+
+Use Right, then the edge arrow. Compare the instant a square almost vanishes with the pause as the dots bunch together.
+
+One small footprint hosts several ways to mark time. Rotation changes the silhouette of a single sheet. Relative phase makes a set of dots accelerate as a group even when its center stays fixed.
+
+**Compare locally**
+
+Compare Hinge tile at its thinnest, Task orbit at a crowded turn and Finish loop as the check appears. Notice the extra cue that communicates completion.
+
+[25 · Hinge tile](index.html#hinge) · [3 · Task orbit](index.html#orbit) · [54 · Finish loop](index.html#finish)
+
+**Rights**
+
+Code · MIT · SpinKit / Media · Unknown · surrounding site
+
+The license covers the spinner project. The original site and current stylesheet present different selections. Do not assume a match by example number.
+
+- Style · Minimal, Geometric
+- Input · Automatic, Keyboard, Tap
+- Motion · Projection, Stagger, Orbit, Compression
+- Use · Feedback, Progress
+- Technology · CSS
+
+## reveal-continuity
+
+**reveal.js · continuity across slides** · UI motion sets
+
+Hakim El Hattab / reveal.js contributors
+
+[Local guide](index.html#theme/reveal-continuity) · [External preview](https://revealjs.com/auto-animate/) · [Presentation engine](https://github.com/hakimel/reveal.js) · [Matching controller](https://github.com/hakimel/reveal.js/blob/e240e175232fa2de660a02bc0d7bf5f655b159bb/js/controllers/autoanimate.js) · [Fragments](https://revealjs.com/fragments/) · [Slide transitions](https://revealjs.com/transitions/) · [License evidence](https://github.com/hakimel/reveal.js/blob/e240e175232fa2de660a02bc0d7bf5f655b159bb/LICENSE)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+**Watch**
+
+Step through the code-block pair. Track one line into the next slide, then compare the treatment of a new line with an individually stepped fragment.
+
+Matching content across slides gives persistent objects a path. Explicit identities disambiguate duplicates. Fragments let one part of a slide advance while the rest waits for the reader.
+
+**Compare locally**
+
+Shared horizon promotes a single image. Cohort morph keeps a group identifiable across layouts. Proof mark changes one word in place. Try following just one object through each.
+
+[26 · Shared horizon](index.html#hero) · [34 · Cohort morph](index.html#cohort) · [61 · Proof mark](index.html#proof)
+
+**Rights**
+
+Code · MIT · reveal.js / Media · Unknown · linked decks and guide media
+
+The notice applies to the presentation engine. Independently authored decks, illustrations and hosted services have separate terms.
+
+- Style · Typographic, Editorial
+- Input · Keyboard, Tap
+- Motion · Shared element, Reflow, Choreography, Sequence
+- Use · Navigation, Reading, Layout
+- Technology · DOM layers, CSS, Text
+
+## charm-cells
+
+**Bubbles · terminal feedback** · UI motion sets
+
+Charmbracelet, Inc. / Bubbles contributors
+
+[Local guide](index.html#theme/charm-cells) · [External preview](https://github.com/charmbracelet/bubbles#spinner) · [Progress component](https://github.com/charmbracelet/bubbles/blob/e209d47ae15d0c36428dbcff20cd39c95d018267/progress/progress.go) · [Spinner frames](https://github.com/charmbracelet/bubbles/blob/e209d47ae15d0c36428dbcff20cd39c95d018267/spinner/spinner.go) · [Cursor cadence](https://github.com/charmbracelet/bubbles/blob/e209d47ae15d0c36428dbcff20cd39c95d018267/cursor/cursor.go) · [Project guide](https://github.com/charmbracelet/bubbles/blob/e209d47ae15d0c36428dbcff20cd39c95d018267/README.md) · [License evidence](https://github.com/charmbracelet/bubbles/blob/e209d47ae15d0c36428dbcff20cd39c95d018267/LICENSE)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+The preview opens the project README and its recorded terminal examples. No installation is required.
+
+**Watch**
+
+Compare Spinner, Progress and the text input in the project README. Watch how a small recurring mark differs from a bar moving toward a destination.
+
+A sequence of glyphs can keep time inside one cell. A spring drives the filled length of a progress bar, while a cursor blinks on its own schedule. Discrete output still allows several kinds of rhythm.
+
+**Compare locally**
+
+In Flip-dot status, watch which cells change. Compare Packet chute while filling with Pixel courier on arrival. Decide what a single row of text would need to keep.
+
+[78 · Flip-dot status](index.html#flipdot) · [60 · Packet chute](index.html#download) · [73 · Pixel courier](index.html#courier)
+
+**Rights**
+
+Code · MIT · Bubbles / Media · Unknown · externally hosted examples
+
+The license applies to the Bubbles package. The README links to examples and remote captures. Check their media and dependencies separately.
+
+- Style · Typographic, Retro, Minimal
+- Input · Automatic, Type
+- Motion · Sequence, Elastic, Threshold
+- Use · Feedback, Progress, Forms
+- Technology · Terminal cells, Text, Grid

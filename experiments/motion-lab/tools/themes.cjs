@@ -20,10 +20,16 @@ const lines = [
     "All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. " +
     "We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. " +
     "An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.", "",
-  "The license column concerns only the stated code scope. " + bucket("permissive") + " have permissive notices, " +
-    bucket("declared") + " has a project declaration without a confirmed standalone license file, " +
-    bucket("conflict") + " has conflicting notices, " + bucket("limited") + " have restrictions or no grant, and " + bucket("unknown") + " have unknown terms. " +
-    "Treat all works as link-only. No external artwork, software, audio or video is distributed.", ""
+  "All references are link-only. No external artwork, software, audio or video is distributed. " +
+    "Check the scope beside each entry before drawing conclusions from a code notice.", "",
+  "| Code evidence | Count | Preview evidence | Count |", "| --- | ---: | --- | ---: |",
+  ...[
+    ["Permissive notice or public domain dedication", "permissive", "Playback or gesture observed", "interaction"],
+    ["Project declaration", "declared", "Page or shell checked", "page"],
+    ["Conflicting terms", "conflict", "Creator link only", "author-link"],
+    ["Restricted or no grant", "limited"], ["Unknown", "unknown"]
+  ].map(([label, status, check, kind]) => "| " + label + " | " + bucket(status) + " | " +
+    (check || "") + " | " + (kind ? themes.filter(t => t.previewCheck === kind).length : "") + " |"), ""
 ];
 for (const [kind, name] of Object.entries(kinds)) {
   lines.push("## " + name, "", "| Stable ID | Reference | Code terms |", "| --- | --- | --- |");

@@ -59,13 +59,22 @@ def local_images(page):
 
 
 def verify_all(page, args):
+    # Always compare the packed registry and exact tag results for the whole guide.
+    assert page.evaluate("AriaMotion.research.themes") == THEMES
+    chosen = THEMES
+    if args.changes_from:
+        previous = {r["id"]: r for r in json.loads(args.changes_from.read_text(encoding="utf-8"))}
+        assert previous and not (previous.keys() - INDEX.keys()), "Missing historical theme ID"
+        chosen = [row for row in THEMES if row != previous.get(row["id"])]
+        assert chosen, "No changed themes. Omit --changes-from for a full pass."
+        print("Inspecting changed references", [row["id"] for row in chosen], flush=True)
     images = local_images(page)
     page.check("#reduced")
     page.click("#theme-library")
     assert theme_ids(page) == list(INDEX)
-    for i, row in enumerate(THEMES):
+    for i, row in enumerate(chosen):
         key = row["id"]
-        if i:
+        if i or row != THEMES[0]:
             page.click(f'button[data-reference="{key}"]')
         current(page, key)
         ready(page)
@@ -118,9 +127,10 @@ def verify_all(page, args):
             current(page, key)
             expect(trigger).to_be_focused()
             assert not summaries(page)
-    count = sum(len(row["related"]) for row in THEMES)
-    print("PASS", len(THEMES), "theme records,", count, "preview and inspector round trips,",
-          len(RELATED), "distinct local studies with matching Atlas highlights", flush=True)
+    count = sum(len(row["related"]) for row in chosen)
+    distinct = {sid for row in chosen for sid in row["related"]}
+    print("PASS", len(chosen), "theme records,", count, "preview and inspector round trips,",
+          len(distinct), "distinct local studies with matching Atlas highlights", flush=True)
 
 
 def verify_search(page):
@@ -136,15 +146,15 @@ def verify_search(page):
     page.click("#theme-clear")
     assert theme_ids(page) == list(INDEX)
     page.fill("#theme-search", "Eclipse switch")
-    current(page, "scroll-dusk")
+    assert "scroll-dusk" in theme_ids(page)
     page.fill("#theme-search", "#1")
-    assert theme_ids(page) == ["scroll-dusk"]
+    assert theme_ids(page) == [r["id"] for r in THEMES if "eclipse" in r["related"]]
     page.fill("#theme-search", "Mochi")
     page.press("#theme-search", "Enter")
     expect(page.locator("#theme-entry")).to_be_focused()
     page.click('#theme-entry button[data-tag="style:clay"]')
     expect(page.locator("#theme-search")).to_have_value("style:clay")
-    assert theme_ids(page) == ["mochi-clay"]
+    assert theme_ids(page) == [r["id"] for r in THEMES if "clay" in r["tags"]["style"]]
     pairs = sorted({(key, tag) for row in THEMES for key, tags in row["tags"].items() for tag in tags})
     for key, tag in pairs:
         page.fill("#theme-search", key + ":" + tag)
@@ -194,7 +204,7 @@ def verify_navigation(page, args):
     expect(page.locator("#gallery .caption")).to_have_count(1)
     page.locator("#gallery .caption").click()
     page.click("#review-jump")
-    page.click("#theme-comparisons button")
+    page.click('#theme-comparisons [data-theme-id="scroll-dusk"]')
     current(page, "scroll-dusk")
     page.keyboard.press("Escape")
     page.fill("#search", "")
@@ -268,6 +278,8 @@ def main():
     parser.add_argument("--executable")
     parser.add_argument("--engine", choices=("chromium", "firefox", "webkit"), default="chromium")
     parser.add_argument("--axe", type=Path)
+    parser.add_argument("--changes-from", type=Path,
+                        help="Limit comparison round trips to changes from an earlier themes.json")
     args = parser.parse_args()
     with sync_playwright() as pw:
         browser = getattr(pw, args.engine).launch(executable_path=args.executable)
