@@ -4,7 +4,7 @@ Search by number or name in the [local gallery](index.html). Append the ID after
 
 The [integration notes](INTEGRATION.md) explain host values, presets and scheduling boundaries. See [references](REFERENCES.md) for design influences and licensing.
 
-62 interactive studies in 8 categories.
+72 interactive studies in 9 categories.
 
 ## Atmosphere
 
@@ -56,6 +56,21 @@ The [integration notes](INTEGRATION.md) explain host values, presets and schedul
 | 50 | [Document minimap](src/studies/navigation.js) | `#minimap` | Drag the overview window | Lines 5–14 → Lines 20–29 | Spring period, Column gap |
 | 51 | [Folder tunnel](src/studies/navigation.js) | `#tunnel` | Step into a folder | Library → Studio | Spring period, Depth ratio |
 | 52 | [Reading lens](src/studies/navigation.js) | `#line` | Guide the next line | Line 3 of 7 → Line 5 of 7 | Spring period, Type lift |
+
+## Physics
+
+| No. | Study | ID | Gesture | Initial → next | Tuning |
+| --- | --- | --- | --- | --- | --- |
+| 63 | [Paper gyroscope](src/studies/physics.js) | `#gyro` | Turn the three axes | Face → Tilt | Spring period, Axis tilt |
+| 64 | [Snow globe](src/studies/physics.js) | `#globe` | Shake the glass | Dawn → Dusk | Spring period, Flakes |
+| 65 | [Impulse relay](src/studies/physics.js) | `#cradle` | Pass the impulse | Left held → Right held | Spring period, Release angle |
+| 66 | [Spring scale](src/studies/physics.js) | `#scale` | Load the hanging spring | 100 g → 200 g | Spring period, Compliance |
+| 67 | [Bounce drop](src/studies/physics.js) | `#bounce` | Land a fragile token | Raised → Landed | Spring period, Restitution |
+| 68 | [Linked vessels](src/studies/physics.js) | `#vessels` | Balance two reservoirs | 20 / 80 → 70 / 30 | Spring period, Surface tilt |
+| 69 | [Slack line](src/studies/physics.js) | `#cable` | Pull the supports apart | 186 px → 282 px | Spring period, Cable length |
+| 70 | [Gear ratio](src/studies/physics.js) | `#gears` | Drive the second wheel | 30° input → 180° input | Spring period, Driven teeth |
+| 71 | [Scissor lift](src/studies/physics.js) | `#lift` | Raise the toolbar | Level 2 → Level 6 | Spring period, Bar length |
+| 72 | [Breathing room](src/studies/physics.js) | `#packing` | Expand the central task | Overview → Focus | Spring period, Clearance |
 
 ## Pixels
 

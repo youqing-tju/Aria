@@ -121,7 +121,7 @@
     const words = search.value.trim().toLowerCase().split(/\s+/);
     matches = studies.filter(s => (!onlySaved || starred.has(s.spec.id)) &&
       (!category.value || s.spec.group === category.value) &&
-      words.every(word => /^#?\d+$/.test(word)
+      words.every(word => word === "original" ? s.spec.original : /^#?\d+$/.test(word)
         ? Number(word.replace("#", "")) === s.index + 1
         : s.terms.includes(word)));
     if (reset) page = 0;

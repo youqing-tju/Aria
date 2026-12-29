@@ -31,6 +31,8 @@ def browse(page, specs, args):
     page.fill("#search", "#" + str(size))
     expect(page.locator(".caption")).to_have_count(1)
     expect(page.locator(".caption")).to_have_attribute("data-id", specs[-1]["id"])
+    page.fill("#search", "original")
+    expect(page.locator(".caption")).to_have_count(6)
     page.fill("#search", "eclipse")
     expect(page.locator(".caption").first).to_have_attribute("data-id", "eclipse")
     page.fill("#search", "")

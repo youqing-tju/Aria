@@ -14,6 +14,10 @@ The additional studies in the [index](CATALOG.md) are original motion sketches. 
 - [Paul Lewis on FLIP](https://aerotwist.com/blog/flip-your-animations/) and [Chrome's View Transition API overview](https://developer.chrome.com/docs/web-platform/view-transitions/) provide two alternatives for Shared horizon in DOM applications. The canvas study computes both layouts directly. No snapshots or library code are imported.
 - [MDN on shape-outside](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/shape-outside) describes standard exclusion shapes around floats. Flow around draws both sides by computing circle chords for each line. It illustrates geometry only. A text editor would need selection, shaping, script direction and line breaking.
 
+### Mechanical sketches
+
+[Wolfram MathWorld on the catenary](https://mathworld.wolfram.com/Catenary.html) provides the ideal cable shape used in Slack line. [Glenn Fiedler on spring physics](https://gafferongames.com/post/spring_physics/) provides a reference for force, damping and equilibrium. The studio retains the lab's own analytical solver. The other mechanical studies use original projections of elementary geometry, free fall, volume balance and contact separation. Their phase is a reversible parameter. A viewer-controlled spring maps elapsed time to that parameter. The sketches illustrate motion principles and are unsuitable for instrument calibration. No external source code or artwork was copied.
+
 ## Six original studies
 
 | Study | Reference and observation | Independent implementation and rights |

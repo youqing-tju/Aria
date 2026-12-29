@@ -188,3 +188,33 @@ test("Sample correction rejects unexpected letters and completion can be undone"
   assert.equal(gesture("finish",375,258,-305,0,100),0);
   assert.equal(gesture("notices",325,150,-210,0),1);
 });
+
+test("Mechanical bounds, restitution, length, volume, projected radius and separation", () => {
+  const { flight,cable,trough,lift,rotate,cluster } = A.mechanics;
+  for (const e of [0.25,0.52,0.72]) {
+    const duration=1+2*e/(1-e);
+    assert.ok(Math.abs(flight(1/duration,e))<1e-9);
+    assert.ok(Math.abs(flight((1+e)/duration,e)-e**2)<1e-9);
+    assert.ok(flight(1,e)<1e-8);
+  }
+  for (const span of [170,220,330]) for(const len of [340,366,390]) {
+    const sag=cable(span,len);
+    let sum=0;
+    for(let i=0;i<800;i++) {
+      const x=span*(i/800-0.5);
+      sum+=Math.hypot(span/800,sag(x)-sag(x+span/800));
+    }
+    assert.ok(Math.abs(sum-len)<0.01);
+  }
+  for(let i=0;i<=30;i++) {
+    const t=i/30;
+    const levels=trough(t);
+    assert.equal(levels[0]+levels[1],302);
+    assert.ok(Math.abs(Math.hypot(...rotate([43,0,0],6*t,4*t))-43)<1e-8);
+    assert.ok(Math.abs(Math.hypot(lift(157,86*t),86*t)-157)<1e-8);
+    const nodes=cluster(t,15);
+    for(const [j,a] of nodes.entries()) for(const b of nodes.slice(j+1)){
+      assert.ok(Math.hypot(a.x-b.x,a.y-b.y)>=a.r+b.r+14.9);
+    }
+  }
+});
