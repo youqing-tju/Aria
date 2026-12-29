@@ -132,3 +132,20 @@ test("Angular gap, vertical gain, symmetric handles, row crossings and prefix ma
     assert.equal(search.value(), [1,2,3,2][i]);
   }
 });
+
+test("An interrupted portal retains the first center until settled", () => {
+  const m = model("portal");
+  m.down({x:51,y:244,inside:true});
+  m.up({x:51,y:244,inside:true,moved:false});
+  m.advance(0.16, false);
+  const middle = m.state().f;
+  assert.ok(middle > 0 && middle < 1);
+  m.down({x:453,y:90,inside:true});
+  m.up({x:453,y:90,inside:true,moved:false});
+  assert.equal(m.state().x, 51);
+  assert.equal(m.state().f, middle);
+  settle(m);
+  assert.equal(m.value(), 0);
+  assert.equal(gesture("peel",396,261,-160,-100), 1);
+  assert.equal(gesture("compare",268,144,167,0), 100);
+});

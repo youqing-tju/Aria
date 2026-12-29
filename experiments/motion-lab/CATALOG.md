@@ -4,7 +4,7 @@ Search by number or name in the [local gallery](index.html). Append the ID after
 
 The [integration notes](INTEGRATION.md) explain host values, presets and scheduling boundaries. See [references](REFERENCES.md) for design influences and licensing.
 
-24 interactive studies in 6 categories.
+34 interactive studies in 7 categories.
 
 ## Atmosphere
 
@@ -53,6 +53,21 @@ The [integration notes](INTEGRATION.md) explain host values, presets and schedul
 | 13 | [Tear ticket](src/studies/tactile.js#L267) | `#ticket` | Tear down the seam | Available → Redeemed | Spring period, Tooth count |
 | 14 | [Magnet clasp](src/studies/tactile.js#L307) | `#clasp` | Bring two ends together | Separate → Linked | Spring period, Capture zone |
 | 15 | [Origami heart](src/studies/tactile.js#L346) | `#heart` | Fold a bookmark | Flat → Saved | Spring period, Wing span |
+
+## Transitions
+
+| No. | Study | ID | Gesture | Initial → next | Tuning |
+| --- | --- | --- | --- | --- | --- |
+| 25 | [Hinge tile](src/studies/transitions.js#L33) | `#hinge` | Turn a weather tile | Forecast → Details | Spring period, Perspective |
+| 26 | [Shared horizon](src/studies/transitions.js#L70) | `#hero` | Open the mountain photo | Library → Reading | Spring period, Corner radius |
+| 27 | [Origin portal](src/studies/transitions.js#L104) | `#portal` | Choose where to reveal | Linen → Midnight | Spring period, Rim width |
+| 28 | [Shutter change](src/studies/transitions.js#L148) | `#shutter` | Spin the display slats | Departure → Arrival | Spring period, Slats |
+| 29 | [Layer peel](src/studies/transitions.js#L177) | `#peel` | Lift the lower corner | Memo → Breakdown | Spring period, Curl width |
+| 30 | [Stroke grammar](src/studies/transitions.js#L213) | `#glyph` | Cycle menu, back and close | Menu → Back | Spring period, Stroke |
+| 31 | [Swatch fan](src/studies/transitions.js#L243) | `#fan` | Fan a deck open | Stacked → Spread | Spring period, Spread |
+| 32 | [Ripple compare](src/studies/transitions.js#L273) | `#compare` | Part the two drawings | 30% color → 75% color | Spring period, Wave depth |
+| 33 | [Concertina map](src/studies/transitions.js#L319) | `#concertina` | Unfold the route | Stop card → Route map | Spring period, Fold depth |
+| 34 | [Cohort morph](src/studies/transitions.js#L363) | `#cohort` | Reshape 60 sessions | Bars → Ring | Spring period, Arc lift |
 
 ## Workspace
 

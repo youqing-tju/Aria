@@ -141,14 +141,14 @@
       apply(n);
     }
     function activate() {
-      point = { x: 240, y: 150 };
+      if (!def.lockOrigin || !travel.active) point = { x: 240, y: 150 };
       commit(value === max ? 0 : Math.min(max, value + jump));
     }
     function index(t) { return Math.round(clamp(t) * max); }
     return {
       normalize, value: () => value, apply, activate, advance: motion.advance,
       down(p) {
-        point = p;
+        if (!def.lockOrigin || !travel.active) point = p;
         origin = clamp(travel.x);
         touch.aim(1);
         if (drag) travel.set(travel.x);

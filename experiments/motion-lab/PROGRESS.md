@@ -5,7 +5,8 @@ The first six studies are preserved in [413088c0](https://github.com/youqing-tju
 | Batch | Contact sheet | New | Running total | Browser checks on this category | Model suite |
 | --- | --- | ---: | ---: | --- | --- |
 | [01](https://github.com/youqing-tju/daylight-widget/commit/d2f6fbae22a85b2d32132f8a79b7b67ef3921593) | [Tactile](preview/tactile.jpg) | 9 | 15 | 10 passed | 24 passed |
-| 02 | [Controls](preview/controls.jpg) | 9 | 24 | 10 passed | 34 passed |
+| [02](https://github.com/youqing-tju/daylight-widget/commit/d3225f98a237a292db0b6d73d3f540705bd08583) | [Controls](preview/controls.jpg) | 9 | 24 | 10 passed | 34 passed |
+| 03 | [Transitions](preview/transitions.jpg) | 10 | 34 | 10 passed | 45 passed |
 
 ## What was checked
 

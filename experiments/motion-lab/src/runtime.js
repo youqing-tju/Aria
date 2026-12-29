@@ -269,6 +269,7 @@
     // have no click count and must work without any pointer events.
     listen("click", e => { if (!e.detail) activate(); });
     listen("keydown", e => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === " " && id === "keycap" && !e.repeat) {
         model.down();
         repaint();
