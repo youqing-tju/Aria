@@ -4,7 +4,7 @@ Search by number or name in the [local gallery](index.html). Append the ID after
 
 The [integration notes](INTEGRATION.md) explain host values, presets and scheduling boundaries. See [references](REFERENCES.md) for design influences and licensing.
 
-34 interactive studies in 7 categories.
+43 interactive studies in 7 categories.
 
 ## Atmosphere
 
@@ -74,3 +74,12 @@ The [integration notes](INTEGRATION.md) explain host values, presets and schedul
 | No. | Study | ID | Gesture | Initial → next | Tuning |
 | --- | --- | --- | --- | --- | --- |
 | 03 | [Task orbit](src/views/orbit.js) | `#orbit` | Pick a bubble or swipe | Write → Read | Orbit radius, Damping |
+| 35 | [Ribbon reorder](src/studies/workspace.js#L15) | `#ribbon` | Drag the Write row | Write in slot 1 → Write in slot 2 | Spring period, Lift |
+| 36 | [Window handoff](src/studies/workspace.js#L44) | `#handoff` | Cross the window boundary | Inbox → Planner | Spring period, Outline gap |
+| 37 | [Bento resize](src/studies/workspace.js#L82) | `#bento` | Slide the shared divider | Balanced → Wide | Spring period, Gutter |
+| 38 | [Reflow receipt](src/studies/workspace.js#L117) | `#receipt` | Pull out the breakdown | Total → Itemized | Spring period, Line spacing |
+| 39 | [Schedule cascade](src/studies/workspace.js#L147) | `#cascade` | Stretch the focus block | 20 min → 40 min | Spring period, Buffer |
+| 40 | [Lasso bundle](src/studies/workspace.js#L181) | `#lasso` | Loop three notes together | Scattered → Grouped | Spring period, Stack offset |
+| 41 | [Archive slot](src/studies/workspace.js#L223) | `#archive` | Feed a page into the tray | Open note → Archived | Spring period, Lid travel |
+| 42 | [Magnetic dock](src/studies/workspace.js#L253) | `#dock` | Glide over a tool | Timer → Files | Spring period, Magnification |
+| 43 | [Flow around](src/studies/workspace.js#L300) | `#wrap` | Move the circular figure | 8% across → 62% across | Spring period, Clearance |

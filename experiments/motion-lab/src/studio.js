@@ -111,6 +111,12 @@
     return clamp(0.5 + angle / (tau * sweep));
   };
 
+  const related = {
+    hero: ["View Transition API", "https://developer.chrome.com/docs/web-platform/view-transitions/"],
+    cohort: ["Mike Bostock · Object constancy", "https://bost.ocks.org/mike/constancy/"],
+    ribbon: ["Paul Lewis · FLIP", "https://aerotwist.com/blog/flip-your-animations/"],
+    wrap: ["MDN · shape-outside", "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/shape-outside"]
+  };
   const definitions = new Map();
   function controller(def, settings) {
     const { max, initial, jump, drag, tap, release, role } = def;
@@ -228,7 +234,7 @@
             period: { label: "Spring period", initial: def.period || 460, min: 240, max: 1000, step: 20, unit: " ms" },
             detail: { label, initial: value, min, max: high, step, unit }
           },
-          sources: def.sources || []
+          sources: def.sources || (related[id] ? [{ label: related[id][0], url: related[id][1] }] : [])
         });
         A.skins[id] = Object.fromEntries(colors.map(key => [key, palettes[key]]));
         A.views[id] = (c, s, settings, skin, cache) => {

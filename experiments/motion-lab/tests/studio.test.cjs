@@ -149,3 +149,12 @@ test("An interrupted portal retains the first center until settled", () => {
   assert.equal(gesture("peel",396,261,-160,-100), 1);
   assert.equal(gesture("compare",268,144,167,0), 100);
 });
+
+test("Workspace drop boundary, end rows and duration clamp", () => {
+  assert.equal(gesture("handoff",130,157,117,0),0);
+  assert.equal(gesture("handoff",130,157,138,0),1);
+  assert.equal(gesture("ribbon",240,61,0,210),3);
+  assert.equal(gesture("ribbon",240,221,0,-197,3),0);
+  assert.equal(gesture("cascade",130,98,400,0),6);
+  assert.equal(gesture("dock",164,150,155,0,1),3);
+});

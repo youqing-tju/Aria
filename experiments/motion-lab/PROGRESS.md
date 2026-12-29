@@ -6,7 +6,8 @@ The first six studies are preserved in [413088c0](https://github.com/youqing-tju
 | --- | --- | ---: | ---: | --- | --- |
 | [01](https://github.com/youqing-tju/daylight-widget/commit/d2f6fbae22a85b2d32132f8a79b7b67ef3921593) | [Tactile](preview/tactile.jpg) | 9 | 15 | 10 passed | 24 passed |
 | [02](https://github.com/youqing-tju/daylight-widget/commit/d3225f98a237a292db0b6d73d3f540705bd08583) | [Controls](preview/controls.jpg) | 9 | 24 | 10 passed | 34 passed |
-| 03 | [Transitions](preview/transitions.jpg) | 10 | 34 | 10 passed | 45 passed |
+| [03](https://github.com/youqing-tju/daylight-widget/commit/e44f936e22a5b4d3881a7301b0b38fafbb0123ed) | [Transitions](preview/transitions.jpg) | 10 | 34 | 10 passed | 45 passed |
+| 04 | [Workspace](preview/workspace.jpg) | 9 | 43 | 10 passed | 55 passed |
 
 ## What was checked
 

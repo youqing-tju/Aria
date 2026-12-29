@@ -8,6 +8,12 @@ The references below informed design choices. No source files, screenshots, vide
 
 The additional studies in the [index](CATALOG.md) are original motion sketches. Their physical references include a rubber stamp, rocker switch, zipper, lamp cord, interlock, ticket, magnetic connector and folded paper. The soft selector uses an independently constructed union of circular paths and a tapered neck. The engineering references below apply across the collection. No new third-party assets or runtime libraries were used. Contact sheets are rendered directly from these study definitions. Generated colors, noise and paths use the same MIT license as the study code.
 
+### Layout and identity
+
+- [Mike Bostock on object constancy](https://bost.ocks.org/mike/constancy/) is a useful comparison for Cohort morph and Ribbon reorder. Keep an element's identity while moving between layouts. The lab uses stable array indices and independent geometry for the same sixty sessions.
+- [Paul Lewis on FLIP](https://aerotwist.com/blog/flip-your-animations/) and [Chrome's View Transition API overview](https://developer.chrome.com/docs/web-platform/view-transitions/) provide two alternatives for Shared horizon in DOM applications. The canvas study computes both layouts directly. No snapshots or library code are imported.
+- [MDN on shape-outside](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/shape-outside) describes standard exclusion shapes around floats. Flow around draws both sides by computing circle chords for each line. It illustrates geometry only. A text editor would need selection, shaping, script direction and line breaking.
+
 ## Six original studies
 
 | Study | Reference and observation | Independent implementation and rights |
