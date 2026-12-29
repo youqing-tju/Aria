@@ -158,3 +158,15 @@ test("Workspace drop boundary, end rows and duration clamp", () => {
   assert.equal(gesture("cascade",130,98,400,0),6);
   assert.equal(gesture("dock",164,150,155,0,1),3);
 });
+
+test("Reading boundaries and direct directory keys", () => {
+  assert.equal(gesture("minimap",380,125,0,155),35);
+  assert.equal(gesture("tide",270,175,0,-127),100);
+  assert.equal(gesture("line",245,201,0,-151,4),0);
+  const index = model("alphabet");
+  assert.ok(index.key("e"));
+  assert.equal(index.value(),4);
+  assert.equal(index.key("z"),false);
+  assert.ok(index.key("A"));
+  assert.equal(index.value(),0);
+});

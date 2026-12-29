@@ -4,7 +4,7 @@ Search by number or name in the [local gallery](index.html). Append the ID after
 
 The [integration notes](INTEGRATION.md) explain host values, presets and scheduling boundaries. See [references](REFERENCES.md) for design influences and licensing.
 
-43 interactive studies in 7 categories.
+52 interactive studies in 7 categories.
 
 ## Atmosphere
 
@@ -32,6 +32,15 @@ The [integration notes](INTEGRATION.md) explain host values, presets and schedul
 | No. | Study | ID | Gesture | Initial → next | Tuning |
 | --- | --- | --- | --- | --- | --- |
 | 06 | [Edge pocket](src/views/pocket.js) | `#pocket` | Pull from the right | Tucked → Open | Edge flex, Damping |
+| 44 | [Direction ribbon](src/studies/navigation.js#L15) | `#direction` | Follow a folded route | Start → River | Spring period, Ribbon width |
+| 45 | [Pixel chapter map](src/studies/navigation.js#L49) | `#chapter` | Jump between chapters | Sowing → Leaves | Spring period, Pixel gap |
+| 46 | [Scroll tide](src/studies/navigation.js#L79) | `#tide` | Raise the reading tide | 16% read → 63% read | Spring period, Wave height |
+| 47 | [Pendulum bookmark](src/studies/navigation.js#L117) | `#pendulum` | Mark either page | Left page → Right page | Spring period, Cord length |
+| 48 | [Alphabet rail](src/studies/navigation.js#L155) | `#alphabet` | Scrub the right margin | Section A → Section B | Spring period, Thumb reach |
+| 49 | [Elastic underline](src/studies/navigation.js) | `#underline` | Skip across the tabs | Notes → Saved | Spring period, Tail length |
+| 50 | [Document minimap](src/studies/navigation.js) | `#minimap` | Drag the overview window | Lines 5–14 → Lines 20–29 | Spring period, Column gap |
+| 51 | [Folder tunnel](src/studies/navigation.js) | `#tunnel` | Step into a folder | Library → Studio | Spring period, Depth ratio |
+| 52 | [Reading lens](src/studies/navigation.js) | `#line` | Guide the next line | Line 3 of 7 → Line 5 of 7 | Spring period, Type lift |
 
 ## Pixels
 
