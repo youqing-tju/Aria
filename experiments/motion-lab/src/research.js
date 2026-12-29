@@ -161,7 +161,9 @@
       const group = element("fieldset");
       const choices = element("div", undefined, "choices");
       group.append(element("legend", name), choices);
+      const available = new Set(Object.values(R.studies).flatMap(study => study.tags[key]));
       for (const [id, label] of Object.entries(R.tags[key])) {
+        if (!available.has(id)) continue;
         const choice = element("label");
         const input = Object.assign(element("input"), { type: "checkbox", name: key, value: id });
         choice.append(input, element("span", label));

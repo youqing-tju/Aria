@@ -24,6 +24,7 @@ A project original describes the recorded creation of this implementation and mo
 
 - [studies/](studies/) contains one independent object per stable `id`, grouped for review. Keep `no`, `id` and a consumer's saved IDs stable across reordering, files and translations. `introduced` identifies the first implementation commit. Join `source` to the pinned project, revision and folder in [sources.json](sources.json).
 - [sources.json](sources.json) contains creators, links, rights scopes, license evidence and the implementation record. Each study's `references` maps roles to registry IDs. The roles are inspiration, context, comparison and technical. An empty object preserves the absence of substantiated external references. The schema reserves `unverified` for incomplete provenance and blocks `licensed` until a specific reuse and notice review is added.
+- [themes.json](themes.json) holds separately curated scenes and UI motion sets. Each stable ID has one kind, creators, a preview with its verification status, a primary source, evidence, distinct code and media rights, and a viewing prompt. Its `related` array maps to local studies as comparisons only. The [theme field guide](../THEMES.md) is generated from those records. A preview checked at page level may still need a live browser, sound settings or a capable GPU. An author link has a verified referring page only. GitHub file links for license evidence use checked revisions.
 - [tags.json](tags.json) defines stable, namespaced keys and display labels. Every study has five nonempty arrays for style, interaction, motion, use and technology. Selectors match any selected term inside a facet and require every active facet. Curated tags describe distinguishing inputs and techniques. The study action documents the exact gesture. Intent separates functional, playful and decorative studies without assigning value to usefulness.
 - `review` records three separate provisional judgments, their observations and a limitation. [Browser measurements](../evidence/assessment.json) supply the fourth dimension using [the rubric](../RUBRIC.md). Missing values use JSON null. No weighted score is stored or calculated. The runtime copy includes the measured values beside each ID.
 - License, input behavior, accessibility and host readiness have separate checks. The [browser verification](../VERIFICATION.md) and [integration notes](../INTEGRATION.md) document their scope. Passing the browser checks does not certify an assistive technology or a Windows host.
@@ -35,6 +36,8 @@ From the lab directory with Node and Python installed, edit the JSON, regenerate
 ```sh
 node tools/metadata.cjs
 node tools/metadata.cjs --check
+node tools/themes.cjs
+node tools/themes.cjs --check
 node tools/metadata.cjs --json > /tmp/aria-motion-collection.json
 python3 -B tests/provenance.py
 node --test tests/*.test.cjs

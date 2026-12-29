@@ -1,0 +1,899 @@
+[
+  {
+    "id": "canvas-cycle",
+    "kind": "scene",
+    "title": "Canvas Cycle",
+    "creators": [
+      "Joseph Huckaby · engine",
+      "Mark Ferrari · artwork"
+    ],
+    "preview": "https://www.effectgames.com/demos/canvascycle/?sound=0",
+    "previewCheck": "page",
+    "source": "https://github.com/jhuckaby/canvascycle",
+    "sourceLabel": "Engine repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · engine",
+      "media": "Copyright · no reuse",
+      "scope": "The engine license explicitly excludes the displayed paintings. The preview link requests sound off.",
+      "terms": "https://github.com/jhuckaby/canvascycle/blob/a7744fb2c1b75f8181d707e88a0eda5d5fc06dbd/LICENSE.md"
+    },
+    "tags": {
+      "style": [
+        "pixel",
+        "landscape",
+        "retro"
+      ],
+      "interaction": [
+        "pick",
+        "automatic"
+      ],
+      "motion": [
+        "palette-cycling",
+        "flow"
+      ],
+      "use": [
+        "illustration",
+        "theme"
+      ],
+      "technology": [
+        "canvas-2d",
+        "pixel-art",
+        "color-mixing"
+      ]
+    },
+    "observe": "Switch the cycle speed, then compare standard and blended modes at native size.",
+    "mechanism": "A painted silhouette can stay perfectly still while its indexed colors carry local currents. Palette order determines where the eye sees movement.",
+    "connection": "Compare the fixed grid of Two-ink press with the changing blocks in Koi decoder and the lit columns of Pixel chapter map. Only one property needs to travel.",
+    "related": [
+      "dither",
+      "mosaic",
+      "chapter"
+    ],
+    "evidence": [
+      {
+        "label": "Artwork exclusion",
+        "url": "https://github.com/jhuckaby/canvascycle/blob/a7744fb2c1b75f8181d707e88a0eda5d5fc06dbd/README.md"
+      },
+      {
+        "label": "Experiment credit",
+        "url": "https://experiments.withgoogle.com/canvas-cycle"
+      }
+    ]
+  },
+  {
+    "id": "short-trip",
+    "kind": "scene",
+    "title": "Short Trip",
+    "creators": [
+      "Alexander Perrin · illustration and development"
+    ],
+    "preview": "https://alexanderperrin.com.au/paper/shorttrip/",
+    "previewCheck": "page",
+    "source": "https://alexanderperrin.com.au/portfolio/short-trip/",
+    "sourceLabel": "Artist’s project notes",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown",
+      "media": "Unknown",
+      "scope": "The artist identifies Three.js and the graphite process. No reusable project source or media grant verified."
+    },
+    "tags": {
+      "style": [
+        "graphite",
+        "landscape",
+        "paper"
+      ],
+      "interaction": [
+        "hold",
+        "keyboard"
+      ],
+      "motion": [
+        "parallax",
+        "depth",
+        "inertia"
+      ],
+      "use": [
+        "navigation",
+        "illustration"
+      ],
+      "technology": [
+        "webgl",
+        "three-js",
+        "layers"
+      ]
+    },
+    "observe": "Hold a direction, release, then reverse. Follow a nearby object against the distant pencil work.",
+    "mechanism": "The window onto a hand-drawn landscape moves at the visitor’s pace. Two directions suffice to reveal the depth and scale of the world.",
+    "connection": "Passing coast separates near and far speeds. Wind-up walker makes travel legible at the ground and Direction ribbon preserves progress.",
+    "related": [
+      "vista",
+      "walker",
+      "direction"
+    ],
+    "evidence": [],
+    "advisory": "The external work may play sound."
+  },
+  {
+    "id": "rain-window",
+    "kind": "scene",
+    "title": "Rain & Water Effects",
+    "creators": [
+      "Lucas Bebber · experiment",
+      "Codrops · publisher"
+    ],
+    "preview": "https://tympanus.net/Development/RainEffect/",
+    "previewCheck": "page",
+    "source": "https://github.com/codrops/RainEffect",
+    "sourceLabel": "Experiment repository",
+    "license": {
+      "status": "limited",
+      "code": "Custom · restricted redistribution",
+      "media": "Unknown",
+      "scope": "The project allows integration but disallows republication, redistribution or resale as-is. Treat every photo separately.",
+      "terms": "https://github.com/codrops/RainEffect/blob/5270be663903883ae585858216b656120d8d4cd5/README.md#license"
+    },
+    "tags": {
+      "style": [
+        "atmospheric",
+        "glass",
+        "cinematic"
+      ],
+      "interaction": [
+        "pick",
+        "automatic"
+      ],
+      "motion": [
+        "distortion",
+        "flow",
+        "particles"
+      ],
+      "use": [
+        "display",
+        "illustration"
+      ],
+      "technology": [
+        "webgl",
+        "layers",
+        "compositing"
+      ]
+    },
+    "observe": "Compare the Weather and Water examples. Keep the forecast in view while looking through the wet surface.",
+    "mechanism": "Drops establish a moving foreground in front of distant imagery. A separate type layer keeps the date and temperature anchored.",
+    "connection": "Mist wiper isolates a moving boundary. Weather postcard coordinates the scene behind it and Rack focus tests separation between depths.",
+    "related": [
+      "wiper",
+      "weather",
+      "focus"
+    ],
+    "evidence": [
+      {
+        "label": "Project manifest",
+        "url": "https://github.com/codrops/RainEffect/blob/5270be663903883ae585858216b656120d8d4cd5/package.json"
+      }
+    ]
+  },
+  {
+    "id": "earth-wind",
+    "kind": "scene",
+    "title": "earth · wind and currents",
+    "creators": [
+      "Cameron Beccario · creator",
+      "Nullschool · service"
+    ],
+    "preview": "https://earth.nullschool.net/",
+    "previewCheck": "page",
+    "source": "https://github.com/cambecc/earth",
+    "sourceLabel": "Original public code",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · historical repository",
+      "media": "Separate data terms",
+      "scope": "The live deployment is customized. Its current code and geographic data are outside the historical code grant.",
+      "terms": "https://github.com/cambecc/earth/blob/5f091f0c3b60aa38a996a886985bacb3673d16c3/LICENSE.md"
+    },
+    "tags": {
+      "style": [
+        "diagram",
+        "atmospheric",
+        "luminous"
+      ],
+      "interaction": [
+        "drag",
+        "pick",
+        "automatic"
+      ],
+      "motion": [
+        "flow",
+        "particles",
+        "projection"
+      ],
+      "use": [
+        "data",
+        "illustration"
+      ],
+      "technology": [
+        "canvas-2d",
+        "projection",
+        "layers"
+      ]
+    },
+    "observe": "Rotate the globe, switch between wind and currents, then stop the animation. Separate the encoded direction from the colored field.",
+    "mechanism": "Moving traces convey direction over a slower field of values. The map projection, data layer and animation switch share a geographic frame.",
+    "connection": "Contour field shows the underlying scalar shape, Reed breeze shows how direction affects a population, and Find beacon isolates a point.",
+    "related": [
+      "contours",
+      "breeze",
+      "beacon"
+    ],
+    "evidence": [
+      {
+        "label": "Attribution and data sources",
+        "url": "https://earth.nullschool.net/about"
+      },
+      {
+        "label": "Deployment distinction",
+        "url": "https://github.com/cambecc/earth/blob/5f091f0c3b60aa38a996a886985bacb3673d16c3/README.md"
+      }
+    ]
+  },
+  {
+    "id": "folio-drive",
+    "kind": "scene",
+    "title": "Folio 2025",
+    "creators": [
+      "Bruno Simon · design and development"
+    ],
+    "preview": "https://bruno-simon.com/",
+    "previewCheck": "page",
+    "source": "https://github.com/brunosimon/folio-2025",
+    "sourceLabel": "Client repository",
+    "license": {
+      "status": "conflict",
+      "code": "Conflict · MIT / ISC",
+      "media": "Check individual assets",
+      "scope": "The license file says MIT but the package manifest says ISC at the same revision. Resolve the discrepancy before reuse. No media, server code or audio is included.",
+      "terms": "https://github.com/brunosimon/folio-2025/blob/70764a94756cc4de564e493c8ba46c4b5fe03ed1/license.md"
+    },
+    "tags": {
+      "style": [
+        "sculptural",
+        "playful",
+        "cinematic"
+      ],
+      "interaction": [
+        "keyboard",
+        "drag",
+        "tap"
+      ],
+      "motion": [
+        "collision",
+        "depth",
+        "tracking"
+      ],
+      "use": [
+        "navigation",
+        "illustration"
+      ],
+      "technology": [
+        "three-js",
+        "projection"
+      ]
+    },
+    "observe": "Drive between project areas, then open the map. Compare the view from the vehicle with the broader geography.",
+    "mechanism": "A vehicle, a following camera and physical landmarks replace a conventional list. Locations provide recognizable return paths between projects.",
+    "connection": "Task orbit can retain nearby choices, Folder tunnel can indicate depth and Window handoff can mark a destination without a full 3D engine.",
+    "related": [
+      "orbit",
+      "tunnel",
+      "handoff"
+    ],
+    "evidence": [
+      {
+        "label": "Package manifest · ISC",
+        "url": "https://github.com/brunosimon/folio-2025/blob/70764a94756cc4de564e493c8ba46c4b5fe03ed1/package.json"
+      },
+      {
+        "label": "Physics and camera order",
+        "url": "https://github.com/brunosimon/folio-2025/blob/70764a94756cc4de564e493c8ba46c4b5fe03ed1/readme.md"
+      }
+    ],
+    "advisory": "The external experience is graphically intensive and may play sound."
+  },
+  {
+    "id": "boat-ink",
+    "kind": "scene",
+    "title": "The Boat",
+    "creators": [
+      "Nam Le · story",
+      "Matt Huynh · adaptation and illustration",
+      "Matt Smith · animation and interaction",
+      "Kylie Boltin and SBS Online · production"
+    ],
+    "preview": "https://www.sbs.com.au/theboat/",
+    "previewCheck": "page",
+    "source": "https://www.sbs.com.au/aboutus/2015/04/29/sbs-online-releases-first-ever-interactive-graphic-novel/",
+    "sourceLabel": "Publisher’s production credits",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown",
+      "media": "Unknown",
+      "scope": "Publisher documents the work and credits. No project code or media redistribution license verified."
+    },
+    "tags": {
+      "style": [
+        "ink",
+        "cinematic",
+        "editorial"
+      ],
+      "interaction": [
+        "scroll",
+        "automatic"
+      ],
+      "motion": [
+        "choreography",
+        "displacement",
+        "wave"
+      ],
+      "use": [
+        "reading",
+        "storytelling"
+      ],
+      "technology": [
+        "layers",
+        "text"
+      ]
+    },
+    "observe": "If comfortable, scroll a short passage and pause. Look for changes in the pace of panels, text and ink washes.",
+    "mechanism": "Story and picture move with the same vessel. A shared sway connects panels while reader-controlled pacing lets a still moment hold attention.",
+    "connection": "Reading lens preserves a text anchor, Scroll tide marks progress and Shared horizon carries an illustration between contexts. Keep essential reading text steady in a utility.",
+    "related": [
+      "line",
+      "tide",
+      "hero"
+    ],
+    "evidence": [
+      {
+        "label": "Publisher’s account of motion",
+        "url": "https://www.sbs.com.au/whats-on/article/the-sound-and-vision-of-the-boat/67xsuhjh5"
+      }
+    ],
+    "advisory": "External narrative about displacement and loss, with strong motion, storm imagery and sound."
+  },
+  {
+    "id": "scroll-dusk",
+    "kind": "scene",
+    "title": "Day to night on scroll",
+    "creators": [
+      "Artclick · article and demonstration"
+    ],
+    "preview": "https://jsfiddle.net/artclick/zsxfd5u3/5/",
+    "previewCheck": "author-link",
+    "source": "https://dev.to/_artclick/build-a-scroll-driven-day-to-night-animation-using-pure-css-1o3p",
+    "sourceLabel": "Creator’s article and code",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown",
+      "media": "Unknown",
+      "scope": "The article includes the code and links to the fiddle. Its independent redistribution terms were not established."
+    },
+    "tags": {
+      "style": [
+        "landscape",
+        "luminous",
+        "ambient"
+      ],
+      "interaction": [
+        "scroll",
+        "scrub"
+      ],
+      "motion": [
+        "illumination",
+        "sequence",
+        "choreography"
+      ],
+      "use": [
+        "theme",
+        "illustration"
+      ],
+      "technology": [
+        "css",
+        "layers-dom",
+        "gradients"
+      ]
+    },
+    "observe": "Scroll from daylight toward twilight, then back up. Compare the first appearance of stars with the moment the ground goes dark.",
+    "mechanism": "A sticky scene gives the sky, sun, moon and foreground a shared scroll clock. Different ranges let the sky change before the silhouette settles.",
+    "connection": "Compare the shared lighting in Eclipse switch, local lamp thresholds in Lantern hours and moving bands in Sunroom desk. Preserve a complete still state for reduced motion.",
+    "related": [
+      "eclipse",
+      "lantern",
+      "sunroom"
+    ],
+    "evidence": []
+  },
+  {
+    "id": "mochi-clay",
+    "kind": "system",
+    "title": "Mochi UI",
+    "creators": [
+      "MelodicBloom · Mochi UI project"
+    ],
+    "preview": "https://melodicbloom.github.io/mochi-ui/",
+    "previewCheck": "page",
+    "source": "https://github.com/MelodicBloom/mochi-ui",
+    "sourceLabel": "Showcase repository",
+    "license": {
+      "status": "declared",
+      "code": "MIT · README declaration",
+      "media": "Unknown",
+      "scope": "The project declares MIT in its README. A separate full license file was not confirmed. No code, wordmark or imagery is included.",
+      "terms": "https://github.com/MelodicBloom/mochi-ui/blob/f4c272eaacc8668ee3057210c932ae15d774ae47/README.md"
+    },
+    "tags": {
+      "style": [
+        "clay",
+        "playful",
+        "sculptural"
+      ],
+      "interaction": [
+        "press",
+        "drag",
+        "hover"
+      ],
+      "motion": [
+        "compression",
+        "elastic",
+        "snap"
+      ],
+      "use": [
+        "settings",
+        "selection",
+        "forms"
+      ],
+      "technology": [
+        "react",
+        "motion-library",
+        "shading"
+      ]
+    },
+    "observe": "Compare the button press, card lift, toggle snap and slider release in the showcase.",
+    "mechanism": "Rounded volume and layered inset shadows form one material. Buttons compress under contact, toggles seat into a recess and cards tilt toward the pointer.",
+    "connection": "Compare the travel of Focus key with the linked surface of Soft radio and the returning tension of Silk slider. Keep one contact depth across a family.",
+    "related": [
+      "keycap",
+      "membrane",
+      "silk"
+    ],
+    "evidence": [
+      {
+        "label": "Showcase inventory",
+        "url": "https://github.com/MelodicBloom/mochi-ui/blob/f4c272eaacc8668ee3057210c932ae15d774ae47/src/components/ShowcasePage.tsx"
+      },
+      {
+        "label": "Button source",
+        "url": "https://github.com/MelodicBloom/mochi-ui/blob/f4c272eaacc8668ee3057210c932ae15d774ae47/src/components/clay/ClayButton.tsx"
+      }
+    ]
+  },
+  {
+    "id": "retro-desktop",
+    "kind": "system",
+    "title": "98.js and OS GUI",
+    "creators": [
+      "Isaiah Odhner · 1j01 and contributors"
+    ],
+    "preview": "https://98.js.org/",
+    "previewCheck": "page",
+    "source": "https://github.com/1j01/98",
+    "sourceLabel": "Desktop repository",
+    "license": {
+      "status": "limited",
+      "code": "No license · desktop",
+      "media": "Unknown · mixed assets",
+      "scope": "The desktop is explicitly unlicensed. Its separate OS GUI library is MIT. That grant does not cover the desktop, icons or third-party marks.",
+      "terms": "https://github.com/1j01/98/blob/5245105214cee90ab984fc15bece6c92db15ca7d/README.md#license"
+    },
+    "tags": {
+      "style": [
+        "retro",
+        "pixel",
+        "industrial"
+      ],
+      "interaction": [
+        "drag",
+        "pick",
+        "tap"
+      ],
+      "motion": [
+        "shared-element",
+        "projection",
+        "reflow"
+      ],
+      "use": [
+        "navigation",
+        "layout"
+      ],
+      "technology": [
+        "css",
+        "layers-dom"
+      ]
+    },
+    "observe": "Minimize, restore and maximize a window. Track the title bar relative to the taskbar and desktop.",
+    "mechanism": "A small traveling title bar identifies the destination while window frames, task buttons and focus changes agree on the active surface.",
+    "connection": "Window handoff uses a traveling marker, Shared horizon preserves identity and Archive slot confirms a destination. A lightweight outline can replace a live surface.",
+    "related": [
+      "handoff",
+      "hero",
+      "archive"
+    ],
+    "evidence": [
+      {
+        "label": "Window library demo",
+        "url": "https://os-gui.js.org/"
+      },
+      {
+        "label": "Separate library license",
+        "url": "https://github.com/1j01/os-gui/blob/2c26e5f4bf3821ca2538d85d23dbb56b08b13a77/LICENSE"
+      },
+      {
+        "label": "Author profile",
+        "url": "https://github.com/1j01"
+      },
+      {
+        "label": "Desktop manifest",
+        "url": "https://github.com/1j01/98/blob/5245105214cee90ab984fc15bece6c92db15ca7d/package.json"
+      }
+    ]
+  },
+  {
+    "id": "material-springs",
+    "kind": "system",
+    "title": "Material 3 · motion schemes",
+    "creators": [
+      "Google · Material Design and Material Components teams"
+    ],
+    "preview": "https://m3.material.io/styles/motion/overview/how-it-works",
+    "previewCheck": "page",
+    "source": "https://github.com/material-components/material-components-android/blob/5f5a738da40765b5d945d028651831f22303cc1a/docs/theming/Motion.md",
+    "sourceLabel": "Android motion reference",
+    "license": {
+      "status": "permissive",
+      "code": "Apache-2.0 · Android repository",
+      "media": "Unknown · website examples",
+      "scope": "The code license applies to the Android project. It makes no blanket grant for the design site or brand assets.",
+      "terms": "https://github.com/material-components/material-components-android/blob/5f5a738da40765b5d945d028651831f22303cc1a/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "geometric",
+        "playful"
+      ],
+      "interaction": [
+        "press",
+        "tap"
+      ],
+      "motion": [
+        "elastic",
+        "morph",
+        "choreography"
+      ],
+      "use": [
+        "settings",
+        "navigation",
+        "feedback"
+      ],
+      "technology": [
+        "android",
+        "spring-tokens"
+      ]
+    },
+    "observe": "Compare small button changes with a sheet entering the screen. Look separately at position and color.",
+    "mechanism": "Three sizes of spatial response pair with corresponding effects springs. A moving surface may settle elastically while its opacity and color stay within bounds.",
+    "connection": "Use Focus key for small travel, Soft radio for a shape change and Edge pocket for a larger distance. A single spring setting need not drive every property.",
+    "related": [
+      "keycap",
+      "membrane",
+      "pocket"
+    ],
+    "evidence": [
+      {
+        "label": "Design research",
+        "url": "https://design.google/library/expressive-material-design-google-research"
+      }
+    ],
+    "advisory": "The external motion guide requires JavaScript. The accessible technical reference describes the spring slots."
+  },
+  {
+    "id": "carbon-tempo",
+    "kind": "system",
+    "title": "Carbon · productive and expressive",
+    "creators": [
+      "IBM · Carbon Design System team"
+    ],
+    "preview": "https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview",
+    "previewCheck": "page",
+    "source": "https://github.com/carbon-design-system/carbon/blob/af9ad5b48eceac0812cd6d9dc62c969d1921e69d/packages/motion/README.md",
+    "sourceLabel": "Motion package",
+    "license": {
+      "status": "permissive",
+      "code": "Apache-2.0 · Carbon repository",
+      "media": "Unknown · design examples",
+      "scope": "Apache terms cover the Carbon repository. Check the guide, branding and any example media independently.",
+      "terms": "https://github.com/carbon-design-system/carbon/blob/af9ad5b48eceac0812cd6d9dc62c969d1921e69d/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "industrial"
+      ],
+      "interaction": [
+        "tap",
+        "pick"
+      ],
+      "motion": [
+        "choreography",
+        "reflow",
+        "stagger"
+      ],
+      "use": [
+        "data",
+        "layout",
+        "feedback"
+      ],
+      "technology": [
+        "css",
+        "text"
+      ]
+    },
+    "observe": "Compare a sorting task, expanding tile and departing notification. Look for the change in tempo between frequent and exceptional events.",
+    "mechanism": "An easing family pairs routine work with a more expressive accent. Entry, persistence and exit curves reflect whether a surface remains in view.",
+    "connection": "Ribbon reorder and Bento resize should stay direct across repeated edits. Milestone medal can carry the one longer beat at completion.",
+    "related": [
+      "ribbon",
+      "bento",
+      "medal"
+    ],
+    "evidence": [
+      {
+        "label": "Choreography",
+        "url": "https://www.carbondesignsystem.com/building-blocks/foundations/motion/choreography"
+      }
+    ]
+  },
+  {
+    "id": "fluent-hierarchy",
+    "kind": "system",
+    "title": "Fluent 2 · layered transitions",
+    "creators": [
+      "Microsoft · Fluent Design team"
+    ],
+    "preview": "https://fluent2.microsoft.design/motion",
+    "previewCheck": "page",
+    "source": "https://github.com/microsoft/fluentui/blob/95441fe3a9da5aab6a6bdf21a4418885a20d8818/packages/react-components/react-motion-components-preview/library/README.md",
+    "sourceLabel": "React motion components",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · Fluent UI repository",
+      "media": "Unknown · guide media",
+      "scope": "The linked React package is marked preview. It illustrates component patterns and does not validate a Windows implementation.",
+      "terms": "https://github.com/microsoft/fluentui/blob/95441fe3a9da5aab6a6bdf21a4418885a20d8818/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "geometric"
+      ],
+      "interaction": [
+        "tap",
+        "pick"
+      ],
+      "motion": [
+        "choreography",
+        "stagger",
+        "depth"
+      ],
+      "use": [
+        "navigation",
+        "layout",
+        "feedback"
+      ],
+      "technology": [
+        "react",
+        "layers"
+      ]
+    },
+    "observe": "Watch the guide’s menu, container and group examples. Follow the parent edge before the individual items.",
+    "mechanism": "Entrance, collapse and scale describe where a surface belongs. Closely timed child movements can indicate hierarchy without making a large group wait in line.",
+    "connection": "Compare the container of Edge pocket, the expanding rows on Reflow receipt and the queue depth of Notice queue. Decide which child should receive attention first.",
+    "related": [
+      "pocket",
+      "receipt",
+      "notices"
+    ],
+    "evidence": []
+  },
+  {
+    "id": "animate-disclosure",
+    "kind": "system",
+    "title": "Animate UI · anchored disclosure",
+    "creators": [
+      "Elliot Sutton · imskyleen and contributors"
+    ],
+    "preview": "https://animate-ui.com/docs/primitives/radix-ui/popover",
+    "previewCheck": "page",
+    "source": "https://github.com/imskyleen/animate-ui",
+    "sourceLabel": "Component repository",
+    "license": {
+      "status": "limited",
+      "code": "MIT with Commons Clause · custom",
+      "media": "Unknown",
+      "scope": "The license restricts selling or redistributing the components themselves in their original form, including in a bundle.",
+      "terms": "https://github.com/imskyleen/animate-ui/blob/43ac1f4d356eb0c2fd162a45d0b4e735a948a5fb/LICENSE.md"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "geometric"
+      ],
+      "interaction": [
+        "press",
+        "tap"
+      ],
+      "motion": [
+        "elastic",
+        "reveal",
+        "reflow"
+      ],
+      "use": [
+        "navigation",
+        "forms"
+      ],
+      "technology": [
+        "react",
+        "motion-library"
+      ]
+    },
+    "observe": "Close a popover before it finishes opening and compare the accordion’s content height with its rotating trigger.",
+    "mechanism": "A popup can scale from its trigger. On reversal, watch how the spring recovers while the accordion keeps the controlling row visible.",
+    "connection": "Origin portal retains the contact point, Safety hatch sequences a secondary action and Reflow receipt keeps its opening fixed while revealing rows.",
+    "related": [
+      "portal",
+      "guard",
+      "receipt"
+    ],
+    "evidence": [
+      {
+        "label": "Accordion demo",
+        "url": "https://animate-ui.com/docs/primitives/radix-ui/accordion"
+      }
+    ]
+  },
+  {
+    "id": "lucide-gestures",
+    "kind": "system",
+    "title": "Lucide Animated",
+    "creators": [
+      "pqoqubbw · animation",
+      "Lucide and Feather contributors · icon sources"
+    ],
+    "preview": "https://lucide-animated.com/",
+    "previewCheck": "page",
+    "source": "https://github.com/pqoqubbw/icons",
+    "sourceLabel": "Animated icon repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · animation repository",
+      "media": "ISC and MIT · check icon origin",
+      "scope": "Original symbol sources have their own notices. The Lucide license identifies the specific Feather-derived drawings.",
+      "terms": "https://github.com/pqoqubbw/icons/blob/c7324af9a2c391b3f9e99694ba6e2b9650603e44/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "ink"
+      ],
+      "interaction": [
+        "hover"
+      ],
+      "motion": [
+        "rotation",
+        "displacement",
+        "follow-through"
+      ],
+      "use": [
+        "notification",
+        "navigation",
+        "feedback"
+      ],
+      "technology": [
+        "react",
+        "motion-library",
+        "svg"
+      ]
+    },
+    "observe": "Compare the rocking bell and the small excursion of the right arrow. Notice which pieces of each outline stay in place.",
+    "mechanism": "A common line weight and viewport can support different verbs. The bell rotates around an attachment point while the arrow briefly shifts along its direction.",
+    "connection": "Hush bell expresses a persistent state, Stroke grammar keeps endpoints and Find beacon draws attention once. Choose a distinct verb for each icon.",
+    "related": [
+      "hush",
+      "glyph",
+      "beacon"
+    ],
+    "evidence": [
+      {
+        "label": "Base icon notices",
+        "url": "https://github.com/lucide-icons/lucide/blob/1d16b099be8dbc5d60722aa19c073d429769e5ca/LICENSE"
+      },
+      {
+        "label": "Bell implementation",
+        "url": "https://github.com/pqoqubbw/icons/blob/c7324af9a2c391b3f9e99694ba6e2b9650603e44/icons/bell.tsx"
+      },
+      {
+        "label": "Arrow implementation",
+        "url": "https://github.com/pqoqubbw/icons/blob/c7324af9a2c391b3f9e99694ba6e2b9650603e44/icons/arrow-right.tsx"
+      }
+    ]
+  },
+  {
+    "id": "bits-type",
+    "kind": "system",
+    "title": "React Bits · kinetic type",
+    "creators": [
+      "David Haz · DavidHDev and contributors"
+    ],
+    "preview": "https://reactbits.dev/text-animations/split-text",
+    "previewCheck": "page",
+    "source": "https://github.com/DavidHDev/react-bits",
+    "sourceLabel": "Project repository",
+    "license": {
+      "status": "limited",
+      "code": "MIT with Commons Clause · custom",
+      "media": "Unknown",
+      "scope": "The project restricts sale, sublicensing and redistribution of its components, including ports. Observe the public demonstrations only.",
+      "terms": "https://github.com/DavidHDev/react-bits/blob/7b3b7c299dcb84a213443be19245cbdf9df617a4/LICENSE.md"
+    },
+    "tags": {
+      "style": [
+        "typographic",
+        "editorial"
+      ],
+      "interaction": [
+        "scroll",
+        "hover"
+      ],
+      "motion": [
+        "stagger",
+        "reveal",
+        "parallax"
+      ],
+      "use": [
+        "reading",
+        "storytelling",
+        "feedback"
+      ],
+      "technology": [
+        "react",
+        "text"
+      ]
+    },
+    "observe": "Compare Split Text, Decrypted Text and Scroll Float. Watch one word as an entrance, a character shuffle and a scroll response.",
+    "mechanism": "The unit of movement changes from character to word to line. A shared reading order can survive three different amounts of emphasis.",
+    "connection": "Proof mark isolates a correction, Tag validation stages individual characters and Reading lens changes one line. Keep indispensable copy readable throughout.",
+    "related": [
+      "proof",
+      "validation",
+      "line"
+    ],
+    "evidence": [
+      {
+        "label": "Decrypted Text",
+        "url": "https://reactbits.dev/text-animations/decrypted-text"
+      },
+      {
+        "label": "Scroll Float",
+        "url": "https://reactbits.dev/text-animations/scroll-float"
+      }
+    ]
+  }
+]

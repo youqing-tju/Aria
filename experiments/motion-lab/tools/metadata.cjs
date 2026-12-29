@@ -115,7 +115,25 @@ for (const [id, values] of Object.entries(followUp.pointerup_to_draw_ms)) {
   studies[id].performance.followUp = { n: ordered.length,
     low: ordered[0], median: ordered[Math.floor(ordered.length / 2)], high: ordered.at(-1) };
 }
-const themes = [];
+const themes = json("collection/themes.json");
+unique(themes.map(t => t.id), "Duplicate theme IDs");
+unique(themes.map(t => t.preview), "Duplicate theme preview");
+for (const theme of themes) {
+  const { id, kind, title, creators, previewCheck, license, related } = theme;
+  assert(slug.test(id) && !Object.hasOwn(studies, id), id);
+  assert(["scene", "system"].includes(kind) && title && creators.length && creators.every(Boolean), id);
+  assert(["page", "author-link"].includes(previewCheck) && theme.sourceLabel, id);
+  link(theme.preview);
+  link(theme.source);
+  assert(license.code && license.media && license.scope, id);
+  assert(["permissive", "limited", "declared", "conflict", "unknown"].includes(license.status), id);
+  if (license.terms || license.status !== "unknown") link(license.terms);
+  for (const item of theme.evidence) { assert(item.label); link(item.url); }
+  checkTags(theme);
+  assert(theme.observe && theme.mechanism && theme.connection, id);
+  unique(related, id + " repeats a related study");
+  assert(related.length > 0 && related.every(key => Object.hasOwn(studies, key)), id + " unknown analogy");
+}
 const collection = { sources, tags, environment, studies, themes };
 const serialize = value => JSON.stringify(value).replace(/</g, "\\u003c");
 const content = [

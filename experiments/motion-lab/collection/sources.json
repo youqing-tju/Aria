@@ -28,7 +28,7 @@
       "note": "Continuous dragging with coordinated light. The author credits @matteodotsui for an earlier idea. That attribution is indirect.",
       "code": "https://github.com/apoorvdarshan/eclipse-toggle",
       "codeLicense": "MIT",
-      "terms": "https://github.com/apoorvdarshan/eclipse-toggle/blob/main/LICENSE"
+      "terms": "https://github.com/apoorvdarshan/eclipse-toggle/blob/f8d686c20eb53c384facf3fdeb6eaadd75d97399/LICENSE"
     },
     "larose-magnet": {
       "title": "Magnetic button",
@@ -66,7 +66,7 @@
       "note": "D3 separates circles. Task orbit uses fixed angular slots instead.",
       "code": "https://github.com/d3/d3-force",
       "codeLicense": "ISC",
-      "terms": "https://github.com/d3/d3-force/blob/main/LICENSE"
+      "terms": "https://github.com/d3/d3-force/blob/bedeb2f0962c4ddd3557fc6021a8be99791e63c3/LICENSE"
     },
     "bostock-fisheye": {
       "title": "Fisheye distortion",
@@ -92,7 +92,7 @@
       "code": "https://github.com/codrops/ParticleEffectsButtons",
       "codeCredit": "Luis Manuel · @lmgonzalves",
       "codeLicense": "Custom · restricted redistribution",
-      "terms": "https://github.com/codrops/ParticleEffectsButtons/blob/master/README.md#license",
+      "terms": "https://github.com/codrops/ParticleEffectsButtons/blob/f9f96d5581048d73629104b23194835eea325f3a/README.md#license",
       "restricted": true
     },
     "kowalski-drawer": {
@@ -103,7 +103,7 @@
       "note": "Resistance and release velocity inform the gesture. The paper folds are drawn here.",
       "code": "https://github.com/emilkowalski/vaul",
       "codeLicense": "MIT",
-      "terms": "https://github.com/emilkowalski/vaul/blob/main/LICENSE.md"
+      "terms": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/LICENSE.md"
     },
     "bostock-identity": {
       "title": "Object constancy",
