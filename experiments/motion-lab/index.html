@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Six tactile motion studies for Aria. Play, tune and reuse the interactions offline.">
+  <title>Motion Lab · Aria</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5Q6 2 8.3 3.4L20 10.5Q22 12 20 13.5L8.3 20.6Q6 22 6 19.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M19.9 15A8.6 8.6 0 0 1 9 4.1 8.6 8.6 0 1 0 19.9 15Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2V4 M12 20V22 M2 12H4 M20 12H22 M5 5L6.5 6.5 M17.5 17.5L19 19 M5 19L6.5 17.5 M17.5 6.5L19 5"/></symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 18.5 5.5M7 5h12v12"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="notes" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="3"/><path d="M9 3v18M3 8h4M3 15h4M12.5 8H17M12.5 12H16"/></symbol>
+  </svg>
+
+  <header class="top shell">
+    <div class="wordmark">
+      <svg viewBox="0 0 40 40" aria-hidden="true" class="mark">
+        <g fill="currentColor">
+          <path id="wing" d="M20 20C-6 14 10 -6 18 5C22 10 19 15 20 20Z"/>
+          <use href="#wing" transform="rotate(60 20 20)"/><use href="#wing" transform="rotate(120 20 20)"/>
+          <use href="#wing" transform="rotate(180 20 20)"/><use href="#wing" transform="rotate(240 20 20)"/>
+          <use href="#wing" transform="rotate(300 20 20)"/>
+        </g>
+      </svg>
+      Aria
+    </div>
+    <div class="tools">
+      <button class="text-button" id="notes-button" aria-label="Field notes" title="Field notes"><svg class="icon"><use href="#notes"/></svg>Field notes</button>
+      <span class="divider"></span>
+      <label class="reduce"><input id="reduced" type="checkbox" role="switch"><span>Reduce motion</span></label>
+      <button class="circle-button" id="theme" aria-label="Switch to dark theme" title="Switch to dark theme">
+        <svg class="icon"><use href="#moon"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Motion Lab</h1>
+        <p>Play with each study, then open it to tune the motion.</p>
+      </div>
+      <div class="transport">
+        <div id="rates" role="group" aria-label="Playback speed">
+          <button data-rate="0.25" aria-pressed="false">0.25×</button>
+          <button data-rate="0.5" aria-pressed="false">0.5×</button>
+          <button data-rate="1" aria-pressed="true">1×</button>
+        </div>
+        <button class="primary" id="play-all"><svg class="icon"><use href="#play"/></svg>Play all</button>
+      </div>
+    </section>
+    <noscript>Enable JavaScript in this browser to run the studies.</noscript>
+    <section class="gallery" id="gallery" aria-label="Interactive motion studies"></section>
+  </main>
+
+  <footer class="shell">
+    <span>Aria <span class="dot" aria-hidden="true"></span> Interaction research</span>
+    <span>Browser prototypes <span class="dot" aria-hidden="true"></span> MIT</span>
+  </footer>
+
+  <template id="card">
+    <article>
+      <div class="slot"><button class="surface"></button></div>
+      <h2><button class="caption" aria-haspopup="dialog">
+        <span class="index"></span>
+        <span class="title-set"><span class="name"></span><span class="hint"></span></span>
+        <span class="launch"><svg class="icon"><use href="#open"/></svg></span>
+      </button></h2>
+    </article>
+  </template>
+
+  <dialog id="inspector" aria-labelledby="study-name">
+    <div class="dialog-head">
+      <span class="index" id="study-number"></span>
+      <h2 id="study-name"></h2>
+      <div class="stepper">
+        <button class="circle-button" id="previous" aria-label="Previous study" title="Previous study"><svg class="icon"><use href="#left"/></svg></button>
+        <button class="circle-button" id="next" aria-label="Next study" title="Next study"><svg class="icon"><use href="#right"/></svg></button>
+        <button class="circle-button close" aria-label="Close study" title="Close"><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+    </div>
+    <div class="workbench">
+      <div class="demo">
+        <div id="stage" class="slot">
+          <canvas id="still" hidden aria-hidden="true"></canvas>
+          <span id="still-badge" hidden>Frame preview</span>
+        </div>
+        <div class="row">
+          <div class="state"><span class="indicator"></span><output id="result"></output></div>
+          <div class="buttons">
+            <button id="reset-study" class="text-button"><svg class="icon"><use href="#reset"/></svg>Reset</button>
+            <button id="play-study" class="primary"><svg class="icon"><use href="#play"/></svg>Try it</button>
+          </div>
+        </div>
+        <p id="action"></p>
+      </div>
+      <aside class="tuning" aria-label="Study options">
+        <div class="sections" role="group" aria-label="Study information">
+          <button aria-pressed="true" aria-controls="controls">Controls</button>
+          <button aria-pressed="false" aria-controls="timeline-trace">Trace</button>
+          <button aria-pressed="false" aria-controls="design">Design notes</button>
+        </div>
+        <section id="controls">
+          <div id="parameters"></div>
+          <div class="field">
+            <label for="skin">Palette</label>
+            <select id="skin"></select>
+          </div>
+          <div class="field">
+            <label for="speed">Playback</label>
+            <select id="speed">
+              <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option>
+            </select>
+          </div>
+          <p class="reduced-info" hidden>Reduced motion is on. Transitions settle immediately.</p>
+          <p class="tip">Open Trace to inspect individual frames after a gesture or playback.</p>
+        </section>
+        <section id="timeline-trace" hidden>
+          <div class="row trace-head"><h3 id="channel"></h3><button class="text-button" id="live" hidden>Return to live</button></div>
+          <div id="chart">
+            <svg viewBox="0 0 280 115" aria-hidden="true">
+              <path d="M8 12H272 M8 57.5H272 M8 103H272" stroke="currentColor" stroke-dasharray="3 5" opacity=".2"/>
+              <path id="curve" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle id="probe" cx="8" cy="57.5" r="4" fill="var(--ink)" visibility="hidden"/>
+            </svg>
+            <p id="no-trace">Try a gesture or press Try it to capture a motion trace.</p>
+          </div>
+          <div class="param" id="scrub-controls" hidden>
+            <div class="row">
+              <label for="scrub">Frame</label>
+              <output for="scrub" id="frame-info"></output>
+            </div>
+            <input id="scrub" type="range" min="0" max="0" step="1">
+            <p class="small">Scrub the last 240 frames. This preview leaves the committed value unchanged.</p>
+          </div>
+          <div class="sampling">
+            <div class="row"><h3>Frame sample</h3><button class="text-button" id="clear-sample">Clear</button></div>
+            <p id="sample"></p>
+            <p class="small">P95 for up to 240 draws. Draw time excludes browser compositing.</p>
+          </div>
+        </section>
+        <section id="design" hidden>
+          <h3>For Aria</h3>
+          <p id="use"></p>
+          <h3>How it works</h3>
+          <p id="principle"></p>
+          <h3>References</h3>
+          <div id="sources"></div>
+        </section>
+        <div class="export">
+          <button id="copy" class="secondary"><svg class="icon"><use href="#copy-icon"/></svg>Copy preset</button>
+          <span role="status" id="copy-status"></span>
+          <textarea aria-label="Preset JSON" id="fallback" readonly hidden></textarea>
+        </div>
+      </aside>
+    </div>
+  </dialog>
+
+  <dialog id="notebook" aria-labelledby="notes-title">
+    <div class="dialog-head">
+      <h2 id="notes-title">Field notes</h2>
+      <button class="circle-button close" aria-label="Close field notes"><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <div class="prose">
+      <p>Six small experiments for a calm desktop widget. The tasks and times are fictional. All interaction stays on this page.</p>
+      <h3>Try a reversal</h3>
+      <p>Press Play all twice in quick succession. Slow playback to see how a spring changes course. Use Tab to reach a preview and Enter or Space to try it. Open the caption for controls and keyboard shortcuts. Trace lets you scrub the frames captured while the study is open.</p>
+      <h3>Motion preferences</h3>
+      <p>Reduced motion follows your device. The switch can also reduce motion just for this visit. Hidden and offscreen studies pause, and settled studies stop requesting frames.</p>
+      <h3>Reuse a study</h3>
+      <p>Copy its preset, load the motion runtime and its renderer, and mount it on a button. The README has a complete example. Each study uses its own palette.</p>
+      <pre><code>const control = AriaMotion.mount(button, preset);
+button.addEventListener("aria-motion-change", e =&gt; {
+  console.log(e.detail.value);
+});</code></pre>
+      <h3>Credits</h3>
+      <p>The implementations and artwork are original. Design notes link to the references behind each study. The code is available under the repository's MIT license.</p>
+      <a href="https://github.com/youqing-tju/daylight-widget/tree/research/motion-lab/experiments/motion-lab" target="_blank" rel="noreferrer">Browse the source on GitHub ↗</a>
+    </div>
+  </dialog>
+
+  <script src="src/motion.js"></script>
+  <script src="src/domain.js"></script>
+  <script src="src/models.js"></script>
+  <script src="src/catalog.js"></script>
+  <script src="src/skins.js"></script>
+  <script src="src/paint.js"></script>
+  <script src="src/views/eclipse.js"></script>
+  <script src="src/views/keycap.js"></script>
+  <script src="src/views/orbit.js"></script>
+  <script src="src/views/timeline.js"></script>
+  <script src="src/views/bloom.js"></script>
+  <script src="src/views/pocket.js"></script>
+  <script src="src/runtime.js"></script>
+  <script src="src/trace.js"></script>
+  <script src="src/gallery.js"></script>
+</body>
+</html>
