@@ -4,13 +4,22 @@ Search by number or name in the [local gallery](index.html). Append the ID after
 
 The [integration notes](INTEGRATION.md) explain host values, presets and scheduling boundaries. See [references](REFERENCES.md) for design influences and licensing.
 
-81 interactive studies in 9 categories.
+90 interactive studies in 9 categories.
 
 ## Atmosphere
 
 | No. | Study | ID | Gesture | Initial → next | Tuning |
 | --- | --- | --- | --- | --- | --- |
 | 01 | [Eclipse switch](src/views/eclipse.js) | `#eclipse` | Tap or drag the moon | Day → Night | Spring period, Corona |
+| 82 | [Weather postcard](src/studies/atmosphere.js) | `#weather` | Pull the rain across town | Sunny → Shower | Spring period, Rain streaks |
+| 83 | [Lantern hours](src/studies/atmosphere.js) | `#lantern` | Light one lamp per hour | 18:00 → 22:00 | Spring period, Light radius |
+| 84 | [Aurora curtain](src/studies/atmosphere.js) | `#aurora` | Steer the northern lights | 14% east → 71% east | Spring period, Curtain depth |
+| 85 | [Mist wiper](src/studies/atmosphere.js) | `#wiper` | Clear the fogged window | Fogged → Clear arc | Spring period, Condensation |
+| 86 | [Sunroom desk](src/studies/atmosphere.js) | `#sunroom` | Move the window light | 08:00 → 14:00 | Spring period, Slat opening |
+| 87 | [Passing coast](src/studies/atmosphere.js) | `#vista` | Slide the train window | 4% of trip → 81% of trip | Spring period, Parallax |
+| 88 | [Reed breeze](src/studies/atmosphere.js) | `#breeze` | Change the wind direction | 3 · West → 3 · East | Spring period, Bend |
+| 89 | [Contour field](src/studies/atmosphere.js) | `#contours` | Place a field source | Source 2 · 2 → Source 4 · 3 | Spring period, Line spacing |
+| 90 | [Tea infusion](src/studies/atmosphere.js) | `#steep` | Lower the tea bag | Fresh water → 4 min | Spring period, Diffusion |
 
 ## Controls
 

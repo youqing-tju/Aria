@@ -233,3 +233,11 @@ test("Map solution stays on open neighbors and Rule 90 evolves deterministically
   assert.deepEqual([...generations[3]],[-3,-1,1,3]);
   assert.equal(gesture("mosaic",80,203,343,0),3);
 });
+
+test("Time, wind, spatial source and steeping limits", () => {
+  assert.equal(gesture("lantern",120,124,300,0,1),6);
+  assert.equal(gesture("breeze",100,141,140,0),5);
+  assert.equal(gesture("contours",248,167,183,104),14);
+  assert.equal(gesture("steep",237,103,0,121),5);
+  assert.equal(gesture("sunroom",240,128,-225,0),0);
+});

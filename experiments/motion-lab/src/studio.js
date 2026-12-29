@@ -34,7 +34,7 @@
   };
   const palettes = Object.fromEntries(Object.entries(colors).map(([name, list]) => {
     const [top, bottom, ink, paper, a, b, d] = list;
-    return [name, Object.freeze({ top, bottom, ink, paper, a, b, d })];
+    return [name, Object.freeze({ top, bottom, ink, paper, a, b, d, sun: name === "Sky" ? "#ffcf70" : b })];
   }));
 
   // Paths use logical coordinates and round joins. Each helper isolates transforms.
