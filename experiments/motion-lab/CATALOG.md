@@ -4,7 +4,7 @@ Search by number or name in the [local gallery](index.html). Append the ID after
 
 The [integration notes](INTEGRATION.md) explain host values, presets and scheduling boundaries. See [references](REFERENCES.md) for design influences and licensing.
 
-15 interactive studies in 6 categories.
+24 interactive studies in 6 categories.
 
 ## Atmosphere
 
@@ -17,6 +17,15 @@ The [integration notes](INTEGRATION.md) explain host values, presets and schedul
 | No. | Study | ID | Gesture | Initial → next | Tuning |
 | --- | --- | --- | --- | --- | --- |
 | 04 | [Time lens](src/views/timeline.js) | `#timeline` | Drag to scrub time | 10:15 → 11:15 | Magnification, Snap interval |
+| 16 | [Detent dial](src/studies/controls.js#L14) | `#detent` | Turn to a minute stop | 15 min → 30 min | Spring period, Flutes |
+| 17 | [Silk slider](src/studies/controls.js#L55) | `#silk` | Pluck a tensioned thread | 32% → 63% | Spring period, Lift |
+| 18 | [Elastic scrub](src/studies/controls.js#L89) | `#elastic` | Stretch to change gain | 0 ms → +37 ms | Spring period, Fine gain |
+| 19 | [Carry counter](src/studies/controls.js#L124) | `#carry` | Roll a digit wheel | 098 pages → 101 pages | Spring period, Carry window |
+| 20 | [Prism picker](src/studies/controls.js#L157) | `#prism` | Sample a beam of light | Amber → Mint | Spring period, Beam width |
+| 21 | [Twin brackets](src/studies/controls.js#L185) | `#bracket` | Resize a quiet window | ±15 min → ±35 min | Spring period, Fade margin |
+| 22 | [Curve handle](src/studies/controls.js#L220) | `#curve` | Bend a timing curve | Handle 18% → Handle 65% | Spring period, Sample points |
+| 23 | [Anchor grid](src/studies/controls.js#L252) | `#anchor` | Snap a widget into place | Center → Lower center | Spring period, Corner inset |
+| 24 | [Constellation search](src/studies/controls.js#L289) | `#constellation` | Type S, K, Y or tap | All 8 → S · 4 matches | Spring period, Orbit radius |
 
 ## Navigation
 

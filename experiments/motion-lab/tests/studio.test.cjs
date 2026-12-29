@@ -116,3 +116,19 @@ test("Pull thresholds, tearing and asymmetric latching", () => {
   assert.equal(gesture("clasp",260,148,55,0,1), 1);
   assert.equal(gesture("clasp",260,148,72,0,1), 0);
 });
+
+test("Angular gap, vertical gain, symmetric handles, row crossings and prefix matching", () => {
+  assert.equal(gesture("detent",240,149,-79,82), 0);
+  assert.equal(gesture("detent",240,149,79,82), 11);
+  assert.equal(gesture("carry",266,113,0,-32,8), 9);
+  assert.equal(gesture("carry",142,113,0,-32,8), 18);
+  assert.ok(gesture("elastic",200,160,90,0,100) > gesture("elastic",200,160,90,-100,100));
+  assert.equal(gesture("bracket",240,115,-97,0), gesture("bracket",240,115,97,0));
+  assert.equal(gesture("anchor",360,70,-244,80,2), 3);
+  const search = model("constellation");
+  assert.equal(search.key("Y"), false);
+  for (const [i,key] of ["s","K","y","Backspace"].entries()) {
+    assert.ok(search.key(key));
+    assert.equal(search.value(), [1,2,3,2][i]);
+  }
+});

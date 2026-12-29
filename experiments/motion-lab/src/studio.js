@@ -119,6 +119,8 @@
     const follow = motion.spring(initial / max, 2.5, 0.8);
     const touch = motion.spring(0, 5, 0.78);
     const impulse = motion.spring(0, 3, 1);
+    // Spatial choices can cross a row boundary without visiting the intervening slots.
+    const position = def.position?.(initial).map(component => motion.spring(component));
     let value = initial, origin = 0, point = { x: 240, y: 150 };
     function normalize(n) {
       if (!Number.isInteger(n) || n < 0 || n > max) throw new RangeError("Invalid value for " + def.id);
@@ -127,6 +129,7 @@
     function apply(n) {
       value = normalize(n);
       travel.aim(value / max);
+      position?.forEach((spring, i) => spring.aim(def.position(value)[i]));
       follow.aim(value / max);
       touch.aim(0);
     }
@@ -154,6 +157,7 @@
         if (!drag) { touch.aim(p.inside ? 1 : 0); return; }
         const t = clamp(drag(p, origin, settings, value / max, point));
         travel.set(t);
+        position?.forEach((spring, i) => spring.aim(def.position(index(t))[i]));
         follow.aim(t);
       },
       up(p) {
@@ -169,7 +173,9 @@
       },
       cancel: () => apply(value),
       key(key) {
-        if (role === "slider" && (key === " " || key === "Enter")) activate();
+        const target = def.shortcut?.(key, value);
+        if (Number.isInteger(target)) commit(target);
+        else if (role === "slider" && (key === " " || key === "Enter")) activate();
         else if (key === "Home") commit(0);
         else if (key === "End") commit(max);
         else if (key === "PageUp" || key === "PageDown") {
@@ -183,12 +189,14 @@
         travel.hz = 1000 / settings.period;
         follow.hz = travel.hz * (def.follow || 0.72);
         travel.zeta = def.damping || 0.85;
+        position?.forEach(spring => { spring.hz = travel.hz; spring.zeta = travel.zeta; });
         follow.zeta = def.trail || 0.77;
       },
       state: () => ({
         value, phase: travel.x, f: clamp(travel.x), lag: clamp(follow.x),
         tail: follow.x, speed: travel.v, p: clamp(touch.x), kick: clamp(impulse.x),
-        x: point.x, y: point.y
+        x: point.x, y: point.y,
+        u: position?.[0].x ?? 0, v: position?.[1].x ?? 0
       })
     };
   }
