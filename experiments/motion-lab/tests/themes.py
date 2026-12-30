@@ -2,9 +2,11 @@
 import argparse
 import json
 from pathlib import Path
+from statistics import median
 
 from playwright.sync_api import expect, sync_playwright
 from browser import LAB, DESKTOP, check_axe, entry, no_overflow, summaries, wait_idle
+from research import AXES, DATA, ROWS, value
 
 
 THEMES = json.loads((LAB / "collection/themes.json").read_text(encoding="utf-8"))
@@ -58,6 +60,48 @@ def local_images(page):
     return images
 
 
+LOCAL = {row["id"]: row for row in ROWS}
+
+
+def verify_reviews(page, row, first, axe):
+    panel = page.locator(".theme-reviews")
+    assert not panel.locator("dl").count()
+    summary = panel.locator("summary")
+    if first:
+        # A real Tab step establishes keyboard modality in every engine.
+        page.locator(".theme-studies button").last.focus()
+        page.keyboard.press("Tab")
+        expect(summary).to_be_focused()
+        page.keyboard.press("Enter")
+    else:
+        summary.click()
+    menu = panel.get_by_role("combobox", name="Dimension")
+    expect(menu).to_have_value("interaction" if first else "performance")
+    if first:
+        assert summary.evaluate("s => s.matches(':focus-visible') && parseFloat(getComputedStyle(s).outlineOffset) < 0")
+    assert "Unknown on all four dimensions" in panel.locator(".theme-scope").inner_text()
+    assert menu.locator("option").evaluate_all("opts => opts.map(o => o.value)") == AXES
+    for axis in AXES:
+        menu.select_option(axis)
+        grades = panel.locator("dl > div").evaluate_all("""items => items.map(item =>
+            ["strong", ".grade", "dd"].map(selector => item.querySelector(selector).innerText))""")
+        assert len(grades) == len(row["related"])
+        for (name, grade, note), sid in zip(grades, row["related"], strict=True):
+            study = LOCAL[sid]
+            assert (name, grade) == (study["name"], f"{value(study, axis)} / 10"), (sid, axis)
+            if axis == "performance":
+                first_ms, draw, gap, *_ = map(median, zip(*DATA[sid]["trials"]))
+                assert note == f"{first_ms} ms to first draw · {draw} ms draw P95 · {gap} ms gap P95."
+            else:
+                assert note == study["review"][axis]["note"], (sid, axis)
+    assert "headless" in panel.locator(".theme-basis").inner_text()
+    if first:
+        check_axe(page, axe, "expanded local reviews")
+    summary.press("Space")
+    expect(menu).not_to_be_visible()
+    assert not summaries(page)
+
+
 def verify_all(page, args):
     # Always compare the packed registry and exact tag results for the whole guide.
     assert page.evaluate("AriaMotion.research.themes") == THEMES
@@ -102,6 +146,7 @@ def verify_all(page, args):
         no_overflow(page)
         if not i:
             check_axe(page, args.axe, "theme guide")
+        verify_reviews(page, row, not i, args.axe)
         for j, study in enumerate(row["related"]):
             trigger = page.locator(f'.theme-studies button[data-study="{study}"]')
             trigger.click()
@@ -145,6 +190,10 @@ def verify_search(page):
     assert not page.locator("#theme-entry img").count()
     page.click("#theme-clear")
     assert theme_ids(page) == list(INDEX)
+    for query, match in [("touch exploration", "clock-hand-handoff"), ("createBuffer", "sand-strata"),
+                         ("glyph matching", "form-minute")]:
+        page.fill("#theme-search", query)
+        assert match in theme_ids(page), query
     page.fill("#theme-search", "Eclipse switch")
     assert "scroll-dusk" in theme_ids(page)
     page.fill("#theme-search", "#1")
@@ -359,12 +408,17 @@ def verify_responsive(page, args):
         page.locator(".guide-note").scroll_into_view_if_needed()
         page.tap("#theme-next")
         current(page, "scroll-dusk")
+        page.tap(".theme-reviews summary")
+        page.select_option(".theme-reviews select", "performance")
+        expect(page.locator(".theme-reviews dd")).to_have_count(3)
         no_overflow(page)
         assert page.evaluate("""[...document.querySelectorAll(
-           '#theme-guide,#theme-body,#theme-entry,#theme-tools,.theme-studies,.theme-links,#theme-index'
+           '#theme-guide,#theme-body,#theme-entry,#theme-tools,.theme-studies,.theme-links,#theme-index,' +
+           '.theme-reviews,.theme-reviews label,.theme-reviews dt,.theme-reviews dd'
            )].every(e => e.scrollWidth <= e.clientWidth+1)"""), width
         if width == 375:
             check_axe(page, args.axe, "touch theme guide")
+        page.tap(".theme-reviews summary")
         page.locator(".theme-studies button").first.tap()
         expect(page.locator("#stage .surface")).to_have_attribute("data-study", "eclipse")
         page.tap("#inspector .close")

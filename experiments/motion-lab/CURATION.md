@@ -173,3 +173,13 @@ A kinetic array, a filmed performance and a community web port put time in diffe
 58 scenes and 59 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 147 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/71257aa8110c605e31baf0584c355c1f3855beec) · 786378 bytes · SHA-256 `3a950018e9c70daf784d7b38450f319a607ac4d268a19bc605e82fa7afd44efe`
+
+## 117 references · Compare local reviews
+
+Expand **Compare local reviews** on a theme. Each dimension uses the same evidence as the study inspector. The selection follows the next theme, while the text and grades follow its three studies. External works remain ungraded. Search now includes techniques, observation prompts, source labels and rights notes. No new performance samples or changes to the 100 studies.
+
+The packed file passed both metadata checks and all 128 Node tests. In a keyboard sweep, Tab from the third study, press Enter and switch through all four dimensions. Chromium 152, Firefox 153 and Playwright WebKit 26.5 each matched 1,404 combinations against the study records and trial medians (117 references × 3 studies × 4 dimensions). Each engine checked the 100 inspectors, filters, six recent references with 18 preview round trips, 147 exact tag queries, 155 rapid switches, suspension and simulated touch layouts from 320 to 1220 CSS pixels. Chromium also exercised all 100 studies through playback, reduced-motion pixel equality, keyboard, Escape, trace, skin and idle checks.
+
+An earlier Chromium build passed 351 preview round trips before a malformed test selector stopped touch coverage in all three engines. Fixed the selector and inset the disclosure focus ring. Firefox did not enter keyboard modality with direct scripted focus. A real Tab step established visible focus in all three engines and now starts the test. Chromium axe checks reported no violations, with some contrast checks incomplete. Light desktop and dark narrow screenshots were reviewed in an emulated browser. No physical phone, screen reader or Safari certification.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/b211e8b87b87835bcde98421de8188938f73ff45) · 790049 bytes · SHA-256 `b5c518fc0f5cd3a68de39bed9b956000342d28b79856e90a204ab66d087f1547`

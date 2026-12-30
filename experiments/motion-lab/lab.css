@@ -578,6 +578,20 @@ article .pin { position: absolute; right: 44px; bottom: 5px; width: 34px; height
 .theme-studies button:hover { text-decoration: underline; text-underline-offset: 3px; }
 .theme-studies img { display: block; border-radius: 12px; background: var(--faint); width: 100%; height: auto; margin-bottom: 8px; }
 .theme-studies .index { margin-right: 8px; }
+.theme-reviews { margin-top: 15px; border: 1px solid var(--border); border-radius: 12px; }
+.theme-reviews summary { padding: 12px 14px; font-weight: 570; cursor: pointer; }
+.theme-reviews summary:focus-visible { outline-offset: -3px; border-radius: 11px; }
+.theme-reviews summary span { display: inline-block; margin-left: 9px; color: var(--muted); font-weight: 450; }
+.theme-reviews[open] { padding-bottom: 13px; }
+.theme-reviews label { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; font-weight: 550; }
+.theme-reviews select { max-width: 100%; min-width: 0; font-weight: 450; }
+.theme-reviews > :not(summary) { margin: 0 14px; }
+.theme-reviews > .theme-scope { margin-bottom: 12px; }
+.theme-reviews .theme-basis { margin: 10px 0 3px; color: var(--muted); font-size: 13px; }
+.theme-reviews dl { margin: 0; }
+.theme-reviews dl > div { border-top: 1px solid var(--border); padding: 10px 0 0; margin-top: 10px; }
+.theme-reviews dt { display: flex; gap: 10px; justify-content: space-between; align-items: baseline; }
+.theme-reviews dd { margin: 3px 0 0; line-height: 1.5; }
 .theme-rights { border-top: 1px solid var(--border); margin-top: 20px; }
 #theme-entry .theme-rights h4 { margin: 17px 0 7px; }
 .theme-rights p:first-of-type { color: var(--ink); }

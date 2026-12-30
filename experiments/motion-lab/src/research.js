@@ -69,19 +69,26 @@
       info.append(line);
     }
   }
+  function observation(row, key) {
+    const p = row.performance;
+    const grade = countScore(D.score(row, key));
+    if (key !== "performance") return { grade, note: row.review[key].note };
+    const note = p.value === null ? "Insufficient evidence for a provisional tier." :
+      p.first + " ms to first draw · " + p.draw + " ms draw P95 · " + p.gap + " ms gap P95.";
+    return { grade, note };
+  }
   function observations(row) {
     const box = $("observations");
     const p = row.performance;
     const env = R.environment;
-    const perf = p.value === null ? "Insufficient evidence for a provisional tier." :
-      p.first + " ms to first draw · " + p.draw + " ms draw P95 · " + p.gap + " ms gap P95.";
     box.replaceChildren();
     for (const [key, label] of Object.entries(D.axes)) {
       const block = element("div", undefined, "observation");
       block.dataset.axis = key;
       const header = element("h4", label);
-      header.append(element("span", countScore(D.score(row, key)), "grade"));
-      block.append(header, element("p", key === "performance" ? perf : row.review[key].note));
+      const { grade, note } = observation(row, key);
+      header.append(element("span", grade, "grade"));
+      block.append(header, element("p", note));
       box.append(block);
     }
     const caution = $("limitation");
@@ -266,5 +273,5 @@
       }
     };
   }
-  AriaMotion.reviews = { inspect, filters, element, link, metadata };
+  AriaMotion.reviews = { inspect, filters, element, link, metadata, observation };
 })();

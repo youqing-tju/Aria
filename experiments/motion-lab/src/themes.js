@@ -13,7 +13,9 @@
   const checkLabels = { interaction: "Observed in use", page: "Page or shell", "author-link": "Creator link only" };
   const eachKind = (items, kind) => items.filter(t => t.kind === kind);
   const buildTerms = row => normalize([row.id, row.title, ...row.creators, kinds[row.kind],
-    ...tagTerms(row), row.license.code, row.license.media, ...row.related.flatMap(id => [
+    ...tagTerms(row), row.license.code, row.license.media, row.license.scope, row.mechanism, row.observe,
+    row.connection, row.checkNote, row.advisory, row.sourceLabel, ...row.evidence.map(e => e.label),
+    ...row.related.flatMap(id => [
       id, studies[id].name, "#" + studies[id].no
     ])].join(" "));
 
@@ -86,6 +88,50 @@
       }
       return section;
     }
+    // Keep the visitor's chosen axis in this guide only. Source works never inherit grades.
+    let axis = "interaction";
+    function localReviews(row) {
+      const panel = element("details", undefined, "theme-reviews");
+      const caption = element("summary", "Compare local reviews");
+      caption.append(" ", element("span", "4 dimensions"));
+      panel.append(caption);
+      panel.addEventListener("toggle", () => {
+        if (!panel.open || !panel.isConnected || panel.childElementCount > 1) return;
+        const label = element("label", "Dimension");
+        const menu = element("select");
+        for (const [key, name] of Object.entries(A.discovery.axes)) menu.add(new Option(name, key));
+        menu.value = axis;
+        label.append(menu);
+        const scope = element("p", "External work · Unknown on all four dimensions. " +
+          "Only the local studies below have provisional reviews.", "theme-scope");
+        const basis = element("p", undefined, "theme-basis");
+        const scores = element("dl");
+        const results = element("div");
+        results.setAttribute("aria-live", "polite");
+        results.append(basis, scores);
+        panel.append(scope, label, results);
+        function update() {
+          axis = menu.value;
+          const env = A.research.environment.environment;
+          basis.textContent = axis === "performance" ?
+            "Recorded in headless " + env.browser + ". Medians of default commands. Open a study for trial details." :
+            "Editorial judgments. Open a study for its limitations and separate validation checks.";
+          scores.replaceChildren();
+          for (const id of row.related) {
+            const study = studies[id];
+            const { grade, note } = A.reviews.observation(study, axis);
+            const item = element("div");
+            const heading = element("dt");
+            heading.append(element("strong", study.name), element("span", grade, "grade"));
+            item.append(heading, element("dd", note));
+            scores.append(item);
+          }
+        }
+        menu.addEventListener("change", update);
+        update();
+      });
+      return panel;
+    }
     function describe(row) {
       const kindLabel = row.kind === "scene" ? "Animated scene" : "UI motion set";
       const title = element("h3", row.title);
@@ -102,7 +148,8 @@
       const prompt = element("p", undefined, "theme-observe");
       prompt.append(element("strong", "Try this  "), row.observe);
       body.append(sources, element("p", row.mechanism, "theme-mechanism"), prompt,
-        element("h4", "Compare local studies"), comparison(row), element("p", row.connection));
+        element("h4", "Compare local studies"), comparison(row), element("p", row.connection),
+        localReviews(row));
       const { license } = row;
       const rights = element("div", undefined, "theme-rights");
       const scope = element("p", "Code · " + license.code + "   /   Media · " + license.media);

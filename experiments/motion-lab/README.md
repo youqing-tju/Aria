@@ -22,7 +22,9 @@ Open [**Credits, tags & review**](preview/credits.jpg) below a demo for creator 
 
 ## Compare a theme
 
-Choose **Themes** to explore [animated scenes and coordinated UI motion sets](THEMES.md). Search by creator, tag, name or related study number. Try `clay`, `#1` or `motion:palette-cycling`. Under **Evidence & order**, narrow by code terms or the extent of preview verification, then sort by title or creator within each group. Code and media can have different terms. Open a local picture, then use the inspector arrows to cycle through that theme's comparisons. Close to return to the guide. Your study filters, saved list and order stay in place.
+Choose **Themes** to explore [animated scenes and coordinated UI motion sets](THEMES.md). Search by creator, tag, mechanism, evidence, name or related study number. Try `clay`, `#1` or `motion:palette-cycling`. Under **Evidence & order**, narrow by code terms or the extent of preview verification, then sort by title or creator within each group. Code and media can have different terms. Open a local picture, then use the inspector arrows to cycle through that theme's comparisons. Close to return to the guide. Your study filters, saved list and order stay in place.
+
+Expand **Compare local reviews** beneath the three studies. Switch between visual quality, rhythm, interaction and performance. Each view reads the same independent notes and trial medians as the inspector. The chosen dimension follows you to the next reference during the session. The panel stays closed until requested. External works have no local grades. Search for `touch exploration` to find the Android time picker example.
 
 Direct links such as [#theme/canvas-cycle](index.html#theme/canvas-cycle) select the local record. These later comparisons are separate from design credits. The guide contains our own observations and locally rendered highlights. External previews open only on request. Check code and artwork permissions independently.
 
