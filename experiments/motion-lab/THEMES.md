@@ -1,6 +1,6 @@
 # Theme field guide
 
-46 whole animated scenes and 47 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+49 whole animated scenes and 50 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,8 +8,8 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 52 | Playback or gesture observed | 28 |
-| Project declaration | 3 | Page or shell checked | 63 |
+| Permissive notice or public domain dedication | 56 | Playback or gesture observed | 28 |
+| Project declaration | 5 | Page or shell checked | 69 |
 | Conflicting terms | 3 | Creator link only | 2 |
 | Copyleft | 5 |  |  |
 | Restricted or no grant | 11 |  |  |
@@ -65,6 +65,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [seasonal-garden](#seasonal-garden) | Pollinator Pathmaker · Eden Project Edition | No open code grant verified |
 | [blade-phases](#blade-phases) | Instancing · A moving grassland | Unknown · scene and shader code |
 | [flower-lifetimes](#flower-lifetimes) | Three.js · Flowers on a knot | MIT · Three.js project code |
+| [pool-light](#pool-light) | WebGL Water · Three ways to touch a pool | MIT · notice in the demo and simulation source |
+| [box-to-current](#box-to-current) | Fluid Particles · A container becomes a current | MIT · project software |
+| [eroded-valleys](#eroded-valleys) | Hydraulic Erosion · Hold to see the old ridge | MIT · README declaration |
 
 ## UI motion sets
 
@@ -117,6 +120,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [droplet-controls](#droplet-controls) | Creative Gooey Effects · Menu and pagination | Project notice permits integration and restricts redistribution as supplied |
 | [breath-cadence](#breath-cadence) | Apple Watch · Breathe and Reflect | No open implementation grant verified |
 | [menu-trajectories](#menu-trajectories) | BoomMenu · From pieces to actions | Apache-2.0 · declared by the Android module |
+| [edge-meniscus](#edge-meniscus) | Liquid Swipe · A page edge follows the hand | MIT · iOS and Android libraries |
+| [refresh-breakaway](#refresh-breakaway) | WaveSwipeRefreshLayout · A drop releases a spinner | Apache-2.0 · project notice in README |
+| [wave-gauges](#wave-gauges) | YPWaveView · Progress beneath two crests | Apache-2.0 · Android library |
 
 ## canvas-cycle
 
@@ -1748,6 +1754,114 @@ The model notes credit Kenney, then record Don McCurdy’s separation of the ste
 - Input · Pick, Drag, Automatic
 - Motion · Growth, Rotation, Stagger
 - Use · Illustration, Simulation
+- Technology · Three.js, WebGL, Procedural
+
+## pool-light
+
+**WebGL Water · Three ways to touch a pool** · Animated scenes
+
+Evan Wallace · interactive scene / zooboing · tile texture credited in the demo
+
+[Local guide](index.html#theme/pool-light) · [External preview](https://madebyevan.com/webgl-water/) · [Author’s project repository](https://github.com/evanw/webgl-water) · [Picking and sphere motion](https://github.com/evanw/webgl-water/blob/73eda8be832b649367b25ea5690c1f0181bb56ad/main.js) · [Water height and normals](https://github.com/evanw/webgl-water/blob/73eda8be832b649367b25ea5690c1f0181bb56ad/water.js) · [Refraction and caustics](https://github.com/evanw/webgl-water/blob/73eda8be832b649367b25ea5690c1f0181bb56ad/renderer.js) · [License evidence](https://github.com/evanw/webgl-water/blob/73eda8be832b649367b25ea5690c1f0181bb56ad/index.html)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The instructions appeared, but the canvas stayed on Loading in the cloud browser. The author links a video above the interaction list. The gesture descriptions were checked against source.
+
+**Watch**
+
+Draw a short stroke on the water, drag the sphere through it, then drag the surrounding background. Press Space and compare the pattern on the pool floor with the edge of the water.
+
+The surface hit determines whether the same drag makes a wave, pushes a solid object or turns the camera. Height and slope changes alter the refracted light on a second surface. The floor can show the reach of a disturbance well beyond the hand.
+
+**Compare locally**
+
+Ripple compare leaves a temporary disturbance behind a grip. Spirit level moves a bubble after the ruler has tipped. Snow globe scatters particles as the container turns. Compare how the delayed response tells you what the gesture touched.
+
+[32 · Ripple compare](index.html#compare) · [97 · Spirit level](index.html#level) · [64 · Snow globe](index.html#globe)
+
+**Rights**
+
+Code · MIT · notice in the demo and simulation source / Media · Unknown · tile texture and environment images
+
+The project names the MIT license in file headers. The pool tile has a separate Flickr credit. No redistribution rights for the images were verified.
+
+- Style · Luminous, Sculptural
+- Input · Drag, Keyboard
+- Motion · Wave, Displacement, Illumination
+- Use · Simulation, Illustration
+- Technology · WebGL, Shading, Procedural
+
+## box-to-current
+
+**Fluid Particles · A container becomes a current** · Animated scenes
+
+David Li
+
+[Local guide](index.html#theme/box-to-current) · [External preview](https://david.li/fluid/) · [Author’s simulation and editor](https://github.com/dli/fluid) · [Input instructions](https://github.com/dli/fluid/blob/ac3ee551ee33caaf4c0aa38da21e2be5562fd5ab/index.html) · [Box editing](https://github.com/dli/fluid/blob/ac3ee551ee33caaf4c0aa38da21e2be5562fd5ab/boxeditor.js) · [Edit and simulation states](https://github.com/dli/fluid/blob/ac3ee551ee33caaf4c0aa38da21e2be5562fd5ab/fluidparticles.js) · [Particle and grid updates](https://github.com/dli/fluid/blob/ac3ee551ee33caaf4c0aa38da21e2be5562fd5ab/simulator.js) · [License evidence](https://github.com/dli/fluid/blob/ac3ee551ee33caaf4c0aa38da21e2be5562fd5ab/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The original page reported that this cloud browser lacked WebGL support. Input routing and lifecycle were checked in the author’s code. Live playback remains unverified.
+
+**Watch**
+
+In the editor, draw on a wall to create a box and drag a face to resize it. Watch the particle count. Start the simulation, move the pointer through the volume and choose Edit to inspect the original shapes.
+
+The boxes describe how much material enters the scene and where it starts. Starting changes the pointer vocabulary from manipulating faces to pushing particles. A return to editing keeps the starting configuration available for another run.
+
+**Compare locally**
+
+Lasso bundle turns a boundary into a group and a count. Breathing room passes a displacement from neighbor to neighbor. Sand ledger makes a quantity legible as a stream. Compare the precise edge during setup with the dispersed result.
+
+[40 · Lasso bundle](index.html#lasso) · [72 · Breathing room](index.html#packing) · [96 · Sand ledger](index.html#hourglass)
+
+**Rights**
+
+Code · MIT · project software / Media · Unknown · independent media
+
+The MIT notice covers the project software and associated documentation. No external media are included here.
+
+- Style · Geometric, Luminous
+- Input · Drag, Hover, Press
+- Motion · Particles, Flow, Collision
+- Use · Layout, Simulation
+- Technology · WebGL, Grid, Shading
+
+## eroded-valleys
+
+**Hydraulic Erosion · Hold to see the old ridge** · Animated scenes
+
+Tessa Power · terrain simulator / Nick McDonald · particle method linked by the author
+
+[Local guide](index.html#theme/eroded-valleys) · [External preview](https://tessapower.xyz/hydraulic-erosion/) · [Creator’s repository with before and after recordings](https://github.com/tessapower/hydraulic-erosion) · [Mouse and touch comparison](https://github.com/tessapower/hydraulic-erosion/blob/96049bba23664ab7da4b1fd1370fd2f39b42bd9c/src/gui/ComparisonControls.ts) · [Run, pause and reset](https://github.com/tessapower/hydraulic-erosion/blob/96049bba23664ab7da4b1fd1370fd2f39b42bd9c/src/gui/SimulatorControls.ts) · [Particle method and source credit](https://github.com/tessapower/hydraulic-erosion/blob/96049bba23664ab7da4b1fd1370fd2f39b42bd9c/src/erosion/PBErosion.ts) · [Referenced method](https://nickmcd.me/2020/04/10/simple-particle-based-hydraulic-erosion/) · [License evidence](https://github.com/tessapower/hydraulic-erosion/blob/96049bba23664ab7da4b1fd1370fd2f39b42bd9c/README.md)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The live page showed the project link and a blank scene in this cloud browser. The repository provides animated examples. Gesture timing was checked in source.
+
+**Watch**
+
+Pick a ridge, run erosion, then pause. On desktop hold the right mouse button over the terrain. On touch, hold one finger still for half a second. Release and look at the same channel again before trying Reset.
+
+The comparison temporarily substitutes the original terrain at the same viewpoint. This makes a shallow channel easier to spot than a pair of views from different angles. A separate reset action keeps looking back distinct from clearing the result.
+
+**Compare locally**
+
+Contour field shows a change in local curvature. Pocket loom unwinds an ordered history. Shutter change exchanges two views in place. Compare holding a prior state with actually reversing an operation.
+
+[89 · Contour field](index.html#contours) · [77 · Pocket loom](index.html#loom) · [28 · Shutter change](index.html#shutter)
+
+**Rights**
+
+Code · MIT · README declaration / Media · Unknown · recordings and examples
+
+The README refers to a license file. A matching standalone grant was not verified at the linked revision. Confirm the terms and review the separately credited techniques before reuse.
+
+- Style · Natural, Landscape, Diagram
+- Input · Hold, Rotate, Press
+- Motion · Displacement, Reveal
+- Use · Comparison, Simulation
 - Technology · Three.js, WebGL, Procedural
 
 ## mochi-clay
@@ -3384,4 +3498,112 @@ The current build file names the author and license. The older English guide car
 - Input · Tap
 - Motion · Stagger, Rotation, Growth
 - Use · Navigation, Grouping
+- Technology · Android, Paths
+
+## edge-meniscus
+
+**Liquid Swipe · A page edge follows the hand** · UI motion sets
+
+Cuberto · design and libraries / Anton Skopin · iOS controller
+
+[Local guide](index.html#theme/edge-meniscus) · [External preview](https://dribbble.com/shots/5813405-Liquid-Swipe-Open-Source) · [Cuberto’s iOS implementation and recording](https://github.com/Cuberto/liquid-swipe) · [Controller and decision boundary](https://github.com/Cuberto/liquid-swipe/blob/444b4ea545fdca16994def6afd6135e17f0d9462/liquid-swipe/Classes/LiquidSwipeContainerController.swift) · [Mask geometry](https://github.com/Cuberto/liquid-swipe/blob/444b4ea545fdca16994def6afd6135e17f0d9462/liquid-swipe/Classes/WaveLayer.swift) · [Studio’s onboarding concept](https://dribbble.com/shots/5711008-Onboarding-Swipe-Animation) · [Android implementation](https://github.com/Cuberto/liquid-swipe-android) · [Android notice](https://github.com/Cuberto/liquid-swipe-android/blob/cb5d129363f36d692e23a6cff509a4d3bdb1d36c/LICENSE) · [License evidence](https://github.com/Cuberto/liquid-swipe/blob/444b4ea545fdca16994def6afd6135e17f0d9462/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The recording page and source were checked. No mobile build or physical swipe was tested.
+
+**Watch**
+
+In the studio recording, watch the edge handle disappear into the advancing curve. In the iOS example compare a shallow forward pull with one past a third of the view width. Change the vertical start point and follow the crest.
+
+On the forward pass the finger guides the vertical center while horizontal travel controls a mask, the side width and the handle opacity. Normalized progress is 0.45 times the fraction dragged. The 0.15 release threshold therefore corresponds to a third of the view. The reverse pass has its own mapping.
+
+**Compare locally**
+
+Edge pocket retains a grip as content unfolds. Origin portal expands a mask until the far corner disappears. Shared horizon carries an object into a larger frame. Compare where each design puts the point of return.
+
+[6 · Edge pocket](index.html#pocket) · [27 · Origin portal](index.html#portal) · [26 · Shared horizon](index.html#hero)
+
+**Rights**
+
+Code · MIT · iOS and Android libraries / Media · Unknown · presentation art, brands and promotional recordings
+
+Both implementation repositories have MIT notices. The transition description and threshold refer to the pinned iOS source. No clearance is inferred for artwork on Dribbble.
+
+- Style · Playful, Minimal
+- Input · Swipe, Drag
+- Motion · Masking, Stretch, Threshold
+- Use · Navigation
+- Technology · UIKit, Paths, Clipping
+
+## refresh-breakaway
+
+**WaveSwipeRefreshLayout · A drop releases a spinner** · UI motion sets
+
+Yuki Mima and Jumpei Matsuda · creators / Recruit Lifestyle · Android project
+
+[Local guide](index.html#theme/refresh-breakaway) · [External preview](https://github.com/recruit-lifestyle/WaveSwipeRefreshLayout) · [Android input and refresh states](https://github.com/recruit-lifestyle/WaveSwipeRefreshLayout/blob/1da2d9eb2d6dd8ff928eaa04cbfc76a8786cdccf/library/src/main/java/jp/co/recruit_lifestyle/android/widget/WaveSwipeRefreshLayout.java) · [Wave and drop geometry](https://github.com/recruit-lifestyle/WaveSwipeRefreshLayout/blob/1da2d9eb2d6dd8ff928eaa04cbfc76a8786cdccf/library/src/main/java/jp/co/recruit_lifestyle/android/widget/WaveView.java) · [Progress drawing](https://github.com/recruit-lifestyle/WaveSwipeRefreshLayout/blob/1da2d9eb2d6dd8ff928eaa04cbfc76a8786cdccf/library/src/main/java/jp/co/recruit_lifestyle/android/widget/MaterialProgressDrawable.java) · [License evidence](https://github.com/recruit-lifestyle/WaveSwipeRefreshLayout/blob/1da2d9eb2d6dd8ff928eaa04cbfc76a8786cdccf/README.md)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The published example and event handling were reviewed. Interrupting the pull on Android remains untested.
+
+**Watch**
+
+Follow the upper edge in the repository animation. Look for a crest, a circle inside the crest, then a gap above the falling circle. In a local Android sample, release once before that gap and once after.
+
+Successive drag thresholds introduce the wave, reveal the circle, stretch its support and finally drop it. Detachment starts a new phase while the finger may still be down. The loading indicator follows the drop, so the same shape can explain both the gesture and the wait.
+
+**Compare locally**
+
+Night pull lets a cord settle after the light changes. Magnet clasp makes the instant of separation tactile. Rocker relay lights the contact at the end. Compare whether feedback arrives during the drag, at release or on landing.
+
+[11 · Night pull](index.html#cord) · [14 · Magnet clasp](index.html#clasp) · [8 · Rocker relay](index.html#rocker)
+
+**Rights**
+
+Code · Apache-2.0 · project notice in README / Media · Unknown · sample artwork and animation
+
+The README names the creators and rights holder and includes an Apache notice. Review sample media and bundled dependencies separately.
+
+- Style · Playful, Minimal
+- Input · Pull, Drag
+- Motion · Threshold, Stretch, Gravity
+- Use · Feedback, Progress
+- Technology · Android, Paths
+
+## wave-gauges
+
+**YPWaveView · Progress beneath two crests** · UI motion sets
+
+Zih-Yang Lin · Android library
+
+[Local guide](index.html#theme/wave-gauges) · [External preview](https://github.com/ZihYangLin/YPWaveView) · [Gauge drawing and animation controls](https://github.com/ZihYangLin/YPWaveView/blob/f258df2d3f0134a138503f791e99310ecec7eb8b/ypwaveview/src/main/java/com/yangp/ypwaveview/YPWaveView.java) · [Creator profile](https://github.com/ZihYangLin) · [Shape settings and license notice](https://github.com/ZihYangLin/YPWaveView/blob/f258df2d3f0134a138503f791e99310ecec7eb8b/README.md) · [License evidence](https://github.com/ZihYangLin/YPWaveView/blob/f258df2d3f0134a138503f791e99310ecec7eb8b/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The documented controls and drawing path were reviewed. No Android render timings were measured.
+
+**Watch**
+
+Compare the heart, star and round sample gauges. Use the number as a fixed point while the two crests pass. In a sample, stop animation at a fixed progress value, change the wave offset and restart.
+
+Height and percentage come from the same progress value. Two sine paths can move out of phase around that height. A narrow point of a star exaggerates a small change in level, so a legible number helps distinguish actual progress from passing waves.
+
+**Compare locally**
+
+Linked vessels preserves a total as two surfaces rock. Carry counter marks the exact change of digit. Finish loop replaces a count with a check. Compare what each still communicates when movement stops.
+
+[68 · Linked vessels](index.html#vessels) · [19 · Carry counter](index.html#carry) · [54 · Finish loop](index.html#finish)
+
+**Rights**
+
+Code · Apache-2.0 · Android library / Media · Unknown · example screenshots and animations
+
+The repository includes the license and an author notice. Use the examples for comparison and review independent media before reuse.
+
+- Style · Geometric, Playful
+- Input · Automatic
+- Motion · Wave, Flow
+- Use · Progress, Display
 - Technology · Android, Paths

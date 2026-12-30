@@ -2883,6 +2883,219 @@
     "reviewed": "2026-12-30"
   },
   {
+    "id": "pool-light",
+    "kind": "scene",
+    "title": "WebGL Water · Three ways to touch a pool",
+    "creators": [
+      "Evan Wallace · interactive scene",
+      "zooboing · tile texture credited in the demo"
+    ],
+    "preview": "https://madebyevan.com/webgl-water/",
+    "previewCheck": "page",
+    "source": "https://github.com/evanw/webgl-water",
+    "sourceLabel": "Author’s project repository",
+    "license": {
+      "status": "declared",
+      "code": "MIT · notice in the demo and simulation source",
+      "media": "Unknown · tile texture and environment images",
+      "scope": "The project names the MIT license in file headers. The pool tile has a separate Flickr credit. No redistribution rights for the images were verified.",
+      "terms": "https://github.com/evanw/webgl-water/blob/73eda8be832b649367b25ea5690c1f0181bb56ad/index.html"
+    },
+    "tags": {
+      "style": [
+        "luminous",
+        "sculptural"
+      ],
+      "interaction": [
+        "drag",
+        "keyboard"
+      ],
+      "motion": [
+        "wave",
+        "displacement",
+        "illumination"
+      ],
+      "use": [
+        "simulation",
+        "illustration"
+      ],
+      "technology": [
+        "webgl",
+        "shading",
+        "procedural"
+      ]
+    },
+    "observe": "Draw a short stroke on the water, drag the sphere through it, then drag the surrounding background. Press Space and compare the pattern on the pool floor with the edge of the water.",
+    "mechanism": "The surface hit determines whether the same drag makes a wave, pushes a solid object or turns the camera. Height and slope changes alter the refracted light on a second surface. The floor can show the reach of a disturbance well beyond the hand.",
+    "connection": "Ripple compare leaves a temporary disturbance behind a grip. Spirit level moves a bubble after the ruler has tipped. Snow globe scatters particles as the container turns. Compare how the delayed response tells you what the gesture touched.",
+    "related": [
+      "compare",
+      "level",
+      "globe"
+    ],
+    "evidence": [
+      {
+        "label": "Picking and sphere motion",
+        "url": "https://github.com/evanw/webgl-water/blob/73eda8be832b649367b25ea5690c1f0181bb56ad/main.js"
+      },
+      {
+        "label": "Water height and normals",
+        "url": "https://github.com/evanw/webgl-water/blob/73eda8be832b649367b25ea5690c1f0181bb56ad/water.js"
+      },
+      {
+        "label": "Refraction and caustics",
+        "url": "https://github.com/evanw/webgl-water/blob/73eda8be832b649367b25ea5690c1f0181bb56ad/renderer.js"
+      }
+    ],
+    "advisory": "The instructions appeared, but the canvas stayed on Loading in the cloud browser. The author links a video above the interaction list. The gesture descriptions were checked against source.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "box-to-current",
+    "kind": "scene",
+    "title": "Fluid Particles · A container becomes a current",
+    "creators": [
+      "David Li"
+    ],
+    "preview": "https://david.li/fluid/",
+    "previewCheck": "page",
+    "source": "https://github.com/dli/fluid",
+    "sourceLabel": "Author’s simulation and editor",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · project software",
+      "media": "Unknown · independent media",
+      "scope": "The MIT notice covers the project software and associated documentation. No external media are included here.",
+      "terms": "https://github.com/dli/fluid/blob/ac3ee551ee33caaf4c0aa38da21e2be5562fd5ab/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "geometric",
+        "luminous"
+      ],
+      "interaction": [
+        "drag",
+        "hover",
+        "press"
+      ],
+      "motion": [
+        "particles",
+        "flow",
+        "collision"
+      ],
+      "use": [
+        "layout",
+        "simulation"
+      ],
+      "technology": [
+        "webgl",
+        "grid",
+        "shading"
+      ]
+    },
+    "observe": "In the editor, draw on a wall to create a box and drag a face to resize it. Watch the particle count. Start the simulation, move the pointer through the volume and choose Edit to inspect the original shapes.",
+    "mechanism": "The boxes describe how much material enters the scene and where it starts. Starting changes the pointer vocabulary from manipulating faces to pushing particles. A return to editing keeps the starting configuration available for another run.",
+    "connection": "Lasso bundle turns a boundary into a group and a count. Breathing room passes a displacement from neighbor to neighbor. Sand ledger makes a quantity legible as a stream. Compare the precise edge during setup with the dispersed result.",
+    "related": [
+      "lasso",
+      "packing",
+      "hourglass"
+    ],
+    "evidence": [
+      {
+        "label": "Input instructions",
+        "url": "https://github.com/dli/fluid/blob/ac3ee551ee33caaf4c0aa38da21e2be5562fd5ab/index.html"
+      },
+      {
+        "label": "Box editing",
+        "url": "https://github.com/dli/fluid/blob/ac3ee551ee33caaf4c0aa38da21e2be5562fd5ab/boxeditor.js"
+      },
+      {
+        "label": "Edit and simulation states",
+        "url": "https://github.com/dli/fluid/blob/ac3ee551ee33caaf4c0aa38da21e2be5562fd5ab/fluidparticles.js"
+      },
+      {
+        "label": "Particle and grid updates",
+        "url": "https://github.com/dli/fluid/blob/ac3ee551ee33caaf4c0aa38da21e2be5562fd5ab/simulator.js"
+      }
+    ],
+    "advisory": "The original page reported that this cloud browser lacked WebGL support. Input routing and lifecycle were checked in the author’s code. Live playback remains unverified.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "eroded-valleys",
+    "kind": "scene",
+    "title": "Hydraulic Erosion · Hold to see the old ridge",
+    "creators": [
+      "Tessa Power · terrain simulator",
+      "Nick McDonald · particle method linked by the author"
+    ],
+    "preview": "https://tessapower.xyz/hydraulic-erosion/",
+    "previewCheck": "page",
+    "source": "https://github.com/tessapower/hydraulic-erosion",
+    "sourceLabel": "Creator’s repository with before and after recordings",
+    "license": {
+      "status": "declared",
+      "code": "MIT · README declaration",
+      "media": "Unknown · recordings and examples",
+      "scope": "The README refers to a license file. A matching standalone grant was not verified at the linked revision. Confirm the terms and review the separately credited techniques before reuse.",
+      "terms": "https://github.com/tessapower/hydraulic-erosion/blob/96049bba23664ab7da4b1fd1370fd2f39b42bd9c/README.md"
+    },
+    "tags": {
+      "style": [
+        "natural",
+        "landscape",
+        "diagram"
+      ],
+      "interaction": [
+        "hold",
+        "rotate",
+        "press"
+      ],
+      "motion": [
+        "displacement",
+        "reveal"
+      ],
+      "use": [
+        "comparison",
+        "simulation"
+      ],
+      "technology": [
+        "three-js",
+        "webgl",
+        "procedural"
+      ]
+    },
+    "observe": "Pick a ridge, run erosion, then pause. On desktop hold the right mouse button over the terrain. On touch, hold one finger still for half a second. Release and look at the same channel again before trying Reset.",
+    "mechanism": "The comparison temporarily substitutes the original terrain at the same viewpoint. This makes a shallow channel easier to spot than a pair of views from different angles. A separate reset action keeps looking back distinct from clearing the result.",
+    "connection": "Contour field shows a change in local curvature. Pocket loom unwinds an ordered history. Shutter change exchanges two views in place. Compare holding a prior state with actually reversing an operation.",
+    "related": [
+      "contours",
+      "loom",
+      "shutter"
+    ],
+    "evidence": [
+      {
+        "label": "Mouse and touch comparison",
+        "url": "https://github.com/tessapower/hydraulic-erosion/blob/96049bba23664ab7da4b1fd1370fd2f39b42bd9c/src/gui/ComparisonControls.ts"
+      },
+      {
+        "label": "Run, pause and reset",
+        "url": "https://github.com/tessapower/hydraulic-erosion/blob/96049bba23664ab7da4b1fd1370fd2f39b42bd9c/src/gui/SimulatorControls.ts"
+      },
+      {
+        "label": "Particle method and source credit",
+        "url": "https://github.com/tessapower/hydraulic-erosion/blob/96049bba23664ab7da4b1fd1370fd2f39b42bd9c/src/erosion/PBErosion.ts"
+      },
+      {
+        "label": "Referenced method",
+        "url": "https://nickmcd.me/2020/04/10/simple-particle-based-hydraulic-erosion/"
+      }
+    ],
+    "advisory": "The live page showed the project link and a blank scene in this cloud browser. The repository provides animated examples. Gesture timing was checked in source.",
+    "reviewed": "2026-12-30"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -6045,6 +6258,204 @@
       }
     ],
     "advisory": "The original gallery contains animated examples. The source and guide were inspected without installing an APK.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "edge-meniscus",
+    "kind": "system",
+    "title": "Liquid Swipe · A page edge follows the hand",
+    "creators": [
+      "Cuberto · design and libraries",
+      "Anton Skopin · iOS controller"
+    ],
+    "preview": "https://dribbble.com/shots/5813405-Liquid-Swipe-Open-Source",
+    "previewCheck": "page",
+    "source": "https://github.com/Cuberto/liquid-swipe",
+    "sourceLabel": "Cuberto’s iOS implementation and recording",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · iOS and Android libraries",
+      "media": "Unknown · presentation art, brands and promotional recordings",
+      "scope": "Both implementation repositories have MIT notices. The transition description and threshold refer to the pinned iOS source. No clearance is inferred for artwork on Dribbble.",
+      "terms": "https://github.com/Cuberto/liquid-swipe/blob/444b4ea545fdca16994def6afd6135e17f0d9462/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "playful",
+        "minimal"
+      ],
+      "interaction": [
+        "swipe",
+        "drag"
+      ],
+      "motion": [
+        "masking",
+        "stretch",
+        "threshold"
+      ],
+      "use": [
+        "navigation"
+      ],
+      "technology": [
+        "uikit",
+        "paths",
+        "clipping"
+      ]
+    },
+    "observe": "In the studio recording, watch the edge handle disappear into the advancing curve. In the iOS example compare a shallow forward pull with one past a third of the view width. Change the vertical start point and follow the crest.",
+    "mechanism": "On the forward pass the finger guides the vertical center while horizontal travel controls a mask, the side width and the handle opacity. Normalized progress is 0.45 times the fraction dragged. The 0.15 release threshold therefore corresponds to a third of the view. The reverse pass has its own mapping.",
+    "connection": "Edge pocket retains a grip as content unfolds. Origin portal expands a mask until the far corner disappears. Shared horizon carries an object into a larger frame. Compare where each design puts the point of return.",
+    "related": [
+      "pocket",
+      "portal",
+      "hero"
+    ],
+    "evidence": [
+      {
+        "label": "Controller and decision boundary",
+        "url": "https://github.com/Cuberto/liquid-swipe/blob/444b4ea545fdca16994def6afd6135e17f0d9462/liquid-swipe/Classes/LiquidSwipeContainerController.swift"
+      },
+      {
+        "label": "Mask geometry",
+        "url": "https://github.com/Cuberto/liquid-swipe/blob/444b4ea545fdca16994def6afd6135e17f0d9462/liquid-swipe/Classes/WaveLayer.swift"
+      },
+      {
+        "label": "Studio’s onboarding concept",
+        "url": "https://dribbble.com/shots/5711008-Onboarding-Swipe-Animation"
+      },
+      {
+        "label": "Android implementation",
+        "url": "https://github.com/Cuberto/liquid-swipe-android"
+      },
+      {
+        "label": "Android notice",
+        "url": "https://github.com/Cuberto/liquid-swipe-android/blob/cb5d129363f36d692e23a6cff509a4d3bdb1d36c/LICENSE"
+      }
+    ],
+    "advisory": "The recording page and source were checked. No mobile build or physical swipe was tested.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "refresh-breakaway",
+    "kind": "system",
+    "title": "WaveSwipeRefreshLayout · A drop releases a spinner",
+    "creators": [
+      "Yuki Mima and Jumpei Matsuda · creators",
+      "Recruit Lifestyle · Android project"
+    ],
+    "preview": "https://github.com/recruit-lifestyle/WaveSwipeRefreshLayout",
+    "previewCheck": "page",
+    "source": "https://github.com/recruit-lifestyle/WaveSwipeRefreshLayout/blob/1da2d9eb2d6dd8ff928eaa04cbfc76a8786cdccf/library/src/main/java/jp/co/recruit_lifestyle/android/widget/WaveSwipeRefreshLayout.java",
+    "sourceLabel": "Android input and refresh states",
+    "license": {
+      "status": "permissive",
+      "code": "Apache-2.0 · project notice in README",
+      "media": "Unknown · sample artwork and animation",
+      "scope": "The README names the creators and rights holder and includes an Apache notice. Review sample media and bundled dependencies separately.",
+      "terms": "https://github.com/recruit-lifestyle/WaveSwipeRefreshLayout/blob/1da2d9eb2d6dd8ff928eaa04cbfc76a8786cdccf/README.md"
+    },
+    "tags": {
+      "style": [
+        "playful",
+        "minimal"
+      ],
+      "interaction": [
+        "pull",
+        "drag"
+      ],
+      "motion": [
+        "threshold",
+        "stretch",
+        "gravity"
+      ],
+      "use": [
+        "feedback",
+        "progress"
+      ],
+      "technology": [
+        "android",
+        "paths"
+      ]
+    },
+    "observe": "Follow the upper edge in the repository animation. Look for a crest, a circle inside the crest, then a gap above the falling circle. In a local Android sample, release once before that gap and once after.",
+    "mechanism": "Successive drag thresholds introduce the wave, reveal the circle, stretch its support and finally drop it. Detachment starts a new phase while the finger may still be down. The loading indicator follows the drop, so the same shape can explain both the gesture and the wait.",
+    "connection": "Night pull lets a cord settle after the light changes. Magnet clasp makes the instant of separation tactile. Rocker relay lights the contact at the end. Compare whether feedback arrives during the drag, at release or on landing.",
+    "related": [
+      "cord",
+      "clasp",
+      "rocker"
+    ],
+    "evidence": [
+      {
+        "label": "Wave and drop geometry",
+        "url": "https://github.com/recruit-lifestyle/WaveSwipeRefreshLayout/blob/1da2d9eb2d6dd8ff928eaa04cbfc76a8786cdccf/library/src/main/java/jp/co/recruit_lifestyle/android/widget/WaveView.java"
+      },
+      {
+        "label": "Progress drawing",
+        "url": "https://github.com/recruit-lifestyle/WaveSwipeRefreshLayout/blob/1da2d9eb2d6dd8ff928eaa04cbfc76a8786cdccf/library/src/main/java/jp/co/recruit_lifestyle/android/widget/MaterialProgressDrawable.java"
+      }
+    ],
+    "advisory": "The published example and event handling were reviewed. Interrupting the pull on Android remains untested.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "wave-gauges",
+    "kind": "system",
+    "title": "YPWaveView · Progress beneath two crests",
+    "creators": [
+      "Zih-Yang Lin · Android library"
+    ],
+    "preview": "https://github.com/ZihYangLin/YPWaveView",
+    "previewCheck": "page",
+    "source": "https://github.com/ZihYangLin/YPWaveView/blob/f258df2d3f0134a138503f791e99310ecec7eb8b/ypwaveview/src/main/java/com/yangp/ypwaveview/YPWaveView.java",
+    "sourceLabel": "Gauge drawing and animation controls",
+    "license": {
+      "status": "permissive",
+      "code": "Apache-2.0 · Android library",
+      "media": "Unknown · example screenshots and animations",
+      "scope": "The repository includes the license and an author notice. Use the examples for comparison and review independent media before reuse.",
+      "terms": "https://github.com/ZihYangLin/YPWaveView/blob/f258df2d3f0134a138503f791e99310ecec7eb8b/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "geometric",
+        "playful"
+      ],
+      "interaction": [
+        "automatic"
+      ],
+      "motion": [
+        "wave",
+        "flow"
+      ],
+      "use": [
+        "progress",
+        "display"
+      ],
+      "technology": [
+        "android",
+        "paths"
+      ]
+    },
+    "observe": "Compare the heart, star and round sample gauges. Use the number as a fixed point while the two crests pass. In a sample, stop animation at a fixed progress value, change the wave offset and restart.",
+    "mechanism": "Height and percentage come from the same progress value. Two sine paths can move out of phase around that height. A narrow point of a star exaggerates a small change in level, so a legible number helps distinguish actual progress from passing waves.",
+    "connection": "Linked vessels preserves a total as two surfaces rock. Carry counter marks the exact change of digit. Finish loop replaces a count with a check. Compare what each still communicates when movement stops.",
+    "related": [
+      "vessels",
+      "carry",
+      "finish"
+    ],
+    "evidence": [
+      {
+        "label": "Creator profile",
+        "url": "https://github.com/ZihYangLin"
+      },
+      {
+        "label": "Shape settings and license notice",
+        "url": "https://github.com/ZihYangLin/YPWaveView/blob/f258df2d3f0134a138503f791e99310ecec7eb8b/README.md"
+      }
+    ],
+    "advisory": "The documented controls and drawing path were reviewed. No Android render timings were measured.",
     "reviewed": "2026-12-30"
   }
 ]

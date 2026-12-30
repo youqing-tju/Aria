@@ -133,3 +133,13 @@ The original menu expanded to three actions and closed. Its companion pager retu
 46 scenes and 47 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 141 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/91f9170e422fc3985c169d0bd71cb0af1a8082e6) · 731468 bytes · SHA-256 `b172bea950f0b84732219adffc3ee7d0eb8b96d1f66a6388c58b3df368be52ed`
+
+## 99 references · Water as a surface, a volume and a control
+
+[pool-light](THEMES.md#pool-light) · [box-to-current](THEMES.md#box-to-current) · [eroded-valleys](THEMES.md#eroded-valleys) · [edge-meniscus](THEMES.md#edge-meniscus) · [refresh-breakaway](THEMES.md#refresh-breakaway) · [wave-gauges](THEMES.md#wave-gauges)
+
+The water examples compare gesture selection by hit target, a switch from editing to simulation and a temporary view of an earlier landscape. The iOS source scales forward drag by 0.45 and compares progress with 0.15. This differs from an Android refresh control that can detach during a pull. The cloud browser left WebGL Water loading, showed no terrain for Hydraulic Erosion and reported no WebGL support for Fluid Particles. Their input descriptions come from primary code and documentation. Offline validation covered all 297 local comparisons in Playwright WebKit, including all 100 distinct studies.
+
+49 scenes and 50 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 99. Each browser checked 143 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/cf3aab5db73e6862f8f8477bc00f55b0b3678ea6) · 745975 bytes · SHA-256 `77fcd42103636f35d2e1fc93e35285391b207ba6662b80e540eb8a2de0935a36`
