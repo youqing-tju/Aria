@@ -3299,6 +3299,191 @@
     "reviewed": "2026-12-30"
   },
   {
+    "id": "silk-mirror",
+    "kind": "scene",
+    "title": "Silk · One stroke around a center",
+    "creators": [
+      "Yuri Vishnevsky · interactive artwork",
+      "Mat Jarvis · sound credit on the original"
+    ],
+    "preview": "https://weavesilk.com/",
+    "previewCheck": "page",
+    "source": "https://apps.apple.com/us/app/silk-2-interactive-generative/id1050339928",
+    "sourceLabel": "Creator’s companion app listing",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · drawing engine",
+      "media": "CC BY 3.0 · shared artwork only",
+      "scope": "The web page links this license specifically for art shared with Silk. Keep the engine, interface and soundtrack separate. The companion app describes another edition.",
+      "terms": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "tags": {
+      "style": [
+        "luminous",
+        "textile",
+        "atmospheric"
+      ],
+      "interaction": [
+        "drag",
+        "pick",
+        "keyboard"
+      ],
+      "motion": [
+        "drawing",
+        "rotation",
+        "flow"
+      ],
+      "use": [
+        "illustration",
+        "color"
+      ],
+      "technology": [
+        "procedural",
+        "color-mixing"
+      ]
+    },
+    "observe": "Trace a short bend off center. Undo, switch on mirroring and repeat. Next, change only the inward spiral. Follow the gap at the center as carefully as the colored threads.",
+    "mechanism": "Mirroring gives an off-center mark a partner. Spiraling draws attention toward the center while earlier traces remain legible. A tiny gap keeps the strands separate. Filling it turns the same motif into a bright hub.",
+    "connection": "Glass kaleidoscope repeats a form around an axis. Ribbon plotter accumulates a single continuous trace. Three-ink mixer makes color ratios explicit. Keep two of those choices fixed when studying the third.",
+    "related": [
+      "kaleidoscope",
+      "plotter",
+      "triad"
+    ],
+    "evidence": [],
+    "advisory": "Web controls and the artist’s credits were checked. A live stroke was not assessed. The local guide has no audio.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "sand-strata",
+    "kind": "scene",
+    "title": "Thisissand · A drawing built from the bottom",
+    "creators": [
+      "Johanna Lundberg and Jenna Sutela · original design",
+      "Timo Koro · original Flash programming",
+      "Beige Elephant · app listing"
+    ],
+    "preview": "https://apps.apple.com/ca/app/thisissand/id569414555",
+    "previewCheck": "page",
+    "source": "https://thisissand.wordpress.com/2008/05/12/play_with_us/",
+    "sourceLabel": "Original team’s project introduction",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · original and current applications",
+      "media": "Unknown · gallery art and sound",
+      "scope": "The original artists, the app publisher and gallery participants have distinct roles. No grant was verified for this project’s implementation or for any submitted landscape."
+    },
+    "tags": {
+      "style": [
+        "landscape",
+        "pixel",
+        "natural"
+      ],
+      "interaction": [
+        "hold",
+        "drag",
+        "pick"
+      ],
+      "motion": [
+        "gravity",
+        "particles",
+        "growth"
+      ],
+      "use": [
+        "illustration",
+        "simulation",
+        "color"
+      ],
+      "technology": [
+        "pixel-art",
+        "procedural"
+      ]
+    },
+    "observe": "Compare a long pour in one spot with a pass across two peaks. Switch to one contrasting color midway and trace the boundary between the two layers. The app listing shows examples without requiring an account.",
+    "mechanism": "The last mark doubles as a support for the next. Time becomes a stack of colored deposits. A stripe bends where material collects against a slope, leaving a record of the hand’s earlier pauses long after it moves away.",
+    "connection": "Sand ledger records elapsed time as a pile. Snow globe separates stirring from settling. Linked vessels shows what happens when a material can redistribute across containers. Look for the mark that survives the end of each gesture.",
+    "related": [
+      "hourglass",
+      "globe",
+      "vessels"
+    ],
+    "evidence": [
+      {
+        "label": "Original web canvas",
+        "url": "https://thisissand.com/"
+      },
+      {
+        "label": "Designer’s 2008 project credit",
+        "url": "https://www.johannalundberg.com/"
+      },
+      {
+        "label": "Team interview",
+        "url": "https://blog.colourlovers.com/2008/08/09/coloring-the-sandbox-with-thisissandcom/"
+      }
+    ],
+    "advisory": "The web canvas returned a createBuffer initialization error in the cloud browser. The app listing and creator accounts supply the evidence. The original Flash credit does not describe the current renderer.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "moving-handles",
+    "kind": "scene",
+    "title": "Paper.js · The handles behind a wave",
+    "creators": [
+      "Jürg Lehni and Jonathan Puckey · Paper.js"
+    ],
+    "preview": "https://paperjs.org/examples/smoothing/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/paperjs/paper.js/blob/719aec68b328e5c1198d29de9a4e3f2cec04bac6/examples/Animated/Smoothing.html",
+    "sourceLabel": "Pinned interactive example",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · Paper.js repository",
+      "media": "Generated path · no source image needed",
+      "scope": "Keep the copyright and permission notice if using the example. This record links to the project and contains no example code.",
+      "terms": "https://github.com/paperjs/paper.js/blob/719aec68b328e5c1198d29de9a4e3f2cec04bac6/LICENSE.txt"
+    },
+    "tags": {
+      "style": [
+        "geometric",
+        "minimal",
+        "diagram"
+      ],
+      "interaction": [
+        "hover",
+        "press"
+      ],
+      "motion": [
+        "wave",
+        "morph"
+      ],
+      "use": [
+        "illustration",
+        "comparison"
+      ],
+      "technology": [
+        "canvas-2d",
+        "paths",
+        "procedural"
+      ]
+    },
+    "observe": "Move vertically, then click twice at the same height. Watch the blue handles vanish and return. Watch a crest travel through the change from rounded shore to folded mountain.",
+    "mechanism": "Nine moving interior points sit between two fixed lower corners. Pointer height changes wave amplitude with a lag. Clearing the tangent handles leaves sharp joins. Restoring continuous smoothing rounds the same moving samples, so the difference is easy to isolate.",
+    "connection": "Curve handle exposes the effect of a tangent. Reed breeze separates the phases of neighboring tips. Aurora curtain layers a second wave behind the first. Try to identify which change alters the silhouette without restarting the motion.",
+    "related": [
+      "curve",
+      "breeze",
+      "aurora"
+    ],
+    "evidence": [
+      {
+        "label": "Project credits",
+        "url": "https://paperjs.org/about/"
+      }
+    ],
+    "checkNote": "Moved toward the center, then clicked the moving canvas twice. The curved outline and blue handles gave way to moving straight edges and returned on the second click.",
+    "reviewed": "2026-12-30"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -6848,6 +7033,200 @@
       }
     ],
     "advisory": "The public engineering diagrams were checked. The lesson runtime and its synchronization were not measured.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "paint-in-hand",
+    "kind": "system",
+    "title": "Procreate · Keep hold of the fill",
+    "creators": [
+      "Savage Interactive · Procreate for iPad"
+    ],
+    "preview": "https://help.procreate.com/articles/4rymuZ-fill-an-area",
+    "previewCheck": "page",
+    "source": "https://help.procreate.com/articles/zmlayd-fill-an-area-using-colordrop",
+    "sourceLabel": "ColorDrop threshold guide",
+    "license": {
+      "status": "limited",
+      "code": "No source grant identified · Procreate",
+      "media": "Site terms · tutorials and artwork",
+      "scope": "These are independent links to the publisher’s help pages. Product and site terms apply separately to the app, demonstrations and artwork. No affiliation or reuse permission is implied.",
+      "terms": "https://procreate.com/terms-conditions"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "ink"
+      ],
+      "interaction": [
+        "drag",
+        "hold",
+        "tap"
+      ],
+      "motion": [
+        "threshold",
+        "reveal",
+        "transfer"
+      ],
+      "use": [
+        "color",
+        "selection",
+        "illustration"
+      ],
+      "technology": [
+        "layers",
+        "color-mixing"
+      ]
+    },
+    "observe": "Watch the color move from the corner into an enclosed region. Keep following the percentage at the top as the pointer crosses the drawing horizontally. Find the instant the fill becomes permanent and the next tap can fill another shape.",
+    "mechanism": "The gesture changes jobs in place. Its first leg chooses a region. Holding there makes side-to-side travel adjust how far the color spreads. Lifting commits that choice. Continue Filling avoids the long return trip to the swatch.",
+    "connection": "Prism picker follows a moving selection. Two-ink press exposes a threshold across a field. Archive slot waits until the object clears an edge before updating its count. Compare where a preview becomes a decision.",
+    "related": [
+      "prism",
+      "dither",
+      "archive"
+    ],
+    "evidence": [],
+    "advisory": "The iPad instructions and preview page were checked. Rendering tags describe the visible result. No internal fill algorithm or Pencil response was measured.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "stabilizer-trail",
+    "kind": "system",
+    "title": "Krita · The space between pen and ink",
+    "creators": [
+      "Krita contributors · freehand brush",
+      "Dmitry Kazakov · copyright credit on the freehand helper"
+    ],
+    "preview": "https://docs.krita.org/en/reference_manual/tools/freehand_brush.html",
+    "previewCheck": "page",
+    "source": "https://github.com/KDE/krita/blob/f898a8ffc7fef3a6c7b55240934b11b31997f172/libs/ui/tool/kis_tool_freehand_helper.cpp",
+    "sourceLabel": "Brush stabilizer in the KDE mirror",
+    "license": {
+      "status": "copyleft",
+      "code": "GPL-3.0 · whole app, GPL-2.0-or-later · linked helper",
+      "media": "GFDL 1.3 · manual project, verify individual illustrations",
+      "scope": "Krita distinguishes the license of the application from the grants on its individual files. Artists retain their work. This does not release every illustration in the manual.",
+      "terms": "https://krita.org/en/about/license/"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "diagram"
+      ],
+      "interaction": [
+        "drag",
+        "hold"
+      ],
+      "motion": [
+        "tracking",
+        "threshold",
+        "follow-through"
+      ],
+      "use": [
+        "illustration",
+        "settings"
+      ],
+      "technology": [
+        "paths",
+        "procedural"
+      ]
+    },
+    "observe": "In the Stabilizer section compare Delay and Finish Line. Imagine a short pause at a corner, then a sudden lift on a straight stroke. Check which option changes the bend and which one determines whether the endpoint catches up.",
+    "mechanism": "The pointer can lead the visible ink. A circle marks the space in which small changes of heading can settle before the brush moves. At the end, an optional finishing pass processes pending samples. That preserves a useful distinction between smoothing the path and shortening it.",
+    "connection": "Elastic scrub exaggerates the distance from a control. Slack line shows tension along a curve. Mist wiper keeps its reveal aligned with the blade. Compare tolerable lag in a stroke with the precision needed at its endpoint.",
+    "related": [
+      "elastic",
+      "cable",
+      "wiper"
+    ],
+    "evidence": [
+      {
+        "label": "Smoothing options",
+        "url": "https://github.com/KDE/krita/blob/f898a8ffc7fef3a6c7b55240934b11b31997f172/libs/ui/tool/kis_smoothing_options.cpp"
+      },
+      {
+        "1": "https://invent.kde.org/graphics/krita.git",
+        "label": "KDE project repository",
+        "url": "https://invent.kde.org/graphics/krita"
+      },
+      {
+        "label": "Manual license record",
+        "url": "https://invent.kde.org/documentation/docs-krita-org/-/blob/master/LICENSE?ref_type=heads"
+      }
+    ],
+    "advisory": "The manual project’s license was identified in its indexed KDE record. The file viewer did not render here. The tablet itself was not tested.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "vanishing-annotations",
+    "kind": "system",
+    "title": "tldraw · Let the last stroke finish",
+    "creators": [
+      "Steve Ruiz · design account and earlier Telestrator",
+      "tldraw contributors · SDK implementation"
+    ],
+    "preview": "https://tldraw.dev/blog/redesigning-lasers",
+    "previewCheck": "page",
+    "source": "https://github.com/tldraw/tldraw/blob/4ef85f2787670b6eaaf5e4f94786dac1bac9bd93/packages/tldraw/src/lib/tools/LaserTool/LaserTool.ts",
+    "sourceLabel": "Session reuse and cancellation",
+    "license": {
+      "status": "limited",
+      "code": "Custom tldraw license · production use restricted",
+      "media": "Unknown · blog recordings and illustrations",
+      "scope": "The SDK license restricts production use. Check the applicable trial or separate agreement. The earlier Telestrator project has its own history and rights.",
+      "terms": "https://github.com/tldraw/tldraw/blob/4ef85f2787670b6eaaf5e4f94786dac1bac9bd93/LICENSE.md"
+    },
+    "tags": {
+      "style": [
+        "ink",
+        "minimal"
+      ],
+      "interaction": [
+        "drag",
+        "hold"
+      ],
+      "motion": [
+        "drawing",
+        "sequence",
+        "follow-through"
+      ],
+      "use": [
+        "communication",
+        "focus"
+      ],
+      "technology": [
+        "paths",
+        "layers"
+      ]
+    },
+    "observe": "In the design article compare a shrinking laser tail with a circle followed by an arrow. Watch how long the first stroke remains readable. Then compare eraser feedback, where retaining the whole path would get in the way.",
+    "mechanism": "A pointer lift finishes a stroke while the annotation session stays open. With the pinned defaults, 1,200 ms of inactivity starts a shared 500 ms exit. The manager removes points across the grouped path, keeping a long note from taking longer to clear than a short one.",
+    "connection": "Lasso bundle waits for the loop to close. Proof mark keeps a correction readable through two beats. Echo undo leaves a brief trail behind a moving task. Which marks must coexist to preserve the author’s intent?",
+    "related": [
+      "lasso",
+      "proof",
+      "echo"
+    ],
+    "evidence": [
+      {
+        "label": "Grouped point removal",
+        "url": "https://github.com/tldraw/tldraw/blob/4ef85f2787670b6eaaf5e4f94786dac1bac9bd93/packages/editor/src/lib/editor/managers/ScribbleManager/ScribbleManager.ts"
+      },
+      {
+        "label": "Defaults",
+        "url": "https://github.com/tldraw/tldraw/blob/4ef85f2787670b6eaaf5e4f94786dac1bac9bd93/packages/editor/src/lib/options.ts"
+      },
+      {
+        "label": "Scribble guide",
+        "url": "https://tldraw.dev/sdk-features/scribble"
+      },
+      {
+        "label": "Predecessor named by the author",
+        "url": "https://github.com/steveruizok/telestrator"
+      }
+    ],
+    "advisory": "The timings are configuration values from source. No latency measurement was taken.",
     "reviewed": "2026-12-30"
   }
 ]

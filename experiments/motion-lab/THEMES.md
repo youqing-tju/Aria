@@ -1,6 +1,6 @@
 # Theme field guide
 
-52 whole animated scenes and 53 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+55 whole animated scenes and 56 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,12 +8,12 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 59 | Playback or gesture observed | 29 |
-| Project declaration | 5 | Page or shell checked | 74 |
+| Permissive notice or public domain dedication | 60 | Playback or gesture observed | 30 |
+| Project declaration | 5 | Page or shell checked | 79 |
 | Conflicting terms | 3 | Creator link only | 2 |
-| Copyleft | 5 |  |  |
-| Restricted or no grant | 13 |  |  |
-| Unknown | 20 |  |  |
+| Copyleft | 6 |  |  |
+| Restricted or no grant | 15 |  |  |
+| Unknown | 22 |  |  |
 
 ## Animated scenes
 
@@ -71,6 +71,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [resting-cat](#resting-cat) | oneko.js · A companion leaves room | MIT · web script |
 | [neighborhood-flight](#neighborhood-flight) | Flocking · A turn without a leader | CC BY-NC-SA 4.0 · example |
 | [jointed-drawings](#jointed-drawings) | Animated Drawings · Keep the uneven limbs | MIT · archived implementation |
+| [silk-mirror](#silk-mirror) | Silk · One stroke around a center | Unknown · drawing engine |
+| [sand-strata](#sand-strata) | Thisissand · A drawing built from the bottom | Unknown · original and current applications |
+| [moving-handles](#moving-handles) | Paper.js · The handles behind a wave | MIT · Paper.js repository |
 
 ## UI motion sets
 
@@ -129,6 +132,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [expression-rail](#expression-rail) | SmileyRating · An expression between choices | Apache-2.0 · Android library |
 | [paired-reactions](#paired-reactions) | Teams · When two reactions meet | No product source grant identified |
 | [parallel-faces](#parallel-faces) | Duolingo · Two clocks in one face | Unknown · lesson implementation |
+| [paint-in-hand](#paint-in-hand) | Procreate · Keep hold of the fill | No source grant identified · Procreate |
+| [stabilizer-trail](#stabilizer-trail) | Krita · The space between pen and ink | GPL-3.0 · whole app, GPL-2.0-or-later · linked helper |
+| [vanishing-annotations](#vanishing-annotations) | tldraw · Let the last stroke finish | Custom tldraw license · production use restricted |
 
 ## canvas-cycle
 
@@ -1975,6 +1981,112 @@ The software notice alone does not establish rights to a participant’s drawing
 - Motion · Projection, Rotation, Depth
 - Use · Illustration, Storytelling
 - Technology · Projection, Layers, Procedural
+
+## silk-mirror
+
+**Silk · One stroke around a center** · Animated scenes
+
+Yuri Vishnevsky · interactive artwork / Mat Jarvis · sound credit on the original
+
+[Local guide](index.html#theme/silk-mirror) · [External preview](https://weavesilk.com/) · [Creator’s companion app listing](https://apps.apple.com/us/app/silk-2-interactive-generative/id1050339928) · [License evidence](https://creativecommons.org/licenses/by/3.0/)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Web controls and the artist’s credits were checked. A live stroke was not assessed. The local guide has no audio.
+
+**Watch**
+
+Trace a short bend off center. Undo, switch on mirroring and repeat. Next, change only the inward spiral. Follow the gap at the center as carefully as the colored threads.
+
+Mirroring gives an off-center mark a partner. Spiraling draws attention toward the center while earlier traces remain legible. A tiny gap keeps the strands separate. Filling it turns the same motif into a bright hub.
+
+**Compare locally**
+
+Glass kaleidoscope repeats a form around an axis. Ribbon plotter accumulates a single continuous trace. Three-ink mixer makes color ratios explicit. Keep two of those choices fixed when studying the third.
+
+[91 · Glass kaleidoscope](index.html#kaleidoscope) · [93 · Ribbon plotter](index.html#plotter) · [99 · Three-ink mixer](index.html#triad)
+
+**Rights**
+
+Code · Unknown · drawing engine / Media · CC BY 3.0 · shared artwork only
+
+The web page links this license specifically for art shared with Silk. Keep the engine, interface and soundtrack separate. The companion app describes another edition.
+
+- Style · Luminous, Textile, Atmospheric
+- Input · Drag, Pick, Keyboard
+- Motion · Drawing, Rotation, Flow
+- Use · Illustration, Color
+- Technology · Procedural, Color mixing
+
+## sand-strata
+
+**Thisissand · A drawing built from the bottom** · Animated scenes
+
+Johanna Lundberg and Jenna Sutela · original design / Timo Koro · original Flash programming / Beige Elephant · app listing
+
+[Local guide](index.html#theme/sand-strata) · [External preview](https://apps.apple.com/ca/app/thisissand/id569414555) · [Original team’s project introduction](https://thisissand.wordpress.com/2008/05/12/play_with_us/) · [Original web canvas](https://thisissand.com/) · [Designer’s 2008 project credit](https://www.johannalundberg.com/) · [Team interview](https://blog.colourlovers.com/2008/08/09/coloring-the-sandbox-with-thisissandcom/)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The web canvas returned a createBuffer initialization error in the cloud browser. The app listing and creator accounts supply the evidence. The original Flash credit does not describe the current renderer.
+
+**Watch**
+
+Compare a long pour in one spot with a pass across two peaks. Switch to one contrasting color midway and trace the boundary between the two layers. The app listing shows examples without requiring an account.
+
+The last mark doubles as a support for the next. Time becomes a stack of colored deposits. A stripe bends where material collects against a slope, leaving a record of the hand’s earlier pauses long after it moves away.
+
+**Compare locally**
+
+Sand ledger records elapsed time as a pile. Snow globe separates stirring from settling. Linked vessels shows what happens when a material can redistribute across containers. Look for the mark that survives the end of each gesture.
+
+[96 · Sand ledger](index.html#hourglass) · [64 · Snow globe](index.html#globe) · [68 · Linked vessels](index.html#vessels)
+
+**Rights**
+
+Code · Unknown · original and current applications / Media · Unknown · gallery art and sound
+
+The original artists, the app publisher and gallery participants have distinct roles. No grant was verified for this project’s implementation or for any submitted landscape.
+
+- Style · Landscape, Pixel, Natural
+- Input · Hold, Drag, Pick
+- Motion · Gravity, Particles, Growth
+- Use · Illustration, Simulation, Color
+- Technology · Pixel art, Procedural
+
+## moving-handles
+
+**Paper.js · The handles behind a wave** · Animated scenes
+
+Jürg Lehni and Jonathan Puckey · Paper.js
+
+[Local guide](index.html#theme/moving-handles) · [External preview](https://paperjs.org/examples/smoothing/) · [Pinned interactive example](https://github.com/paperjs/paper.js/blob/719aec68b328e5c1198d29de9a4e3f2cec04bac6/examples/Animated/Smoothing.html) · [Project credits](https://paperjs.org/about/) · [License evidence](https://github.com/paperjs/paper.js/blob/719aec68b328e5c1198d29de9a4e3f2cec04bac6/LICENSE.txt)
+
+Reviewed 2026-12-30 UTC · Moved toward the center, then clicked the moving canvas twice. The curved outline and blue handles gave way to moving straight edges and returned on the second click.
+
+**Watch**
+
+Move vertically, then click twice at the same height. Watch the blue handles vanish and return. Watch a crest travel through the change from rounded shore to folded mountain.
+
+Nine moving interior points sit between two fixed lower corners. Pointer height changes wave amplitude with a lag. Clearing the tangent handles leaves sharp joins. Restoring continuous smoothing rounds the same moving samples, so the difference is easy to isolate.
+
+**Compare locally**
+
+Curve handle exposes the effect of a tangent. Reed breeze separates the phases of neighboring tips. Aurora curtain layers a second wave behind the first. Try to identify which change alters the silhouette without restarting the motion.
+
+[22 · Curve handle](index.html#curve) · [88 · Reed breeze](index.html#breeze) · [84 · Aurora curtain](index.html#aurora)
+
+**Rights**
+
+Code · MIT · Paper.js repository / Media · Generated path · no source image needed
+
+Keep the copyright and permission notice if using the example. This record links to the project and contains no example code.
+
+- Style · Geometric, Minimal, Diagram
+- Input · Hover, Press
+- Motion · Wave, Morph
+- Use · Illustration, Comparison
+- Technology · Canvas 2D, Paths, Procedural
 
 ## mochi-clay
 
@@ -3827,3 +3939,111 @@ The service terms address app rights. The article explains the workflow without 
 - Motion · Morph, Sequence, Choreography
 - Use · Communication, Feedback, Illustration
 - Technology · Rive, Layers
+
+## paint-in-hand
+
+**Procreate · Keep hold of the fill** · UI motion sets
+
+Savage Interactive · Procreate for iPad
+
+[Local guide](index.html#theme/paint-in-hand) · [External preview](https://help.procreate.com/articles/4rymuZ-fill-an-area) · [ColorDrop threshold guide](https://help.procreate.com/articles/zmlayd-fill-an-area-using-colordrop) · [License evidence](https://procreate.com/terms-conditions)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The iPad instructions and preview page were checked. Rendering tags describe the visible result. No internal fill algorithm or Pencil response was measured.
+
+**Watch**
+
+Watch the color move from the corner into an enclosed region. Keep following the percentage at the top as the pointer crosses the drawing horizontally. Find the instant the fill becomes permanent and the next tap can fill another shape.
+
+The gesture changes jobs in place. Its first leg chooses a region. Holding there makes side-to-side travel adjust how far the color spreads. Lifting commits that choice. Continue Filling avoids the long return trip to the swatch.
+
+**Compare locally**
+
+Prism picker follows a moving selection. Two-ink press exposes a threshold across a field. Archive slot waits until the object clears an edge before updating its count. Compare where a preview becomes a decision.
+
+[20 · Prism picker](index.html#prism) · [74 · Two-ink press](index.html#dither) · [41 · Archive slot](index.html#archive)
+
+**Rights**
+
+Code · No source grant identified · Procreate / Media · Site terms · tutorials and artwork
+
+These are independent links to the publisher’s help pages. Product and site terms apply separately to the app, demonstrations and artwork. No affiliation or reuse permission is implied.
+
+- Style · Minimal, Ink
+- Input · Drag, Hold, Tap
+- Motion · Threshold, Reveal, Transfer
+- Use · Color, Selection, Illustration
+- Technology · Layers, Color mixing
+
+## stabilizer-trail
+
+**Krita · The space between pen and ink** · UI motion sets
+
+Krita contributors · freehand brush / Dmitry Kazakov · copyright credit on the freehand helper
+
+[Local guide](index.html#theme/stabilizer-trail) · [External preview](https://docs.krita.org/en/reference_manual/tools/freehand_brush.html) · [Brush stabilizer in the KDE mirror](https://github.com/KDE/krita/blob/f898a8ffc7fef3a6c7b55240934b11b31997f172/libs/ui/tool/kis_tool_freehand_helper.cpp) · [Smoothing options](https://github.com/KDE/krita/blob/f898a8ffc7fef3a6c7b55240934b11b31997f172/libs/ui/tool/kis_smoothing_options.cpp) · [KDE project repository](https://invent.kde.org/graphics/krita) · [Manual license record](https://invent.kde.org/documentation/docs-krita-org/-/blob/master/LICENSE?ref_type=heads) · [License evidence](https://krita.org/en/about/license/)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The manual project’s license was identified in its indexed KDE record. The file viewer did not render here. The tablet itself was not tested.
+
+**Watch**
+
+In the Stabilizer section compare Delay and Finish Line. Imagine a short pause at a corner, then a sudden lift on a straight stroke. Check which option changes the bend and which one determines whether the endpoint catches up.
+
+The pointer can lead the visible ink. A circle marks the space in which small changes of heading can settle before the brush moves. At the end, an optional finishing pass processes pending samples. That preserves a useful distinction between smoothing the path and shortening it.
+
+**Compare locally**
+
+Elastic scrub exaggerates the distance from a control. Slack line shows tension along a curve. Mist wiper keeps its reveal aligned with the blade. Compare tolerable lag in a stroke with the precision needed at its endpoint.
+
+[18 · Elastic scrub](index.html#elastic) · [69 · Slack line](index.html#cable) · [85 · Mist wiper](index.html#wiper)
+
+**Rights**
+
+Code · GPL-3.0 · whole app, GPL-2.0-or-later · linked helper / Media · GFDL 1.3 · manual project, verify individual illustrations
+
+Krita distinguishes the license of the application from the grants on its individual files. Artists retain their work. This does not release every illustration in the manual.
+
+- Style · Minimal, Diagram
+- Input · Drag, Hold
+- Motion · Tracking, Threshold, Follow-through
+- Use · Illustration, Settings
+- Technology · Paths, Procedural
+
+## vanishing-annotations
+
+**tldraw · Let the last stroke finish** · UI motion sets
+
+Steve Ruiz · design account and earlier Telestrator / tldraw contributors · SDK implementation
+
+[Local guide](index.html#theme/vanishing-annotations) · [External preview](https://tldraw.dev/blog/redesigning-lasers) · [Session reuse and cancellation](https://github.com/tldraw/tldraw/blob/4ef85f2787670b6eaaf5e4f94786dac1bac9bd93/packages/tldraw/src/lib/tools/LaserTool/LaserTool.ts) · [Grouped point removal](https://github.com/tldraw/tldraw/blob/4ef85f2787670b6eaaf5e4f94786dac1bac9bd93/packages/editor/src/lib/editor/managers/ScribbleManager/ScribbleManager.ts) · [Defaults](https://github.com/tldraw/tldraw/blob/4ef85f2787670b6eaaf5e4f94786dac1bac9bd93/packages/editor/src/lib/options.ts) · [Scribble guide](https://tldraw.dev/sdk-features/scribble) · [Predecessor named by the author](https://github.com/steveruizok/telestrator) · [License evidence](https://github.com/tldraw/tldraw/blob/4ef85f2787670b6eaaf5e4f94786dac1bac9bd93/LICENSE.md)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The timings are configuration values from source. No latency measurement was taken.
+
+**Watch**
+
+In the design article compare a shrinking laser tail with a circle followed by an arrow. Watch how long the first stroke remains readable. Then compare eraser feedback, where retaining the whole path would get in the way.
+
+A pointer lift finishes a stroke while the annotation session stays open. With the pinned defaults, 1,200 ms of inactivity starts a shared 500 ms exit. The manager removes points across the grouped path, keeping a long note from taking longer to clear than a short one.
+
+**Compare locally**
+
+Lasso bundle waits for the loop to close. Proof mark keeps a correction readable through two beats. Echo undo leaves a brief trail behind a moving task. Which marks must coexist to preserve the author’s intent?
+
+[40 · Lasso bundle](index.html#lasso) · [61 · Proof mark](index.html#proof) · [53 · Echo undo](index.html#echo)
+
+**Rights**
+
+Code · Custom tldraw license · production use restricted / Media · Unknown · blog recordings and illustrations
+
+The SDK license restricts production use. Check the applicable trial or separate agreement. The earlier Telestrator project has its own history and rights.
+
+- Style · Ink, Minimal
+- Input · Drag, Hold
+- Motion · Drawing, Sequence, Follow-through
+- Use · Communication, Focus
+- Technology · Paths, Layers

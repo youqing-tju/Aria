@@ -153,3 +153,13 @@ A resting sprite, a local flock and a projected skeleton locate the decision to 
 52 scenes and 53 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 145 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/87623409a23890fcd871a17644520d4c4f2d5c6d) · 759663 bytes · SHA-256 `1df0b393d2d024c72af827f30482c75bb6d8fa868f7008ae0d787b33603202ba`
+
+## 111 references · What survives after a stroke
+
+[silk-mirror](THEMES.md#silk-mirror) · [sand-strata](THEMES.md#sand-strata) · [moving-handles](THEMES.md#moving-handles) · [paint-in-hand](THEMES.md#paint-in-hand) · [stabilizer-trail](THEMES.md#stabilizer-trail) · [vanishing-annotations](THEMES.md#vanishing-annotations)
+
+Silk distinguishes the rights to shared images from the engine. Thisissand returned a createBuffer error in the cloud browser, so its record points to the publisher’s app gallery and original credits. In Paper.js two clicks exchanged moving curves for straight edges and restored the handles. The control studies compare Procreate’s lift to commit, Krita’s optional finishing pass and tldraw’s shared annotation lifetime. The laser durations are pinned defaults, with no claim about measured performance.
+
+55 scenes and 56 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 145 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/72c3d4d80ae85d3156a74109f9e38b6ee158e898) · 772526 bytes · SHA-256 `fe52984a22e7ba64fa2e04dda130e547a9b191d389a103fd4b4ae0032e97a7ea`
