@@ -4,6 +4,8 @@ A workbench of independent, original controls. The [study gallery](../README.md)
 
 ## Try a part
 
+Select the four-square button beside search to open the [contact sheet](index.html#sheet). It uses the same search, filters and ordering as the live workbench. Posters load as you scroll. Choose a card to open it, or press Escape outside the search and filter fields to return. Opening the sheet directly creates no live controls. Returning to the same control preserves its draft while the sheet is open. Selecting a different part discards uncommitted edits.
+
 Use the arrow buttons, the list or a direct link. Search by name, creator, technique or exact tag, such as `style:paper`. Multiple words intersect. Filters combine one selection per facet. The four independent sorts and minimums use the [provisional review anchors](../RUBRIC.md). An unknown observation falls below all numeric cutoffs. Reset restores the part and its material setting. Selecting another part keeps committed values in this page until reload.
 
 | Part | Action | Value | Material setting |

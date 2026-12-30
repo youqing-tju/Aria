@@ -12,6 +12,9 @@ python3 -B parts/tools/pack.py /tmp/parts.html
 python3 -B parts/tests/check.py --entry /tmp/parts.html --reviewed --engine chromium --axe /path/to/axe.min.js
 python3 -B parts/tests/check.py --entry /tmp/parts.html --reviewed --engine firefox
 python3 -B parts/tests/check.py --entry /tmp/parts.html --reviewed --engine webkit
+python3 -B parts/tests/sheet.py --entry /tmp/parts.html --engine chromium --axe /path/to/axe.min.js
+python3 -B parts/tests/sheet.py --entry /tmp/parts.html --engine firefox
+python3 -B parts/tests/sheet.py --entry /tmp/parts.html --engine webkit
 python3 -B parts/tests/sample.py --entry /tmp/parts.html --output /tmp/new-trials.json
 ```
 
@@ -86,3 +89,11 @@ The reviewed 175,715-byte HTML had SHA-256 `c5532251570922eeecd7c3a17bdade2c9149
 The initial gallery test timed out on WebKit history navigation after a sweep of 120 tags. A diagnostic run counted 137 replacement attempts and four browser errors. WebKit reported a limit of 100 replacements in ten seconds. Filters now update the panel immediately and defer address replacement until 240 ms of quiet, flushing the pending route before explicit navigation. The focused repeat observed two replacements, correct Back behavior and no errors. The tests also require a settled filtered URL. The first contact sheet exposed a missing native text field in canvas-only posters. A drawing underneath the real field now shows only sample or committed text. The comic tip waits for the balloon to open before displaying its letters. Six poses per command were inspected at half speed, including fresh sets for both corrected parts. Gator Tag had draw-start gap P95 values of 63.5, 29.6 and 53.5 ms across the three trials. Its lower stability band is retained. The results do not isolate a cause for the long gaps.
 
 The reviewed 214,552-byte HTML had SHA-256 `9fc09dca3291348fab27cb1529ccdd5626f08e47de82f4aa2424e911f1d88416`. Chromium 152.0.7977.0, Firefox 153.0 and Playwright WebKit 26.5 exercised the four new controls by pointer, keyboard and touch, compared exact normal and reduced endpoints, checked idle and simulated suspension, and opened every new HTML download. Each engine mounted and disposed eight instances from four exported scripts. The sixteen-part search, tag filters, independent rating sorts and thresholds, history, empty result and widths from 320 to 1240 CSS pixels passed. Chromium also checked all four new keyboard actions through the source index and matched all sixteen records and reviews. The runs observed no unexpected requests or page errors. Chromium axe-core 4.14.1 found no violations in the four new review states and dark touch credits. Color contrast was inconclusive. No screen reader or native host was tested.
+
+## Contact sheet · 16 controls
+
+[Parent revision](https://github.com/youqing-tju/Aria/commit/3add160725af62f27b83512215f0ba6cf38cb337) · [Sheet test](tests/sheet.py)
+
+The 221,074-byte offline workbench had SHA-256 `7e94f2410b38745665842fa7079b89add59791365123764c339fca65e27cf4ae`. A rebuild from the retained sources matched the tested bytes. Headless Chromium 152.0.7977.0, Firefox 153.0 and Playwright WebKit 26.5 each opened the sheet directly and made 16 round trips through the cards with one reduced-motion keyboard action per part. Chromium also passed the same 16 actions from the unpacked index. No unexpected network requests or page errors were observed. The Chromium axe scan of the sheet reported no violations or incomplete results. It does not certify the individual controls or a screen reader.
+
+The sheet began with no live part and a subset of the posters loaded. The checks covered tag and text filters, sorting, empty results, Back and Forward, dark layout, widths from 320 to 1280 CSS pixels and a return to a draft in Gator Tag. The hidden mount issued no additional draws across a 260 ms observation. These checks cover navigation and reuse of the existing controls. The preceding timing samples and their limitations still apply.

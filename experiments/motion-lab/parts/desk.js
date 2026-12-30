@@ -196,7 +196,8 @@
     poster.alt="";
     tile.append(poster);
     const info=element("span",r.name,"meta");
-    info.append(element("small",r.style+" · "+r.kind));
+    info.append(element("small",r.style+" · "+r.kind),
+      element("span",String(r.no).padStart(2,"0"),"sheet-number"),element("span",r.summary,"pickline"));
     card.append(tile,info);
     cards.set(r.id,card);
     return card;
@@ -219,6 +220,44 @@
   }
   // Replacing history on every keystroke or facet can exceed browser write limits.
   // Show the result immediately, then record the settled filter selection once.
+  // Both views use the same buttons and cached still images. A directly opened
+  // contact sheet has no live mount. An existing one is paused to keep its draft.
+  let browsing=false;
+  function sheetMode(on) {
+    if(browsing===on) return;
+    browsing=on;
+    document.body.classList.toggle("gallery",on);
+    $("sheet-toggle").setAttribute("aria-pressed",String(on));
+    $("sheet-toggle").title=on?"Return to workbench":"Contact sheet";
+    $("collection").textContent=on?"Contact sheet":"Collection";
+    $("article").hidden=on || !matches.length;
+    $("skip").textContent=on?"Skip to part selection":"Skip to live part";
+    if(on) live?.pause(true);
+    else live?.pause(false);
+    document.title=on?"Contact sheet · Aria Parts":(row?.name??"Collection")+" · Aria Parts";
+  }
+  function reveal(card) {
+    if(!card?.isConnected) return;
+    const nav=$("parts"), a=card.getBoundingClientRect(), b=nav.getBoundingClientRect();
+    if(a.left<b.left || a.right>b.right) nav.scrollLeft+=a.left-b.left;
+    if(a.top<b.top || a.bottom>b.bottom) nav.scrollTop+=a.top-b.top;
+  }
+  function browse(write=false) {
+    if(write) flushRoute();
+    sheetMode(true);
+    if(write && location.hash!=="#sheet") location.hash="sheet";
+    reveal(cards.get(row?.id));
+  }
+  function exitSheet() {
+    const shown=matches.includes(row)?row:matches[0];
+    if(shown) select(shown.id,true);
+    else {
+      sheetMode(false);
+      clear(row?.id);
+      if(row) location.hash="part/"+row.id;
+    }
+  }
+
   let pendingRoute;
   function discardRoute() {
     if(!pendingRoute) return;
@@ -235,10 +274,15 @@
   }
   function select(id, write=false) {
     if(!records.has(id)) return;
-    const chosen=records.get(id);
+    const chosen=records.get(id), fromSheet=browsing;
+    if(fromSheet) sheetMode(false);
     if(write) flushRoute();
     if(write && location.hash!=="#part/"+id) location.hash="part/"+id;
-    if(row===chosen && live) return;
+    if(row===chosen && live) {
+      reveal(cards.get(id));
+      if(fromSheet) $("title").focus();
+      return;
+    }
     live?.destroy();
     row=chosen;
     const spec=api.describe(row.id);
@@ -269,12 +313,8 @@
     });
     showValue();
     showTab(tab);
-    const card=cards.get(id), nav=$("parts");
-    if(card?.isConnected) {
-      const a=card.getBoundingClientRect(), b=nav.getBoundingClientRect();
-      if(a.left<b.left || a.right>b.right) nav.scrollLeft+=a.left-b.left;
-      if(a.top<b.top || a.bottom>b.bottom) nav.scrollTop+=a.top-b.top;
-    }
+    reveal(cards.get(id));
+    if(fromSheet) $("title").focus();
   }
   function step(direction) {
     const i=matches.indexOf(row);
@@ -307,6 +347,11 @@
       else renderTile(card);
     }
     $("empty").hidden=!!matches.length;
+    if(browsing) {
+      const nav=$("parts");
+      nav.scrollTop=nav.scrollLeft=0;
+      return;
+    }
     $("article").hidden=!matches.length;
     if(!matches.length) {
       live?.destroy();
@@ -407,13 +452,37 @@
       next.focus();
     };
   }
+  $("sheet-toggle").onclick=()=>browsing?exitSheet():browse(true);
+  $("skip").onclick=e=>{
+    e.preventDefault();
+    if(browsing) (cards.get(matches[0]?.id)??$("query")).focus();
+    else if(live) $("title").focus();
+    else $("query").focus();
+  };
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape" && browsing && !e.defaultPrevented && !e.target.matches("input,select")) {
+      e.preventDefault();
+      exitSheet();
+      $("sheet-toggle").focus();
+    }
+  });
   const hash=()=>location.hash.split("#part/")[1]??pieces[0].id;
   window.addEventListener("hashchange",()=>{
     discardRoute();
+    if(location.hash==="#sheet") {
+      if(!browsing) browse();
+      return;
+    }
     const id=hash();
     if(matches.some(r=>r.id===id)) select(id);
-    else clear(id);
+    else {
+      sheetMode(false);
+      clear(records.has(id)?id:undefined);
+    }
   });
   window.PartDesk=Object.freeze({get current() {return live;}});
-  filter(hash());
+  if(location.hash==="#sheet") {
+    sheetMode(true);
+    filter();
+  } else filter(hash());
 })();

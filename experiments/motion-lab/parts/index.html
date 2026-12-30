@@ -39,7 +39,7 @@
       <symbol id="night-icon" viewBox="0 0 24 24"><path d="M20 14.5a9 9 0 0 1-11-11A9 9 0 1 0 20 14.5Z"/></symbol>
     </defs>
   </svg>
-  <a class="skip" href="#title">Skip to live part</a>
+  <a id="skip" class="skip" href="#title">Skip to live part</a>
   <header class="mast">
     <div class="wrap mast-row">
       <div class="brand">
@@ -65,15 +65,22 @@
   <main class="wrap layout">
     <aside aria-label="Parts collection">
       <div class="line rail-title">
-        <h1>Collection</h1>
+        <h1 id="collection">Collection</h1>
         <span id="count" role="status"></span>
       </div>
       <div class="tools">
         <label class="search">
           <svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>
-          <input type="search" id="query" aria-label="Search parts, tags or credits" placeholder="Find a part or style">
+          <input type="search" id="query" aria-label="Search parts, tags or credits" placeholder="Find a part">
           <kbd>/</kbd>
         </label>
+        <button type="button" id="sheet-toggle" aria-pressed="false" aria-controls="parts" aria-label="Contact sheet" title="Contact sheet">
+          <svg class="icon open-mark" aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <svg class="icon close-mark" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
         <button type="button" id="refine" aria-expanded="false" aria-controls="filters" aria-label="Filters and order" title="Filters and order">
           <svg class="icon" aria-hidden="true"><use href="#filter-icon"/></svg>
         </button>

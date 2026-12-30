@@ -193,3 +193,55 @@ footer {font-size:13px;border-top:1px solid var(--line);color:var(--muted);paddi
   .stage,#value,.upper>span {color:CanvasText}
   #mount {filter:none}
 }
+
+/* The same lazy poster nodes work in the rail and in the expanded contact sheet. */
+#sheet-toggle {width:44px;height:44px;flex:none}
+#sheet-toggle[aria-pressed=true] {color:var(--onbrand);background:var(--brand);border-color:var(--brand)}
+#sheet-toggle .close-mark,.gallery #sheet-toggle .open-mark,.gallery .rail-note,.sheet-number,.pickline {display:none}
+.gallery #sheet-toggle .close-mark {display:block}
+.tools .search {padding-inline:10px}
+.tools kbd {display:none}
+.gallery .layout {display:block;padding-block:28px}
+.gallery aside {display:grid;grid-template-columns:1fr minmax(270px,430px);
+  grid-template-areas:"name tools" "filters filters" "shelf shelf" "empty empty";gap:18px}
+.gallery .rail-title {grid-area:name;display:flex;justify-content:flex-start;gap:18px;margin:0}
+.gallery h1 {font-size:clamp(24px,3vw,36px);letter-spacing:-1.2px}
+.gallery .tools {grid-area:tools;margin:0}
+.gallery #filters {grid-area:filters;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:8px 14px}
+.gallery #facets {display:contents}
+.gallery #filters label,.gallery #filters button {margin:0}
+.gallery #empty {grid-area:empty;margin:0}
+.gallery #parts {grid-area:shelf;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(244px,100%),1fr));
+  grid-auto-rows:max-content;align-content:start;min-width:0;max-height:max(390px,calc(100dvh - 222px));
+  padding:7px;margin:-7px;gap:16px;overflow:auto;overscroll-behavior:contain;scroll-padding:7px}
+.gallery #parts:empty {display:none}
+.gallery #parts button {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:12px;width:100%;padding:8px;
+  background:var(--surface);border:1px solid var(--line);border-radius:19px;text-align:left;align-items:start}
+.gallery #parts button:hover,.gallery #parts button[aria-current] {border-color:var(--accent)}
+.gallery #parts button[aria-current] {background:var(--picked)}
+.gallery #parts .thumb {width:100%;height:auto;aspect-ratio:1.48;border-radius:13px;position:relative;overflow:hidden}
+.gallery .thumb img {position:absolute;max-width:89%;max-height:87%;width:auto;height:auto}
+.gallery #parts .meta {display:grid;padding:0 7px 8px;gap:4px;grid-template-columns:1fr auto;
+  grid-template-areas:"name number" "style style" "line line";font-size:18px}
+.gallery .meta small {grid-area:style;font-size:13px}
+.gallery .sheet-number {display:block;grid-area:number;align-self:center;font:600 12px/1.4 monospace;color:var(--brand)}
+.gallery .pickline {grid-area:line;display:block;margin-top:5px;font-size:14px;font-weight:450;line-height:1.37;letter-spacing:0}
+@media(min-width:1440px) {.tools kbd {display:inline;text-align:center}}
+@media(max-width:870px) {
+  .gallery .layout {padding-top:17px}
+  .gallery aside {grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "tools" "filters" "shelf" "empty";gap:13px}
+  .gallery .rail-title {justify-content:space-between}
+  .gallery #parts {grid-template-columns:repeat(auto-fill,minmax(min(192px,100%),1fr));gap:10px;max-height:max(295px,calc(100dvh - 224px))}
+  .gallery #parts .meta {font-size:16px}
+  .gallery .pickline {display:none}
+}
+@media(max-width:560px) {
+  .gallery #parts {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .gallery #parts button {gap:9px;border-radius:14px;padding:5px}
+  .gallery #parts .meta {padding:0 4px 5px;font-size:15px}
+  .gallery .meta small {font-size:12px}
+  .gallery .sheet-number {display:none}
+  .gallery #parts .thumb {border-radius:10px;aspect-ratio:1.3}
+  .tools {gap:6px}
+  .tools .search {gap:5px;padding-inline:7px}
+}
