@@ -96,6 +96,7 @@
         filters[key].focus();
       });
       b.title="Filter by "+key+" · "+pretty(tag);
+      b.setAttribute("aria-label",b.title);
       group.append(b);
     }
     notes.append(group);

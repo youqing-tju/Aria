@@ -41,3 +41,18 @@ In the first pass Firefox delivered a second native input after a touch. The ran
 The reviewed 95,160-byte HTML had SHA-256 `6a52cd8be8fcdf05ecd0246b5e33e9933b80480855d92468ac40077f6d0aa238`. Chromium 152.0.7977.0, Firefox 153.0 and Playwright WebKit 26.5 each passed all four desktop pointer and keyboard cases, touch input, rapid or boundary checks, normal versus reduced pixels, idle and synthetic suspension, all four downloaded HTML controls and eight mounted instances from four downloaded JS files. The test exercised every tag, individual rating sort and cutoff, creator search, empty state, history, dark and narrow layouts from 320 to 1240 CSS pixels, system motion preference and cleanup. No unexpected network requests or page errors were observed. Chromium also exercised the four keyboard actions through the source index and matched both catalogs and review data against the pack.
 
 Chromium axe-core 4.14.1 reported no violations in the four review states, open paper menu and dark touch credits. Color contrast was incomplete. The print control also had an inconclusive label-to-name check. These require visual and assistive-technology review. The pictures are decorative to the accessibility tree and semantic controls expose the state.
+
+## Parts 5–8 · Pocket chores, pencil, map and tape
+
+[Raw samples](evidence/tasks.json) · [Parent revision](https://github.com/youqing-tju/Aria/commit/cefb171165e1ebe8fe54356b1eda6cdf1095d9e6)
+
+| ID | Command | First draw median | Draw P95 median | Gap P95 median | Boundary observed |
+| --- | --- | ---: | ---: | ---: | --- |
+| pocket-plot | Enter on Water | 4.6 ms | 0.5 ms | 23.1 ms | All eight combinations and off-target release |
+| pencil-task | Enter on Read 20 pages | 6.6 ms | 0.7 ms | 21.2 ms | Forward, reverse, cancel and six rapid key presses |
+| glass-route | Enter on Cove | 12.8 ms | 0.4 ms | 19.0 ms | Cancel, wrap, Home, End and selection focus |
+| edit-reels | Enter on Redo | 2.3 ms | 0.3 ms | 17.7 ms | Blocked ends, Escape and alternating direction |
+
+A strict keyboard lookup found two controls named Undo. Filter buttons now announce their purpose and the browser test requires both names. WebKit produced 12 differing color channels along a stroked tape edge. A narrow filled band now follows the common tangent between the reels. Four alternating normal and reduced trials matched exactly. Six poses per new command were inspected at half speed, with a fresh sequence for the corrected tape.
+
+The reviewed 135,871-byte HTML had SHA-256 `df581d6bb68fd0ea6733495b7335d1fe8ca651934fbbf9112ff9582eb38653ef`. Chromium 152.0.7977.0, Firefox 153.0 and Playwright WebKit 26.5 each passed pointer, keyboard, touch, identical normal and reduced PNG endpoints, idle and synthetic pagehide checks for all four additions. Each engine tested the four HTML exports, eight coexisting instances from the JS downloads, disposal and layouts from 320 to 1240 CSS pixels. The tag, sort, threshold, empty-state and history checks spanned eight parts. Chromium also exercised each addition through the source index and matched the full packed catalog and reviews. No unexpected requests or page errors were observed. Chromium axe-core 4.14.1 reported no violations in these four review states and dark touch credits. Color contrast was inconclusive. Assistive technology and native performance remain unverified.

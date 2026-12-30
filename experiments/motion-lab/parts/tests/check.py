@@ -25,6 +25,10 @@ CASES = {
     "plus-one": ("button", "Add guest", 4),
     "iris-fader": ("slider", "Light level", 33),
     "fold-note": ("button", "Remind me, Tomorrow", 2),
+    "pocket-plot": ("checkbox", "Water", 3),
+    "pencil-task": ("checkbox", "Read 20 pages", True),
+    "glass-route": ("radio", "Cove", 1),
+    "edit-reels": ("button", "Redo", 3),
 }
 
 
@@ -182,6 +186,63 @@ def fast(page, key):
             btn.press("Space")
             page.keyboard.press("Escape")
         assert page.evaluate("changes.length") == 0 and value(page) == 1
+    elif key == "pocket-plot":
+        seen = {1}
+        checks = [page.get_by_role("checkbox", name=n, exact=True) for n in ["Sunlight","Water","Compost"]]
+        mask=1
+        for i in [0, 1, 0, 2, 0, 1, 0, 2]:
+            checks[i].press("Space")
+            mask ^= 1<<i
+            assert value(page) == mask
+            seen.add(mask)
+            for j,btn in enumerate(checks):
+                expect(btn).to_have_attribute("aria-checked",str(bool(mask & (1<<j))).lower())
+        assert seen == set(range(8)) and mask == 1
+        drag(page, (261,62), (96,62))
+        assert value(page) == 1 and page.evaluate("changes.length")==8
+    elif key == "pencil-task":
+        drag(page,(95,85),(268,80),True)
+        drag(page,(95,85),(302,145))
+        assert not value(page) and page.evaluate("changes.length")==0
+        drag(page,(86,86),(292,77))
+        assert value(page)
+        drag(page,(271,82),(98,82))
+        assert not value(page)
+        for _ in range(6):
+            control(page,key).press("Space")
+        assert not value(page) and page.evaluate("changes.length")==8
+    elif key == "glass-route":
+        drag(page,(74,56),(293,56),True)
+        drag(page,(72,56),(293,185))
+        assert value(page)==0 and page.evaluate("changes.length")==0
+        drag(page,(72,55),(293,56))
+        expect(page.get_by_role("radio",name="Town")).to_be_focused()
+        assert value(page)==2
+        for k,expected in [("ArrowRight",0),("ArrowUp",2),("Home",0),("End",2),("ArrowLeft",1)]:
+            page.keyboard.press(k)
+            assert value(page)==expected
+        assert page.locator('#mount [role=radio][aria-checked=true]').count()==1
+        expect(control(page,key)).to_be_focused()
+    elif key == "edit-reels":
+        expect(page.get_by_role("button",name="Filter by use · Undo",exact=True)).to_have_count(1)
+        back=page.get_by_role("button",name="Undo",exact=True)
+        forward=control(page,key)
+        drag(page,(106,178),(100,120))
+        drag(page,(247,178),(247,178),True)
+        assert page.evaluate("changes.length")==0
+        for _ in range(2):
+            forward.press("Space")
+        expect(forward).to_have_attribute("aria-disabled","true")
+        page.keyboard.press("Space")
+        assert page.evaluate("changes.length")==2 and value(page)==4
+        for _ in range(4):
+            back.press("Space")
+        expect(back).to_have_attribute("aria-disabled","true")
+        assert value(page)==0
+        for _ in range(3):
+            forward.press("Enter")
+            back.press("Enter")
+        assert value(page)==0 and page.evaluate("changes.length")==12
     else:
         raise AssertionError("Missing boundary checks " + key)
     assert_still(page)

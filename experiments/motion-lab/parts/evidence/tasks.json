@@ -1,0 +1,173 @@
+{
+  "viewport": {
+    "width": 1360,
+    "height": 960
+  },
+  "scale": 1,
+  "rate": 1,
+  "platform": "Linux x86_64",
+  "runtimeHash": "5578cb8cdb2fa126c22a0a985bd9dfb66eb745f1918d6dbc3c0474013281e975",
+  "columns": [
+    "dispatchToFirstDrawMs",
+    "drawP95Ms",
+    "drawStartGapP95Ms",
+    "drawCount"
+  ],
+  "samples": {
+    "pocket-plot": {
+      "input": "Enter on Water",
+      "trials": [
+        [
+          10.3,
+          1.1,
+          20.8,
+          34
+        ],
+        [
+          4.6,
+          0.5,
+          23.1,
+          31
+        ],
+        [
+          2.1,
+          0.5,
+          24.8,
+          34
+        ]
+      ],
+      "settledMs": [
+        547.3,
+        549.1,
+        551.8
+      ],
+      "idleDraws": [
+        0,
+        0,
+        0
+      ],
+      "pagehideDraws": 0,
+      "reducedPixels": true,
+      "pieceHash": "446c1b3b9490654760d9b0f74dd7684974db3997d8b7c7f7d34150046e733ae2"
+    },
+    "pencil-task": {
+      "input": "Enter on Read 20 pages",
+      "trials": [
+        [
+          12.7,
+          0.7,
+          19.4,
+          26
+        ],
+        [
+          5.3,
+          0.8,
+          21.3,
+          27
+        ],
+        [
+          6.6,
+          0.3,
+          21.2,
+          27
+        ]
+      ],
+      "settledMs": [
+        428.8,
+        437.2,
+        435.6
+      ],
+      "idleDraws": [
+        0,
+        0,
+        0
+      ],
+      "pagehideDraws": 0,
+      "reducedPixels": true,
+      "pieceHash": "83876dfbb4854915d5e8d0f832ddc25cfb99fcff4f7f9cb9dacda4136ecaf5b4"
+    },
+    "glass-route": {
+      "input": "Enter on Cove",
+      "trials": [
+        [
+          12.8,
+          0.5,
+          20.0,
+          34
+        ],
+        [
+          15.7,
+          0.3,
+          19.0,
+          34
+        ],
+        [
+          3.1,
+          0.4,
+          18.6,
+          35
+        ]
+      ],
+      "settledMs": [
+        562.5,
+        565.5,
+        567.5
+      ],
+      "idleDraws": [
+        0,
+        0,
+        0
+      ],
+      "pagehideDraws": 0,
+      "reducedPixels": true,
+      "pieceHash": "0dbfb252627c39c574ed03176ebda15ad12f5cc12df89702d17a3245fb23ffea"
+    },
+    "edit-reels": {
+      "input": "Enter on Redo",
+      "trials": [
+        [
+          6.6,
+          0.4,
+          17.9,
+          29
+        ],
+        [
+          2.3,
+          0.3,
+          17.1,
+          30
+        ],
+        [
+          1.6,
+          0.3,
+          17.7,
+          30
+        ]
+      ],
+      "settledMs": [
+        472.1,
+        481.1,
+        481.1
+      ],
+      "idleDraws": [
+        0,
+        0,
+        0
+      ],
+      "pagehideDraws": 0,
+      "reducedPixels": true,
+      "pieceHash": "3faabed972e2c653426a2f334a5745b42c8eb2d7f01ca109d94eeea8ba186155"
+    }
+  },
+  "engine": "Headless Chromium 152.0.7977.0",
+  "pageBefore": {
+    "TaskDuration": 0.002865,
+    "JSHeapUsedSize": 3051404,
+    "Timestamp": 2369.135252
+  },
+  "pageAfter": {
+    "TaskDuration": 1.702736,
+    "JSHeapUsedSize": 5169232,
+    "Timestamp": 2382.039305
+  }
+}
