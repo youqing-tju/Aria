@@ -1,6 +1,6 @@
 # Theme field guide
 
-34 whole animated scenes and 35 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+37 whole animated scenes and 38 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,12 +8,12 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 39 | Playback or gesture observed | 19 |
-| Project declaration | 2 | Page or shell checked | 48 |
+| Permissive notice or public domain dedication | 44 | Playback or gesture observed | 22 |
+| Project declaration | 2 | Page or shell checked | 51 |
 | Conflicting terms | 2 | Creator link only | 2 |
 | Copyleft | 2 |  |  |
 | Restricted or no grant | 8 |  |  |
-| Unknown | 16 |  |  |
+| Unknown | 17 |  |  |
 
 ## Animated scenes
 
@@ -53,6 +53,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [sandbox-wind](#sandbox-wind) | Sandspiel · a brush for weather | MIT · repository notice |
 | [ink-furrows](#ink-furrows) | Differential growth playground | Conflict · CC BY-NC-SA 4.0 / ISC field |
 | [pattern-wake](#pattern-wake) | Gray–Scott · a stroke that outlives the brush | BSD-3-Clause · experiment repository |
+| [street-almanac](#street-almanac) | Dynamic City Wallpaper · weather at pavement level | MIT · generator repository |
+| [rail-cutaway](#rail-cutaway) | Mini Tokyo 3D · following the train | MIT · Mini Tokyo 3D code |
+| [time-use-dots](#time-use-dots) | A Day in the Life of Americans | Unknown · simulation code |
 
 ## UI motion sets
 
@@ -93,6 +96,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [hard-cover](#hard-cover) | StPageFlip · the spine and the corner | MIT · StPageFlip |
 | [ink-selection](#ink-selection) | Animated Checkboxes and Radio Buttons with SVG | MIT · publisher default for downloadable demos |
 | [card-afterimages](#card-afterimages) | Stack Motion Hover Effects · the deck behind a cover | Custom · full demo / MIT header in main.js |
+| [room-for-map](#room-for-map) | MapLibre GL JS · a sidebar moves the horizon | BSD-3-Clause · MapLibre GL JS |
+| [radial-markers](#radial-markers) | Leaflet.markercluster · an address for every pin | MIT · Leaflet.markercluster |
+| [split-flap-clock](#split-flap-clock) | Flip · slow cards and fast digits | MIT · Flip plugin |
 
 ## canvas-cycle
 
@@ -1297,6 +1303,114 @@ The source and binary conditions and non-endorsement clause apply to covered cod
 - Motion · Growth, Flow, Morph
 - Use · Illustration, Simulation, Color
 - Technology · WebGL, Shading, Color mixing
+
+## street-almanac
+
+**Dynamic City Wallpaper · weather at pavement level** · Animated scenes
+
+TheHomelessTwig · artwork generator
+
+[Local guide](index.html#theme/street-almanac) · [External preview](https://github.com/TheHomelessTwig/dynamic-city-wallpaper#previews) · [Pixel renderer and calendar logic](https://github.com/TheHomelessTwig/dynamic-city-wallpaper/blob/3f3415817f8a200652c8d5bcefe866bb3a216226/dynamic-city.py) · [Pinned gallery and weather matrix](https://github.com/TheHomelessTwig/dynamic-city-wallpaper/blob/3f3415817f8a200652c8d5bcefe866bb3a216226/README.md) · [License evidence](https://github.com/TheHomelessTwig/dynamic-city-wallpaper/blob/3f3415817f8a200652c8d5bcefe866bb3a216226/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The preview is the upstream gallery of animated images. No wallpaper process, weather lookup or desktop integration was run.
+
+**Watch**
+
+Compare the night storm with winter rain at dawn and the same street on a clear day. Start at pavement height. Look for small changes in pedestrian silhouettes and reflections before looking up at the sky.
+
+Weather and time affect several layers at once. Angled drops, puddles and umbrellas give a single event a direction, a surface and a human response. A slower seasonal clock changes what can appear in the scene.
+
+**Compare locally**
+
+Weather postcard gives the cloud a head start. Lantern hours brings individual lights online in order. Night pull lets a weight settle after the lamp changes. Compare which layer should stop moving first.
+
+[82 · Weather postcard](index.html#weather) · [83 · Lantern hours](index.html#lantern) · [11 · Night pull](index.html#cord)
+
+**Rights**
+
+Code · MIT · generator repository / Media · Separate · external weather data and providers
+
+Check service terms for weather data and additional dependencies independently of the repository notice. The guide links to the author’s animated examples only.
+
+- Style · Pixel, Retro, Atmospheric
+- Input · Automatic
+- Motion · Particles, Illumination, Sequence
+- Use · Theme, Time, Illustration
+- Technology · Pixel art, Procedural, Animated GIF
+
+## rail-cutaway
+
+**Mini Tokyo 3D · following the train** · Animated scenes
+
+Akihiko Kusanagi (nagix) · Mini Tokyo 3D
+
+[Local guide](index.html#theme/rail-cutaway) · [External preview](https://minitokyo3d.com/) · [Viewer repository](https://github.com/nagix/mini-tokyo-3d) · [Creator’s viewing guide](https://minitokyo3d.com/docs/master/user-guide/overview.html) · [Camera modes and underground layers](https://github.com/nagix/mini-tokyo-3d/blob/51eb1f61f54046dd63eb25ab6903079ef09c7a7e/src/map.js) · [Services and build requirements](https://github.com/nagix/mini-tokyo-3d/blob/51eb1f61f54046dd63eb25ab6903079ef09c7a7e/README.md) · [License evidence](https://github.com/nagix/mini-tokyo-3d/blob/51eb1f61f54046dd63eb25ab6903079ef09c7a7e/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The app entry, source and walkthrough were reviewed. Live service accuracy, interactive tracking and device performance were not measured.
+
+**Watch**
+
+Choose a moving train. Compare following it with a fixed overview, then switch from overground to underground. Keep a station entrance in sight when the network changes depth.
+
+Vehicles can move across a still plan or hold their screen position while the city slides underneath. The map adjusts the visibility of surface and underground layers separately, keeping route continuity through a change of viewpoint.
+
+**Compare locally**
+
+Direction ribbon anticipates a turn. Passing coast gives each depth a different speed. Pixel courier stages arrival as a separate event. Compare the moving object with the movement of the world around it.
+
+[44 · Direction ribbon](index.html#direction) · [87 · Passing coast](index.html#vista) · [73 · Pixel courier](index.html#courier)
+
+**Rights**
+
+Code · MIT · Mini Tokyo 3D code / Media · Separate · transport data, maps and services
+
+The source notice is scoped to the application. The project identifies map and transport services with independent access conditions. Route brands, tiles and schedules require separate review.
+
+- Style · Diagram, Architectural
+- Input · Pick, Drag, Rotate
+- Motion · Tracking, Depth, Projection
+- Use · Navigation, Time, Data
+- Technology · WebGL, Layers, Projection
+
+## time-use-dots
+
+**A Day in the Life of Americans** · Animated scenes
+
+Nathan Yau · FlowingData
+
+[Local guide](index.html#theme/time-use-dots) · [External preview](https://flowingdata.com/projects/2015/timeuse-simulation/) · [Creator’s method and interpretation](https://flowingdata.com/2015/12/15/a-day-in-the-life-of-americans/) · [Survey program](https://www.bls.gov/tus/)
+
+Reviewed 2026-12-30 UTC · After the initial display settled, Fast carried the clock from 4:11am through 5am with dots moving between groups. Switching back to Slow at 6:08am retained the time.
+
+This is a simulation of activity patterns, with transient initial labels. Read the settled shares. The moving dots do not represent tracked individuals.
+
+**Watch**
+
+Switch to Fast before the morning commute. Watch a point change groups, then return to Slow and compare a moving point with the changing shares beside each activity.
+
+The author estimated transitions for each minute from the 2014 American Time Use Survey. A thousand simulated people change activity through the day. A moving point describes a transition, while the labels describe occupancy. Speed affects how much of the trip between groups can be seen.
+
+**Compare locally**
+
+Cohort morph preserves individual paths across groups. Breathing room lets nearby discs make space. Schedule cascade moves later items after a change. Compare the clarity of one departure with the clarity of the whole schedule.
+
+[34 · Cohort morph](index.html#cohort) · [72 · Breathing room](index.html#packing) · [39 · Schedule cascade](index.html#cascade)
+
+**Rights**
+
+Code · Unknown · simulation code / Media · Unknown · visualization design
+
+The survey is credited independently. Access to the underlying statistics does not establish permission to redistribute the visualization, original text or visual assets.
+
+- Style · Editorial, Diagram
+- Input · Automatic, Pick
+- Motion · Transfer, Particles, Reflow
+- Use · Data, Time, Scheduling
+- Technology · SVG
 
 ## mochi-clay
 
@@ -2513,3 +2627,107 @@ The README permits incorporation with conditions and restricts as-is redistribut
 - Motion · Depth, Stagger, Follow-through
 - Use · Display, Selection, Layout
 - Technology · CSS, DOM layers
+
+## room-for-map
+
+**MapLibre GL JS · a sidebar moves the horizon** · UI motion sets
+
+MapLibre contributors · GL JS and examples
+
+[Local guide](index.html#theme/room-for-map) · [External preview](https://maplibre.org/maplibre-gl-js/docs/examples/offset-the-vanishing-point-using-padding/) · [MapLibre GL JS repository](https://github.com/maplibre/maplibre-gl-js) · [Camera flight](https://maplibre.org/maplibre-gl-js/docs/examples/fly-to-a-location/) · [Pitch and bearing](https://maplibre.org/maplibre-gl-js/docs/examples/set-pitch-and-bearing/) · [Camera paths and motion preference](https://github.com/maplibre/maplibre-gl-js/blob/f08019fec3120d1284103bdf75be0e9c6239a5a4/src/ui/camera.ts) · [License evidence](https://github.com/maplibre/maplibre-gl-js/blob/f08019fec3120d1284103bdf75be0e9c6239a5a4/LICENSE.txt)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The linked flight example sets essential to true, bypassing the normal reduced-motion branch. For an optional camera trip, give the user an immediate route to the same destination.
+
+**Watch**
+
+Open one sidebar and keep track of the map center. Switch edges, then try the separate flight example. Compare making space beside a location with navigating to a different one.
+
+The padding example pairs a 300-pixel sidebar with a 300-pixel change in camera padding. The camera and the CSS panel each take one second. The visible center follows the remaining usable area while a flight changes the geographic target.
+
+**Compare locally**
+
+Flow around shortens lines beside an obstacle. Anchor grid chooses a physical destination. Edge pocket moves a panel through the screen edge. Compare the space each reserves when a control enters.
+
+[43 · Flow around](index.html#wrap) · [23 · Anchor grid](index.html#anchor) · [6 · Edge pocket](index.html#pocket)
+
+**Rights**
+
+Code · BSD-3-Clause · MapLibre GL JS / Media · Separate · styles, map tiles and underlying data
+
+The code notice includes non-endorsement and redistribution conditions. Map services, tiles and data attributions have their own terms.
+
+- Style · Minimal, Architectural
+- Input · Press, Tap
+- Motion · Projection, Reflow, Tracking
+- Use · Navigation, Layout
+- Technology · WebGL, CSS
+
+## radial-markers
+
+**Leaflet.markercluster · an address for every pin** · UI motion sets
+
+David Leaver and Leaflet.markercluster contributors
+
+[Local guide](index.html#theme/radial-markers) · [External preview](https://leaflet.github.io/Leaflet.markercluster/example/marker-clustering-spiderfier.html) · [Marker cluster plugin](https://github.com/Leaflet/Leaflet.markercluster) · [Cluster coverage](https://leaflet.github.io/Leaflet.markercluster/example/marker-clustering-custom.html) · [Locate one marker](https://leaflet.github.io/Leaflet.markercluster/example/marker-clustering-zoomtoshowlayer.html) · [Group behavior](https://github.com/Leaflet/Leaflet.markercluster/blob/a5446e1fa440149bc22d823d8b370e85607b0f11/src/MarkerClusterGroup.js) · [License evidence](https://github.com/Leaflet/Leaflet.markercluster/blob/a5446e1fa440149bc22d823d8b370e85607b0f11/MIT-LICENCE.txt)
+
+Reviewed 2026-12-30 UTC · A pointer click on a group labeled 7 markers opened seven connected pins. Enter collapsed the focused group. The same street geometry stayed behind it.
+
+**Watch**
+
+Click a small cluster and press Enter again while the button retains focus. Compare spreading out a cluster with highlighting its coverage and zooming to one specified marker.
+
+The example gives each coincident pin a temporary position around the group. Lines associate displaced markers with their actual location. A second action can recover the single count without changing the scale of surrounding streets.
+
+**Compare locally**
+
+Lasso bundle compresses a selection into a count. Swatch fan distributes choices from one pivot. Magnetic dock opens a local gap around the pointer. Compare which technique preserves the original location.
+
+[40 · Lasso bundle](index.html#lasso) · [31 · Swatch fan](index.html#fan) · [42 · Magnetic dock](index.html#dock)
+
+**Rights**
+
+Code · MIT · Leaflet.markercluster / Media · Separate · map tiles and marker data
+
+The plugin notice covers its own implementation. Respect the original basemap attribution and any data terms separately.
+
+- Style · Diagram, Geometric
+- Input · Tap, Keyboard, Hover
+- Motion · Reflow, Tracking, Reveal
+- Use · Grouping, Navigation, Selection
+- Technology · DOM layers, Paths
+
+## split-flap-clock
+
+**Flip · slow cards and fast digits** · UI motion sets
+
+Rik Schennink · PQINA
+
+[Local guide](index.html#theme/split-flap-clock) · [External preview](https://pqina.nl/flip/preset-stopwatch.html) · [Flip counter plugin](https://github.com/pqina/flip) · [Clock](https://pqina.nl/flip/preset-clock.html) · [Preset gallery](https://pqina.nl/flip/) · [Card rotation and shadows](https://github.com/pqina/flip/blob/5ba01ae23451fb15c9e07a30eca69d6126f67628/src/js/index.js) · [License evidence](https://github.com/pqina/flip/blob/5ba01ae23451fb15c9e07a30eca69d6126f67628/LICENSE)
+
+Reviewed 2026-12-30 UTC · Start and Stop held a four-second reading. Reset returned the seconds to zero and restarted counting. The fractional digits changed while the previous whole-second card was still turning.
+
+**Watch**
+
+Start the stopwatch, stop at a nonzero value and reset it. Watch the boundary between the second cards and the fractional display. Compare that pace with the clock and countdown presets.
+
+Front and back faces rotate about the split while a moving shadow indicates which face is coming forward. Whole seconds have time to make that journey. The fractional readout stays flat, so several changes can occur within one card turn.
+
+**Compare locally**
+
+Flip-dot status changes only the cells that differ. Carry counter waits to involve the next drum. Clock bridge coordinates hands at a time boundary. Compare the smallest unit that deserves a complete mechanical gesture.
+
+[78 · Flip-dot status](index.html#flipdot) · [19 · Carry counter](index.html#carry) · [92 · Clock bridge](index.html#bridge)
+
+**Rights**
+
+Code · MIT · Flip plugin / Media · Unknown · preset page artwork
+
+Check the companion Tick engine and any third-party fonts or bundled dependencies independently. The notice linked here is for Flip.
+
+- Style · Mechanical, Retro, Typographic
+- Input · Press, Automatic
+- Motion · Rotation, Masking, Sequence
+- Use · Time, Data, Playback
+- Technology · CSS, DOM layers, Text

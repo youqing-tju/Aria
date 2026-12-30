@@ -93,3 +93,13 @@ The growth playground turned a drawn oval into a fluted outline. Its node overla
 34 scenes and 35 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 135 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/14b620af5df0b15685ef69d746a3a3f1277c601a) · 676997 bytes · SHA-256 `3f7356855bb7056c5920f943616fc5116a4ff3408fb7c13c7bdb561775e11aba`
+
+## 75 references · A day in the city
+
+[street-almanac](THEMES.md#street-almanac) · [rail-cutaway](THEMES.md#rail-cutaway) · [time-use-dots](THEMES.md#time-use-dots) · [room-for-map](THEMES.md#room-for-map) · [radial-markers](THEMES.md#radial-markers) · [split-flap-clock](THEMES.md#split-flap-clock)
+
+The pixel street connects a single change in the weather to light, pedestrians and pavement. Mini Tokyo 3D’s camera modes come from its own project. In FlowingData the fast and slow controls preserved simulation time. Leaflet expanded seven pins and collapsed them by keyboard. The Flip stopwatch resumed when reset. The MapLibre flight example explicitly bypasses the usual motion preference. This is the first batch in which the comparisons collectively reach all 100 local studies. Firefox verified every one of the 225 round trips.
+
+37 scenes and 38 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 75, Playwright WebKit 6. Each browser checked 136 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/40d45b49f0759580b02281b61df58742c2bc1823) · 689939 bytes · SHA-256 `a34f23d79d85ee44ba5ea79510f6c049a9dc69bfe3a17c2800ab2535bcb7807a`

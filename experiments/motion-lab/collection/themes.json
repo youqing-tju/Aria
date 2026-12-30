@@ -2104,6 +2104,193 @@
     "reviewed": "2026-12-30"
   },
   {
+    "id": "street-almanac",
+    "kind": "scene",
+    "title": "Dynamic City Wallpaper · weather at pavement level",
+    "creators": [
+      "TheHomelessTwig · artwork generator"
+    ],
+    "preview": "https://github.com/TheHomelessTwig/dynamic-city-wallpaper#previews",
+    "previewCheck": "page",
+    "source": "https://github.com/TheHomelessTwig/dynamic-city-wallpaper/blob/3f3415817f8a200652c8d5bcefe866bb3a216226/dynamic-city.py",
+    "sourceLabel": "Pixel renderer and calendar logic",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · generator repository",
+      "media": "Separate · external weather data and providers",
+      "scope": "Check service terms for weather data and additional dependencies independently of the repository notice. The guide links to the author’s animated examples only.",
+      "terms": "https://github.com/TheHomelessTwig/dynamic-city-wallpaper/blob/3f3415817f8a200652c8d5bcefe866bb3a216226/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "pixel",
+        "retro",
+        "atmospheric"
+      ],
+      "interaction": [
+        "automatic"
+      ],
+      "motion": [
+        "particles",
+        "illumination",
+        "sequence"
+      ],
+      "use": [
+        "theme",
+        "time",
+        "illustration"
+      ],
+      "technology": [
+        "pixel-art",
+        "procedural",
+        "animated-gif"
+      ]
+    },
+    "observe": "Compare the night storm with winter rain at dawn and the same street on a clear day. Start at pavement height. Look for small changes in pedestrian silhouettes and reflections before looking up at the sky.",
+    "mechanism": "Weather and time affect several layers at once. Angled drops, puddles and umbrellas give a single event a direction, a surface and a human response. A slower seasonal clock changes what can appear in the scene.",
+    "connection": "Weather postcard gives the cloud a head start. Lantern hours brings individual lights online in order. Night pull lets a weight settle after the lamp changes. Compare which layer should stop moving first.",
+    "related": [
+      "weather",
+      "lantern",
+      "cord"
+    ],
+    "evidence": [
+      {
+        "label": "Pinned gallery and weather matrix",
+        "url": "https://github.com/TheHomelessTwig/dynamic-city-wallpaper/blob/3f3415817f8a200652c8d5bcefe866bb3a216226/README.md"
+      }
+    ],
+    "advisory": "The preview is the upstream gallery of animated images. No wallpaper process, weather lookup or desktop integration was run.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "rail-cutaway",
+    "kind": "scene",
+    "title": "Mini Tokyo 3D · following the train",
+    "creators": [
+      "Akihiko Kusanagi (nagix) · Mini Tokyo 3D"
+    ],
+    "preview": "https://minitokyo3d.com/",
+    "previewCheck": "page",
+    "source": "https://github.com/nagix/mini-tokyo-3d",
+    "sourceLabel": "Viewer repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · Mini Tokyo 3D code",
+      "media": "Separate · transport data, maps and services",
+      "scope": "The source notice is scoped to the application. The project identifies map and transport services with independent access conditions. Route brands, tiles and schedules require separate review.",
+      "terms": "https://github.com/nagix/mini-tokyo-3d/blob/51eb1f61f54046dd63eb25ab6903079ef09c7a7e/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "diagram",
+        "architectural"
+      ],
+      "interaction": [
+        "pick",
+        "drag",
+        "rotate"
+      ],
+      "motion": [
+        "tracking",
+        "depth",
+        "projection"
+      ],
+      "use": [
+        "navigation",
+        "time",
+        "data"
+      ],
+      "technology": [
+        "webgl",
+        "layers",
+        "projection"
+      ]
+    },
+    "observe": "Choose a moving train. Compare following it with a fixed overview, then switch from overground to underground. Keep a station entrance in sight when the network changes depth.",
+    "mechanism": "Vehicles can move across a still plan or hold their screen position while the city slides underneath. The map adjusts the visibility of surface and underground layers separately, keeping route continuity through a change of viewpoint.",
+    "connection": "Direction ribbon anticipates a turn. Passing coast gives each depth a different speed. Pixel courier stages arrival as a separate event. Compare the moving object with the movement of the world around it.",
+    "related": [
+      "direction",
+      "vista",
+      "courier"
+    ],
+    "evidence": [
+      {
+        "label": "Creator’s viewing guide",
+        "url": "https://minitokyo3d.com/docs/master/user-guide/overview.html"
+      },
+      {
+        "label": "Camera modes and underground layers",
+        "url": "https://github.com/nagix/mini-tokyo-3d/blob/51eb1f61f54046dd63eb25ab6903079ef09c7a7e/src/map.js"
+      },
+      {
+        "label": "Services and build requirements",
+        "url": "https://github.com/nagix/mini-tokyo-3d/blob/51eb1f61f54046dd63eb25ab6903079ef09c7a7e/README.md"
+      }
+    ],
+    "advisory": "The app entry, source and walkthrough were reviewed. Live service accuracy, interactive tracking and device performance were not measured.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "time-use-dots",
+    "kind": "scene",
+    "title": "A Day in the Life of Americans",
+    "creators": [
+      "Nathan Yau · FlowingData"
+    ],
+    "preview": "https://flowingdata.com/projects/2015/timeuse-simulation/",
+    "previewCheck": "interaction",
+    "source": "https://flowingdata.com/2015/12/15/a-day-in-the-life-of-americans/",
+    "sourceLabel": "Creator’s method and interpretation",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · simulation code",
+      "media": "Unknown · visualization design",
+      "scope": "The survey is credited independently. Access to the underlying statistics does not establish permission to redistribute the visualization, original text or visual assets."
+    },
+    "tags": {
+      "style": [
+        "editorial",
+        "diagram"
+      ],
+      "interaction": [
+        "automatic",
+        "pick"
+      ],
+      "motion": [
+        "transfer",
+        "particles",
+        "reflow"
+      ],
+      "use": [
+        "data",
+        "time",
+        "scheduling"
+      ],
+      "technology": [
+        "svg"
+      ]
+    },
+    "observe": "Switch to Fast before the morning commute. Watch a point change groups, then return to Slow and compare a moving point with the changing shares beside each activity.",
+    "mechanism": "The author estimated transitions for each minute from the 2014 American Time Use Survey. A thousand simulated people change activity through the day. A moving point describes a transition, while the labels describe occupancy. Speed affects how much of the trip between groups can be seen.",
+    "connection": "Cohort morph preserves individual paths across groups. Breathing room lets nearby discs make space. Schedule cascade moves later items after a change. Compare the clarity of one departure with the clarity of the whole schedule.",
+    "related": [
+      "cohort",
+      "packing",
+      "cascade"
+    ],
+    "evidence": [
+      {
+        "label": "Survey program",
+        "url": "https://www.bls.gov/tus/"
+      }
+    ],
+    "checkNote": "After the initial display settled, Fast carried the clock from 4:11am through 5am with dots moving between groups. Switching back to Slow at 6:08am retained the time.",
+    "advisory": "This is a simulation of activity patterns, with transient initial labels. Read the settled shares. The moving dots do not represent tracked individuals.",
+    "reviewed": "2026-12-30"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -4424,6 +4611,209 @@
       }
     ],
     "advisory": "The demo targets desktop hover. The studio’s current page is context for the author’s credit. The original historical gesture was not independently established.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "room-for-map",
+    "kind": "system",
+    "title": "MapLibre GL JS · a sidebar moves the horizon",
+    "creators": [
+      "MapLibre contributors · GL JS and examples"
+    ],
+    "preview": "https://maplibre.org/maplibre-gl-js/docs/examples/offset-the-vanishing-point-using-padding/",
+    "previewCheck": "page",
+    "source": "https://github.com/maplibre/maplibre-gl-js",
+    "sourceLabel": "MapLibre GL JS repository",
+    "license": {
+      "status": "permissive",
+      "code": "BSD-3-Clause · MapLibre GL JS",
+      "media": "Separate · styles, map tiles and underlying data",
+      "scope": "The code notice includes non-endorsement and redistribution conditions. Map services, tiles and data attributions have their own terms.",
+      "terms": "https://github.com/maplibre/maplibre-gl-js/blob/f08019fec3120d1284103bdf75be0e9c6239a5a4/LICENSE.txt"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "architectural"
+      ],
+      "interaction": [
+        "press",
+        "tap"
+      ],
+      "motion": [
+        "projection",
+        "reflow",
+        "tracking"
+      ],
+      "use": [
+        "navigation",
+        "layout"
+      ],
+      "technology": [
+        "webgl",
+        "css"
+      ]
+    },
+    "observe": "Open one sidebar and keep track of the map center. Switch edges, then try the separate flight example. Compare making space beside a location with navigating to a different one.",
+    "mechanism": "The padding example pairs a 300-pixel sidebar with a 300-pixel change in camera padding. The camera and the CSS panel each take one second. The visible center follows the remaining usable area while a flight changes the geographic target.",
+    "connection": "Flow around shortens lines beside an obstacle. Anchor grid chooses a physical destination. Edge pocket moves a panel through the screen edge. Compare the space each reserves when a control enters.",
+    "related": [
+      "wrap",
+      "anchor",
+      "pocket"
+    ],
+    "evidence": [
+      {
+        "label": "Camera flight",
+        "url": "https://maplibre.org/maplibre-gl-js/docs/examples/fly-to-a-location/"
+      },
+      {
+        "label": "Pitch and bearing",
+        "url": "https://maplibre.org/maplibre-gl-js/docs/examples/set-pitch-and-bearing/"
+      },
+      {
+        "label": "Camera paths and motion preference",
+        "url": "https://github.com/maplibre/maplibre-gl-js/blob/f08019fec3120d1284103bdf75be0e9c6239a5a4/src/ui/camera.ts"
+      }
+    ],
+    "advisory": "The linked flight example sets essential to true, bypassing the normal reduced-motion branch. For an optional camera trip, give the user an immediate route to the same destination.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "radial-markers",
+    "kind": "system",
+    "title": "Leaflet.markercluster · an address for every pin",
+    "creators": [
+      "David Leaver and Leaflet.markercluster contributors"
+    ],
+    "preview": "https://leaflet.github.io/Leaflet.markercluster/example/marker-clustering-spiderfier.html",
+    "previewCheck": "interaction",
+    "source": "https://github.com/Leaflet/Leaflet.markercluster",
+    "sourceLabel": "Marker cluster plugin",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · Leaflet.markercluster",
+      "media": "Separate · map tiles and marker data",
+      "scope": "The plugin notice covers its own implementation. Respect the original basemap attribution and any data terms separately.",
+      "terms": "https://github.com/Leaflet/Leaflet.markercluster/blob/a5446e1fa440149bc22d823d8b370e85607b0f11/MIT-LICENCE.txt"
+    },
+    "tags": {
+      "style": [
+        "diagram",
+        "geometric"
+      ],
+      "interaction": [
+        "tap",
+        "keyboard",
+        "hover"
+      ],
+      "motion": [
+        "reflow",
+        "tracking",
+        "reveal"
+      ],
+      "use": [
+        "grouping",
+        "navigation",
+        "selection"
+      ],
+      "technology": [
+        "layers-dom",
+        "paths"
+      ]
+    },
+    "observe": "Click a small cluster and press Enter again while the button retains focus. Compare spreading out a cluster with highlighting its coverage and zooming to one specified marker.",
+    "mechanism": "The example gives each coincident pin a temporary position around the group. Lines associate displaced markers with their actual location. A second action can recover the single count without changing the scale of surrounding streets.",
+    "connection": "Lasso bundle compresses a selection into a count. Swatch fan distributes choices from one pivot. Magnetic dock opens a local gap around the pointer. Compare which technique preserves the original location.",
+    "related": [
+      "lasso",
+      "fan",
+      "dock"
+    ],
+    "evidence": [
+      {
+        "label": "Cluster coverage",
+        "url": "https://leaflet.github.io/Leaflet.markercluster/example/marker-clustering-custom.html"
+      },
+      {
+        "label": "Locate one marker",
+        "url": "https://leaflet.github.io/Leaflet.markercluster/example/marker-clustering-zoomtoshowlayer.html"
+      },
+      {
+        "label": "Group behavior",
+        "url": "https://github.com/Leaflet/Leaflet.markercluster/blob/a5446e1fa440149bc22d823d8b370e85607b0f11/src/MarkerClusterGroup.js"
+      }
+    ],
+    "checkNote": "A pointer click on a group labeled 7 markers opened seven connected pins. Enter collapsed the focused group. The same street geometry stayed behind it.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "split-flap-clock",
+    "kind": "system",
+    "title": "Flip · slow cards and fast digits",
+    "creators": [
+      "Rik Schennink · PQINA"
+    ],
+    "preview": "https://pqina.nl/flip/preset-stopwatch.html",
+    "previewCheck": "interaction",
+    "source": "https://github.com/pqina/flip",
+    "sourceLabel": "Flip counter plugin",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · Flip plugin",
+      "media": "Unknown · preset page artwork",
+      "scope": "Check the companion Tick engine and any third-party fonts or bundled dependencies independently. The notice linked here is for Flip.",
+      "terms": "https://github.com/pqina/flip/blob/5ba01ae23451fb15c9e07a30eca69d6126f67628/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "mechanical",
+        "retro",
+        "typographic"
+      ],
+      "interaction": [
+        "press",
+        "automatic"
+      ],
+      "motion": [
+        "rotation",
+        "masking",
+        "sequence"
+      ],
+      "use": [
+        "time",
+        "data",
+        "playback"
+      ],
+      "technology": [
+        "css",
+        "layers-dom",
+        "text"
+      ]
+    },
+    "observe": "Start the stopwatch, stop at a nonzero value and reset it. Watch the boundary between the second cards and the fractional display. Compare that pace with the clock and countdown presets.",
+    "mechanism": "Front and back faces rotate about the split while a moving shadow indicates which face is coming forward. Whole seconds have time to make that journey. The fractional readout stays flat, so several changes can occur within one card turn.",
+    "connection": "Flip-dot status changes only the cells that differ. Carry counter waits to involve the next drum. Clock bridge coordinates hands at a time boundary. Compare the smallest unit that deserves a complete mechanical gesture.",
+    "related": [
+      "flipdot",
+      "carry",
+      "bridge"
+    ],
+    "evidence": [
+      {
+        "label": "Clock",
+        "url": "https://pqina.nl/flip/preset-clock.html"
+      },
+      {
+        "label": "Preset gallery",
+        "url": "https://pqina.nl/flip/"
+      },
+      {
+        "label": "Card rotation and shadows",
+        "url": "https://github.com/pqina/flip/blob/5ba01ae23451fb15c9e07a30eca69d6126f67628/src/js/index.js"
+      }
+    ],
+    "checkNote": "Start and Stop held a four-second reading. Reset returned the seconds to zero and restarted counting. The fractional digits changed while the previous whole-second card was still turning.",
     "reviewed": "2026-12-30"
   }
 ]
