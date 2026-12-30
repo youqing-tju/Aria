@@ -31,6 +31,7 @@
     "body": "Body movement",
     "drag": "Drag",
     "flick": "Flick",
+    "gaze": "Gaze",
     "hold": "Hold",
     "hover": "Hover",
     "keyboard": "Keyboard",
@@ -138,6 +139,7 @@
     "kinetic": "Kinetic installation",
     "layers": "Layers",
     "layers-dom": "DOM layers",
+    "led-matrix": "LED matrix",
     "lottie": "Lottie",
     "motion-library": "Motion",
     "paths": "Paths",
@@ -160,6 +162,7 @@
     "variable-font": "Variable font",
     "watchos": "watchOS",
     "webassembly": "WebAssembly",
-    "webgl": "WebGL"
+    "webgl": "WebGL",
+    "winui": "WinUI"
   }
 }

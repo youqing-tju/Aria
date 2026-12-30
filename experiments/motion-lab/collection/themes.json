@@ -3863,6 +3863,182 @@
     "reviewed": "2026-12-30"
   },
   {
+    "id": "wooden-pixels",
+    "kind": "scene",
+    "title": "Wooden Mirror · A portrait in reflected light",
+    "creators": [
+      "Daniel Rozin · 1999 sculpture"
+    ],
+    "preview": "https://smoothware.com/danny/woodenmirror.html",
+    "previewCheck": "page",
+    "source": "https://www.bitforms.art/artwork/wooden-mirror-1999/",
+    "sourceLabel": "Gallery record for the original mirror",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · camera and motor control",
+      "media": "No grant verified for sculpture, photographs or interview",
+      "scope": "The artist and gallery identify a custom physical work. The interview explains its optics. None of these records establishes a license to distribute the software or imagery."
+    },
+    "tags": {
+      "style": [
+        "sculptural",
+        "geometric",
+        "natural"
+      ],
+      "interaction": [
+        "body"
+      ],
+      "motion": [
+        "rotation",
+        "illumination",
+        "tracking"
+      ],
+      "use": [
+        "display",
+        "illustration"
+      ],
+      "technology": [
+        "kinetic",
+        "grid"
+      ]
+    },
+    "observe": "Read the artist’s account of a tile tilting toward the light. Alternate between the silhouette and one square at its edge. Which changes first when a person turns sideways, the apparent shade or the outline?",
+    "mechanism": "A camera supplies an image to a field of motorized wooden squares. Tilting a square changes how much overhead light it catches. The same brown wood can carry both a highlight and a shadow. At a distance the changes across the grid read as a moving person.",
+    "connection": "Hinge tile changes the visible face through rotation. Two-ink press uses a pattern to suggest intermediate tones. Flip-dot status turns only the dots that change. Compare how few mechanical changes can carry a recognizable image.",
+    "related": [
+      "hinge",
+      "dither",
+      "flipdot"
+    ],
+    "evidence": [
+      {
+        "label": "Rozin explains the optics in the WIRED transcript",
+        "url": "https://www.wired.com/video/watch/obsessed-mechanical-mirrors"
+      },
+      {
+        "label": "Later rectangular commission",
+        "url": "https://www.bitforms.art/artwork/wooden-mirror-2"
+      }
+    ],
+    "advisory": "The artist page lists 830 motors and the filmed interview mentions 835. The comparison uses the shared mechanism. No hardware count or live reflection was independently verified.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "rain-shelter",
+    "kind": "scene",
+    "title": "Rain Room · Move a dry patch through a shower",
+    "creators": [
+      "Random International · 2012 installation",
+      "Hannes Koch and Florian Ortkrass · studio founders"
+    ],
+    "preview": "https://www.random-international.com/rain-room",
+    "previewCheck": "page",
+    "source": "https://www.moma.org/calendar/exhibitions/1352",
+    "sourceLabel": "MoMA installation and visitor notes",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · tracking and valve software",
+      "media": "Studio copyright · museum images require separate review",
+      "scope": "The studio identifies custom software and posts a copyright notice. MoMA directs image requests to licensing channels. Neither supplies an open license for this installation."
+    },
+    "tags": {
+      "style": [
+        "atmospheric",
+        "architectural",
+        "natural"
+      ],
+      "interaction": [
+        "body"
+      ],
+      "motion": [
+        "tracking",
+        "masking",
+        "flow"
+      ],
+      "use": [
+        "focus",
+        "simulation"
+      ],
+      "technology": [
+        "kinetic"
+      ]
+    },
+    "observe": "Find the boundary above a visitor’s shoulder. Look at the space that has just been vacated. Decide which event tells you the room noticed the visitor, the opening in front or the rain closing in behind.",
+    "mechanism": "Tracking cameras and valves interrupt part of a falling field of water. The rest of the rain keeps its texture and scale, so a small patch of absence carries the entire response. A similar break can protect a line of text moving through a busy backdrop.",
+    "connection": "Weather postcard moves an entire front. Mist wiper clears a bounded arc. Contour field bends the surrounding lines around a source. Compare the size of the quiet region needed to keep an object legible.",
+    "related": [
+      "weather",
+      "wiper",
+      "contours"
+    ],
+    "evidence": [
+      {
+        "label": "Studio and founders",
+        "url": "https://www.random-international.com/about"
+      }
+    ],
+    "advisory": "Studied the installation accounts. MoMA advised slow movement and warned that visitors might get wet. The response delay and the size of the dry region were not measured.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "pulse-queue",
+    "kind": "scene",
+    "title": "Pulse Room · A rhythm takes a place in line",
+    "creators": [
+      "Rafael Lozano-Hemmer · 2006 installation",
+      "Conroy Badger · programming",
+      "Puebla 2031 · co-production"
+    ],
+    "preview": "https://www.lozano-hemmer.com/pulse_room.php",
+    "previewCheck": "page",
+    "source": "https://www.lozano-hemmer.com/texts/manuals/pulse_room.pdf",
+    "sourceLabel": "Artist’s manual, page 3 (PDF)",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · original installation software",
+      "media": "No reuse grant verified for footage, diagrams or recordings",
+      "scope": "The project page credits the artist and programmer. A public technical manual documents operation. Permission to reuse recordings, software or design was not established."
+    },
+    "tags": {
+      "style": [
+        "luminous",
+        "architectural"
+      ],
+      "interaction": [
+        "hold"
+      ],
+      "motion": [
+        "illumination",
+        "transfer",
+        "sequence"
+      ],
+      "use": [
+        "display",
+        "feedback"
+      ],
+      "technology": [
+        "kinetic",
+        "grid"
+      ]
+    },
+    "observe": "Use the written description to trace one lamp through a hold, release and next arrival. The brief dark interval divides a personal response from the moment it enters a shared history.",
+    "mechanism": "The nearest bulb flashes in the rhythm of a visitor’s pulse. On release the room briefly goes dark and the stored rhythms shift one position. A regular physical grid gives each irregular rhythm an address and bounds the length of the history.",
+    "connection": "Impulse relay passes motion between fixed positions. Schedule cascade closes gaps in sequence. Notice queue gives a new reminder the lead position. Compare what belongs to an item and what belongs to its slot.",
+    "related": [
+      "cradle",
+      "cascade",
+      "notices"
+    ],
+    "evidence": [
+      {
+        "label": "Biennale record of the Puebla version",
+        "url": "https://www.lozano-hemmer.com/venice/english/art/01_pulseroom.html"
+      }
+    ],
+    "advisory": "The external work contains flashing light. The written manual covers the sequence without playback. No sensor, recordings or biometric data were accessed in the lab.",
+    "reviewed": "2026-12-30"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -8009,6 +8185,209 @@
       }
     ],
     "advisory": "Documentation and source checked. The default accessible label can flatten nested links. Preserve an equivalent semantic reading path and check focus after splitting. No assistive technology was tested.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "reveal-light",
+    "kind": "system",
+    "title": "Reveal Highlight · Light the seam between controls",
+    "creators": [
+      "Microsoft · Fluent Design and WinUI contributors"
+    ],
+    "preview": "https://learn.microsoft.com/en-us/shows/windows-windows-developer-day-fall-creators-update/windev013",
+    "previewCheck": "page",
+    "source": "https://github.com/microsoft/microsoft-ui-xaml",
+    "sourceLabel": "Windows UI Library sources",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · reviewed WinUI source files",
+      "media": "Microsoft materials and demonstrations have separate terms",
+      "scope": "The MIT notice applies to the reviewed library code. The training video, trademarks and platform assets need separate review.",
+      "terms": "https://github.com/microsoft/microsoft-ui-xaml/blob/b2ae5f70e55b160aed2c725350fcbcb3b447de7a/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "luminous",
+        "minimal"
+      ],
+      "interaction": [
+        "hover",
+        "press",
+        "keyboard"
+      ],
+      "motion": [
+        "tracking",
+        "illumination"
+      ],
+      "use": [
+        "feedback",
+        "focus"
+      ],
+      "technology": [
+        "compositing",
+        "winui"
+      ]
+    },
+    "observe": "Watch the seam between two buttons as the pointer approaches. Check which neighbors become legible before the press. In the separate Reveal Focus example, look for the cue a keyboard user can follow without a pointer.",
+    "mechanism": "A moving light can find several border fragments at once. A second state machine on the individual surface distinguishes rest, pointer over and press. Shared light maps the neighborhood while a local change confirms the chosen target.",
+    "connection": "Magnetic dock redistributes space among neighbors. Layer peel uses a narrow shadow to define an edge. Find beacon marks a destination after a jump. Compare how to show proximity without shifting a button’s hit area.",
+    "related": [
+      "dock",
+      "peel",
+      "beacon"
+    ],
+    "evidence": [
+      {
+        "label": "Light position relative to the pointer",
+        "url": "https://github.com/microsoft/microsoft-ui-xaml/blob/b2ae5f70e55b160aed2c725350fcbcb3b447de7a/controls/dev/Lights/RevealBorderLight.cpp"
+      },
+      {
+        "label": "Hover and press transitions",
+        "url": "https://github.com/microsoft/microsoft-ui-xaml/blob/b2ae5f70e55b160aed2c725350fcbcb3b447de7a/controls/dev/Lights/RevealHoverLight.cpp"
+      },
+      {
+        "label": "Separate focus treatment",
+        "url": "https://learn.microsoft.com/en-us/windows/uwp/ui-input/reveal-focus"
+      },
+      {
+        "label": "WinUI 2 availability warning",
+        "url": "https://learn.microsoft.com/en-us/windows/winui/api/microsoft.ui.xaml.media.revealborderbrush?view=winui-2.8"
+      }
+    ],
+    "advisory": "Historical reference. Microsoft advises against depending on RevealBorderBrush in future versions. Reviewed documentation and source only. No Windows application was run.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "gaze-disclosure",
+    "kind": "system",
+    "title": "visionOS · Let a glance pass",
+    "creators": [
+      "Apple SwiftUI team · Christian, WWDC24 session 10152"
+    ],
+    "preview": "https://developer.apple.com/videos/play/wwdc2024/10152/",
+    "previewCheck": "page",
+    "source": "https://developer.apple.com/documentation/swiftui/customhovereffect",
+    "sourceLabel": "CustomHoverEffect API",
+    "license": {
+      "status": "limited",
+      "code": "Platform implementation · no open source grant verified",
+      "media": "Apple site terms for presentation materials",
+      "scope": "The presentation illustrates a design approach. Website terms do not determine all SDK and sample code rights. The talk and example interface are linked only.",
+      "terms": "https://www.apple.com/legal/internet-services/terms/site.html"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "luminous"
+      ],
+      "interaction": [
+        "gaze",
+        "hover"
+      ],
+      "motion": [
+        "reveal",
+        "masking",
+        "choreography"
+      ],
+      "use": [
+        "focus",
+        "navigation"
+      ],
+      "technology": [
+        "swiftui",
+        "clipping"
+      ]
+    },
+    "observe": "At 9:40 in the profile button example, compare a glance across the icon with a longer look. Watch the label when attention moves from the icon onto the text and then briefly slips outside. Compare the reduced-motion alternative.",
+    "mechanism": "Scale and highlight can respond immediately. The clip and label wait longer to expand and a shorter time to close. Grouping keeps the label and icon active together. The system applies the effect outside the app process. A crossfade keeps the extra information available with less movement.",
+    "connection": "Rack focus directs attention between planes. Edge pocket keeps a handle in place during expansion. Bento resize admits detail in steps. Compare the first acknowledgment with the later decision to reveal more text.",
+    "related": [
+      "focus",
+      "pocket",
+      "bento"
+    ],
+    "evidence": [
+      {
+        "label": "Eye interaction guidance",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/eyes/"
+      }
+    ],
+    "advisory": "Reviewed the session transcript and design guidance. No headset was used. Gaze indicates attention and is not a command to activate a control.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "key-light-memory",
+    "kind": "system",
+    "title": "QMK RGB Matrix · A keystroke cools down",
+    "creators": [
+      "QMK firmware contributors · RGB Matrix",
+      "Azarattum · separate desktop simulator"
+    ],
+    "preview": "https://docs.qmk.fm/features/rgb_matrix",
+    "previewCheck": "page",
+    "source": "https://github.com/qmk/qmk_firmware",
+    "sourceLabel": "QMK firmware repository",
+    "license": {
+      "status": "copyleft",
+      "code": "Primarily GPL v2 · other licenses in the tree",
+      "media": "No permission inferred for keyboards, layouts, captures or simulator",
+      "scope": "The project describes a mixed tree. Check each component and board before distribution. The desktop preview is an independent tool with separate, unverified terms.",
+      "terms": "https://qmk.fm/licence"
+    },
+    "tags": {
+      "style": [
+        "luminous",
+        "pixel"
+      ],
+      "interaction": [
+        "keyboard",
+        "type"
+      ],
+      "motion": [
+        "illumination",
+        "wave",
+        "sequence"
+      ],
+      "use": [
+        "feedback",
+        "data"
+      ],
+      "technology": [
+        "led-matrix",
+        "grid"
+      ]
+    },
+    "observe": "Compare repeated taps on adjacent keys with one key on the far side of a board. Watch the difference between a passing splash and a place that stays bright because you keep returning to it.",
+    "mechanism": "Splash relates the age of a keypress to physical distance from its LED. A typing heatmap accumulates activity in local cells, can spread to neighbors and cools at intervals. The same matrix can tell you where a tap began or which region has been busy.",
+    "connection": "Focus key lights one key after a press. Cell garden propagates a change across rows. Prism picker separates a continuous color shift from discrete selection. Compare how long the surface should remember a tap.",
+    "related": [
+      "keycap",
+      "automaton",
+      "prism"
+    ],
+    "evidence": [
+      {
+        "label": "Firmware license text",
+        "url": "https://github.com/qmk/qmk_firmware/blob/6edd6171afbf32db7149817868f47aadf6259ebe/LICENSE"
+      },
+      {
+        "label": "Distance from key events",
+        "url": "https://github.com/qmk/qmk_firmware/blob/6edd6171afbf32db7149817868f47aadf6259ebe/quantum/rgb_matrix/animations/runners/effect_runner_reactive_splash.h"
+      },
+      {
+        "label": "Splash timing",
+        "url": "https://github.com/qmk/qmk_firmware/blob/6edd6171afbf32db7149817868f47aadf6259ebe/quantum/rgb_matrix/animations/splash_anim.h"
+      },
+      {
+        "label": "Heat spread and decay",
+        "url": "https://github.com/qmk/qmk_firmware/blob/6edd6171afbf32db7149817868f47aadf6259ebe/quantum/rgb_matrix/animations/typing_heatmap_anim.h"
+      },
+      {
+        "label": "Independent simulator project",
+        "url": "https://github.com/Azarattum/RgbSimulator"
+      }
+    ],
+    "advisory": "Preview links to effect documentation. Source behavior was reviewed without flashing firmware or running the simulator. LED placement and enabled features vary by board.",
     "reviewed": "2026-12-30"
   }
 ]

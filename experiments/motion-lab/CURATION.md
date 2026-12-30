@@ -193,3 +193,13 @@ Text Rain uses a visitor as a shelf. For All Seasons eventually withdraws contro
 61 scenes and 62 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 148 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/cd3a09aa8d5f183aa887e55946831a4c2c858718) · 803359 bytes · SHA-256 `d7036e474df20c11d076f5b8f198a11480af93f2d3e4757eb3248192ba218a7d`
+
+## 129 references · How light finds a visitor
+
+[wooden-pixels](THEMES.md#wooden-pixels) · [rain-shelter](THEMES.md#rain-shelter) · [pulse-queue](THEMES.md#pulse-queue) · [reveal-light](THEMES.md#reveal-light) · [gaze-disclosure](THEMES.md#gaze-disclosure) · [key-light-memory](THEMES.md#key-light-memory)
+
+One grid turns wood toward a light, another advances recorded rhythms, and a rain curtain opens a quiet patch. The Wooden Mirror records disagree on motor count. Both figures are attributed in the guide. Microsoft’s older Reveal treatment, a delayed visionOS disclosure and QMK key lighting show three ways to distinguish approach, intent and recent input. These are readings of artist accounts, documentation and source. Only the local comparisons ran here. No installation, headset, native application or keyboard firmware was tested.
+
+64 scenes and 65 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 151 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/bd900e55607b629ff0db25ea077bac4d1ee68bd2) · 816695 bytes · SHA-256 `df3425e58141c781c9d9e6b6d48b14aaee1841d9457d488656e7f15baccb5ca7`

@@ -1,6 +1,6 @@
 # Theme field guide
 
-61 whole animated scenes and 62 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+64 whole animated scenes and 65 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,12 +8,12 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 64 | Playback or gesture observed | 32 |
-| Project declaration | 5 | Page or shell checked | 89 |
+| Permissive notice or public domain dedication | 65 | Playback or gesture observed | 32 |
+| Project declaration | 5 | Page or shell checked | 95 |
 | Conflicting terms | 3 | Creator link only | 2 |
-| Copyleft | 7 |  |  |
-| Restricted or no grant | 16 |  |  |
-| Unknown | 28 |  |  |
+| Copyleft | 8 |  |  |
+| Restricted or no grant | 17 |  |  |
+| Unknown | 31 |  |  |
 
 ## Animated scenes
 
@@ -80,6 +80,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [silhouette-type](#silhouette-type) | Text Rain · Catch a line with a shoulder | Unknown · installation software |
 | [seasonal-memory](#seasonal-memory) | For All Seasons · The last page lets go | Unknown · original interactive work |
 | [letter-brush](#letter-brush) | Texter · A brush that measures its next step | Unknown · port, upstream Apache-2.0 notice |
+| [wooden-pixels](#wooden-pixels) | Wooden Mirror · A portrait in reflected light | Unknown · camera and motor control |
+| [rain-shelter](#rain-shelter) | Rain Room · Move a dry patch through a shower | Unknown · tracking and valve software |
+| [pulse-queue](#pulse-queue) | Pulse Room · A rhythm takes a place in line | Unknown · original installation software |
 
 ## UI motion sets
 
@@ -147,6 +150,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [glyph-edit](#glyph-edit) | LTMorphingLabel · Keep the travelling letter | MIT · Swift library |
 | [cell-cursor](#cell-cursor) | Smear Cursor · Four corners in a text grid | GNU GPL version 3 · license file |
 | [responsive-lines](#responsive-lines) | SplitText · Keep the beat across a line break | GSAP Standard License · permitted uses only |
+| [reveal-light](#reveal-light) | Reveal Highlight · Light the seam between controls | MIT · reviewed WinUI source files |
+| [gaze-disclosure](#gaze-disclosure) | visionOS · Let a glance pass | Platform implementation · no open source grant verified |
+| [key-light-memory](#key-light-memory) | QMK RGB Matrix · A keystroke cools down | Primarily GPL v2 · other licenses in the tree |
 
 ## canvas-cycle
 
@@ -2311,6 +2317,114 @@ The JavaScript header attributes Apache-2.0 to the original example. A separate 
 - Motion · Drawing, Rotation, Flow
 - Use · Illustration, Reading
 - Technology · Canvas 2D, Text
+
+## wooden-pixels
+
+**Wooden Mirror · A portrait in reflected light** · Animated scenes
+
+Daniel Rozin · 1999 sculpture
+
+[Local guide](index.html#theme/wooden-pixels) · [External preview](https://smoothware.com/danny/woodenmirror.html) · [Gallery record for the original mirror](https://www.bitforms.art/artwork/wooden-mirror-1999/) · [Rozin explains the optics in the WIRED transcript](https://www.wired.com/video/watch/obsessed-mechanical-mirrors) · [Later rectangular commission](https://www.bitforms.art/artwork/wooden-mirror-2)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The artist page lists 830 motors and the filmed interview mentions 835. The comparison uses the shared mechanism. No hardware count or live reflection was independently verified.
+
+**Watch**
+
+Read the artist’s account of a tile tilting toward the light. Alternate between the silhouette and one square at its edge. Which changes first when a person turns sideways, the apparent shade or the outline?
+
+A camera supplies an image to a field of motorized wooden squares. Tilting a square changes how much overhead light it catches. The same brown wood can carry both a highlight and a shadow. At a distance the changes across the grid read as a moving person.
+
+**Compare locally**
+
+Hinge tile changes the visible face through rotation. Two-ink press uses a pattern to suggest intermediate tones. Flip-dot status turns only the dots that change. Compare how few mechanical changes can carry a recognizable image.
+
+[25 · Hinge tile](index.html#hinge) · [74 · Two-ink press](index.html#dither) · [78 · Flip-dot status](index.html#flipdot)
+
+**Rights**
+
+Code · Unknown · camera and motor control / Media · No grant verified for sculpture, photographs or interview
+
+The artist and gallery identify a custom physical work. The interview explains its optics. None of these records establishes a license to distribute the software or imagery.
+
+- Style · Sculptural, Geometric, Natural
+- Input · Body movement
+- Motion · Rotation, Illumination, Tracking
+- Use · Display, Illustration
+- Technology · Kinetic installation, Grid
+
+## rain-shelter
+
+**Rain Room · Move a dry patch through a shower** · Animated scenes
+
+Random International · 2012 installation / Hannes Koch and Florian Ortkrass · studio founders
+
+[Local guide](index.html#theme/rain-shelter) · [External preview](https://www.random-international.com/rain-room) · [MoMA installation and visitor notes](https://www.moma.org/calendar/exhibitions/1352) · [Studio and founders](https://www.random-international.com/about)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Studied the installation accounts. MoMA advised slow movement and warned that visitors might get wet. The response delay and the size of the dry region were not measured.
+
+**Watch**
+
+Find the boundary above a visitor’s shoulder. Look at the space that has just been vacated. Decide which event tells you the room noticed the visitor, the opening in front or the rain closing in behind.
+
+Tracking cameras and valves interrupt part of a falling field of water. The rest of the rain keeps its texture and scale, so a small patch of absence carries the entire response. A similar break can protect a line of text moving through a busy backdrop.
+
+**Compare locally**
+
+Weather postcard moves an entire front. Mist wiper clears a bounded arc. Contour field bends the surrounding lines around a source. Compare the size of the quiet region needed to keep an object legible.
+
+[82 · Weather postcard](index.html#weather) · [85 · Mist wiper](index.html#wiper) · [89 · Contour field](index.html#contours)
+
+**Rights**
+
+Code · Unknown · tracking and valve software / Media · Studio copyright · museum images require separate review
+
+The studio identifies custom software and posts a copyright notice. MoMA directs image requests to licensing channels. Neither supplies an open license for this installation.
+
+- Style · Atmospheric, Architectural, Natural
+- Input · Body movement
+- Motion · Tracking, Masking, Flow
+- Use · Focus, Simulation
+- Technology · Kinetic installation
+
+## pulse-queue
+
+**Pulse Room · A rhythm takes a place in line** · Animated scenes
+
+Rafael Lozano-Hemmer · 2006 installation / Conroy Badger · programming / Puebla 2031 · co-production
+
+[Local guide](index.html#theme/pulse-queue) · [External preview](https://www.lozano-hemmer.com/pulse_room.php) · [Artist’s manual, page 3 (PDF)](https://www.lozano-hemmer.com/texts/manuals/pulse_room.pdf) · [Biennale record of the Puebla version](https://www.lozano-hemmer.com/venice/english/art/01_pulseroom.html)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The external work contains flashing light. The written manual covers the sequence without playback. No sensor, recordings or biometric data were accessed in the lab.
+
+**Watch**
+
+Use the written description to trace one lamp through a hold, release and next arrival. The brief dark interval divides a personal response from the moment it enters a shared history.
+
+The nearest bulb flashes in the rhythm of a visitor’s pulse. On release the room briefly goes dark and the stored rhythms shift one position. A regular physical grid gives each irregular rhythm an address and bounds the length of the history.
+
+**Compare locally**
+
+Impulse relay passes motion between fixed positions. Schedule cascade closes gaps in sequence. Notice queue gives a new reminder the lead position. Compare what belongs to an item and what belongs to its slot.
+
+[65 · Impulse relay](index.html#cradle) · [39 · Schedule cascade](index.html#cascade) · [58 · Notice queue](index.html#notices)
+
+**Rights**
+
+Code · Unknown · original installation software / Media · No reuse grant verified for footage, diagrams or recordings
+
+The project page credits the artist and programmer. A public technical manual documents operation. Permission to reuse recordings, software or design was not established.
+
+- Style · Luminous, Architectural
+- Input · Hold
+- Motion · Illumination, Transfer, Sequence
+- Use · Display, Feedback
+- Technology · Kinetic installation, Grid
 
 ## mochi-clay
 
@@ -4487,3 +4601,111 @@ Webflow permits specified uses and restricts competing visual animation builders
 - Motion · Reflow, Masking, Stagger
 - Use · Reading, Layout
 - Technology · DOM layers, GSAP, Text
+
+## reveal-light
+
+**Reveal Highlight · Light the seam between controls** · UI motion sets
+
+Microsoft · Fluent Design and WinUI contributors
+
+[Local guide](index.html#theme/reveal-light) · [External preview](https://learn.microsoft.com/en-us/shows/windows-windows-developer-day-fall-creators-update/windev013) · [Windows UI Library sources](https://github.com/microsoft/microsoft-ui-xaml) · [Light position relative to the pointer](https://github.com/microsoft/microsoft-ui-xaml/blob/b2ae5f70e55b160aed2c725350fcbcb3b447de7a/controls/dev/Lights/RevealBorderLight.cpp) · [Hover and press transitions](https://github.com/microsoft/microsoft-ui-xaml/blob/b2ae5f70e55b160aed2c725350fcbcb3b447de7a/controls/dev/Lights/RevealHoverLight.cpp) · [Separate focus treatment](https://learn.microsoft.com/en-us/windows/uwp/ui-input/reveal-focus) · [WinUI 2 availability warning](https://learn.microsoft.com/en-us/windows/winui/api/microsoft.ui.xaml.media.revealborderbrush?view=winui-2.8) · [License evidence](https://github.com/microsoft/microsoft-ui-xaml/blob/b2ae5f70e55b160aed2c725350fcbcb3b447de7a/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Historical reference. Microsoft advises against depending on RevealBorderBrush in future versions. Reviewed documentation and source only. No Windows application was run.
+
+**Watch**
+
+Watch the seam between two buttons as the pointer approaches. Check which neighbors become legible before the press. In the separate Reveal Focus example, look for the cue a keyboard user can follow without a pointer.
+
+A moving light can find several border fragments at once. A second state machine on the individual surface distinguishes rest, pointer over and press. Shared light maps the neighborhood while a local change confirms the chosen target.
+
+**Compare locally**
+
+Magnetic dock redistributes space among neighbors. Layer peel uses a narrow shadow to define an edge. Find beacon marks a destination after a jump. Compare how to show proximity without shifting a button’s hit area.
+
+[42 · Magnetic dock](index.html#dock) · [29 · Layer peel](index.html#peel) · [56 · Find beacon](index.html#beacon)
+
+**Rights**
+
+Code · MIT · reviewed WinUI source files / Media · Microsoft materials and demonstrations have separate terms
+
+The MIT notice applies to the reviewed library code. The training video, trademarks and platform assets need separate review.
+
+- Style · Luminous, Minimal
+- Input · Hover, Press, Keyboard
+- Motion · Tracking, Illumination
+- Use · Feedback, Focus
+- Technology · Compositing, WinUI
+
+## gaze-disclosure
+
+**visionOS · Let a glance pass** · UI motion sets
+
+Apple SwiftUI team · Christian, WWDC24 session 10152
+
+[Local guide](index.html#theme/gaze-disclosure) · [External preview](https://developer.apple.com/videos/play/wwdc2024/10152/) · [CustomHoverEffect API](https://developer.apple.com/documentation/swiftui/customhovereffect) · [Eye interaction guidance](https://developer.apple.com/design/human-interface-guidelines/eyes/) · [License evidence](https://www.apple.com/legal/internet-services/terms/site.html)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Reviewed the session transcript and design guidance. No headset was used. Gaze indicates attention and is not a command to activate a control.
+
+**Watch**
+
+At 9:40 in the profile button example, compare a glance across the icon with a longer look. Watch the label when attention moves from the icon onto the text and then briefly slips outside. Compare the reduced-motion alternative.
+
+Scale and highlight can respond immediately. The clip and label wait longer to expand and a shorter time to close. Grouping keeps the label and icon active together. The system applies the effect outside the app process. A crossfade keeps the extra information available with less movement.
+
+**Compare locally**
+
+Rack focus directs attention between planes. Edge pocket keeps a handle in place during expansion. Bento resize admits detail in steps. Compare the first acknowledgment with the later decision to reveal more text.
+
+[95 · Rack focus](index.html#focus) · [6 · Edge pocket](index.html#pocket) · [37 · Bento resize](index.html#bento)
+
+**Rights**
+
+Code · Platform implementation · no open source grant verified / Media · Apple site terms for presentation materials
+
+The presentation illustrates a design approach. Website terms do not determine all SDK and sample code rights. The talk and example interface are linked only.
+
+- Style · Minimal, Luminous
+- Input · Gaze, Hover
+- Motion · Reveal, Masking, Choreography
+- Use · Focus, Navigation
+- Technology · SwiftUI, Clipping
+
+## key-light-memory
+
+**QMK RGB Matrix · A keystroke cools down** · UI motion sets
+
+QMK firmware contributors · RGB Matrix / Azarattum · separate desktop simulator
+
+[Local guide](index.html#theme/key-light-memory) · [External preview](https://docs.qmk.fm/features/rgb_matrix) · [QMK firmware repository](https://github.com/qmk/qmk_firmware) · [Firmware license text](https://github.com/qmk/qmk_firmware/blob/6edd6171afbf32db7149817868f47aadf6259ebe/LICENSE) · [Distance from key events](https://github.com/qmk/qmk_firmware/blob/6edd6171afbf32db7149817868f47aadf6259ebe/quantum/rgb_matrix/animations/runners/effect_runner_reactive_splash.h) · [Splash timing](https://github.com/qmk/qmk_firmware/blob/6edd6171afbf32db7149817868f47aadf6259ebe/quantum/rgb_matrix/animations/splash_anim.h) · [Heat spread and decay](https://github.com/qmk/qmk_firmware/blob/6edd6171afbf32db7149817868f47aadf6259ebe/quantum/rgb_matrix/animations/typing_heatmap_anim.h) · [Independent simulator project](https://github.com/Azarattum/RgbSimulator) · [License evidence](https://qmk.fm/licence)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Preview links to effect documentation. Source behavior was reviewed without flashing firmware or running the simulator. LED placement and enabled features vary by board.
+
+**Watch**
+
+Compare repeated taps on adjacent keys with one key on the far side of a board. Watch the difference between a passing splash and a place that stays bright because you keep returning to it.
+
+Splash relates the age of a keypress to physical distance from its LED. A typing heatmap accumulates activity in local cells, can spread to neighbors and cools at intervals. The same matrix can tell you where a tap began or which region has been busy.
+
+**Compare locally**
+
+Focus key lights one key after a press. Cell garden propagates a change across rows. Prism picker separates a continuous color shift from discrete selection. Compare how long the surface should remember a tap.
+
+[2 · Focus key](index.html#keycap) · [76 · Cell garden](index.html#automaton) · [20 · Prism picker](index.html#prism)
+
+**Rights**
+
+Code · Primarily GPL v2 · other licenses in the tree / Media · No permission inferred for keyboards, layouts, captures or simulator
+
+The project describes a mixed tree. Check each component and board before distribution. The desktop preview is an independent tool with separate, unverified terms.
+
+- Style · Luminous, Pixel
+- Input · Keyboard, Type
+- Motion · Illumination, Wave, Sequence
+- Use · Feedback, Data
+- Technology · LED matrix, Grid
