@@ -28,6 +28,7 @@
   },
   "interaction": {
     "automatic": "Automatic",
+    "body": "Body movement",
     "drag": "Drag",
     "flick": "Flick",
     "hold": "Hold",

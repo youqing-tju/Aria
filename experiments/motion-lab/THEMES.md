@@ -1,6 +1,6 @@
 # Theme field guide
 
-58 whole animated scenes and 59 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+61 whole animated scenes and 62 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,12 +8,12 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 63 | Playback or gesture observed | 31 |
-| Project declaration | 5 | Page or shell checked | 84 |
+| Permissive notice or public domain dedication | 64 | Playback or gesture observed | 32 |
+| Project declaration | 5 | Page or shell checked | 89 |
 | Conflicting terms | 3 | Creator link only | 2 |
-| Copyleft | 6 |  |  |
-| Restricted or no grant | 15 |  |  |
-| Unknown | 25 |  |  |
+| Copyleft | 7 |  |  |
+| Restricted or no grant | 16 |  |  |
+| Unknown | 28 |  |  |
 
 ## Animated scenes
 
@@ -77,6 +77,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [minute-assembly](#minute-assembly) | A million Times 288 · The minute comes into focus | Unknown · controller and choreography |
 | [painted-minute](#painted-minute) | Schiphol Clock · A hand drawn on time | Unknown · installation playback |
 | [twelve-readings](#twelve-readings) | 12 o’clocks · Give time a different body | MIT · p5.js port |
+| [silhouette-type](#silhouette-type) | Text Rain · Catch a line with a shoulder | Unknown · installation software |
+| [seasonal-memory](#seasonal-memory) | For All Seasons · The last page lets go | Unknown · original interactive work |
+| [letter-brush](#letter-brush) | Texter · A brush that measures its next step | Unknown · port, upstream Apache-2.0 notice |
 
 ## UI motion sets
 
@@ -141,6 +144,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [form-minute](#form-minute) | FORM Watch Face · Prepare the next glyph | Apache-2.0 · repository code |
 | [clock-hand-handoff](#clock-hand-handoff) | Material Time Picker · Pass the hand to minutes | Apache-2.0 · Android library |
 | [midnight-span](#midnight-span) | Sleep Circle Control · A range across midnight | Unknown · no reuse license verified |
+| [glyph-edit](#glyph-edit) | LTMorphingLabel · Keep the travelling letter | MIT · Swift library |
+| [cell-cursor](#cell-cursor) | Smear Cursor · Four corners in a text grid | GNU GPL version 3 · license file |
+| [responsive-lines](#responsive-lines) | SplitText · Keep the beat across a line break | GSAP Standard License · permitted uses only |
 
 ## canvas-cycle
 
@@ -2199,6 +2205,112 @@ The notice names Daniel Shiffman and covers the port’s software. Check the sep
 - Motion · Rotation, Balance, Growth
 - Use · Time, Display, Comparison
 - Technology · Canvas 2D, Grid, Procedural
+
+## silhouette-type
+
+**Text Rain · Catch a line with a shoulder** · Animated scenes
+
+Camille Utterback and Romy Achituv · 1999 installation / Evan Zimroth · source poem, Talk, You
+
+[Local guide](index.html#theme/silhouette-type) · [External preview](https://camilleutterback.com/projects/text-rain/) · [Smithsonian account and poem credit](https://americanart.si.edu/blog/watch-write-rain) · [Later commission with different text](https://camilleutterback.com/projects/text-rain-for-ph%C3%A6no/) · [License evidence](https://americanart.si.edu/artwork/text-rain-109552)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Reviewed the artists’ description and museum records. No camera, projection hardware or in-person interaction was tested.
+
+**Watch**
+
+Follow one falling character down the edge of a sleeve. Watch for the moment a long arm becomes a line of type, then imagine lowering just the elbow. Which letters would remain?
+
+The projection mirrors the visitor and tests the brightness below each letter. A dark contour holds the letter up. As the contour moves, a visitor can lift a word or let it fall through a gap. Holding still becomes an act of reading.
+
+**Compare locally**
+
+Sand ledger gives grains one fixed exit. Flow around fits lines to a moving outline. Reading lens makes space above and below a line. Compare what happens to nearby material when the support moves.
+
+[96 · Sand ledger](index.html#hourglass) · [43 · Flow around](index.html#wrap) · [52 · Reading lens](index.html#line)
+
+**Rights**
+
+Code · Unknown · installation software / Media · Artist copyright · poem separately authored
+
+The museum credits the 1999 work to its two artists. No permission to reuse the program, poetry, footage or documentation was verified.
+
+- Style · Typographic, Playful
+- Input · Body movement
+- Motion · Gravity, Collision, Threshold
+- Use · Reading, Display
+- Technology · Projection, Text
+
+## seasonal-memory
+
+**For All Seasons · The last page lets go** · Animated scenes
+
+Andreas Müller · concept, writing and interactive work
+
+[Local guide](index.html#theme/seasonal-memory) · [External preview](https://vimeo.com/811204) · [Artist statement at Tokyo TDC](https://tokyotypedirectorsclub.org/en/award/2005_grandprix/) · [NT2 account of the four interactions](https://archive.nt2.uqam.ca/nt2-3/fr/repertoire/all-seasons.html) · [Separate mobile edition at Pathfinders](https://dtc-wsuv.org/wp/pathfinders/exhibit/andreas-muller/)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Creator video page checked. Season-specific behavior comes from the NT2 archive. Playback and the original executable were not tested.
+
+**Watch**
+
+Compare the summer shoal with the last snowfall. Ask what it feels like to lose control of the letters after spending three seasons disturbing them. Look for the point when the page becomes a landscape.
+
+Each written memory supplies the material for a scene. A visitor can scatter spring seeds, spook summer fish and stir an autumn vortex. The winter letters drift out of reach. Withholding the previous gesture changes the ending without introducing a new control.
+
+**Compare locally**
+
+Starlight ferry resolves points into a figure. Koi decoder changes how much of a fish can be recognized. Snow globe gives the flakes back to gravity. Compare which transition tells you that a story is over.
+
+[100 · Starlight ferry](index.html#whale) · [81 · Koi decoder](index.html#mosaic) · [64 · Snow globe](index.html#globe)
+
+**Rights**
+
+Code · Unknown · original interactive work / Media · Unknown · text, recordings and imagery
+
+The artist account, exhibition entry and research archive describe the work. None of these records established a redistribution grant.
+
+- Style · Typographic, Natural, Atmospheric
+- Input · Pick, Automatic
+- Motion · Morph, Particles, Sequence
+- Use · Reading, Storytelling
+- Technology · Text, Procedural
+
+## letter-brush
+
+**Texter · A brush that measures its next step** · Animated scenes
+
+Tim Holman · browser adaptation / Generative Design · earlier book example credited in the source
+
+[Local guide](index.html#theme/letter-brush) · [External preview](https://tholman.com/texter/) · [Browser port on GitHub](https://github.com/tholman/texter) · [Holman’s account of the port](https://tholman.com/post/texter/) · [Terms named for the earlier example](https://www.apache.org/licenses/LICENSE-2.0) · [License evidence](https://github.com/tholman/texter/blob/b03e4859fe35d3a00137ec4acc8b26176229148c/js/texter.js)
+
+Reviewed 2026-12-30 UTC · Drew a long diagonal and a short descending stroke in the live canvas. The second run continued the text in smaller letters along the new direction.
+
+**Watch**
+
+Draw a long diagonal and then a short stroke across it. Compare two narrow letters with a wide neighbor. Try writing a tight corner and notice where the pen still owes you a character.
+
+The gap from the last mark to the pointer sets the next size within a range. Each letter faces the pointer. Measuring the advance of that particular glyph determines whether it fits and where the next one can start. The remaining gap gives the line its changing weight.
+
+**Compare locally**
+
+Ribbon plotter leaves a trail at crossings. Direction ribbon turns ahead of a bend. Ink seal lets a mark outlast the tool. Compare when the direction of a gesture becomes permanent on the surface.
+
+[93 · Ribbon plotter](index.html#plotter) · [44 · Direction ribbon](index.html#direction) · [7 · Ink seal](index.html#seal)
+
+**Rights**
+
+Code · Unknown · port, upstream Apache-2.0 notice / Media · No grant verified for typography or sample text
+
+The JavaScript header attributes Apache-2.0 to the original example. A separate license for the browser adaptation and its bundled material was not established.
+
+- Style · Typographic, Ink
+- Input · Drag, Two axes
+- Motion · Drawing, Rotation, Flow
+- Use · Illustration, Reading
+- Technology · Canvas 2D, Text
 
 ## mochi-clay
 
@@ -4267,3 +4379,111 @@ A public source tree and recording do not establish permission to distribute the
 - Motion · Rotation, Tracking
 - Use · Time, Scheduling, Settings
 - Technology · UIKit, Layers
+
+## glyph-edit
+
+**LTMorphingLabel · Keep the travelling letter** · UI motion sets
+
+Lex Tang and LTMorphingLabel contributors
+
+[Local guide](index.html#theme/glyph-edit) · [External preview](https://github.com/lexrus/LTMorphingLabel/blob/773c78018e92789f9ec32fafb3387c843674be7a/README.md) · [Swift label and examples](https://github.com/lexrus/LTMorphingLabel) · [Author profile](https://github.com/lexrus) · [Classification of edits](https://github.com/lexrus/LTMorphingLabel/blob/773c78018e92789f9ec32fafb3387c843674be7a/LTMorphingLabel/LTCharacterDiffResult.swift) · [Drawing and duplicate suppression](https://github.com/lexrus/LTMorphingLabel/blob/773c78018e92789f9ec32fafb3387c843674be7a/LTMorphingLabel/LTMorphingLabel.swift) · [Pixelation phases](https://github.com/lexrus/LTMorphingLabel/blob/773c78018e92789f9ec32fafb3387c843674be7a/LTMorphingLabel/LTMorphingLabel%2BPixelate.swift) · [License evidence](https://github.com/lexrus/LTMorphingLabel/blob/773c78018e92789f9ec32fafb3387c843674be7a/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Source and examples checked. The UIKit label was not run. Test repeated letters and shaped scripts in the target language before adapting this strategy.
+
+**Watch**
+
+Compare Scale, Evaporate and Pixelate in the examples. Now consider changing NOTE to TONE. Which letters can stay still, which can travel, and what would a repeated letter do?
+
+The label compares old and new characters before drawing. Moved letters can occupy a destination without a second copy appearing there. Different effects then take over the arrival and departure of unmatched characters. This separates the edit from the surface treatment.
+
+**Compare locally**
+
+Carry counter keeps a place until its digit must turn. Stroke grammar moves existing segments. Proof mark stages deletion and arrival separately. Compare the amount of visual change for a one-character correction.
+
+[19 · Carry counter](index.html#carry) · [30 · Stroke grammar](index.html#glyph) · [61 · Proof mark](index.html#proof)
+
+**Rights**
+
+Code · MIT · Swift library / Media · No separate permission verified for demo captures
+
+The pinned MIT notice covers the software and requires retention of the notice. Treat illustrations, recordings and the text shown in examples separately.
+
+- Style · Typographic, Playful
+- Input · Automatic
+- Motion · Morph, Displacement, Particles
+- Use · Display, Feedback
+- Technology · UIKit, Text
+
+## cell-cursor
+
+**Smear Cursor · Four corners in a text grid** · UI motion sets
+
+Son Pham-Ba and smear-cursor.nvim contributors / Neovide · animated cursor credited as inspiration
+
+[Local guide](index.html#theme/cell-cursor) · [External preview](https://github.com/sphamba/smear-cursor.nvim) · [Corner dynamics in the Neovim plug-in](https://github.com/sphamba/smear-cursor.nvim/blob/ddd99b36308bcbe67c507e388423d779107f2bd5/lua/smear_cursor/animation.lua) · [Maintainer profile](https://github.com/sphamba) · [Glyph coverage in the drawing code](https://github.com/sphamba/smear-cursor.nvim/blob/ddd99b36308bcbe67c507e388423d779107f2bd5/lua/smear_cursor/draw.lua) · [Modes and stopping parameters](https://github.com/sphamba/smear-cursor.nvim/blob/ddd99b36308bcbe67c507e388423d779107f2bd5/lua/smear_cursor/config.lua) · [Earlier cursor named by the project](https://neovide.dev/features.html#animated-cursor) · [License evidence](https://github.com/sphamba/smear-cursor.nvim/blob/ddd99b36308bcbe67c507e388423d779107f2bd5/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Reviewed the source and example page. Neovim was not run. Terminal fonts and transparency support change which intermediate shapes can be shown.
+
+**Watch**
+
+Compare a short horizontal move with a jump across several lines. Watch which corner first touches the target, then look at what remains in the cells behind it. Compare the examples for insert mode.
+
+Each corner has its own velocity. Different stiffness at the front and back stretches the cursor into a temporary direction cue. Both distance and speed matter when it settles. Block and braille characters approximate the shape in a grid where arbitrary pixels are unavailable.
+
+**Compare locally**
+
+Elastic underline lets the back edge catch up. Find beacon marks a distant landing. Pixel chapter map separates a cell change from the flag’s arrival. Decide when a trail helps you reacquire focus and when it obscures text.
+
+[49 · Elastic underline](index.html#underline) · [56 · Find beacon](index.html#beacon) · [45 · Pixel chapter map](index.html#chapter)
+
+**Rights**
+
+Code · GNU GPL version 3 · license file / Media · No reuse grant verified for captures or fonts
+
+The repository carries GPL v3. Review distribution obligations for derived software. Its credit to Neovide does not extend that license to the other project.
+
+- Style · Typographic, Pixel, Luminous
+- Input · Keyboard, Type
+- Motion · Stretch, Follow-through, Tracking
+- Use · Navigation, Focus
+- Technology · Terminal cells, Text
+
+## responsive-lines
+
+**SplitText · Keep the beat across a line break** · UI motion sets
+
+Jack Doyle · SplitText / GreenSock and Webflow · GSAP
+
+[Local guide](index.html#theme/responsive-lines) · [External preview](https://gsap.com/docs/v3/Plugins/SplitText/) · [GSAP source and terms](https://github.com/greensock/GSAP) · [Implementation of splitting and restoration](https://github.com/greensock/GSAP/blob/5e6c35ff8eedea12d4f229129def635277d8b0f2/src/SplitText.ts) · [Mask wrappers](https://gsap.com/docs/v3/Plugins/SplitText/masks/) · [Accessible text and nested elements](https://gsap.com/docs/v3/Plugins/SplitText.md) · [License evidence](https://gsap.com/standard-license)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Documentation and source checked. The default accessible label can flatten nested links. Preserve an equivalent semantic reading path and check focus after splitting. No assistive technology was tested.
+
+**Watch**
+
+Find the responsive example. Compare revealing a line through a mask with staggering its words. Change the available width partway through and check whether a previously read word plays its entrance twice.
+
+A late font or a new width can change where a line ends. With autoSplit, the layout can be measured again. Returning an animation from onSplit lets the replacement keep the preceding play time. The mask now fits the new line while the sentence keeps its place in time.
+
+**Compare locally**
+
+Reflow receipt moves a total as new lines appear. Bento resize changes detail at width thresholds. Shutter change reveals adjacent strips in order. Compare what must be recalculated during resize and what can keep its clock.
+
+[38 · Reflow receipt](index.html#receipt) · [37 · Bento resize](index.html#bento) · [28 · Shutter change](index.html#shutter)
+
+**Rights**
+
+Code · GSAP Standard License · permitted uses only / Media · No separate grant verified for example design or type
+
+Webflow permits specified uses and restricts competing visual animation builders, among other conditions. Check the current agreement before embedding a tool or distributing source.
+
+- Style · Typographic, Editorial
+- Input · Automatic
+- Motion · Reflow, Masking, Stagger
+- Use · Reading, Layout
+- Technology · DOM layers, GSAP, Text

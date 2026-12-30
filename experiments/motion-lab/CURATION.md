@@ -183,3 +183,13 @@ The packed file passed both metadata checks and all 128 Node tests. In a keyboar
 An earlier Chromium build passed 351 preview round trips before a malformed test selector stopped touch coverage in all three engines. Fixed the selector and inset the disclosure focus ring. Firefox did not enter keyboard modality with direct scripted focus. A real Tab step established visible focus in all three engines and now starts the test. Chromium axe checks reported no violations, with some contrast checks incomplete. Light desktop and dark narrow screenshots were reviewed in an emulated browser. No physical phone, screen reader or Safari certification.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/b211e8b87b87835bcde98421de8188938f73ff45) · 790049 bytes · SHA-256 `b5c518fc0f5cd3a68de39bed9b956000342d28b79856e90a204ab66d087f1547`
+
+## 123 references · Type with weight and direction
+
+[silhouette-type](THEMES.md#silhouette-type) · [seasonal-memory](THEMES.md#seasonal-memory) · [letter-brush](THEMES.md#letter-brush) · [glyph-edit](THEMES.md#glyph-edit) · [cell-cursor](THEMES.md#cell-cursor) · [responsive-lines](THEMES.md#responsive-lines)
+
+Text Rain uses a visitor as a shelf. For All Seasons eventually withdraws control of the letters. Two strokes on the live Texter canvas changed direction and size while carrying the text forward. Its source names an upstream license without clarifying the whole port. The UI examples preserve a moving character, stretch a cursor across terminal cells and rebuild a line mask after layout. The latter two depend on font coverage and semantic markup respectively. No installation, native plug-in or assistive device was operated.
+
+61 scenes and 62 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 148 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/cd3a09aa8d5f183aa887e55946831a4c2c858718) · 803359 bytes · SHA-256 `d7036e474df20c11d076f5b8f198a11480af93f2d3e4757eb3248192ba218a7d`
