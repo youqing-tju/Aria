@@ -38,6 +38,10 @@ Use the arrow buttons, the list or a direct link. Search by name, creator, techn
 | [Type Stretch](index.html#part/type-stretch) | Drag a blue edge to resize drawn lettering | Width 60–140 percent | Ink width |
 | [Flight Trim](index.html#part/flight-trim) | Trim or translate a flight interval | Paired seconds such as 02-09 | Wing offset |
 | [Tracer Steps](index.html#part/tracer-steps) | Light a path through four print stages | Current step 0–3 | Halo spread |
+| [Rose Glass](index.html#part/rose-glass) | Rotate the dial or promote a companion hue | 0–345° in 15° stops | Facet glint |
+| [Punch Week](index.html#part/punch-week) | Punch or clear several days in one gesture | Weekday mask 0–127 | Perforations |
+| [Ridge Pin](index.html#part/ridge-pin) | Scrub elevations against a pinned sample | Probe and flag indices such as 5@2 | Contour gap |
+| [Soda Bar](index.html#part/soda-bar) | Choose a flavor and pour or empty it separately | 0–2 empty, 3–5 full | Bubbles |
 
 **Save part** exports a self-contained HTML file of just that control with the current value and settings. Under **Reuse**, **Download JS** exports the shared runtime and the selected factory together. Each file carries the MIT notice. Multiple different downloads can share one runtime. In a checkout, load the runtime once, followed by the files for the controls you need.
 

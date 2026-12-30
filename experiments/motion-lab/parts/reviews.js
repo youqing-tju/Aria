@@ -1315,5 +1315,193 @@ globalThis.PartReviews = {
       "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
       "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
     }
+  },
+  "rose-glass": {
+    "visual": {
+      "score": 9,
+      "note": "Leaded panes separate the three moving markers without hiding the hues. The two companion diamonds look alike until one is promoted."
+    },
+    "motion": {
+      "score": 9,
+      "note": "The three cursors stay aligned across the seam while the center changes light. Short steps leave little time to see the inner facets turn."
+    },
+    "interaction": {
+      "score": 8,
+      "note": "Companion buttons make the leading color easy to swap. The dead center is safe but the dial gives no hint where its active band begins."
+    },
+    "performance": {
+      "score": 7,
+      "note": "Median first draw 1.8 ms, draw P95 1.5 ms and gap P95 25.9 ms. The largest trial gap P95 was 32.9 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        1.8,
+        1.5,
+        25.8,
+        70
+      ],
+      [
+        0.9,
+        2.3,
+        32.9,
+        67
+      ],
+      [
+        5.4,
+        1.4,
+        25.9,
+        74
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · End on Base hue · 1360 × 960 · 1×",
+    "record": "evidence/palette.json",
+    "checks": {
+      "behavior": "Checked both sides of north, an inert center, two companion swaps, canceled drags and clamped keyboard endpoints.",
+      "accessibility": "Checked the named range, spoken-value attribute, companion names and a text triad in forced colors. Actual speech is untested.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
+  },
+  "punch-week": {
+    "visual": {
+      "score": 8,
+      "note": "Small paper discs, checks and ink rules distinguish selected days without relying on color. The second row of tiny holes competes with the tear line."
+    },
+    "motion": {
+      "score": 9,
+      "note": "The curling disc reveals the mark beneath and the die trails a brush stroke. Sweeping all seven cells together makes the curls hard to follow individually."
+    },
+    "interaction": {
+      "score": 9,
+      "note": "Skipped cells fill correctly and revisiting a day preserves the initial brush choice. Seven separate Tab stops cost time for keyboard users."
+    },
+    "performance": {
+      "score": 8,
+      "note": "Median first draw 10.4 ms, draw P95 1 ms and gap P95 22.5 ms. The largest trial gap P95 was 23.2 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        1.9,
+        1,
+        22.5,
+        31
+      ],
+      [
+        13.7,
+        1,
+        22.2,
+        29
+      ],
+      [
+        10.4,
+        1.4,
+        23.2,
+        30
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on Tuesday · 1360 × 960 · 1×",
+    "record": "evidence/palette.json",
+    "checks": {
+      "behavior": "Checked one-event sweeps, backtracking, both selection directions, outside release, Escape, seven checked days and an empty pass.",
+      "accessibility": "Checked full weekday names, checkbox states, keyboard activation and short single-line visible labels at 320 CSS pixels in forced colors. No speech session.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
+  },
+  "ridge-pin": {
+    "visual": {
+      "score": 9,
+      "note": "Contour lines, a tiny flag and an open probe separate two measurements in a small landscape. The finer ridges merge at thumbnail size."
+    },
+    "motion": {
+      "score": 8,
+      "note": "The probe follows peaks and troughs rather than cutting across the slope. The numbers reach the target before a long jump ends."
+    },
+    "interaction": {
+      "score": 9,
+      "note": "A fixed flag and signed delta support comparisons in either direction. Probing is limited to eleven sample positions."
+    },
+    "performance": {
+      "score": 7,
+      "note": "Median first draw 1.4 ms, draw P95 0.8 ms and gap P95 26.1 ms. The largest trial gap P95 was 28.5 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        1.4,
+        1.7,
+        26.1,
+        32
+      ],
+      [
+        1.4,
+        0.7,
+        28.5,
+        31
+      ],
+      [
+        10.7,
+        0.8,
+        21.1,
+        32
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · End on Probe position · 1360 × 960 · 1×",
+    "record": "evidence/palette.json",
+    "checks": {
+      "behavior": "Checked pinned and moving indices, both clamps, cancel, duplicate pin prevention, a negative difference and repeated keys.",
+      "accessibility": "Checked slider value, pin availability, keyboard controls and a forced-color reading with distance and difference. Speech remains unverified.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
+  },
+  "soda-bar": {
+    "visual": {
+      "score": 9,
+      "note": "An awning, angled straw and translucent ice give the two-part action a distinct counter setting. Berry and peach still benefit from written names."
+    },
+    "motion": {
+      "score": 9,
+      "note": "Ice and foam follow the falling liquid and syrup can change independently. The final bubbles disappear quickly near the base."
+    },
+    "interaction": {
+      "score": 9,
+      "note": "The menu can switch flavor without changing fill and supports first-letter choice. The arrow alone gives limited clues about the available options."
+    },
+    "performance": {
+      "score": 7,
+      "note": "Median first draw 1.3 ms, draw P95 1.4 ms and gap P95 26.8 ms. The largest trial gap P95 was 77.7 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        1.4,
+        1.8,
+        25.2,
+        49
+      ],
+      [
+        1.3,
+        0.8,
+        26.8,
+        49
+      ],
+      [
+        0.7,
+        1.4,
+        77.7,
+        36
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on Empty · 1360 × 960 · 1×",
+    "record": "evidence/palette.json",
+    "checks": {
+      "behavior": "Checked retained fill and flavor, both primary actions, first letters, wrapping, Escape, Tab, outside dismissal and focus return.",
+      "accessibility": "Checked split-button names, menu item radio states, focus and an open menu in forced colors. Touch screen readers are untested.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
   }
 };

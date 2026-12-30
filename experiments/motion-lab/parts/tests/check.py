@@ -50,6 +50,10 @@ CASES = {
     "type-stretch": ("slider", "Type width", 93),
     "flight-trim": ("button", "Later", "03-10"),
     "tracer-steps": ("button", "Done", 3),
+    "rose-glass": ("slider", "Base hue", 225),
+    "punch-week": ("checkbox", "Tuesday", 23),
+    "ridge-pin": ("slider", "Probe position", "6@2"),
+    "soda-bar": ("button", "Empty", 0),
 }
 
 
@@ -111,7 +115,13 @@ def gesture(page, key, mode="pointer", standalone=False):
     if mode == "keyboard":
         target.press("ArrowRight" if CASES[key][0]=="slider" else "Space")
     else:
-        if key == "type-stretch":
+        if key == "rose-glass":
+            rect = target.bounding_box()
+            pos = {"x": rect["width"]*182/204, "y": rect["height"]*.5}
+        elif key == "ridge-pin":
+            rect = target.bounding_box()
+            pos = {"x": rect["width"]*275/358, "y": rect["height"]*.52}
+        elif key == "type-stretch":
             rect = target.bounding_box()
             pos = {"x": rect["width"] * (142 + .75*191)/354, "y": rect["height"]*.46}
         elif key == "studio-beam":
@@ -160,7 +170,8 @@ def gesture(page, key, mode="pointer", standalone=False):
         settle(page)
     new = CASES[key][2]
     if mode != "keyboard":
-        new = {"iris-fader":77, "studio-beam":6200, "type-stretch":120}.get(key,new)
+        new = {"iris-fader":77, "studio-beam":6200, "type-stretch":120,
+               "rose-glass":90, "ridge-pin":"8@2"}.get(key,new)
     events = page.evaluate("changes.map(x=>[x.id,x.value])")
     assert events == [[key, new]], (key, mode, events, new)
     if not standalone:
@@ -725,6 +736,117 @@ def fast(page, key):
             expect(nodes[i]).to_have_attribute("aria-current","step")
             assert value(page)==i and page.locator("#mount [aria-current=step]").count()==1
         assert page.evaluate("changes.length")==7
+    elif key == "rose-glass":
+        ring=control(page,key)
+        drag(page,(111,33),(29,114),True)
+        drag(page,(112,35),(260,117))
+        drag(page,(112,113),(114,112))
+        assert value(page)==210 and page.evaluate("changes.length")==0
+        drag(page,(192,115),(91,34))
+        assert value(page)==345
+        drag(page,(91,34),(131,34))
+        assert value(page)==15
+        ring.press("Home")
+        ring.press("ArrowLeft")
+        assert value(page)==0
+        page.get_by_role("button",name="Use 120°",exact=True).click()
+        assert value(page)==120
+        page.get_by_role("button",name="Use 0°",exact=True).press("Enter")
+        assert value(page)==0
+        ring.press("End")
+        expect(ring).to_have_attribute("aria-valuetext","345 degrees")
+        assert value(page)==345 and page.evaluate("changes.length")==6
+        # Check all circular stops after a leap, including the three markers.
+        drift=page.evaluate("""()=>{
+          const dial=PartDesk.current;
+          for(let h=0;h<360;h+=15) {
+            dial.set(h);
+            const reference=dial.snapshot();
+            dial.set((h+120)%360);
+            dial.set(h);
+            if(dial.snapshot()!==reference)return h;
+          }
+          return null;
+        }""")
+        assert drift is None, ("Inconsistent geometry at",drift)
+        assert value(page)==345 and page.evaluate("changes.length")==6
+    elif key == "punch-week":
+        drag(page,(89,92),(332,90),True)
+        drag(page,(89,92),(251,159))
+        assert value(page)==21 and page.evaluate("changes.length")==0
+        page.mouse.move(*at(page,91,94))
+        page.mouse.down()
+        page.mouse.move(*at(page,287,94))
+        page.mouse.move(*at(page,138,96))
+        assert value(page)==21 and page.evaluate("changes.length")==0
+        page.mouse.up()
+        assert value(page)==63 and page.evaluate("changes.length")==1
+        assert page.locator("#mount [aria-checked=true]").count()==6
+        drag(page,(288,92),(139,93))
+        assert value(page)==3
+        page.get_by_role("checkbox",name="Sunday").press("Enter")
+        assert value(page)==67
+        for _ in range(4):
+            control(page,key).press("Space")
+        assert value(page)==67 and page.evaluate("changes.length")==7
+        page.evaluate("PartDesk.current.set(127)")
+        assert page.locator("#mount [aria-checked=true]").count()==7
+        drag(page,(42,92),(337,92))
+        assert value(page)==0 and page.evaluate("changes.length")==8
+    elif key == "ridge-pin":
+        chart=control(page,key)
+        pin=page.get_by_role("button",name="Pin here",exact=True)
+        drag(page,(191,119),(321,79),True)
+        assert value(page)=="5@2" and page.evaluate("changes.length")==0
+        pin.click()
+        assert value(page)=="5@5"
+        expect(pin).to_have_attribute("aria-disabled","true")
+        pin.press("Space")
+        chart.press("End")
+        assert value(page)=="10@5"
+        chart.press("Home")
+        assert value(page)=="0@5"
+        drag(page,(31,101),(380,99))
+        assert value(page)=="10@5"
+        pin.press("Space")
+        assert value(page)=="10@10"
+        drag(page,(346,117),(4,89))
+        assert value(page)=="0@10"
+        assert page.evaluate("changes.length")==6
+        expect(page.locator("#mount output")).to_contain_text("Difference -426 m")
+    elif key == "soda-bar":
+        toggle=page.get_by_role("button",name="Flavor",exact=True)
+        choices=[page.get_by_role("menuitemradio",name=s,exact=True) for s in ["Peach","Melon","Berry"]]
+        drag(page,(211,171),(68,90))
+        drag(page,(320,171),(315,173),True)
+        assert value(page)==3 and page.evaluate("changes.length")==0
+        toggle.press("ArrowUp")
+        expect(choices[2]).to_be_focused()
+        for k,i in [("Home",0),("End",2),("ArrowDown",0),("m",1)]:
+            page.keyboard.press(k)
+            expect(choices[i]).to_be_focused()
+        page.keyboard.press("Enter")
+        expect(toggle).to_be_focused()
+        assert value(page)==4
+        control(page,key).click()
+        assert value(page)==1
+        toggle.click()
+        settle(page)
+        choices[2].click()
+        assert value(page)==2
+        page.get_by_role("button",name="Pour",exact=True).press("Space")
+        assert value(page)==5 and page.evaluate("changes.length")==4
+        toggle.press("Enter")
+        expect(choices[2]).to_have_attribute("aria-checked","true")
+        page.keyboard.press("Escape")
+        expect(toggle).to_be_focused()
+        toggle.press("Enter")
+        page.keyboard.press("Tab")
+        expect(toggle).to_have_attribute("aria-expanded","false")
+        toggle.press("Enter")
+        page.locator("#title").click()
+        expect(toggle).to_have_attribute("aria-expanded","false")
+        assert value(page)==5 and page.evaluate("changes.length")==4
     else:
         raise AssertionError("Missing boundary checks " + key)
     assert_still(page)
@@ -873,8 +995,9 @@ def coverage(page, key, args, tmp):
         expect(page.locator("#notes tbody tr")).to_have_count(3)
     axe(page, args.axe, key + " review")
     page.click("#how")
-    if key in ("fold-note","sprig-menu"):
-        control(page,key).press("Enter")
+    if key in ("fold-note","sprig-menu","soda-bar"):
+        trigger = page.get_by_role("button",name="Flavor",exact=True) if key=="soda-bar" else control(page,key)
+        trigger.press("Enter")
         settle(page)
         axe(page,args.axe,key + " open")
         page.keyboard.press("Escape")
@@ -959,6 +1082,10 @@ def forced_colors(browser, entry, keys, issues):
         "type-stretch": ("span", "Width 93%"),
         "flight-trim": ("output", "Start 3 s, end 10 s"),
         "tracer-steps": ("output", "Step 4 of 4, Done"),
+        "rose-glass": ("span", "Triad 225°, 345°, 105°"),
+        "punch-week": ("output", "4 of 7 days selected"),
+        "ridge-pin": ("output", "3.0 km, 605 m. Flag 1.0 km. Difference 75 m."),
+        "soda-bar": ("output", "Peach soda, empty"),
     }
     selected = [key for key in keys if key in expected]
     if not selected:

@@ -1849,6 +1849,390 @@ globalThis.PartCatalog = {
       "relationship": "original",
       "creator": "Aria Motion Lab",
       "license": "MIT"
+    },
+    {
+      "no": 29,
+      "id": "rose-glass",
+      "name": "Rose Glass",
+      "kind": "Harmony dial",
+      "style": "Stained glass",
+      "surface": [
+        "#dbc081",
+        "#947ba2"
+      ],
+      "ink": "#281c30",
+      "summary": "Turn a leaded window to choose three related hues.",
+      "action": "Trace the outer ring or move either companion hue to the top.",
+      "keys": "Use the arrows in 15° steps. Home reaches 0° and End reaches 345°. The two companion buttons rotate the same set. Scrub past north to cross the seam. Escape during a drag or release off the window to cancel.",
+      "motion": "Twenty-four pieces of glass form a fixed dial. A round cursor and two diamonds move as one triad, taking the shorter path around the circle. Light changes under the inner panes as the colors turn.",
+      "contract": "One integer angle from 0 to 345 in 15° steps. The other two hues are offsets of 120° and 240° modulo 360. This illustrates hue harmony. Test actual text and surface combinations for contrast before using any resulting palette.",
+      "still": "Drag tracking remains direct. Keys and companion selections update the three angles without spinning.",
+      "tags": {
+        "style": [
+          "stained-glass",
+          "ornamental",
+          "jewel"
+        ],
+        "interaction": [
+          "rotate",
+          "drag",
+          "keyboard"
+        ],
+        "motion": [
+          "rotation",
+          "lighting",
+          "wrap"
+        ],
+        "use": [
+          "palette",
+          "color",
+          "dial"
+        ],
+        "technology": [
+          "canvas",
+          "range",
+          "button"
+        ]
+      },
+      "pattern": "slider",
+      "unit": "°",
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Checked the project demonstration, README, manifest declaration and terms",
+        "scope": "The project declares WTFPL version 2. No implementation, branding or examples are embedded.",
+        "name": "Reinvented Color Wheel",
+        "creator": "luncheon and contributors",
+        "url": "https://luncheon.github.io/reinvented-color-wheel/",
+        "source": "https://github.com/luncheon/reinvented-color-wheel/blob/bfbe2fd383ad13169014141445cfff00f25ac23e/README.md",
+        "terms": "https://github.com/luncheon/reinvented-color-wheel/blob/bfbe2fd383ad13169014141445cfff00f25ac23e/LICENSE",
+        "relation": "Circular hue input",
+        "note": "The reference offers direct hue selection on a wheel. This study uses radial panes to control a single angle, draws two harmonies from it and displays numeric degrees for non-color feedback."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
+    },
+    {
+      "no": 30,
+      "id": "punch-week",
+      "name": "Punch Week",
+      "kind": "Weekday picker",
+      "style": "Printed pass",
+      "surface": [
+        "#fed8a8",
+        "#a8dacc"
+      ],
+      "ink": "#163b3a",
+      "summary": "Punch a row of days with one sweep.",
+      "action": "Start on a blank day to select or a punched day to clear.",
+      "keys": "Tab between the seven days. Space or Enter changes one. During a sweep, Escape or a release outside the row restores every day touched. Cross a day twice to keep the same brush setting.",
+      "motion": "A paper disc curls up to expose each selection. The first checkbox fixes the brush state for the whole stroke. The die catches up to fast movement and the preview count stays in step with the punches.",
+      "contract": "A seven-bit integer mask uses Monday as the lowest bit and Sunday as the highest. A completed drag emits at most one change. The host must own locale, recurrence rules and any scheduled data. Adjusting the perforations never changes the mask.",
+      "still": "Every proposed hole appears immediately. A canceled pass restores the original holes in one update.",
+      "tags": {
+        "style": [
+          "ticket",
+          "paper",
+          "retro"
+        ],
+        "interaction": [
+          "paint",
+          "drag",
+          "keyboard"
+        ],
+        "motion": [
+          "lift",
+          "tracking",
+          "spring"
+        ],
+        "use": [
+          "calendar",
+          "schedule",
+          "selection"
+        ],
+        "technology": [
+          "canvas",
+          "checkbox",
+          "button"
+        ]
+      },
+      "pattern": "checkbox",
+      "labels": [
+        "No days",
+        "M · · · · · ·",
+        "· T · · · · ·",
+        "M T · · · · ·",
+        "· · W · · · ·",
+        "M · W · · · ·",
+        "· T W · · · ·",
+        "M T W · · · ·",
+        "· · · T · · ·",
+        "M · · T · · ·",
+        "· T · T · · ·",
+        "M T · T · · ·",
+        "· · W T · · ·",
+        "M · W T · · ·",
+        "· T W T · · ·",
+        "M T W T · · ·",
+        "· · · · F · ·",
+        "M · · · F · ·",
+        "· T · · F · ·",
+        "M T · · F · ·",
+        "· · W · F · ·",
+        "M · W · F · ·",
+        "· T W · F · ·",
+        "M T W · F · ·",
+        "· · · T F · ·",
+        "M · · T F · ·",
+        "· T · T F · ·",
+        "M T · T F · ·",
+        "· · W T F · ·",
+        "M · W T F · ·",
+        "· T W T F · ·",
+        "Weekdays",
+        "· · · · · S ·",
+        "M · · · · S ·",
+        "· T · · · S ·",
+        "M T · · · S ·",
+        "· · W · · S ·",
+        "M · W · · S ·",
+        "· T W · · S ·",
+        "M T W · · S ·",
+        "· · · T · S ·",
+        "M · · T · S ·",
+        "· T · T · S ·",
+        "M T · T · S ·",
+        "· · W T · S ·",
+        "M · W T · S ·",
+        "· T W T · S ·",
+        "M T W T · S ·",
+        "· · · · F S ·",
+        "M · · · F S ·",
+        "· T · · F S ·",
+        "M T · · F S ·",
+        "· · W · F S ·",
+        "M · W · F S ·",
+        "· T W · F S ·",
+        "M T W · F S ·",
+        "· · · T F S ·",
+        "M · · T F S ·",
+        "· T · T F S ·",
+        "M T · T F S ·",
+        "· · W T F S ·",
+        "M · W T F S ·",
+        "· T W T F S ·",
+        "M T W T F S ·",
+        "· · · · · · S",
+        "M · · · · · S",
+        "· T · · · · S",
+        "M T · · · · S",
+        "· · W · · · S",
+        "M · W · · · S",
+        "· T W · · · S",
+        "M T W · · · S",
+        "· · · T · · S",
+        "M · · T · · S",
+        "· T · T · · S",
+        "M T · T · · S",
+        "· · W T · · S",
+        "M · W T · · S",
+        "· T W T · · S",
+        "M T W T · · S",
+        "· · · · F · S",
+        "M · · · F · S",
+        "· T · · F · S",
+        "M T · · F · S",
+        "· · W · F · S",
+        "M · W · F · S",
+        "· T W · F · S",
+        "M T W · F · S",
+        "· · · T F · S",
+        "M · · T F · S",
+        "· T · T F · S",
+        "M T · T F · S",
+        "· · W T F · S",
+        "M · W T F · S",
+        "· T W T F · S",
+        "M T W T F · S",
+        "Weekend",
+        "M · · · · S S",
+        "· T · · · S S",
+        "M T · · · S S",
+        "· · W · · S S",
+        "M · W · · S S",
+        "· T W · · S S",
+        "M T W · · S S",
+        "· · · T · S S",
+        "M · · T · S S",
+        "· T · T · S S",
+        "M T · T · S S",
+        "· · W T · S S",
+        "M · W T · S S",
+        "· T W T · S S",
+        "M T W T · S S",
+        "· · · · F S S",
+        "M · · · F S S",
+        "· T · · F S S",
+        "M T · · F S S",
+        "· · W · F S S",
+        "M · W · F S S",
+        "· T W · F S S",
+        "M T W · F S S",
+        "· · · T F S S",
+        "M · · T F S S",
+        "· T · T F S S",
+        "M T · T F S S",
+        "· · W T F S S",
+        "M · W T F S S",
+        "· T W T F S S",
+        "Every day"
+      ],
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Read the drag behavior, package author, license declaration and Creative Commons deed",
+        "scope": "The README and package manifest specify CC BY 4.0. The gesture is a conceptual reference. No library code, text or demo assets are used.",
+        "name": "Drag Check JS",
+        "creator": "Seph Soliman",
+        "url": "https://github.com/scarlac/drag-check-js",
+        "source": "https://github.com/scarlac/drag-check-js/blob/290304ff5b38c67a81c29e4ffa6998f3be554bbf/README.md",
+        "relation": "Checkbox gesture",
+        "note": "Soliman describes painting checkboxes in one drag. This seven-day strip detects crossed cells even on a fast move and sends a single mask on release. A cancellation discards the entire pass.",
+        "terms": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
+    },
+    {
+      "no": 31,
+      "id": "ridge-pin",
+      "name": "Ridge Pin",
+      "kind": "Profile probe",
+      "style": "Alpine map",
+      "surface": [
+        "#eee2bd",
+        "#8bc6b5"
+      ],
+      "ink": "#173f40",
+      "summary": "Compare two heights along a tiny mountain trail.",
+      "action": "Move along the ridge and pin a point to measure from it.",
+      "keys": "Use arrows to move one sample. Home and End choose either end of the profile. Press Pin here to move the reference. Escape during a drag restores the probe. Dragging beyond either end clamps it.",
+      "motion": "A foreground mark traces the ridge and a slower flag relocates when pinned. The region between them stays highlighted. Height differences change sign when the probe crosses the reference elevation.",
+      "contract": "A string such as 5@2 holds the current sample index and the fixed index, each from 0 to 10. A sample is half a kilometer apart from its neighbor. The profile is fictional. Map these indices to the host's own series before calculating a real difference.",
+      "still": "A pin or key jumps to the requested data point. Dragging still tracks the closest horizontal sample.",
+      "tags": {
+        "style": [
+          "cartography",
+          "alpine",
+          "illustrated"
+        ],
+        "interaction": [
+          "scrub",
+          "pin",
+          "keyboard"
+        ],
+        "motion": [
+          "tracking",
+          "path",
+          "comparison"
+        ],
+        "use": [
+          "chart",
+          "inspection",
+          "data"
+        ],
+        "technology": [
+          "canvas",
+          "range",
+          "button"
+        ]
+      },
+      "pattern": "slider",
+      "unit": " · probe@flag",
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Read the official pointerX explanation, matching source documentation and license",
+        "scope": "Observable Plot uses the ISC license. This local chart contains neither the library nor an example dataset.",
+        "name": "Pointer transform",
+        "creator": "Observable and Plot contributors",
+        "url": "https://observablehq.com/plot/interactions/pointer",
+        "source": "https://github.com/observablehq/plot/blob/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/docs/interactions/pointer.md",
+        "terms": "https://github.com/observablehq/plot/blob/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/LICENSE",
+        "relation": "Chart inspection",
+        "note": "The pointer transform prioritizes position along one axis. Here a scrub chooses the nearest position on a small elevation profile and a pinned sample stays in view while the probe moves."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
+    },
+    {
+      "no": 32,
+      "id": "soda-bar",
+      "name": "Soda Bar",
+      "kind": "Split action",
+      "style": "Soda fountain",
+      "surface": [
+        "#ffe8a7",
+        "#ffb6ae"
+      ],
+      "ink": "#532b3d",
+      "summary": "Pour a soda and change its flavor independently.",
+      "action": "Empty or fill the glass, then use the arrow for a flavor.",
+      "keys": "The main button uses Space or Enter. The adjacent Flavor button opens with Space, Enter, Up or Down. Use arrows, Home, End or an initial to move. Choose with Enter. Tab, Escape and an outside press dismiss.",
+      "motion": "The menu rises behind the split button. Liquid, ice, bubbles and foam follow fill height. The syrup channels mix independently when the selected flavor changes. No bubble timer remains at rest.",
+      "contract": "Indices 0, 1 and 2 describe empty peach, melon and berry. Add 3 for a full glass. Opening the menu is local. Selecting a flavor retains fill, and pouring or emptying retains flavor. No order is submitted.",
+      "still": "The menu, glass and selected color change directly. The primary action and the flavor selection remain separate.",
+      "tags": {
+        "style": [
+          "diner",
+          "pastel",
+          "playful"
+        ],
+        "interaction": [
+          "tap",
+          "menu",
+          "keyboard"
+        ],
+        "motion": [
+          "fill",
+          "mix",
+          "reveal"
+        ],
+        "use": [
+          "split-button",
+          "menu",
+          "settings"
+        ],
+        "technology": [
+          "canvas",
+          "menu",
+          "button"
+        ]
+      },
+      "pattern": "menu-button",
+      "labels": [
+        "Peach · empty",
+        "Melon · empty",
+        "Berry · empty",
+        "Peach · full",
+        "Melon · full",
+        "Berry · full"
+      ],
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Read the split button example, project status, package author and license",
+        "scope": "The retired Shoelace project carries MIT terms. Its website and demonstration assets are separate. This control uses no library code.",
+        "name": "Shoelace · Split Buttons",
+        "creator": "Cory LaViska and contributors",
+        "url": "https://shoelace.style/components/button-group#split-buttons",
+        "source": "https://github.com/shoelace-style/shoelace/blob/25bd8ec776609670a932f21390be59a495df497d/src/components/button-group/button-group.component.ts",
+        "terms": "https://github.com/shoelace-style/shoelace/blob/25bd8ec776609670a932f21390be59a495df497d/LICENSE.md",
+        "relation": "Split action reference",
+        "note": "The guide pairs a primary action with a separate labeled menu trigger. This soda counter lets the primary button change the fill while a companion button picks the flavor. Neither command requires the other."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
     }
   ],
   "guidance": {
