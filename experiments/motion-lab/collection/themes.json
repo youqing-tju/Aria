@@ -1343,6 +1343,200 @@
     "reviewed": "2026-12-29"
   },
   {
+    "id": "type-flag",
+    "kind": "scene",
+    "title": "Space Type Generator · Flag",
+    "creators": [
+      "Kiel Danger Mutschelknaus · design and code"
+    ],
+    "preview": "https://spacetypegenerator.com/flag",
+    "previewCheck": "page",
+    "source": "https://www.kielm.com/about",
+    "sourceLabel": "Designer’s profile",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · Flag generator",
+      "media": "Unknown · typefaces and outputs",
+      "scope": "The creator discusses the history of the project in an interview. No current license for this edition or its lettering was verified."
+    },
+    "tags": {
+      "style": [
+        "typographic",
+        "textile"
+      ],
+      "interaction": [
+        "type",
+        "pick",
+        "automatic"
+      ],
+      "motion": [
+        "wave",
+        "displacement",
+        "distortion"
+      ],
+      "use": [
+        "display",
+        "illustration"
+      ],
+      "technology": [
+        "procedural",
+        "text"
+      ]
+    },
+    "observe": "Try a four-letter word in Flag, then set the same word in Field. Watch a single vertical stroke while the entire line bends. At what point does the word give way to a surface?",
+    "mechanism": "The line of type doubles as a visible grid. An offset between adjacent letters can carry a crest across the word. The repetition makes a bend easy to see, but extreme offsets can break the reading order.",
+    "connection": "Follow the intervals between bulbs in Slack line. Compare those gaps with Curve handle and the trailing ticks of Elastic scrub. Each offers a way to judge deformation without reading a number.",
+    "related": [
+      "cable",
+      "curve",
+      "elastic"
+    ],
+    "evidence": [
+      {
+        "label": "Field edition",
+        "url": "https://spacetypegenerator.com/field"
+      },
+      {
+        "label": "Kiel on layered motion and controls",
+        "url": "https://www.itsnicethat.com/articles/kiel-mutschelknaus-space-type-generator-graphic-design-digital-160519"
+      }
+    ],
+    "advisory": "The edition selector, author credit and ReadMe were accessible. The drawing area stayed blank in the browser check. The viewing prompt is a suggested experiment.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "recursive-specimen",
+    "kind": "scene",
+    "title": "Recursive Sans & Mono · live specimen",
+    "creators": [
+      "Stephen Nixon · Arrow Type",
+      "The Recursive Project Authors · font"
+    ],
+    "preview": "https://www.recursive.design/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/arrowtype/recursive-minisite",
+    "sourceLabel": "Specimen site repository",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · specimen website",
+      "media": "SIL OFL-1.1 · Recursive font",
+      "scope": "The license covers the font software, with conditions for modification and redistribution. Site code, page design and other media require a separate review.",
+      "terms": "https://github.com/arrowtype/recursive/blob/6d491202cea5cf6a493ef710cbef2527b9b08939/OFL.txt"
+    },
+    "tags": {
+      "style": [
+        "typographic",
+        "editorial"
+      ],
+      "interaction": [
+        "drag",
+        "type",
+        "scrub"
+      ],
+      "motion": [
+        "morph",
+        "reflow"
+      ],
+      "use": [
+        "reading",
+        "settings"
+      ],
+      "technology": [
+        "variable-font",
+        "text",
+        "css"
+      ]
+    },
+    "observe": "Enter a short line. Fix Monospace at zero and scrub Weight and Casual separately. Then change Monospace and look at the last letter in the line.",
+    "mechanism": "The same letters can gain mass or soften their terminals in place. With the spacing axis fixed, the eye can compare the outlines against a stable advance. Changing the spacing model gives the whole line a second kind of movement.",
+    "connection": "Compare a changing outline in Stroke grammar with local spacing in Alphabet rail and a moving line end in Flow around. Try to keep the same letter in view through each operation.",
+    "related": [
+      "glyph",
+      "alphabet",
+      "wrap"
+    ],
+    "evidence": [
+      {
+        "label": "Site domain",
+        "url": "https://github.com/arrowtype/recursive-minisite/blob/cbc9b029b2ead3e4795b0f99f70f752d9859b040/CNAME"
+      },
+      {
+        "label": "Specimen controls",
+        "url": "https://github.com/arrowtype/recursive-minisite/blob/cbc9b029b2ead3e4795b0f99f70f752d9859b040/index.md"
+      },
+      {
+        "label": "Design process",
+        "url": "https://www.recursive.design/process/"
+      }
+    ],
+    "checkNote": "In the specimen, changing Weight from 800 to 363 and Casual from 0 to 0.93 changed stroke mass and terminal shapes. Monospace remained at 0.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "pocket-fit",
+    "kind": "scene",
+    "title": "Women’s Pockets · an object for scale",
+    "creators": [
+      "Jan Diehm and Amber Thomas · The Pudding"
+    ],
+    "preview": "https://pudding.cool/2018/08/pockets/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/the-pudding/pockets",
+    "sourceLabel": "Story repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · repository notice",
+      "media": "Unknown · article and images",
+      "scope": "The repository carries a 2016 notice credited to Russell Goldenberg. Do not infer permission to republish the essay, measurements, photography or other credited work from the code notice.",
+      "terms": "https://github.com/the-pudding/pockets/blob/afc0a8d4ae50f2ea22dd5796141d80866821ae63/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "editorial",
+        "diagram"
+      ],
+      "interaction": [
+        "scroll",
+        "pick",
+        "tap"
+      ],
+      "motion": [
+        "choreography",
+        "displacement",
+        "sequence"
+      ],
+      "use": [
+        "data",
+        "comparison",
+        "storytelling"
+      ],
+      "technology": [
+        "svg",
+        "paths"
+      ]
+    },
+    "observe": "Follow the outlines of 80 pairs of jeans into a common frame, or take the skip link. In the next chart, switch from Front Wallet to Samsung Galaxy and watch both fractions change.",
+    "mechanism": "The first chart brings two groups to a shared origin and pares them down to a pair of average profiles. The second tests an object against individual shapes. Moving a familiar object into each outline shows how the proportions arise.",
+    "connection": "Look for the moment a group becomes a summary in Cohort morph and Lasso bundle. Use Ripple compare to test the other half of the idea, keeping a single boundary while the evidence changes.",
+    "related": [
+      "cohort",
+      "lasso",
+      "compare"
+    ],
+    "evidence": [
+      {
+        "label": "Scroll stages",
+        "url": "https://github.com/the-pudding/pockets/blob/afc0a8d4ae50f2ea22dd5796141d80866821ae63/src/js/pudding-chart/scroll-template.js"
+      },
+      {
+        "label": "Fit chart",
+        "url": "https://github.com/the-pudding/pockets/blob/afc0a8d4ae50f2ea22dd5796141d80866821ae63/src/js/pudding-chart/fit-template.js"
+      }
+    ],
+    "checkNote": "Selecting Front Wallet showed 40% and 100% in the two groups. Selecting Samsung Galaxy moved the highlight and changed the pair to 20% and 95%.",
+    "reviewed": "2026-12-30"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -2855,5 +3049,203 @@
     ],
     "advisory": "Pointer hover and WebGL are central to this demonstration. Provide an explicit alternative for touch and keyboard exploration.",
     "reviewed": "2026-12-29"
+  },
+  {
+    "id": "number-columns",
+    "kind": "system",
+    "title": "NumberFlow · place value in motion",
+    "creators": [
+      "Maxwell Barvian · NumberFlow"
+    ],
+    "preview": "https://number-flow.barvian.me/examples",
+    "previewCheck": "interaction",
+    "source": "https://github.com/barvian/number-flow",
+    "sourceLabel": "Component repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · NumberFlow",
+      "media": "Unknown · page design and assets",
+      "scope": "The repository license concerns the library. Check the terms of any companion framework, typeface or example content separately.",
+      "terms": "https://github.com/barvian/number-flow/blob/41c1be83b2180b28a4e56c42a8fea37f4cdaad63/LICENSE.md"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "typographic"
+      ],
+      "interaction": [
+        "keyboard",
+        "press",
+        "automatic"
+      ],
+      "motion": [
+        "rotation",
+        "reflow",
+        "sequence"
+      ],
+      "use": [
+        "data",
+        "feedback",
+        "time"
+      ],
+      "technology": [
+        "text",
+        "layers-dom",
+        "react"
+      ]
+    },
+    "observe": "Set the input to 9. Increase once and reverse. Watch the gap for the tens column, then compare that change with a countdown in which the number of columns stays fixed.",
+    "mechanism": "Place value gives each glyph an address. Spin, displacement and opacity have separate clocks. The default trend follows the change in the whole value, while a zero trend lets individual digits choose different directions.",
+    "connection": "Carry counter shows when to involve another drum. Reflow receipt gives an expanding total room. Clock bridge joins two time displays at a boundary. Compare which elements can wait for the carry.",
+    "related": [
+      "carry",
+      "receipt",
+      "bridge"
+    ],
+    "evidence": [
+      {
+        "label": "Trend, timing and reduced motion",
+        "url": "https://number-flow.barvian.me/"
+      },
+      {
+        "label": "Digit rendering",
+        "url": "https://github.com/barvian/number-flow/blob/41c1be83b2180b28a4e56c42a8fea37f4cdaad63/packages/number-flow/src/lite.ts"
+      }
+    ],
+    "checkNote": "The Input example stepped from 0 to 1 by pointer. With the field set to 9, Arrow Up produced 10 and Arrow Down restored 9.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "typed-phrases",
+    "kind": "system",
+    "title": "Typed.js · editable phrases",
+    "creators": [
+      "Matt Boldt · Typed.js"
+    ],
+    "preview": "https://mattboldt.github.io/typed.js/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/mattboldt/typed.js",
+    "sourceLabel": "Typed.js repository",
+    "license": {
+      "status": "copyleft",
+      "code": "GPL-3.0-or-later · reviewed source",
+      "media": "Unknown · demonstration content",
+      "scope": "This is the notice at the linked revision. The project also describes commercial licensing. Older articles or packages may describe other terms. Verify the particular distribution before reuse.",
+      "terms": "https://github.com/mattboldt/typed.js/blob/b2d6a7d9af6d9cd39830701f6b6a7cd98a37e13f/LICENSE.txt"
+    },
+    "tags": {
+      "style": [
+        "typographic",
+        "retro"
+      ],
+      "interaction": [
+        "automatic",
+        "press"
+      ],
+      "motion": [
+        "sequence",
+        "reveal"
+      ],
+      "use": [
+        "communication",
+        "playback"
+      ],
+      "technology": [
+        "text",
+        "layers-dom"
+      ]
+    },
+    "observe": "Stop the first example halfway through a line. In Smart Backspace, watch where deletion ends. Compare that boundary with the chunks inserted together in Bulk Typing.",
+    "mechanism": "The cursor can hold a position through a pause. Retaining a shared prefix lets the eye follow the one changing phrase. A bulk insert compresses a longer run into a single beat.",
+    "connection": "Backspace in Tag validation undoes a single stitch. Privacy zip reveals a variable length of text. Echo undo returns a whole object. Compare the size of the unit each action restores.",
+    "related": [
+      "validation",
+      "zip",
+      "echo"
+    ],
+    "evidence": [
+      {
+        "label": "Library logic",
+        "url": "https://github.com/mattboldt/typed.js/blob/b2d6a7d9af6d9cd39830701f6b6a7cd98a37e13f/src/typed.js"
+      },
+      {
+        "label": "Distribution choices",
+        "url": "https://github.com/mattboldt/typed.js/blob/b2d6a7d9af6d9cd39830701f6b6a7cd98a37e13f/README.md"
+      }
+    ],
+    "checkNote": "In the first example, Stop held the visible sentence in place. The smart deletion and bulk insertion prompts refer to the separate examples on the same page.",
+    "advisory": "For a production message, keep a static readable copy and a way to stop repetition. Avoid announcing every letter to assistive technology.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "code-continuity",
+    "kind": "system",
+    "title": "Shiki Magic Move · the same token twice",
+    "creators": [
+      "Anthony Fu · technique and demonstration",
+      "Shiki contributors · current package"
+    ],
+    "preview": "https://shiki-magic-move.netlify.app/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/shikijs/shiki",
+    "sourceLabel": "Current project repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · Shiki repository",
+      "media": "Unknown · separate example assets",
+      "scope": "The current repository notice applies to the project code. Inspect the terms of selected grammars, color themes and third-party snippets separately.",
+      "terms": "https://github.com/shikijs/shiki/blob/9a780d06596b8ac90755281931b345de1262a685/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "typographic",
+        "editorial"
+      ],
+      "interaction": [
+        "press",
+        "tap"
+      ],
+      "motion": [
+        "shared-element",
+        "reflow",
+        "transfer"
+      ],
+      "use": [
+        "reading",
+        "comparison"
+      ],
+      "technology": [
+        "text",
+        "layers-dom"
+      ]
+    },
+    "observe": "Toggle Examples. Follow one unchanged identifier between the two Vue components and reverse. Contrast its journey with a keyword that disappears.",
+    "mechanism": "Matching tokens retain identities across edits. Measuring both layouts supplies the travel distance. New and retiring tokens have their own treatment, which keeps an insertion from making every line look replaced.",
+    "connection": "Ribbon reorder moves familiar neighbors into new slots. Carbon copy deliberately leaves the source behind. Bento resize changes how much information fits. Use those differences to decide whether a token moved, was duplicated or left the view.",
+    "related": [
+      "ribbon",
+      "carbon",
+      "bento"
+    ],
+    "evidence": [
+      {
+        "label": "Creator’s illustrated explanation",
+        "url": "https://antfu.me/posts/shiki-magic-move"
+      },
+      {
+        "label": "Token correspondence",
+        "url": "https://github.com/shikijs/shiki/blob/9a780d06596b8ac90755281931b345de1262a685/packages/magic-move/src/core.ts"
+      },
+      {
+        "label": "Layout and transitions",
+        "url": "https://github.com/shikijs/shiki/blob/9a780d06596b8ac90755281931b345de1262a685/packages/magic-move/src/renderer.ts"
+      },
+      {
+        "label": "Earlier package and migration",
+        "url": "https://github.com/shikijs/shiki-magic-move/blob/901135ed8a599d31998f509a6bcc4be0ae19b93a/README.md"
+      }
+    ],
+    "checkNote": "Toggle Examples switched the Vue component to script setup and back. The count and computed tokens could be followed between positions in the transition.",
+    "reviewed": "2026-12-30"
   }
 ]

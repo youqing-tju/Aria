@@ -53,3 +53,13 @@ At a fixed object height of 1 m the SunCalc.org shadow changed from 1.24 to 3.40
 22 scenes and 23 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 126 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/ca8705dc593da411675da9fd749b6f5da4209fc2) · 626108 bytes · SHA-256 `b2a7efc29e53aae855c33f40448edda11a16b509b73bfbce40c2591850389ddc`
+
+## 51 references · Moving letters, measures and code
+
+[type-flag](THEMES.md#type-flag) · [recursive-specimen](THEMES.md#recursive-specimen) · [pocket-fit](THEMES.md#pocket-fit) · [number-columns](THEMES.md#number-columns) · [typed-phrases](THEMES.md#typed-phrases) · [code-continuity](THEMES.md#code-continuity)
+
+The Recursive specimen kept Monospace fixed through a pair of axis edits. In the pocket story two different objects produced the same fit rates, so a third was used to verify the change. NumberFlow’s input went from 9 to 10 and back by keyboard. Stop held the Typed.js line and Shiki’s Vue example returned to its first layout. The Flag controls loaded with a blank drawing area. Site and font rights are separate, and the current Typed.js notice allows GPL version 3 or later.
+
+25 scenes and 26 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 129 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/ee7635436896801a029d3af3f73f254f2916f508) · 638564 bytes · SHA-256 `a9df5c8c7b8b0e14f05476c76f4999ea4d612374f339b6e21201999e10640061`

@@ -1,6 +1,6 @@
 # Theme field guide
 
-22 whole animated scenes and 23 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+25 whole animated scenes and 26 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,12 +8,12 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 25 | Playback or gesture observed | 8 |
-| Project declaration | 1 | Page or shell checked | 35 |
+| Permissive notice or public domain dedication | 28 | Playback or gesture observed | 13 |
+| Project declaration | 1 | Page or shell checked | 36 |
 | Conflicting terms | 1 | Creator link only | 2 |
-| Copyleft | 1 |  |  |
+| Copyleft | 2 |  |  |
 | Restricted or no grant | 6 |  |  |
-| Unknown | 11 |  |  |
+| Unknown | 13 |  |  |
 
 ## Animated scenes
 
@@ -41,6 +41,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [reflected-horizon](#reflected-horizon) | WebGL Ocean · shared sunlight | MIT · Three.js project |
 | [mission-relative](#mission-relative) | Eyes on the Solar System | Unknown · web application |
 | [shadow-clock](#shadow-clock) | SunCalc.org · the path of a shadow | Unknown · application |
+| [type-flag](#type-flag) | Space Type Generator · Flag | Unknown · Flag generator |
+| [recursive-specimen](#recursive-specimen) | Recursive Sans & Mono · live specimen | Unknown · specimen website |
+| [pocket-fit](#pocket-fit) | Women’s Pockets · an object for scale | MIT · repository notice |
 
 ## UI motion sets
 
@@ -69,6 +72,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [weather-alphabet](#weather-alphabet) | Meteocons · a weather vocabulary | MIT · animated SVG package |
 | [glass-hierarchy](#glass-hierarchy) | Liquid Glass · contextual controls | Platform terms · no open implementation verified |
 | [displacement-pairs](#displacement-pairs) | WebGL Distortion Hover Effects | MIT · effect library |
+| [number-columns](#number-columns) | NumberFlow · place value in motion | MIT · NumberFlow |
+| [typed-phrases](#typed-phrases) | Typed.js · editable phrases | GPL-3.0-or-later · reviewed source |
+| [code-continuity](#code-continuity) | Shiki Magic Move · the same token twice | MIT · Shiki repository |
 
 ## canvas-cycle
 
@@ -849,6 +855,110 @@ The site credits Torsten Hoffmann. No site source license was verified. Map prov
 - Motion · Tracking, Illumination, Projection
 - Use · Time, Data, Simulation
 - Technology · Layers, Projection
+
+## type-flag
+
+**Space Type Generator · Flag** · Animated scenes
+
+Kiel Danger Mutschelknaus · design and code
+
+[Local guide](index.html#theme/type-flag) · [External preview](https://spacetypegenerator.com/flag) · [Designer’s profile](https://www.kielm.com/about) · [Field edition](https://spacetypegenerator.com/field) · [Kiel on layered motion and controls](https://www.itsnicethat.com/articles/kiel-mutschelknaus-space-type-generator-graphic-design-digital-160519)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The edition selector, author credit and ReadMe were accessible. The drawing area stayed blank in the browser check. The viewing prompt is a suggested experiment.
+
+**Watch**
+
+Try a four-letter word in Flag, then set the same word in Field. Watch a single vertical stroke while the entire line bends. At what point does the word give way to a surface?
+
+The line of type doubles as a visible grid. An offset between adjacent letters can carry a crest across the word. The repetition makes a bend easy to see, but extreme offsets can break the reading order.
+
+**Compare locally**
+
+Follow the intervals between bulbs in Slack line. Compare those gaps with Curve handle and the trailing ticks of Elastic scrub. Each offers a way to judge deformation without reading a number.
+
+[69 · Slack line](index.html#cable) · [22 · Curve handle](index.html#curve) · [18 · Elastic scrub](index.html#elastic)
+
+**Rights**
+
+Code · Unknown · Flag generator / Media · Unknown · typefaces and outputs
+
+The creator discusses the history of the project in an interview. No current license for this edition or its lettering was verified.
+
+- Style · Typographic, Textile
+- Input · Type, Pick, Automatic
+- Motion · Wave, Displacement, Distortion
+- Use · Display, Illustration
+- Technology · Procedural, Text
+
+## recursive-specimen
+
+**Recursive Sans & Mono · live specimen** · Animated scenes
+
+Stephen Nixon · Arrow Type / The Recursive Project Authors · font
+
+[Local guide](index.html#theme/recursive-specimen) · [External preview](https://www.recursive.design/) · [Specimen site repository](https://github.com/arrowtype/recursive-minisite) · [Site domain](https://github.com/arrowtype/recursive-minisite/blob/cbc9b029b2ead3e4795b0f99f70f752d9859b040/CNAME) · [Specimen controls](https://github.com/arrowtype/recursive-minisite/blob/cbc9b029b2ead3e4795b0f99f70f752d9859b040/index.md) · [Design process](https://www.recursive.design/process/) · [License evidence](https://github.com/arrowtype/recursive/blob/6d491202cea5cf6a493ef710cbef2527b9b08939/OFL.txt)
+
+Reviewed 2026-12-30 UTC · In the specimen, changing Weight from 800 to 363 and Casual from 0 to 0.93 changed stroke mass and terminal shapes. Monospace remained at 0.
+
+**Watch**
+
+Enter a short line. Fix Monospace at zero and scrub Weight and Casual separately. Then change Monospace and look at the last letter in the line.
+
+The same letters can gain mass or soften their terminals in place. With the spacing axis fixed, the eye can compare the outlines against a stable advance. Changing the spacing model gives the whole line a second kind of movement.
+
+**Compare locally**
+
+Compare a changing outline in Stroke grammar with local spacing in Alphabet rail and a moving line end in Flow around. Try to keep the same letter in view through each operation.
+
+[30 · Stroke grammar](index.html#glyph) · [48 · Alphabet rail](index.html#alphabet) · [43 · Flow around](index.html#wrap)
+
+**Rights**
+
+Code · Unknown · specimen website / Media · SIL OFL-1.1 · Recursive font
+
+The license covers the font software, with conditions for modification and redistribution. Site code, page design and other media require a separate review.
+
+- Style · Typographic, Editorial
+- Input · Drag, Type, Scrub
+- Motion · Morph, Reflow
+- Use · Reading, Settings
+- Technology · Variable font, Text, CSS
+
+## pocket-fit
+
+**Women’s Pockets · an object for scale** · Animated scenes
+
+Jan Diehm and Amber Thomas · The Pudding
+
+[Local guide](index.html#theme/pocket-fit) · [External preview](https://pudding.cool/2018/08/pockets/) · [Story repository](https://github.com/the-pudding/pockets) · [Scroll stages](https://github.com/the-pudding/pockets/blob/afc0a8d4ae50f2ea22dd5796141d80866821ae63/src/js/pudding-chart/scroll-template.js) · [Fit chart](https://github.com/the-pudding/pockets/blob/afc0a8d4ae50f2ea22dd5796141d80866821ae63/src/js/pudding-chart/fit-template.js) · [License evidence](https://github.com/the-pudding/pockets/blob/afc0a8d4ae50f2ea22dd5796141d80866821ae63/LICENSE)
+
+Reviewed 2026-12-30 UTC · Selecting Front Wallet showed 40% and 100% in the two groups. Selecting Samsung Galaxy moved the highlight and changed the pair to 20% and 95%.
+
+**Watch**
+
+Follow the outlines of 80 pairs of jeans into a common frame, or take the skip link. In the next chart, switch from Front Wallet to Samsung Galaxy and watch both fractions change.
+
+The first chart brings two groups to a shared origin and pares them down to a pair of average profiles. The second tests an object against individual shapes. Moving a familiar object into each outline shows how the proportions arise.
+
+**Compare locally**
+
+Look for the moment a group becomes a summary in Cohort morph and Lasso bundle. Use Ripple compare to test the other half of the idea, keeping a single boundary while the evidence changes.
+
+[34 · Cohort morph](index.html#cohort) · [40 · Lasso bundle](index.html#lasso) · [32 · Ripple compare](index.html#compare)
+
+**Rights**
+
+Code · MIT · repository notice / Media · Unknown · article and images
+
+The repository carries a 2016 notice credited to Russell Goldenberg. Do not infer permission to republish the essay, measurements, photography or other credited work from the code notice.
+
+- Style · Editorial, Diagram
+- Input · Scroll, Pick, Tap
+- Motion · Choreography, Displacement, Sequence
+- Use · Data, Comparison, Storytelling
+- Technology · SVG, Paths
 
 ## mochi-clay
 
@@ -1647,3 +1757,107 @@ The author credits Unsplash photography, Three.js and TweenMax. Each image, depe
 - Motion · Displacement, Distortion, Reveal
 - Use · Comparison, Navigation
 - Technology · WebGL, Three.js, Shading
+
+## number-columns
+
+**NumberFlow · place value in motion** · UI motion sets
+
+Maxwell Barvian · NumberFlow
+
+[Local guide](index.html#theme/number-columns) · [External preview](https://number-flow.barvian.me/examples) · [Component repository](https://github.com/barvian/number-flow) · [Trend, timing and reduced motion](https://number-flow.barvian.me/) · [Digit rendering](https://github.com/barvian/number-flow/blob/41c1be83b2180b28a4e56c42a8fea37f4cdaad63/packages/number-flow/src/lite.ts) · [License evidence](https://github.com/barvian/number-flow/blob/41c1be83b2180b28a4e56c42a8fea37f4cdaad63/LICENSE.md)
+
+Reviewed 2026-12-30 UTC · The Input example stepped from 0 to 1 by pointer. With the field set to 9, Arrow Up produced 10 and Arrow Down restored 9.
+
+**Watch**
+
+Set the input to 9. Increase once and reverse. Watch the gap for the tens column, then compare that change with a countdown in which the number of columns stays fixed.
+
+Place value gives each glyph an address. Spin, displacement and opacity have separate clocks. The default trend follows the change in the whole value, while a zero trend lets individual digits choose different directions.
+
+**Compare locally**
+
+Carry counter shows when to involve another drum. Reflow receipt gives an expanding total room. Clock bridge joins two time displays at a boundary. Compare which elements can wait for the carry.
+
+[19 · Carry counter](index.html#carry) · [38 · Reflow receipt](index.html#receipt) · [92 · Clock bridge](index.html#bridge)
+
+**Rights**
+
+Code · MIT · NumberFlow / Media · Unknown · page design and assets
+
+The repository license concerns the library. Check the terms of any companion framework, typeface or example content separately.
+
+- Style · Minimal, Typographic
+- Input · Keyboard, Press, Automatic
+- Motion · Rotation, Reflow, Sequence
+- Use · Data, Feedback, Time
+- Technology · Text, DOM layers, React
+
+## typed-phrases
+
+**Typed.js · editable phrases** · UI motion sets
+
+Matt Boldt · Typed.js
+
+[Local guide](index.html#theme/typed-phrases) · [External preview](https://mattboldt.github.io/typed.js/) · [Typed.js repository](https://github.com/mattboldt/typed.js) · [Library logic](https://github.com/mattboldt/typed.js/blob/b2d6a7d9af6d9cd39830701f6b6a7cd98a37e13f/src/typed.js) · [Distribution choices](https://github.com/mattboldt/typed.js/blob/b2d6a7d9af6d9cd39830701f6b6a7cd98a37e13f/README.md) · [License evidence](https://github.com/mattboldt/typed.js/blob/b2d6a7d9af6d9cd39830701f6b6a7cd98a37e13f/LICENSE.txt)
+
+Reviewed 2026-12-30 UTC · In the first example, Stop held the visible sentence in place. The smart deletion and bulk insertion prompts refer to the separate examples on the same page.
+
+For a production message, keep a static readable copy and a way to stop repetition. Avoid announcing every letter to assistive technology.
+
+**Watch**
+
+Stop the first example halfway through a line. In Smart Backspace, watch where deletion ends. Compare that boundary with the chunks inserted together in Bulk Typing.
+
+The cursor can hold a position through a pause. Retaining a shared prefix lets the eye follow the one changing phrase. A bulk insert compresses a longer run into a single beat.
+
+**Compare locally**
+
+Backspace in Tag validation undoes a single stitch. Privacy zip reveals a variable length of text. Echo undo returns a whole object. Compare the size of the unit each action restores.
+
+[57 · Tag validation](index.html#validation) · [9 · Privacy zip](index.html#zip) · [53 · Echo undo](index.html#echo)
+
+**Rights**
+
+Code · GPL-3.0-or-later · reviewed source / Media · Unknown · demonstration content
+
+This is the notice at the linked revision. The project also describes commercial licensing. Older articles or packages may describe other terms. Verify the particular distribution before reuse.
+
+- Style · Typographic, Retro
+- Input · Automatic, Press
+- Motion · Sequence, Reveal
+- Use · Communication, Playback
+- Technology · Text, DOM layers
+
+## code-continuity
+
+**Shiki Magic Move · the same token twice** · UI motion sets
+
+Anthony Fu · technique and demonstration / Shiki contributors · current package
+
+[Local guide](index.html#theme/code-continuity) · [External preview](https://shiki-magic-move.netlify.app/) · [Current project repository](https://github.com/shikijs/shiki) · [Creator’s illustrated explanation](https://antfu.me/posts/shiki-magic-move) · [Token correspondence](https://github.com/shikijs/shiki/blob/9a780d06596b8ac90755281931b345de1262a685/packages/magic-move/src/core.ts) · [Layout and transitions](https://github.com/shikijs/shiki/blob/9a780d06596b8ac90755281931b345de1262a685/packages/magic-move/src/renderer.ts) · [Earlier package and migration](https://github.com/shikijs/shiki-magic-move/blob/901135ed8a599d31998f509a6bcc4be0ae19b93a/README.md) · [License evidence](https://github.com/shikijs/shiki/blob/9a780d06596b8ac90755281931b345de1262a685/LICENSE)
+
+Reviewed 2026-12-30 UTC · Toggle Examples switched the Vue component to script setup and back. The count and computed tokens could be followed between positions in the transition.
+
+**Watch**
+
+Toggle Examples. Follow one unchanged identifier between the two Vue components and reverse. Contrast its journey with a keyword that disappears.
+
+Matching tokens retain identities across edits. Measuring both layouts supplies the travel distance. New and retiring tokens have their own treatment, which keeps an insertion from making every line look replaced.
+
+**Compare locally**
+
+Ribbon reorder moves familiar neighbors into new slots. Carbon copy deliberately leaves the source behind. Bento resize changes how much information fits. Use those differences to decide whether a token moved, was duplicated or left the view.
+
+[35 · Ribbon reorder](index.html#ribbon) · [59 · Carbon copy](index.html#carbon) · [37 · Bento resize](index.html#bento)
+
+**Rights**
+
+Code · MIT · Shiki repository / Media · Unknown · separate example assets
+
+The current repository notice applies to the project code. Inspect the terms of selected grammars, color themes and third-party snippets separately.
+
+- Style · Typographic, Editorial
+- Input · Press, Tap
+- Motion · Shared element, Reflow, Transfer
+- Use · Reading, Comparison
+- Technology · Text, DOM layers
