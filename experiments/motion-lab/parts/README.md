@@ -1,0 +1,40 @@
+# Aria Parts
+
+A workbench of independent, original controls. The [study gallery](../README.md) and its theme references keep their own counts. These files do not load the gallery, install an application or connect to any service. Open [index.html](index.html) directly in a current browser.
+
+## Try a part
+
+Use the arrow buttons, the list or a direct link. Search by name, creator, technique or exact tag, such as `style:paper`. Multiple words intersect. Filters combine one selection per facet. The four independent sorts and minimums use the [provisional review anchors](../RUBRIC.md). An unknown observation falls below all numeric cutoffs. Reset restores the part and its material setting. Selecting another part keeps committed values in this page until reload.
+
+| Part | Action | Value | Material setting |
+| --- | --- | --- | --- |
+| [Twin Print](index.html#part/twin-print) | Tilt a printed landscape with a sideways drag, or tap | Boolean night setting | Rib spacing |
+| [Plus One](index.html#part/plus-one) | Add and remove members of a clay portrait | 1–5 guests | Squash |
+| [Iris Fader](index.html#part/iris-fader) | Change the illuminated area on a linear rail | 0–100 percent | Polygon blade count |
+| [Fold Note](index.html#part/fold-note) | Unfold a postal reminder menu and pick a slip | 0, 1 or 2 | Lateral fold depth |
+
+**Save part** exports a self-contained HTML file of just that control with the current value and settings. Under **Reuse**, **Download JS** exports the shared runtime and the selected factory together. Each file carries the MIT notice. Multiple different downloads can share one runtime. In a checkout, load the runtime once, followed by the files for the controls you need.
+
+```html
+<div id="light" style="width:min(100%,370px)"></div>
+<script src="runtime.js"></script>
+<script src="pieces/iris-fader.js"></script>
+<script>
+  const item = AriaParts.mount(document.getElementById("light"), "iris-fader", {
+    value: 42,
+    parameter: 7,
+    onChange({ id, previous, value, via }) { console.log(id, previous, value, via); }
+  });
+  item.set(65);
+  item.configure({ rate: 0.75, reduced: true });
+  // Call item.destroy() on unmount.
+</script>
+```
+
+- The host supplies width. Each part uses its own aspect ratio and native controls in a shadow root. Allow about the logical width in CSS pixels for comfortable target sizes. An animated aperture, portrait or menu illustration is drawn on one visible canvas. Some pieces cache fixed artwork separately.
+- `AriaParts.ids()` lists installed IDs. `AriaParts.describe(id)` returns the initial value, dimensions and setting bounds. `mount` creates an independent instance. Use `item.value` for the last committed value. Programmatic `set` and `configure` calls stay silent. Treat the initial values and numeric option bounds as part of the documented contract.
+- Listen to **either** the callback or the bubbling `partchange` event on the host. Both receive the same committed change. Validate it before persistence. Keep real task identities and full schedule values in the host. Opening the menu, previewing, canceling, adjusting the material and switching tabs are local operations. There is no clock, notification, brightness or storage integration.
+- `focus()`, `cancel()`, `pause(true)`, `pause(false)` and `destroy()` control lifecycle. A host should explicitly pause a covered or inactive panel. Document visibility, page suspension and intersection changes stop drawing automatically. Reduced motion follows the OS or an explicit opt-in. It keeps keyboard, direct handling and state feedback.
+- The runtime owns the spring integrator, paint primitives and event lifetime. A piece defines the typed value and the conduct of its controls, with its paint and surface treatments in separate functions. The workbench adds search, framing, evidence and export. No gallery CSS is required in an embedding page.
+
+See [catalog.js](catalog.js) for creators, licenses, links and connections. Visual references are link-only. Each credited technique is distinguished from the original drawing and implementation. See [EVIDENCE.md](EVIDENCE.md) for actual checks, controlled conditions and outstanding limits.

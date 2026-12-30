@@ -1,0 +1,451 @@
+"""Exercise the public Parts workbench, including the downloaded standalone controls."""
+import argparse
+import json
+import os
+import re
+import tempfile
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+PARTS = Path(__file__).resolve().parents[1]
+DESKTOP = {"width": 1360, "height": 960}
+CURRENT = "PartDesk.current"
+INIT = """
+window.changes = [];
+window.frames = [];
+window.observePartDraw = (start, end, count) => {
+  frames.push([start, end, count]);
+  if (frames.length > 1000) frames.shift();
+};
+document.addEventListener("partchange", e => changes.push(e.detail));
+"""
+CASES = {
+    "twin-print": ("switch", "Night mode", True),
+    "plus-one": ("button", "Add guest", 4),
+    "iris-fader": ("slider", "Light level", 33),
+    "fold-note": ("button", "Remind me, Tomorrow", 2),
+}
+
+
+def settle(page):
+    page.wait_for_function("PartDesk.current && !PartDesk.current.running")
+
+
+def value(page):
+    return page.evaluate(CURRENT + ".value")
+
+
+def assert_still(page):
+    settle(page)
+    count = page.evaluate(CURRENT + ".draws")
+    page.wait_for_timeout(230)
+    assert page.evaluate(CURRENT + ".draws") == count, "A settled surface repainted"
+
+
+def control(page, key):
+    role, name, _ = CASES[key]
+    return page.get_by_role(role, name=name, exact=True)
+
+
+def select(page, key):
+    page.locator('#parts [data-id="' + key + '"]').click()
+    expect(page.locator("#mount [data-part]")).to_have_count(1)
+    expect(page.locator("#mount [data-part]")).to_have_attribute("data-part", key)
+    page.wait_for_function("location.hash === '#part/' + PartDesk.current.host.dataset.part")
+    settle(page)
+
+
+def clear(page):
+    page.click("#reset")
+    page.evaluate("changes.length = 0")
+    settle(page)
+
+
+def at(page, x, y):
+    canvas = page.locator("#mount canvas").bounding_box()
+    key = page.evaluate(CURRENT + ".host.dataset.part")
+    size = page.evaluate("k=>AriaParts.describe(k)", key)
+    return (canvas["x"] + canvas["width"] * x / size["width"],
+            canvas["y"] + canvas["height"] * y / size["height"])
+
+
+def drag(page, start, end, cancel=False):
+    a, b = at(page, *start), at(page, *end)
+    page.mouse.move(*a)
+    page.mouse.down()
+    page.mouse.move(*b, steps=6)
+    if cancel:
+        page.keyboard.press("Escape")
+    page.mouse.up()
+    settle(page)
+
+
+def gesture(page, key, mode="pointer", standalone=False):
+    target = control(page, key)
+    if mode == "keyboard":
+        target.press("ArrowRight" if key == "iris-fader" else "Space")
+    else:
+        if key == "iris-fader":
+            rect = target.bounding_box()
+            pos = {"x": rect["width"] * (23 + .77*160)/205, "y": rect["height"]*.6}
+        else:
+            pos = None
+        if mode == "touch":
+            target.tap(position=pos)
+        else:
+            target.click(position=pos)
+    if key == "fold-note":
+        last = page.get_by_role("menuitemradio", name="Next week")
+        if mode == "keyboard":
+            expect(page.get_by_role("menuitemradio", name="In an hour")).to_be_focused()
+            page.keyboard.press("End")
+            expect(last).to_be_focused()
+            page.keyboard.press("Enter")
+        else:
+            if standalone:
+                page.wait_for_function("document.querySelector('[data-part]').shadowRoot.querySelector('div[role=menu] button').getBoundingClientRect().height > 40")
+            else:
+                settle(page)
+            if mode == "touch":
+                last.tap()
+            else:
+                last.click()
+    if not standalone:
+        settle(page)
+    new = 77 if key == "iris-fader" and mode != "keyboard" else CASES[key][2]
+    events = page.evaluate("changes.map(x=>[x.id,x.value])")
+    assert events == [[key, new]], (key, mode, events, new)
+    if not standalone:
+        assert value(page) == new, (key, mode, value(page))
+
+
+def fast(page, key):
+    clear(page)
+    if key == "twin-print":
+        for _ in range(6):
+            control(page, key).press("Space")
+        assert value(page) is False
+        drag(page, (78, 85), (216, 85), True)
+        assert value(page) is False and page.evaluate("changes.length") == 6
+        drag(page, (75, 85), (213, 85))
+        assert value(page) is True
+        drag(page, (220, 85), (48, 85))
+        assert value(page) is False
+        control(page, key).press("ArrowRight")
+        control(page, key).press("ArrowLeft")
+        assert value(page) is False
+    elif key == "plus-one":
+        up = control(page, key)
+        down = page.get_by_role("button", name="Remove guest")
+        drag(page, (308, 83), (216, 76))
+        assert page.evaluate("changes.length") == 0
+        drag(page, (308, 83), (310, 76), True)
+        assert page.evaluate("changes.length") == 0
+        for _ in range(2):
+            up.press("Space")
+        expect(up).to_have_attribute("aria-disabled", "true")
+        page.keyboard.press("Enter")
+        assert value(page) == 5 and page.evaluate("changes.length") == 2
+        for _ in range(4):
+            down.press("Enter")
+        expect(down).to_have_attribute("aria-disabled", "true")
+        assert value(page) == 1
+    elif key == "iris-fader":
+        drag(page, (220, 103), (324, 103), True)
+        assert value(page) == 32 and page.evaluate("changes.length") == 0
+        drag(page, (230, 103), (373, 103))
+        assert value(page) == 100
+        drag(page, (260, 103), (110, 103))
+        assert value(page) == 0
+        for k in ["End", "Home", "ArrowRight", "ArrowRight", "ArrowLeft"]:
+            control(page, key).press(k)
+        assert value(page) == 1
+    elif key == "fold-note":
+        btn = control(page, key)
+        btn.press("ArrowUp")
+        expect(page.get_by_role("menuitemradio", name="Next week")).to_be_focused()
+        page.keyboard.press("ArrowDown")
+        page.keyboard.press("t")
+        expect(page.get_by_role("menuitemradio", name="Tomorrow")).to_be_focused()
+        page.keyboard.press("Escape")
+        expect(btn).to_be_focused()
+        expect(page.get_by_role("menu")).to_have_count(0)
+        btn.press("Enter")
+        page.keyboard.press("Tab")
+        expect(page.locator("#reset")).to_be_focused()
+        btn.click()
+        settle(page)
+        page.locator("#description").click()
+        expect(btn).to_have_attribute("aria-expanded", "false")
+        for _ in range(3):
+            btn.press("Space")
+            page.keyboard.press("Escape")
+        assert page.evaluate("changes.length") == 0 and value(page) == 1
+    else:
+        raise AssertionError("Missing boundary checks " + key)
+    assert_still(page)
+
+
+def assert_fit(page):
+    assert page.evaluate("""() => {
+      const mount = document.querySelector('#mount');
+      const art = mount.querySelector('[data-part]').getBoundingClientRect();
+      const save = document.getElementById('export').getBoundingClientRect();
+      const name = document.getElementById('title').getBoundingClientRect();
+      const r=document.createRange();
+      r.selectNodeContents(document.getElementById('title'));
+      const text=r.getBoundingClientRect();
+      return Math.ceil(document.documentElement.scrollWidth)<=innerWidth+1 && art.x>=0 && art.right<=innerWidth+1 &&
+        (name.bottom<=save.top || name.top>=save.bottom || text.right<=save.left+1);
+    }"""), (page.viewport_size, page.url)
+
+
+def axe(page, script, label):
+    if not script:
+        return
+    if not page.evaluate("typeof axe !== 'undefined'"):
+        page.add_script_tag(path=str(script))
+    result = page.evaluate("""async () => {
+      const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
+      return {violations:r.violations.map(v=>[v.id,v.nodes.map(n=>n.target)]), incomplete:r.incomplete.map(x=>x.id)};
+    }""")
+    print("axe", label, result, flush=True)
+    assert not result["violations"], result
+
+
+def export(page, key, directory):
+    outputs = []
+    for action, ext in [("#export", ".html"), ("#notes button", ".js")]:
+        if ext == ".js":
+            page.click("#use")
+        with page.expect_download() as event:
+            page.click(action)
+        download = event.value
+        assert download.suggested_filename == key + ext
+        target = directory / download.suggested_filename
+        download.save_as(target)
+        data = target.read_text(encoding="utf-8")
+        assert "MIT License" in data and "Copyright (c) 2026 youqing-tju" in data
+        assert "PartCatalog" not in data and "PartDesk" not in data
+        assert all('id:"'+other+'"' not in data for other in CASES if other != key)
+        outputs.append(target)
+    single = page.context.new_page()
+    single.set_default_timeout(5000)
+    single.goto(outputs[0].as_uri())
+    assert single.evaluate("AriaParts.ids()") == [key]
+    gesture(single, key, standalone=True)
+    single.close()
+    page.click("#how")
+    return outputs[1]
+
+
+def compose(page, scripts, directory):
+    fixture = directory / "composed.html"
+    fixture.write_text('<!doctype html><html lang="en"><title>Host</title><div id="parent"></div>' +
+                       "".join('<script src="' + f.name + '"></script>' for f in scripts), encoding="utf-8")
+    host = page.context.new_page()
+    host.goto(fixture.as_uri())
+    assert host.evaluate("AriaParts.ids()") == [s.stem for s in scripts]
+    host.evaluate("""() => {
+      const parent=document.getElementById('parent');
+      parent.style.width='340px';
+      window.controls=AriaParts.ids().flatMap(id=>[0,1].map(()=>AriaParts.mount(parent,id)));
+      controls.forEach(a=>a.set(a.value));
+    }""")
+    assert host.locator("[data-part]").count() == len(scripts)*2
+    host.locator("[data-part]").first.locator(".hit").first.click()
+    host.evaluate("""() => {
+      for(const item of controls) item.destroy();
+      controls.forEach(a=>a.destroy());
+      window.after=controls.map(a=>a.draws);
+    }""")
+    host.wait_for_timeout(230)
+    assert host.evaluate("controls.every((a,i)=>!a.running && a.draws===after[i])")
+    assert host.locator("[data-part]").count() == 0
+    host.close()
+
+
+def suspend(page, key):
+    clear(page)
+    page.select_option("#rate", "0.25")
+    btn = control(page, key)
+    if key == "iris-fader":
+        btn.press("End")
+    else:
+        btn.press("Space")
+    assert page.evaluate(CURRENT + ".running"), key
+    pending = value(page)
+    page.evaluate("window.dispatchEvent(new Event('pagehide'))")
+    assert_still(page)
+    page.evaluate("window.dispatchEvent(new Event('pageshow'))")
+    assert_still(page)
+    assert pending == value(page)
+    page.select_option("#rate", "1")
+    page.evaluate("""() => {
+      const current = PartDesk.current;
+      current.pause();
+      current.set(current.value);
+      current.configure({rate:.5});
+    }""")
+    assert_still(page)
+    page.evaluate("PartDesk.current.configure({rate:1}); PartDesk.current.pause(false)")
+    assert_still(page)
+
+
+def coverage(page, key, args, tmp):
+    select(page, key)
+    clear(page)
+    default = value(page)
+    expected_picture = page.evaluate(CURRENT + ".snapshot()")
+    gesture(page, key)
+    final_picture = page.evaluate(CURRENT + ".snapshot()")
+    assert expected_picture != final_picture
+    assert_still(page)
+    clear(page)
+    page.check("#quiet")
+    gesture(page, key)
+    assert page.evaluate(CURRENT + ".snapshot() === " + json.dumps(final_picture)), (key, "reduced endpoint")
+    assert not page.evaluate(CURRENT + ".running")
+    page.uncheck("#quiet")
+    clear(page)
+    gesture(page, key, "keyboard")
+    fast(page, key)
+    suspend(page, key)
+    clear(page)
+    page.locator("#parameter").press("End")
+    assert value(page) == default and page.evaluate("changes.length") == 0
+    clear(page)
+    assert expected_picture == page.evaluate(CURRENT + ".snapshot()")
+    page.click("#credits")
+    assert_fit(page)
+    assert page.locator("#notes a").count() >= 5
+    assert page.locator("#notes a").evaluate_all(
+        """els=>els.every(a=>a.href.startsWith('https://')&&a.rel.includes('noopener')&&a.target==='_blank')""")
+    page.click("#review")
+    expect(page.locator("#notes .score")).to_have_count(4)
+    assert_fit(page)
+    if args.reviewed:
+        assert "Unknown" not in page.locator("#notes .score").all_text_contents()
+        expect(page.locator("#notes tbody tr")).to_have_count(3)
+    axe(page, args.axe, key + " review")
+    page.click("#how")
+    if key == "fold-note":
+        control(page,key).press("Enter")
+        settle(page)
+        axe(page,args.axe,key + " open")
+        page.keyboard.press("Escape")
+        settle(page)
+    return export(page, key, tmp)
+
+
+def search(page, rows):
+    def ids():
+        return page.locator("#parts button").evaluate_all("els=>els.map(e=>e.dataset.id)")
+    page.click("#refine")
+    for facet in rows[0]["tags"]:
+        select_box = "#filter-" + facet
+        for tag in {t for row in rows for t in row["tags"][facet]}:
+            page.select_option(select_box, tag)
+            assert ids() == [row["id"] for row in rows if tag in row["tags"][facet]], (facet, tag)
+        page.select_option(select_box, "")
+    for axis in ("visual", "motion", "interaction", "performance"):
+        scores = page.evaluate("axis=>Object.fromEntries(PartCatalog.pieces.map(r=>[r.id,PartReviews[r.id]?.[axis]?.score??-1]))",axis)
+        page.select_option("#sort", axis)
+        expected = sorted(scores, key=lambda k:-scores[k])
+        assert ids() == expected
+        page.select_option("#axis",axis)
+        page.select_option("#threshold","8")
+        assert ids() == [k for k in expected if scores[k]>=8]
+        page.select_option("#axis","")
+    page.click("#filters button")
+    page.click("#refine")
+    page.fill("#query","Krieg style:paper")
+    assert ids()==["fold-note"]
+    page.fill("#query","missing-reference-fx")
+    assert not ids() and page.locator("#mount [data-part]").count()==0
+    page.click("#clear")
+    assert ids()==[r["id"] for r in rows]
+    page.click("#next")
+    page.wait_for_function("location.hash==='#part/'+PartDesk.current.host.dataset.part")
+    page.go_back()
+    page.wait_for_function("PartDesk.current.host.dataset.part===PartCatalog.pieces[0].id")
+    page.click("#next")
+    page.click("#previous")
+    expect(page.locator("#mount [data-part]")).to_have_count(1)
+    assert page.evaluate("Array.from(document.querySelectorAll('#parts canvas')).length===0")
+    print("PASS exact tags, all four sorts and cutoffs, credit search, history, empty and single mount", flush=True)
+
+
+def mobile(browser, entry, keys, issues, axe_script):
+    context = browser.new_context(viewport={"width":390,"height":824},has_touch=True)
+    watch(context, issues)
+    page = context.new_page()
+    page.goto(entry)
+    page.click("#dark")
+    for key in keys:
+        select(page,key)
+        clear(page)
+        gesture(page,key,"touch")
+        assert_fit(page)
+        for width in [320, 562, 873, 1240]:
+            page.set_viewport_size({"width":width,"height":812})
+            assert_fit(page)
+        page.set_viewport_size({"width":390,"height":824})
+    page.emulate_media(reduced_motion="reduce")
+    expect(page.locator("#quiet")).to_be_checked()
+    expect(page.locator("#quiet")).to_be_disabled()
+    clear(page)
+    gesture(page,keys[-1],"touch")
+    assert page.evaluate(CURRENT+".reduced")
+    page.click("#credits")
+    axe(page,axe_script,"dark touch")
+    context.close()
+    print("PASS touch, OS motion preference, dark credits, fitted layouts from 320 to 1240 px", flush=True)
+
+
+def watch(context, issues):
+    context.add_init_script(INIT)
+    context.set_default_timeout(6000)
+    context.on("page",lambda p:p.on("pageerror",lambda e: issues.append(str(e))))
+    context.on("request",lambda r: issues.append(r.url) if not r.url.startswith(("file:", "blob:", "data:")) else None)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--entry",type=Path,default=PARTS/"index.html")
+    parser.add_argument("--engine",choices=["chromium","firefox","webkit"],default="chromium")
+    parser.add_argument("--executable")
+    parser.add_argument("--axe",type=Path)
+    parser.add_argument("--reviewed",action="store_true")
+    parser.add_argument("--only",help="Comma-separated part IDs. Filters always cover the entire catalog.")
+    args = parser.parse_args()
+    entry = args.entry.resolve().as_uri()
+    issues = []
+    with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
+        browser = getattr(pw,args.engine).launch(executable_path=args.executable)
+        print("Engine",args.engine,browser.version,flush=True)
+        context = browser.new_context(viewport=DESKTOP)
+        watch(context, issues)
+        page = context.new_page()
+        page.goto(entry)
+        page.wait_for_selector("#mount [data-part]")
+        rows = page.evaluate("PartCatalog.pieces")
+        assert set(CASES)==set(r["id"] for r in rows)
+        keys=args.only.split(",") if args.only else list(CASES)
+        scripts=[]
+        for key in keys:
+            scripts.append(coverage(page,key,args,Path(tmp)))
+            print("PASS",key,"pointer, keys, boundaries, equal reduced pixels, idle, suspension, credits, HTML and JS",flush=True)
+        compose(page,scripts,Path(tmp))
+        print("PASS",len(keys)*2,"coexisting standalone instances and disposal",flush=True)
+        search(page, rows)
+        context.close()
+        mobile(browser,entry,keys,issues,args.axe)
+        browser.close()
+    assert not issues,issues
+    print("PASS no unexpected network or page errors",flush=True)
+
+
+if __name__ == "__main__":
+    main()

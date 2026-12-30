@@ -4,6 +4,10 @@
 
 [![Numbered contact sheet of the one hundred studies, from an eclipse over a lake to a whale outlined in stars](preview/atlas.jpg)](preview/atlas.jpg)
 
+## Try individual controls
+
+[Open the Parts workbench](parts/index.html) for separately counted controls with downloadable HTML and JS, independent reviews, primary references and explicit value contracts. The [host guide](parts/README.md) explains how to compose them offline. See [the test record](parts/EVIDENCE.md) for browser coverage and limitations.
+
 ## Open the gallery
 
 Open [index.html](index.html) in a local checkout. No build, server, account or package install is needed. GitHub's file viewer shows source. To make a portable copy, run `python3 tools/pack.py /path/to/Aria-Motion-100.html` with a fresh output path.

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parts · Aria Motion Lab</title>
+  <link rel="stylesheet" href="desk.css">
+  <script defer src="runtime.js"></script>
+  <script defer src="notice.js"></script>
+  <script defer src="pieces/twin-print.js"></script>
+  <script defer src="pieces/plus-one.js"></script>
+  <script defer src="pieces/iris-fader.js"></script>
+  <script defer src="pieces/fold-note.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="reviews.js"></script>
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" class="symbols">
+    <defs>
+      <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="filter-icon" viewBox="0 0 24 24"><path d="M4 8h3m5 0h8M4 16h8m5 0h3"/><circle cx="9.5" cy="8" r="2.5"/><circle cx="14.5" cy="16" r="2.5"/></symbol>
+      <symbol id="save-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+      <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.1 6.5M4 5v6h6"/></symbol>
+      <symbol id="left-icon" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+      <symbol id="right-icon" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+      <symbol id="night-icon" viewBox="0 0 24 24"><path d="M20 14.5a9 9 0 0 1-11-11A9 9 0 1 0 20 14.5Z"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#title">Skip to live part</a>
+  <header class="mast">
+    <div class="wrap mast-row">
+      <div class="brand">
+        <svg class="mark" aria-hidden="true" viewBox="0 0 42 42" fill="none">
+          <g fill="currentColor">
+            <path d="M20 20C2 20 4 0 12 3Q20 6 20 20Z"/>
+            <path d="M22 20C22 2 42 4 39 12Q36 20 22 20Z"/>
+            <path d="M22 22C40 22 38 42 30 39Q22 36 22 22Z"/>
+            <path d="M20 22C20 40 0 38 3 30Q6 22 20 22Z"/>
+          </g>
+        </svg>
+        <span>Aria <span class="lab">Motion Lab</span></span>
+        <span class="section-name">Parts</span>
+      </div>
+      <div class="prefs">
+        <label class="toggle"><input id="quiet" type="checkbox"><span>Reduce motion</span></label>
+        <button type="button" id="dark" class="circle" aria-pressed="false" aria-label="Dark workbench" title="Dark workbench">
+          <svg class="icon" aria-hidden="true"><use href="#night-icon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <aside aria-label="Parts collection">
+      <div class="line rail-title">
+        <h1>Collection</h1>
+        <span id="count" role="status"></span>
+      </div>
+      <div class="tools">
+        <label class="search">
+          <svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>
+          <input type="search" id="query" aria-label="Search parts, tags or credits" placeholder="Find a part or style">
+          <kbd>/</kbd>
+        </label>
+        <button type="button" id="refine" aria-expanded="false" aria-controls="filters" aria-label="Filters and order" title="Filters and order">
+          <svg class="icon" aria-hidden="true"><use href="#filter-icon"/></svg>
+        </button>
+      </div>
+      <form id="filters" hidden>
+        <div id="facets"></div>
+        <label>Order by<select id="sort"><option value="no">Collection order</option><option value="name">Name</option></select></label>
+        <label>Minimum rating<select id="axis"><option value="">Any dimension</option></select></label>
+        <label id="threshold-row" hidden>At least<select id="threshold"></select></label>
+        <button type="reset">Clear all</button>
+      </form>
+      <nav aria-label="Select a part" id="parts"></nav>
+      <div id="empty" hidden>No matches. <button type="button" id="clear">Clear filters</button></div>
+      <p class="rail-note">Original controls · MIT<br>Each runs on its own, offline.</p>
+    </aside>
+    <article aria-labelledby="title" id="article">
+      <div class="line heading">
+        <div>
+          <div id="eyebrow"></div>
+          <h2 id="title" tabindex="-1"></h2>
+          <p id="description"></p>
+        </div>
+        <button type="button" id="export" class="primary">
+          <svg class="icon" aria-hidden="true"><use href="#save-icon"/></svg>
+          <span>Save part</span>
+        </button>
+      </div>
+      <section aria-label="Live control" class="stage" id="stage">
+        <div class="line upper">
+          <span id="style"></span>
+          <div class="pair">
+            <button id="previous" aria-label="Previous part" title="Previous part" class="circle"><svg class="icon" aria-hidden="true"><use href="#left-icon"/></svg></button>
+            <button id="next" aria-label="Next part" title="Next part" class="circle"><svg class="icon" aria-hidden="true"><use href="#right-icon"/></svg></button>
+          </div>
+        </div>
+        <div class="surface"><div id="mount"></div></div>
+        <div class="line lower">
+          <span id="value"></span>
+          <button type="button" id="reset"><svg class="icon" aria-hidden="true"><use href="#reset-icon"/></svg>Reset</button>
+        </div>
+      </section>
+      <p id="action"></p>
+      <div class="adjust">
+        <label id="parameter-label"><span id="parameter-name"></span>
+          <input type="range" id="parameter" aria-labelledby="parameter-name">
+          <span id="setting"></span>
+        </label>
+        <label><span>Speed</span><select id="rate" aria-label="Motion speed">
+          <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option>
+        </select></label>
+      </div>
+      <div role="tablist" aria-label="Part notes" id="tabs">
+        <button role="tab" id="how" aria-selected="true" aria-controls="notes">Design</button>
+        <button role="tab" id="review" aria-selected="false" aria-controls="notes" tabindex="-1">Review</button>
+        <button role="tab" id="use" aria-selected="false" aria-controls="notes" tabindex="-1">Reuse</button>
+        <button role="tab" id="credits" aria-selected="false" aria-controls="notes" tabindex="-1">Credits</button>
+      </div>
+      <section id="notes" role="tabpanel" aria-labelledby="how" tabindex="0"></section>
+      <div id="notice" role="status"></div>
+    </article>
+  </main>
+  <footer class="wrap">Aria Motion Lab · Browser experiments · No external assets or analytics</footer>
+</body>
+</html>
