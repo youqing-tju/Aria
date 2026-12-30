@@ -4833,6 +4833,211 @@
     "reviewed": "2026-12-30"
   },
   {
+    "id": "stitched-tube",
+    "kind": "scene",
+    "title": "Crochet Simulator · A surface one stitch at a time",
+    "creators": [
+      "Tim Hutton · simulator and pattern examples"
+    ],
+    "preview": "https://timhutton.github.io/crochet-simulator/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/timhutton/crochet-simulator",
+    "sourceLabel": "Crochet Simulator repository",
+    "license": {
+      "status": "copyleft",
+      "code": "GPL-3.0 · repository license",
+      "media": "Check external patterns and contributed examples individually",
+      "scope": "The project distributes the version 3 GPL text. The reviewed page does not establish an additional grant for other designers’ patterns. The observation uses the built-in pattern.",
+      "terms": "https://github.com/timhutton/crochet-simulator/blob/b6e1ba1341f9258c7581ae1ebf02d5c56ff22c5b/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "textile",
+        "diagram",
+        "sculptural"
+      ],
+      "interaction": [
+        "hover",
+        "press",
+        "type"
+      ],
+      "motion": [
+        "growth",
+        "rotation",
+        "projection"
+      ],
+      "use": [
+        "simulation",
+        "illustration"
+      ],
+      "technology": [
+        "canvas-2d",
+        "procedural"
+      ]
+    },
+    "observe": "Follow the default chain until it starts to close into a tube. Move the pointer vertically to look into the opening. Toggle inflation, then add a single c under Add stitches and watch the pattern text.",
+    "mechanism": "The thread gains a vertex at a time. Each cross-row stitch refers to an earlier neighbor, giving the line a surface. Springs, damping and weak repulsion let that surface relax. The inflation option applies a small radial force.",
+    "connection": "Pocket loom exposes the last crossing. Cell garden advances a generation at a time. Lasso bundle closes a line to make a group. Compare the first moment a path begins to read as an object.",
+    "related": [
+      "loom",
+      "automaton",
+      "lasso"
+    ],
+    "evidence": [
+      {
+        "label": "Stitches, relaxation and projection",
+        "url": "https://github.com/timhutton/crochet-simulator/blob/b6e1ba1341f9258c7581ae1ebf02d5c56ff22c5b/index.html"
+      },
+      {
+        "label": "Pattern examples",
+        "url": "https://github.com/timhutton/crochet-simulator/blob/b6e1ba1341f9258c7581ae1ebf02d5c56ff22c5b/README.md"
+      },
+      {
+        "label": "Hutton’s profile",
+        "url": "https://github.com/timhutton"
+      }
+    ],
+    "checkNote": "Watched a loose chain develop into a curved mesh. Changed the viewpoint, turned inflation on and off, then added one chain stitch. The pattern field and URL gained the final c.",
+    "advisory": "The solver gives an approximation. A view change, a new stitch and an inflation force can all change the silhouette.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "cloth-cut",
+    "kind": "scene",
+    "title": "Tearable Cloth · When a tug becomes a cut",
+    "creators": [
+      "Adam Brooks (Dissimulate) · original experiment and revision"
+    ],
+    "preview": "https://codepen.io/dissimulate/full/eZxEBO/",
+    "previewCheck": "page",
+    "source": "https://github.com/Dissimulate/Tearable-Cloth",
+    "sourceLabel": "Tearable Cloth repository",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · GitHub implementation",
+      "media": "No separate grant verified for scene graphics or recordings",
+      "scope": "The author’s v2 Pen and GitHub project are distinct publication contexts. CodePen specifies a default for public Pens. No matching grant was established for the checked repository files and no equivalence of releases is assumed."
+    },
+    "tags": {
+      "style": [
+        "textile",
+        "minimal"
+      ],
+      "interaction": [
+        "drag",
+        "press"
+      ],
+      "motion": [
+        "stretch",
+        "gravity",
+        "threshold"
+      ],
+      "use": [
+        "simulation",
+        "illustration"
+      ],
+      "technology": [
+        "canvas-2d",
+        "grid"
+      ]
+    },
+    "observe": "Follow a thread up to its fixed top edge. Compare a gentle tug with a fast pull and a short right-button cut. Let go and see which gaps close again.",
+    "mechanism": "In the repository version, a drag displaces the previous positions of nearby points. Gravity and distance constraints pass that disturbance along the fabric. A long link can break, and the cutting tool can remove nearby connections directly. The gaps become part of the next frame.",
+    "connection": "Tear ticket opens a seam. Privacy zip controls the order in which teeth part. Breathing room redistributes nearby objects without removing them. Decide which interaction should need explicit undo.",
+    "related": [
+      "ticket",
+      "zip",
+      "packing"
+    ],
+    "evidence": [
+      {
+        "label": "Revision by Dissimulate",
+        "url": "https://codepen.io/dissimulate/pen/eZxEBO/"
+      },
+      {
+        "label": "Point and constraint solver",
+        "url": "https://github.com/dissimulate/Tearable-Cloth/blob/39400eacc327c5f0c317f5bcbb6642084e6eec1f/Cloth.js"
+      },
+      {
+        "label": "Controls and project credit",
+        "url": "https://github.com/dissimulate/Tearable-Cloth/blob/39400eacc327c5f0c317f5bcbb6642084e6eec1f/index.html"
+      },
+      {
+        "label": "Profile identifying Brooks",
+        "url": "https://github.com/dissimulate"
+      },
+      {
+        "label": "CodePen’s public terms",
+        "url": "https://blog.codepen.io/docs/pens/licensing/"
+      }
+    ],
+    "advisory": "The preview shell and published solver were checked. The live tear gesture was not exercised.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "badge-leash",
+    "kind": "scene",
+    "title": "Ship 2024 · Keep the badge under the fingertip",
+    "creators": [
+      "Paul Henschel at Vercel · interactive badge and engineering walkthrough",
+      "basement.studio · earlier Blender animation credited by Henschel"
+    ],
+    "preview": "https://vercel.com/blog/building-an-interactive-3d-event-badge-with-react-three-fiber",
+    "previewCheck": "page",
+    "source": "https://github.com/pmndrs/react-three-rapier",
+    "sourceLabel": "Rapier bindings used in the walkthrough",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · article demo and event implementation",
+      "media": "No rights inferred for the event design, model, strap texture, wordmark or film",
+      "scope": "The article identifies the earlier studio animation, interactive author and physics stack. The linked libraries are supporting projects. Their licenses do not establish permission for the event code or assets."
+    },
+    "tags": {
+      "style": [
+        "textile",
+        "sculptural"
+      ],
+      "interaction": [
+        "drag",
+        "two-axis"
+      ],
+      "motion": [
+        "gravity",
+        "inertia",
+        "follow-through"
+      ],
+      "use": [
+        "reward",
+        "illustration"
+      ],
+      "technology": [
+        "react",
+        "webgl",
+        "three-js"
+      ]
+    },
+    "observe": "Read the final example in the article. Imagine picking up the lower corner of the badge. Trace the offset from that corner to the center through the drag, then follow the strap after release.",
+    "mechanism": "A grabbed badge switches from a free rigid body to a position controlled by the hand. Preserving the grab offset avoids a jump to the center. Rope joints and a pivot carry the load. A smooth curve through the joint positions makes a continuous strap from a small chain.",
+    "connection": "Slack line changes curvature under tension. Pendulum bookmark leaves a charm behind its pin. Impulse relay preserves string length at contact. Distinguish the moving anchor from the visible curve.",
+    "related": [
+      "cable",
+      "pendulum",
+      "cradle"
+    ],
+    "evidence": [
+      {
+        "label": "Credited studio",
+        "url": "https://basement.studio/"
+      },
+      {
+        "label": "React Three Fiber",
+        "url": "https://github.com/pmndrs/react-three-fiber"
+      }
+    ],
+    "advisory": "The article includes source and an embedded demonstration. No event registration, model download or live WebGL drag was used.",
+    "reviewed": "2026-12-30"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -10017,6 +10222,220 @@
     ],
     "checkNote": "Opened the assist explanation and observed the ring with triangle, circle and square markers. Its central SVG outline passed through curved intermediate shapes. No scored round was needed.",
     "advisory": "The creators call this an experimental guide. No claim about accessibility for a specific viewer follows from this observation.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "cloth-window",
+    "kind": "system",
+    "title": "Compiz windows effect · The grab point leads",
+    "creators": [
+      "Mauro Pepe (hermes83) · GNOME Shell extension",
+      "David Reveman and Mauro Pepe · model file credits",
+      "Kristian Hogsberg · spring model credited in source"
+    ],
+    "preview": "https://youtu.be/G8bAVIB9A7A",
+    "previewCheck": "author-link",
+    "source": "https://github.com/hermes83/compiz-windows-effect",
+    "sourceLabel": "Pepe’s extension repository",
+    "license": {
+      "status": "copyleft",
+      "code": "GPL-3.0-or-later · extension with separate model notice",
+      "media": "No license verified for the demo video or desktop imagery",
+      "scope": "The effect header specifies GPL version 3 or later. The model has Novell and Pepe notices with separate permission and publicity conditions. Retain the applicable notices. Treat the model file and combined extension as distinct review scopes.",
+      "terms": "https://github.com/hermes83/compiz-windows-effect/blob/891f3721a9f8935e6f8b2b01948e0394af2dce48/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "playful",
+        "geometric"
+      ],
+      "interaction": [
+        "drag",
+        "resize"
+      ],
+      "motion": [
+        "elastic",
+        "inertia",
+        "displacement"
+      ],
+      "use": [
+        "layout",
+        "navigation"
+      ],
+      "technology": [
+        "gnome-shell"
+      ]
+    },
+    "observe": "In the developer’s preview follow the leading corner when a window changes direction. Then compare move and resize in the source. Watch for the point that stays under the grip while the far edge catches up.",
+    "mechanism": "The move effect holds the closest point of a four by four spring grid. The renderer interpolates the rest of the surface. A separate resize path handles edges. This lets the drag feel attached at one point while a much larger area bends.",
+    "connection": "Window handoff keeps the moving note identifiable. Bento resize distributes a boundary change through the layout. Magnetic dock moves neighbors around a pointer. Compare how far each grip influences its surroundings.",
+    "related": [
+      "handoff",
+      "bento",
+      "dock"
+    ],
+    "evidence": [
+      {
+        "label": "GNOME listing and video link",
+        "url": "https://extensions.gnome.org/extension/3210/compiz-windows-effect/"
+      },
+      {
+        "label": "Move effect and GPL header",
+        "url": "https://github.com/hermes83/compiz-windows-effect/blob/891f3721a9f8935e6f8b2b01948e0394af2dce48/src/effects/wobbly.js"
+      },
+      {
+        "label": "Spring model credits and terms",
+        "url": "https://github.com/hermes83/compiz-windows-effect/blob/891f3721a9f8935e6f8b2b01948e0394af2dce48/src/effects/wobbly_model.js"
+      },
+      {
+        "label": "Resize behavior",
+        "url": "https://github.com/hermes83/compiz-windows-effect/blob/891f3721a9f8935e6f8b2b01948e0394af2dce48/src/effects/resize.js"
+      },
+      {
+        "label": "Event routing",
+        "url": "https://github.com/hermes83/compiz-windows-effect/blob/891f3721a9f8935e6f8b2b01948e0394af2dce48/extension.js"
+      }
+    ],
+    "advisory": "The listing and README both link this video. Playback was unavailable during review. The implementation notes refer to the pinned code. No shell extension was installed.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "stretch-credit",
+    "kind": "system",
+    "title": "Android EdgeEffect · Give back the stretch first",
+    "creators": [
+      "Android Open Source Project · EdgeEffect and ScrollView",
+      "Android Developers · gesture guidance"
+    ],
+    "preview": "https://developer.android.com/develop/ui/views/touch-and-input/gestures/scroll",
+    "previewCheck": "page",
+    "source": "https://github.com/aosp-mirror/platform_frameworks_base/blob/1cdfff555f4a21f71ccc978290e2e212e2f8b168/core/java/android/widget/EdgeEffect.java",
+    "sourceLabel": "EdgeEffect source",
+    "license": {
+      "status": "permissive",
+      "code": "Apache-2.0 · pinned framework files",
+      "media": "Android documentation and example imagery have their own terms",
+      "scope": "Both framework source files carry Apache 2.0 notices. See the source headers and full license. Documentation links identify behavior across releases and do not license screenshots.",
+      "terms": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "tags": {
+      "style": [
+        "minimal"
+      ],
+      "interaction": [
+        "pull",
+        "flick",
+        "scroll"
+      ],
+      "motion": [
+        "stretch",
+        "elastic",
+        "threshold"
+      ],
+      "use": [
+        "navigation",
+        "reading"
+      ],
+      "technology": [
+        "android"
+      ]
+    },
+    "observe": "Read the stretch overscroll section. Imagine pulling past the first item, lifting, then touching the list again before it settles. Separate the distance that removes the stretch from the distance that moves the rows.",
+    "mechanism": "A new touch can catch the returning edge. In the opposite direction the list first consumes motion to relax the edge, then passes any distance left to scrolling. Near rest the spring can switch to a short linear finish to avoid a drawn-out tail.",
+    "connection": "Scroll tide lets a wave settle after progress is known. Elastic scrub shows distance under tension. Schedule cascade passes unused room down the list. Identify which movement must finish before the next begins.",
+    "related": [
+      "tide",
+      "elastic",
+      "cascade"
+    ],
+    "evidence": [
+      {
+        "label": "ScrollView distance handling",
+        "url": "https://github.com/aosp-mirror/platform_frameworks_base/blob/1cdfff555f4a21f71ccc978290e2e212e2f8b168/core/java/android/widget/ScrollView.java"
+      },
+      {
+        "label": "Android 12 behavior change",
+        "url": "https://developer.android.com/about/versions/12/behavior-changes-all"
+      },
+      {
+        "label": "EdgeEffect API",
+        "url": "https://developer.android.com/reference/android/widget/EdgeEffect"
+      }
+    ],
+    "advisory": "The device sequence is a reading prompt drawn from the platform guide and source. No Android gesture or app performance was measured.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "release-forecast",
+    "kind": "system",
+    "title": "Fluid Interfaces · Land beyond the release point",
+    "creators": [
+      "Nathan Gitter · independent Swift demonstrations",
+      "Apple Human Interface team · WWDC 2018 reference"
+    ],
+    "preview": "https://github.com/nathangitter/fluid-interfaces",
+    "previewCheck": "page",
+    "source": "https://github.com/nathangitter/fluid-interfaces/blob/da5c66cc5f7986339ed29c6b6d995bbd1f8b0a8b/FluidInterfaces/FluidInterfaces/Pip.swift",
+    "sourceLabel": "Gitter’s picture-in-picture source",
+    "license": {
+      "status": "permissive",
+      "code": "Apache-2.0 · Gitter’s project",
+      "media": "Apple footage, interface designs and marks require independent review",
+      "scope": "The repository identifies its own implementation and Apache 2.0 notice. It credits Apple’s session as design inspiration. The projection and thresholds here describe Gitter’s examples and imply no license for Apple’s work.",
+      "terms": "https://github.com/nathangitter/fluid-interfaces/blob/da5c66cc5f7986339ed29c6b6d995bbd1f8b0a8b/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "geometric"
+      ],
+      "interaction": [
+        "drag",
+        "flick",
+        "hold"
+      ],
+      "motion": [
+        "inertia",
+        "snap",
+        "elastic"
+      ],
+      "use": [
+        "layout",
+        "navigation",
+        "selection"
+      ],
+      "technology": [
+        "uikit",
+        "animated-gif"
+      ]
+    },
+    "observe": "Compare the pause, momentum and picture-in-picture clips in the README. Consider two releases from the same spot with different velocities. Which example can send the object to a different corner?",
+    "mechanism": "One example looks for a sudden loss of speed to recognize a pause. Another uses the sign of release velocity to open or close a panel. The floating view projects travel along both axes and springs to the corner nearest the projected stop.",
+    "connection": "Anchor grid commits to a destination. Magnet clasp makes its capture threshold visible. Edge pocket preserves a grip through reversal. Compare a target chosen during travel with one inferred at release.",
+    "related": [
+      "anchor",
+      "clasp",
+      "pocket"
+    ],
+    "evidence": [
+      {
+        "label": "Apple’s original talk",
+        "url": "https://developer.apple.com/videos/play/wwdc2018/803/"
+      },
+      {
+        "label": "Acceleration pause",
+        "url": "https://github.com/nathangitter/fluid-interfaces/blob/da5c66cc5f7986339ed29c6b6d995bbd1f8b0a8b/FluidInterfaces/FluidInterfaces/Acceleration.swift"
+      },
+      {
+        "label": "Momentum and direction",
+        "url": "https://github.com/nathangitter/fluid-interfaces/blob/da5c66cc5f7986339ed29c6b6d995bbd1f8b0a8b/FluidInterfaces/FluidInterfaces/Momentum.swift"
+      },
+      {
+        "label": "Project credits",
+        "url": "https://github.com/nathangitter/fluid-interfaces/blob/da5c66cc5f7986339ed29c6b6d995bbd1f8b0a8b/README.md"
+      }
+    ],
+    "advisory": "The GIF references, talk transcript and Swift implementation were checked. The iOS project was not built or run.",
     "reviewed": "2026-12-30"
   }
 ]

@@ -253,3 +253,13 @@ Moved the light in Case’s opening example. In Becher’s simulator a vertex ed
 76 scenes and 77 UI sets. 130 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 154 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/0febf8bb6f05aa16246101ddc1acb671ddfd62c6) · 876113 bytes · SHA-256 `8d381f7796df3de4f32c70f6b0f8d7b6b58c8efb7b8b1d96cd82daab2bc5d626`
+
+## 159 references · Where the grip meets the surface
+
+[stitched-tube](THEMES.md#stitched-tube) · [cloth-cut](THEMES.md#cloth-cut) · [badge-leash](THEMES.md#badge-leash) · [cloth-window](THEMES.md#cloth-window) · [stretch-credit](THEMES.md#stretch-credit) · [release-forecast](THEMES.md#release-forecast)
+
+Changed the crochet viewpoint, toggled inflation and appended one chain stitch. The cloth solver and badge walkthrough explain different ways to preserve a grip. The GNOME move effect and its spring model carry separate notices. Its video remains a creator link. Android and iOS examples were checked through documentation and source. Desktop and device effects were not installed or run.
+
+79 scenes and 80 UI sets. 130 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 155 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/54c2f576183330ee1a829fce92fdb59038f501c7) · 891016 bytes · SHA-256 `43fa585ee2a38c84642440c508bd41d1f2270f8e25874dee0e2e0aeaec9a41d5`

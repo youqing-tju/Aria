@@ -1,6 +1,6 @@
 # Theme field guide
 
-76 whole animated scenes and 77 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+79 whole animated scenes and 80 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,12 +8,12 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 78 | Playback or gesture observed | 45 |
-| Project declaration | 7 | Page or shell checked | 105 |
-| Conflicting terms | 4 | Creator link only | 3 |
-| Copyleft | 9 |  |  |
+| Permissive notice or public domain dedication | 80 | Playback or gesture observed | 46 |
+| Project declaration | 7 | Page or shell checked | 109 |
+| Conflicting terms | 4 | Creator link only | 4 |
+| Copyleft | 11 |  |  |
 | Restricted or no grant | 17 |  |  |
-| Unknown | 38 |  |  |
+| Unknown | 40 |  |  |
 
 ## Animated scenes
 
@@ -95,6 +95,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [sight-fan](#sight-fan) | Sight & Light · Let a corner cast a soft edge | CC0 1.0 · creator’s waiver |
 | [focus-interval](#focus-interval) | Cameras and Lenses · A point inside a band | Unknown · interactive diagrams |
 | [axicon-ring](#axicon-ring) | Ray Optics · The radius between two beams | Apache-2.0 · simulator and gallery |
+| [stitched-tube](#stitched-tube) | Crochet Simulator · A surface one stitch at a time | GPL-3.0 · repository license |
+| [cloth-cut](#cloth-cut) | Tearable Cloth · When a tug becomes a cut | Unknown · GitHub implementation |
+| [badge-leash](#badge-leash) | Ship 2024 · Keep the badge under the fingertip | Unknown · article demo and event implementation |
 
 ## UI motion sets
 
@@ -177,6 +180,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [gamut-split](#gamut-split) | OKLCH · A swatch opens at the gamut edge | MIT · repository |
 | [contrast-stop](#contrast-stop) | Leonardo · A moving target and its nearest gray | Apache-2.0 · project code |
 | [hue-alphabet](#hue-alphabet) | Color · A hue you can trace by outline | Unknown · interactive color exercise |
+| [cloth-window](#cloth-window) | Compiz windows effect · The grab point leads | GPL-3.0-or-later · extension with separate model notice |
+| [stretch-credit](#stretch-credit) | Android EdgeEffect · Give back the stretch first | Apache-2.0 · pinned framework files |
+| [release-forecast](#release-forecast) | Fluid Interfaces · Land beyond the release point | Apache-2.0 · Gitter’s project |
 
 ## canvas-cycle
 
@@ -2873,6 +2879,114 @@ The official About page covers the simulator and gallery under Apache 2.0. The g
 - Motion · Displacement, Projection, Aperture
 - Use · Simulation, Color
 - Technology · Paths, Procedural
+
+## stitched-tube
+
+**Crochet Simulator · A surface one stitch at a time** · Animated scenes
+
+Tim Hutton · simulator and pattern examples
+
+[Local guide](index.html#theme/stitched-tube) · [External preview](https://timhutton.github.io/crochet-simulator/) · [Crochet Simulator repository](https://github.com/timhutton/crochet-simulator) · [Stitches, relaxation and projection](https://github.com/timhutton/crochet-simulator/blob/b6e1ba1341f9258c7581ae1ebf02d5c56ff22c5b/index.html) · [Pattern examples](https://github.com/timhutton/crochet-simulator/blob/b6e1ba1341f9258c7581ae1ebf02d5c56ff22c5b/README.md) · [Hutton’s profile](https://github.com/timhutton) · [License evidence](https://github.com/timhutton/crochet-simulator/blob/b6e1ba1341f9258c7581ae1ebf02d5c56ff22c5b/LICENSE)
+
+Reviewed 2026-12-30 UTC · Watched a loose chain develop into a curved mesh. Changed the viewpoint, turned inflation on and off, then added one chain stitch. The pattern field and URL gained the final c.
+
+The solver gives an approximation. A view change, a new stitch and an inflation force can all change the silhouette.
+
+**Watch**
+
+Follow the default chain until it starts to close into a tube. Move the pointer vertically to look into the opening. Toggle inflation, then add a single c under Add stitches and watch the pattern text.
+
+The thread gains a vertex at a time. Each cross-row stitch refers to an earlier neighbor, giving the line a surface. Springs, damping and weak repulsion let that surface relax. The inflation option applies a small radial force.
+
+**Compare locally**
+
+Pocket loom exposes the last crossing. Cell garden advances a generation at a time. Lasso bundle closes a line to make a group. Compare the first moment a path begins to read as an object.
+
+[77 · Pocket loom](index.html#loom) · [76 · Cell garden](index.html#automaton) · [40 · Lasso bundle](index.html#lasso)
+
+**Rights**
+
+Code · GPL-3.0 · repository license / Media · Check external patterns and contributed examples individually
+
+The project distributes the version 3 GPL text. The reviewed page does not establish an additional grant for other designers’ patterns. The observation uses the built-in pattern.
+
+- Style · Textile, Diagram, Sculptural
+- Input · Hover, Press, Type
+- Motion · Growth, Rotation, Projection
+- Use · Simulation, Illustration
+- Technology · Canvas 2D, Procedural
+
+## cloth-cut
+
+**Tearable Cloth · When a tug becomes a cut** · Animated scenes
+
+Adam Brooks (Dissimulate) · original experiment and revision
+
+[Local guide](index.html#theme/cloth-cut) · [External preview](https://codepen.io/dissimulate/full/eZxEBO/) · [Tearable Cloth repository](https://github.com/Dissimulate/Tearable-Cloth) · [Revision by Dissimulate](https://codepen.io/dissimulate/pen/eZxEBO/) · [Point and constraint solver](https://github.com/dissimulate/Tearable-Cloth/blob/39400eacc327c5f0c317f5bcbb6642084e6eec1f/Cloth.js) · [Controls and project credit](https://github.com/dissimulate/Tearable-Cloth/blob/39400eacc327c5f0c317f5bcbb6642084e6eec1f/index.html) · [Profile identifying Brooks](https://github.com/dissimulate) · [CodePen’s public terms](https://blog.codepen.io/docs/pens/licensing/)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The preview shell and published solver were checked. The live tear gesture was not exercised.
+
+**Watch**
+
+Follow a thread up to its fixed top edge. Compare a gentle tug with a fast pull and a short right-button cut. Let go and see which gaps close again.
+
+In the repository version, a drag displaces the previous positions of nearby points. Gravity and distance constraints pass that disturbance along the fabric. A long link can break, and the cutting tool can remove nearby connections directly. The gaps become part of the next frame.
+
+**Compare locally**
+
+Tear ticket opens a seam. Privacy zip controls the order in which teeth part. Breathing room redistributes nearby objects without removing them. Decide which interaction should need explicit undo.
+
+[13 · Tear ticket](index.html#ticket) · [9 · Privacy zip](index.html#zip) · [72 · Breathing room](index.html#packing)
+
+**Rights**
+
+Code · Unknown · GitHub implementation / Media · No separate grant verified for scene graphics or recordings
+
+The author’s v2 Pen and GitHub project are distinct publication contexts. CodePen specifies a default for public Pens. No matching grant was established for the checked repository files and no equivalence of releases is assumed.
+
+- Style · Textile, Minimal
+- Input · Drag, Press
+- Motion · Stretch, Gravity, Threshold
+- Use · Simulation, Illustration
+- Technology · Canvas 2D, Grid
+
+## badge-leash
+
+**Ship 2024 · Keep the badge under the fingertip** · Animated scenes
+
+Paul Henschel at Vercel · interactive badge and engineering walkthrough / basement.studio · earlier Blender animation credited by Henschel
+
+[Local guide](index.html#theme/badge-leash) · [External preview](https://vercel.com/blog/building-an-interactive-3d-event-badge-with-react-three-fiber) · [Rapier bindings used in the walkthrough](https://github.com/pmndrs/react-three-rapier) · [Credited studio](https://basement.studio/) · [React Three Fiber](https://github.com/pmndrs/react-three-fiber)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The article includes source and an embedded demonstration. No event registration, model download or live WebGL drag was used.
+
+**Watch**
+
+Read the final example in the article. Imagine picking up the lower corner of the badge. Trace the offset from that corner to the center through the drag, then follow the strap after release.
+
+A grabbed badge switches from a free rigid body to a position controlled by the hand. Preserving the grab offset avoids a jump to the center. Rope joints and a pivot carry the load. A smooth curve through the joint positions makes a continuous strap from a small chain.
+
+**Compare locally**
+
+Slack line changes curvature under tension. Pendulum bookmark leaves a charm behind its pin. Impulse relay preserves string length at contact. Distinguish the moving anchor from the visible curve.
+
+[69 · Slack line](index.html#cable) · [47 · Pendulum bookmark](index.html#pendulum) · [65 · Impulse relay](index.html#cradle)
+
+**Rights**
+
+Code · Unknown · article demo and event implementation / Media · No rights inferred for the event design, model, strap texture, wordmark or film
+
+The article identifies the earlier studio animation, interactive author and physics stack. The linked libraries are supporting projects. Their licenses do not establish permission for the event code or assets.
+
+- Style · Textile, Sculptural
+- Input · Drag, Two axes
+- Motion · Gravity, Inertia, Follow-through
+- Use · Reward, Illustration
+- Technology · React, WebGL, Three.js
 
 ## mochi-clay
 
@@ -5589,3 +5703,113 @@ The authors credit the collaboration on the exercise and describe the later touc
 - Motion · Morph, Rotation, Tracking
 - Use · Color, Comparison, Selection
 - Technology · SVG, Paths
+
+## cloth-window
+
+**Compiz windows effect · The grab point leads** · UI motion sets
+
+Mauro Pepe (hermes83) · GNOME Shell extension / David Reveman and Mauro Pepe · model file credits / Kristian Hogsberg · spring model credited in source
+
+[Local guide](index.html#theme/cloth-window) · [External preview](https://youtu.be/G8bAVIB9A7A) · [Pepe’s extension repository](https://github.com/hermes83/compiz-windows-effect) · [GNOME listing and video link](https://extensions.gnome.org/extension/3210/compiz-windows-effect/) · [Move effect and GPL header](https://github.com/hermes83/compiz-windows-effect/blob/891f3721a9f8935e6f8b2b01948e0394af2dce48/src/effects/wobbly.js) · [Spring model credits and terms](https://github.com/hermes83/compiz-windows-effect/blob/891f3721a9f8935e6f8b2b01948e0394af2dce48/src/effects/wobbly_model.js) · [Resize behavior](https://github.com/hermes83/compiz-windows-effect/blob/891f3721a9f8935e6f8b2b01948e0394af2dce48/src/effects/resize.js) · [Event routing](https://github.com/hermes83/compiz-windows-effect/blob/891f3721a9f8935e6f8b2b01948e0394af2dce48/extension.js) · [License evidence](https://github.com/hermes83/compiz-windows-effect/blob/891f3721a9f8935e6f8b2b01948e0394af2dce48/LICENSE)
+
+Reviewed 2026-12-30 UTC · Creator link checked.
+
+Preview supplied by the creator. The live page was unavailable to the text reader.
+
+The listing and README both link this video. Playback was unavailable during review. The implementation notes refer to the pinned code. No shell extension was installed.
+
+**Watch**
+
+In the developer’s preview follow the leading corner when a window changes direction. Then compare move and resize in the source. Watch for the point that stays under the grip while the far edge catches up.
+
+The move effect holds the closest point of a four by four spring grid. The renderer interpolates the rest of the surface. A separate resize path handles edges. This lets the drag feel attached at one point while a much larger area bends.
+
+**Compare locally**
+
+Window handoff keeps the moving note identifiable. Bento resize distributes a boundary change through the layout. Magnetic dock moves neighbors around a pointer. Compare how far each grip influences its surroundings.
+
+[36 · Window handoff](index.html#handoff) · [37 · Bento resize](index.html#bento) · [42 · Magnetic dock](index.html#dock)
+
+**Rights**
+
+Code · GPL-3.0-or-later · extension with separate model notice / Media · No license verified for the demo video or desktop imagery
+
+The effect header specifies GPL version 3 or later. The model has Novell and Pepe notices with separate permission and publicity conditions. Retain the applicable notices. Treat the model file and combined extension as distinct review scopes.
+
+- Style · Playful, Geometric
+- Input · Drag, Resize
+- Motion · Elastic, Inertia, Displacement
+- Use · Layout, Navigation
+- Technology · GNOME Shell
+
+## stretch-credit
+
+**Android EdgeEffect · Give back the stretch first** · UI motion sets
+
+Android Open Source Project · EdgeEffect and ScrollView / Android Developers · gesture guidance
+
+[Local guide](index.html#theme/stretch-credit) · [External preview](https://developer.android.com/develop/ui/views/touch-and-input/gestures/scroll) · [EdgeEffect source](https://github.com/aosp-mirror/platform_frameworks_base/blob/1cdfff555f4a21f71ccc978290e2e212e2f8b168/core/java/android/widget/EdgeEffect.java) · [ScrollView distance handling](https://github.com/aosp-mirror/platform_frameworks_base/blob/1cdfff555f4a21f71ccc978290e2e212e2f8b168/core/java/android/widget/ScrollView.java) · [Android 12 behavior change](https://developer.android.com/about/versions/12/behavior-changes-all) · [EdgeEffect API](https://developer.android.com/reference/android/widget/EdgeEffect) · [License evidence](https://www.apache.org/licenses/LICENSE-2.0)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The device sequence is a reading prompt drawn from the platform guide and source. No Android gesture or app performance was measured.
+
+**Watch**
+
+Read the stretch overscroll section. Imagine pulling past the first item, lifting, then touching the list again before it settles. Separate the distance that removes the stretch from the distance that moves the rows.
+
+A new touch can catch the returning edge. In the opposite direction the list first consumes motion to relax the edge, then passes any distance left to scrolling. Near rest the spring can switch to a short linear finish to avoid a drawn-out tail.
+
+**Compare locally**
+
+Scroll tide lets a wave settle after progress is known. Elastic scrub shows distance under tension. Schedule cascade passes unused room down the list. Identify which movement must finish before the next begins.
+
+[46 · Scroll tide](index.html#tide) · [18 · Elastic scrub](index.html#elastic) · [39 · Schedule cascade](index.html#cascade)
+
+**Rights**
+
+Code · Apache-2.0 · pinned framework files / Media · Android documentation and example imagery have their own terms
+
+Both framework source files carry Apache 2.0 notices. See the source headers and full license. Documentation links identify behavior across releases and do not license screenshots.
+
+- Style · Minimal
+- Input · Pull, Flick, Scroll
+- Motion · Stretch, Elastic, Threshold
+- Use · Navigation, Reading
+- Technology · Android
+
+## release-forecast
+
+**Fluid Interfaces · Land beyond the release point** · UI motion sets
+
+Nathan Gitter · independent Swift demonstrations / Apple Human Interface team · WWDC 2018 reference
+
+[Local guide](index.html#theme/release-forecast) · [External preview](https://github.com/nathangitter/fluid-interfaces) · [Gitter’s picture-in-picture source](https://github.com/nathangitter/fluid-interfaces/blob/da5c66cc5f7986339ed29c6b6d995bbd1f8b0a8b/FluidInterfaces/FluidInterfaces/Pip.swift) · [Apple’s original talk](https://developer.apple.com/videos/play/wwdc2018/803/) · [Acceleration pause](https://github.com/nathangitter/fluid-interfaces/blob/da5c66cc5f7986339ed29c6b6d995bbd1f8b0a8b/FluidInterfaces/FluidInterfaces/Acceleration.swift) · [Momentum and direction](https://github.com/nathangitter/fluid-interfaces/blob/da5c66cc5f7986339ed29c6b6d995bbd1f8b0a8b/FluidInterfaces/FluidInterfaces/Momentum.swift) · [Project credits](https://github.com/nathangitter/fluid-interfaces/blob/da5c66cc5f7986339ed29c6b6d995bbd1f8b0a8b/README.md) · [License evidence](https://github.com/nathangitter/fluid-interfaces/blob/da5c66cc5f7986339ed29c6b6d995bbd1f8b0a8b/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The GIF references, talk transcript and Swift implementation were checked. The iOS project was not built or run.
+
+**Watch**
+
+Compare the pause, momentum and picture-in-picture clips in the README. Consider two releases from the same spot with different velocities. Which example can send the object to a different corner?
+
+One example looks for a sudden loss of speed to recognize a pause. Another uses the sign of release velocity to open or close a panel. The floating view projects travel along both axes and springs to the corner nearest the projected stop.
+
+**Compare locally**
+
+Anchor grid commits to a destination. Magnet clasp makes its capture threshold visible. Edge pocket preserves a grip through reversal. Compare a target chosen during travel with one inferred at release.
+
+[23 · Anchor grid](index.html#anchor) · [14 · Magnet clasp](index.html#clasp) · [6 · Edge pocket](index.html#pocket)
+
+**Rights**
+
+Code · Apache-2.0 · Gitter’s project / Media · Apple footage, interface designs and marks require independent review
+
+The repository identifies its own implementation and Apache 2.0 notice. It credits Apple’s session as design inspiration. The projection and thresholds here describe Gitter’s examples and imply no license for Apple’s work.
+
+- Style · Minimal, Geometric
+- Input · Drag, Flick, Hold
+- Motion · Inertia, Snap, Elastic
+- Use · Layout, Navigation, Selection
+- Technology · UIKit, Animated GIF
