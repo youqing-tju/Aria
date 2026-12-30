@@ -1,6 +1,6 @@
 # Theme field guide
 
-49 whole animated scenes and 50 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+52 whole animated scenes and 53 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,12 +8,12 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 56 | Playback or gesture observed | 28 |
-| Project declaration | 5 | Page or shell checked | 69 |
+| Permissive notice or public domain dedication | 59 | Playback or gesture observed | 29 |
+| Project declaration | 5 | Page or shell checked | 74 |
 | Conflicting terms | 3 | Creator link only | 2 |
 | Copyleft | 5 |  |  |
-| Restricted or no grant | 11 |  |  |
-| Unknown | 19 |  |  |
+| Restricted or no grant | 13 |  |  |
+| Unknown | 20 |  |  |
 
 ## Animated scenes
 
@@ -68,6 +68,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [pool-light](#pool-light) | WebGL Water · Three ways to touch a pool | MIT · notice in the demo and simulation source |
 | [box-to-current](#box-to-current) | Fluid Particles · A container becomes a current | MIT · project software |
 | [eroded-valleys](#eroded-valleys) | Hydraulic Erosion · Hold to see the old ridge | MIT · README declaration |
+| [resting-cat](#resting-cat) | oneko.js · A companion leaves room | MIT · web script |
+| [neighborhood-flight](#neighborhood-flight) | Flocking · A turn without a leader | CC BY-NC-SA 4.0 · example |
+| [jointed-drawings](#jointed-drawings) | Animated Drawings · Keep the uneven limbs | MIT · archived implementation |
 
 ## UI motion sets
 
@@ -123,6 +126,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [edge-meniscus](#edge-meniscus) | Liquid Swipe · A page edge follows the hand | MIT · iOS and Android libraries |
 | [refresh-breakaway](#refresh-breakaway) | WaveSwipeRefreshLayout · A drop releases a spinner | Apache-2.0 · project notice in README |
 | [wave-gauges](#wave-gauges) | YPWaveView · Progress beneath two crests | Apache-2.0 · Android library |
+| [expression-rail](#expression-rail) | SmileyRating · An expression between choices | Apache-2.0 · Android library |
+| [paired-reactions](#paired-reactions) | Teams · When two reactions meet | No product source grant identified |
+| [parallel-faces](#parallel-faces) | Duolingo · Two clocks in one face | Unknown · lesson implementation |
 
 ## canvas-cycle
 
@@ -1863,6 +1869,112 @@ The README refers to a license file. A matching standalone grant was not verifie
 - Motion · Displacement, Reveal
 - Use · Comparison, Simulation
 - Technology · Three.js, WebGL, Procedural
+
+## resting-cat
+
+**oneko.js · A companion leaves room** · Animated scenes
+
+Ari (adryd) · web adaptation of Neko
+
+[Local guide](index.html#theme/resting-cat) · [External preview](https://adryd.com/) · [Author’s repository and history](https://github.com/adryd325/oneko.js) · [Alert, pursuit and reduced motion](https://github.com/adryd325/oneko.js/blob/d41f4e5101a0d8aacb6f0f26847ce3c235383a14/oneko.js) · [Lineage and sprite option](https://github.com/adryd325/oneko.js/blob/d41f4e5101a0d8aacb6f0f26847ce3c235383a14/README.md) · [License evidence](https://github.com/adryd325/oneko.js/blob/d41f4e5101a0d8aacb6f0f26847ce3c235383a14/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The original page showed the sleeping cat. Moving the pointer twice did not confirm pursuit in this browser. The distances and wake sequence come from the pinned script.
+
+**Watch**
+
+Find the tiny cat on the author’s page. Leave it alone, then move far across the page. Watch for the alert pose before the first running step and the gap left around the destination.
+
+The script retests distance every 100 ms. Inside 48 pixels it can switch to idle poses. The sprite ignores pointer hits, even when it crosses a link. Reduced motion skips creation. A sleeping pose still uses a timer, so a quiet host needs a separate suspension policy.
+
+**Compare locally**
+
+Cat nap changes mood at an explicit tap. Wind-up walker keeps one foot planted through a step. Magnetic dock reacts to proximity. Try marking the point where following a pointer would obstruct its destination.
+
+[80 · Cat nap](index.html#nap) · [98 · Wind-up walker](index.html#walker) · [42 · Magnetic dock](index.html#dock)
+
+**Rights**
+
+Code · MIT · web script / Media · Unknown · sprite artwork
+
+The author credits an earlier desktop program. Trace the drawing separately or design a fresh sprite before shipping a companion.
+
+- Style · Pixel, Playful, Retro
+- Input · Hover, Two axes, Automatic
+- Motion · Tracking, Threshold, Sequence
+- Use · Illustration, Availability
+- Technology · Pixel art, CSS, DOM layers
+
+## neighborhood-flight
+
+**Flocking · A turn without a leader** · Animated scenes
+
+Darren Kessner · revision / p5.js contributors and Processing Foundation · maintenance / Daniel Shiffman · teaching example / Craig W. Reynolds · Boids model
+
+[Local guide](index.html#theme/neighborhood-flight) · [External preview](https://p5js.org/examples/Classes-And-Objects-Flocking/) · [Published sketch code](https://github.com/processing/p5.js-website/blob/418037483972bbc72c96309247bc6d1d24be0cf1/src/content/examples/en/13_Classes_And_Objects/03_Flocking/code.js) · [Credit and revision history](https://github.com/processing/p5.js-website/blob/418037483972bbc72c96309247bc6d1d24be0cf1/src/content/examples/en/13_Classes_And_Objects/03_Flocking/description.mdx) · [Reynolds’s three steering diagrams](https://www.red3d.com/cwr/boids/) · [Autonomous agents chapter](https://natureofcode.com/autonomous-agents/) · [License evidence](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Reviewed 2026-12-30 UTC · In the original p5.js canvas, dragged through open space and saw a new triangle near the pointer while the flock continued moving. Stop sketch cleared the preview.
+
+**Watch**
+
+Drag a short stroke away from the main flock. Follow the triangles nearest the stroke, then one on the far side. Stop the sketch before drawing again to compare with a fresh start.
+
+Each triangle turns toward nearby headings and positions within 50 canvas units. Inside 25, a stronger separation force pushes close neighbors apart. The bend travels as neighbors change. It can look choreographed without a timeline or a designated leader.
+
+**Compare locally**
+
+Breathing room separates neighbors under pressure. Constellation search gives survivors a common target. Cell garden advances local rules in visible steps. Compare how far a single change can propagate in each one.
+
+[72 · Breathing room](index.html#packing) · [24 · Constellation search](index.html#constellation) · [76 · Cell garden](index.html#automaton)
+
+**Rights**
+
+Code · CC BY-NC-SA 4.0 · example / Media · See example attribution · separate library terms
+
+The example page credits the revision under a noncommercial share-alike license. The library’s license alone cannot clear this sketch for inclusion in a product.
+
+- Style · Geometric, Playful, Natural
+- Input · Drag, Automatic
+- Motion · Flow, Rotation, Particles
+- Use · Grouping, Simulation
+- Technology · Canvas 2D, Procedural
+
+## jointed-drawings
+
+**Animated Drawings · Keep the uneven limbs** · Animated scenes
+
+Harrison Jesse Smith · project and code at Meta AI / Qingyuan Zheng, Yifei Li, Somya Jain and Jessica K. Hodgins · paper coauthors
+
+[Local guide](index.html#theme/jointed-drawings) · [External preview](https://github.com/facebookresearch/AnimatedDrawings) · [Creator’s account and paper](https://www.hjessmith.com/) · [How planes and depth drivers work](https://github.com/facebookresearch/AnimatedDrawings/blob/b859684857519c7424da51a0b0862fbd1fd258f4/examples/config/README.md) · [One body mapping](https://github.com/facebookresearch/AnimatedDrawings/blob/b859684857519c7424da51a0b0862fbd1fd258f4/examples/config/retarget/fair1_ppf.yaml) · [Retargeting implementation](https://github.com/facebookresearch/AnimatedDrawings/blob/b859684857519c7424da51a0b0862fbd1fd258f4/animated_drawings/model/retargeter.py) · [License evidence](https://github.com/facebookresearch/AnimatedDrawings/blob/b859684857519c7424da51a0b0862fbd1fd258f4/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The original repository is archived. This entry points to its published examples. The creator’s later independent project has its own terms.
+
+**Watch**
+
+Watch a wrist pass the torso in the repository examples. Follow the height of the hand, then watch which edge disappears. Compare a second body with different arm lengths at the same phase.
+
+The mapping projects groups of joints onto planes and transfers the direction of each bone to a flat rig. Separate depth cues order overlapping body parts. Preserving a drawing’s proportions and deciding which limb is on top are two distinct decisions.
+
+**Compare locally**
+
+Scissor lift preserves bar length as its joints rotate. Paper gyroscope changes the order of overlapping parts. Origami heart offsets the two sides of a silhouette. Check which cue keeps the pose readable at its narrowest.
+
+[71 · Scissor lift](index.html#lift) · [63 · Paper gyroscope](index.html#gyro) · [15 · Origami heart](index.html#heart)
+
+**Rights**
+
+Code · MIT · archived implementation / Media · Unknown here · drawings, motion clips and recordings
+
+The software notice alone does not establish rights to a participant’s drawing, motion capture, dataset or model weights. Review the published figures without uploading a personal drawing.
+
+- Style · Ink, Playful, Collage
+- Input · Automatic
+- Motion · Projection, Rotation, Depth
+- Use · Illustration, Storytelling
+- Technology · Projection, Layers, Procedural
 
 ## mochi-clay
 
@@ -3607,3 +3719,111 @@ The repository includes the license and an author notice. Use the examples for c
 - Motion · Wave, Flow
 - Use · Progress, Display
 - Technology · Android, Paths
+
+## expression-rail
+
+**SmileyRating · An expression between choices** · UI motion sets
+
+Sujith Niraikulathan · Android implementation / Bill Labus for Stripe · credited design concept
+
+[Local guide](index.html#theme/expression-rail) · [External preview](https://github.com/sujithkanna/SmileyRating) · [Path interpolation and touch handling](https://github.com/sujithkanna/SmileyRating/blob/8672206af4a1dc13b37dd6bda5defe0ea052754b/smilerating/src/main/java/com/hsalf/smileyrating/SmileyRating.java) · [Original concept credited by the developer](https://dribbble.com/shots/2790473-Feedback) · [Developer profile](https://github.com/sujithkanna) · [License evidence](https://github.com/sujithkanna/SmileyRating/blob/8672206af4a1dc13b37dd6bda5defe0ea052754b/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The Android source and demo page were checked. No native gestures were run.
+
+**Watch**
+
+Follow the face halfway between two labels in the demo. Watch its expression and the scale of the placeholders, then look for the position where the handle finally settles. Compare an unanswered row with its middle choice.
+
+A continuous fraction interpolates neighboring face paths and colors. The row can settle at one of five choices and keeps an unanswered value outside that scale. Release and cancellation share a handler, so a host that promises cancellation should restore the previous selection explicitly.
+
+**Compare locally**
+
+Soft radio moves one shape between discrete options. Silk slider separates the ripple from its value. Stroke grammar turns a few persistent lines into another sign. Test whether a half-formed face reads as a preview or a submitted rating.
+
+[10 · Soft radio](index.html#membrane) · [17 · Silk slider](index.html#silk) · [30 · Stroke grammar](index.html#glyph)
+
+**Rights**
+
+Code · Apache-2.0 · Android library / Media · Unknown · concept art and demo recording
+
+The repository identifies the design reference separately. The code license does not establish a right to redistribute that design presentation or its branding.
+
+- Style · Playful, Geometric
+- Input · Tap, Drag
+- Motion · Morph, Snap, Threshold
+- Use · Selection, Feedback, Forms
+- Technology · Android, Paths, Color mixing
+
+## paired-reactions
+
+**Teams · When two reactions meet** · UI motion sets
+
+SamCundall and Nico Nuzzaci · Together Emojis concept / Microsoft Teams · chat and meeting surfaces
+
+[Local guide](index.html#theme/paired-reactions) · [External preview](https://techcommunity.microsoft.com/blog/microsoftteamsblog/celebrate-success-using-together-emojis-in-microsoft-teams/3797936) · [Microsoft’s meeting reaction guide](https://support.microsoft.com/en-us/teams/meetings/express-yourself-in-microsoft-teams-meetings-with-live-reactions) · [Emoji picker in chat](https://support.microsoft.com/en-us/teams/chat/send-an-emoji-gif-or-sticker-in-microsoft-teams) · [Related asset collection only](https://github.com/microsoft/fluentui-emoji-animated) · [License evidence](https://www.microsoft.com/en-us/legal/terms-of-use)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+This comparison uses the 2023 announcement and current support text. No messages were sent and present availability of the paired gesture was not tested. Rendering tags describe visible layers.
+
+**Watch**
+
+In the launch article, follow the two successive high fives from opposite sides of a chat. Compare their meeting point with reactions floating up from the bottom while content is shared in a meeting.
+
+Two people’s adjacent messages can form one shared event. A meeting reaction instead starts at the boundary of the presentation and clears the content quickly. The anchor reveals whether a gesture belongs to a pair or to an audience.
+
+**Compare locally**
+
+Magnet clasp makes contact legible. Window handoff changes who holds an object. Milestone medal briefly celebrates the outcome. Try locating the smallest shared area in which both participants could read the gesture.
+
+[14 · Magnet clasp](index.html#clasp) · [36 · Window handoff](index.html#handoff) · [62 · Milestone medal](index.html#medal)
+
+**Rights**
+
+Code · No product source grant identified / Media · Microsoft terms · product art and recordings
+
+Microsoft’s general site terms limit reuse. A license for the separate Fluent Emoji repository does not establish rights to this product interaction or recording. Check the applicable product terms.
+
+- Style · Playful, Sculptural
+- Input · Pick, Tap
+- Motion · Choreography, Impact, Transfer
+- Use · Communication, Reward, Feedback
+- Technology · Layers, Compositing
+
+## parallel-faces
+
+**Duolingo · Two clocks in one face** · UI motion sets
+
+Jasmine Vahidsafa and Kevin Lenzo · design and engineering account / Duolingo · lesson character system
+
+[Local guide](index.html#theme/parallel-faces) · [External preview](https://blog.duolingo.com/world-character-visemes/) · [Team’s account of the character voices](https://blog.duolingo.com/character-voices/) · [Rive state machine documentation](https://rive.app/docs/editor/state-machine/state-machine) · [License evidence](https://www.duolingo.com/terms)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The public engineering diagrams were checked. The lesson runtime and its synchronization were not measured.
+
+**Watch**
+
+Read the two state diagrams side by side. Trace a change of mouth shape during a continuing body pose, then locate the separate reaction after an answer. The diagrams work with sound off.
+
+A viseme represents the visible part of a speech sound. Timed visemes drive one set of states while nods, blinks and lesson outcomes run on another. A common timing format can preserve different silhouettes because each character has its own mouth drawings.
+
+**Compare locally**
+
+Hush bell offsets clapper and shell. Flip-dot status changes only the cells that need to move. Finish loop exchanges a countdown for a result. Compare which layer should keep moving when the meaning changes.
+
+[55 · Hush bell](index.html#hush) · [78 · Flip-dot status](index.html#flipdot) · [54 · Finish loop](index.html#finish)
+
+**Rights**
+
+Code · Unknown · lesson implementation / Media · No grant verified for characters, diagrams or voices
+
+The service terms address app rights. The article explains the workflow without a verified grant for its character files. Rive documentation is a technical reference only.
+
+- Style · Playful, Geometric
+- Input · Automatic, Pick
+- Motion · Morph, Sequence, Choreography
+- Use · Communication, Feedback, Illustration
+- Technology · Rive, Layers

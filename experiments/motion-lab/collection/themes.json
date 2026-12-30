@@ -3096,6 +3096,209 @@
     "reviewed": "2026-12-30"
   },
   {
+    "id": "resting-cat",
+    "kind": "scene",
+    "title": "oneko.js · A companion leaves room",
+    "creators": [
+      "Ari (adryd) · web adaptation of Neko"
+    ],
+    "preview": "https://adryd.com/",
+    "previewCheck": "page",
+    "source": "https://github.com/adryd325/oneko.js",
+    "sourceLabel": "Author’s repository and history",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · web script",
+      "media": "Unknown · sprite artwork",
+      "scope": "The author credits an earlier desktop program. Trace the drawing separately or design a fresh sprite before shipping a companion.",
+      "terms": "https://github.com/adryd325/oneko.js/blob/d41f4e5101a0d8aacb6f0f26847ce3c235383a14/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "pixel",
+        "playful",
+        "retro"
+      ],
+      "interaction": [
+        "hover",
+        "two-axis",
+        "automatic"
+      ],
+      "motion": [
+        "tracking",
+        "threshold",
+        "sequence"
+      ],
+      "use": [
+        "illustration",
+        "availability"
+      ],
+      "technology": [
+        "pixel-art",
+        "css",
+        "layers-dom"
+      ]
+    },
+    "observe": "Find the tiny cat on the author’s page. Leave it alone, then move far across the page. Watch for the alert pose before the first running step and the gap left around the destination.",
+    "mechanism": "The script retests distance every 100 ms. Inside 48 pixels it can switch to idle poses. The sprite ignores pointer hits, even when it crosses a link. Reduced motion skips creation. A sleeping pose still uses a timer, so a quiet host needs a separate suspension policy.",
+    "connection": "Cat nap changes mood at an explicit tap. Wind-up walker keeps one foot planted through a step. Magnetic dock reacts to proximity. Try marking the point where following a pointer would obstruct its destination.",
+    "related": [
+      "nap",
+      "walker",
+      "dock"
+    ],
+    "evidence": [
+      {
+        "label": "Alert, pursuit and reduced motion",
+        "url": "https://github.com/adryd325/oneko.js/blob/d41f4e5101a0d8aacb6f0f26847ce3c235383a14/oneko.js"
+      },
+      {
+        "label": "Lineage and sprite option",
+        "url": "https://github.com/adryd325/oneko.js/blob/d41f4e5101a0d8aacb6f0f26847ce3c235383a14/README.md"
+      }
+    ],
+    "advisory": "The original page showed the sleeping cat. Moving the pointer twice did not confirm pursuit in this browser. The distances and wake sequence come from the pinned script.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "neighborhood-flight",
+    "kind": "scene",
+    "title": "Flocking · A turn without a leader",
+    "creators": [
+      "Darren Kessner · revision",
+      "p5.js contributors and Processing Foundation · maintenance",
+      "Daniel Shiffman · teaching example",
+      "Craig W. Reynolds · Boids model"
+    ],
+    "preview": "https://p5js.org/examples/Classes-And-Objects-Flocking/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/processing/p5.js-website/blob/418037483972bbc72c96309247bc6d1d24be0cf1/src/content/examples/en/13_Classes_And_Objects/03_Flocking/code.js",
+    "sourceLabel": "Published sketch code",
+    "license": {
+      "status": "limited",
+      "code": "CC BY-NC-SA 4.0 · example",
+      "media": "See example attribution · separate library terms",
+      "scope": "The example page credits the revision under a noncommercial share-alike license. The library’s license alone cannot clear this sketch for inclusion in a product.",
+      "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    "tags": {
+      "style": [
+        "geometric",
+        "playful",
+        "natural"
+      ],
+      "interaction": [
+        "drag",
+        "automatic"
+      ],
+      "motion": [
+        "flow",
+        "rotation",
+        "particles"
+      ],
+      "use": [
+        "grouping",
+        "simulation"
+      ],
+      "technology": [
+        "canvas-2d",
+        "procedural"
+      ]
+    },
+    "observe": "Drag a short stroke away from the main flock. Follow the triangles nearest the stroke, then one on the far side. Stop the sketch before drawing again to compare with a fresh start.",
+    "mechanism": "Each triangle turns toward nearby headings and positions within 50 canvas units. Inside 25, a stronger separation force pushes close neighbors apart. The bend travels as neighbors change. It can look choreographed without a timeline or a designated leader.",
+    "connection": "Breathing room separates neighbors under pressure. Constellation search gives survivors a common target. Cell garden advances local rules in visible steps. Compare how far a single change can propagate in each one.",
+    "related": [
+      "packing",
+      "constellation",
+      "automaton"
+    ],
+    "evidence": [
+      {
+        "label": "Credit and revision history",
+        "url": "https://github.com/processing/p5.js-website/blob/418037483972bbc72c96309247bc6d1d24be0cf1/src/content/examples/en/13_Classes_And_Objects/03_Flocking/description.mdx"
+      },
+      {
+        "label": "Reynolds’s three steering diagrams",
+        "url": "https://www.red3d.com/cwr/boids/"
+      },
+      {
+        "label": "Autonomous agents chapter",
+        "url": "https://natureofcode.com/autonomous-agents/"
+      }
+    ],
+    "checkNote": "In the original p5.js canvas, dragged through open space and saw a new triangle near the pointer while the flock continued moving. Stop sketch cleared the preview.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "jointed-drawings",
+    "kind": "scene",
+    "title": "Animated Drawings · Keep the uneven limbs",
+    "creators": [
+      "Harrison Jesse Smith · project and code at Meta AI",
+      "Qingyuan Zheng, Yifei Li, Somya Jain and Jessica K. Hodgins · paper coauthors"
+    ],
+    "preview": "https://github.com/facebookresearch/AnimatedDrawings",
+    "previewCheck": "page",
+    "source": "https://www.hjessmith.com/",
+    "sourceLabel": "Creator’s account and paper",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · archived implementation",
+      "media": "Unknown here · drawings, motion clips and recordings",
+      "scope": "The software notice alone does not establish rights to a participant’s drawing, motion capture, dataset or model weights. Review the published figures without uploading a personal drawing.",
+      "terms": "https://github.com/facebookresearch/AnimatedDrawings/blob/b859684857519c7424da51a0b0862fbd1fd258f4/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "ink",
+        "playful",
+        "collage"
+      ],
+      "interaction": [
+        "automatic"
+      ],
+      "motion": [
+        "projection",
+        "rotation",
+        "depth"
+      ],
+      "use": [
+        "illustration",
+        "storytelling"
+      ],
+      "technology": [
+        "projection",
+        "layers",
+        "procedural"
+      ]
+    },
+    "observe": "Watch a wrist pass the torso in the repository examples. Follow the height of the hand, then watch which edge disappears. Compare a second body with different arm lengths at the same phase.",
+    "mechanism": "The mapping projects groups of joints onto planes and transfers the direction of each bone to a flat rig. Separate depth cues order overlapping body parts. Preserving a drawing’s proportions and deciding which limb is on top are two distinct decisions.",
+    "connection": "Scissor lift preserves bar length as its joints rotate. Paper gyroscope changes the order of overlapping parts. Origami heart offsets the two sides of a silhouette. Check which cue keeps the pose readable at its narrowest.",
+    "related": [
+      "lift",
+      "gyro",
+      "heart"
+    ],
+    "evidence": [
+      {
+        "label": "How planes and depth drivers work",
+        "url": "https://github.com/facebookresearch/AnimatedDrawings/blob/b859684857519c7424da51a0b0862fbd1fd258f4/examples/config/README.md"
+      },
+      {
+        "label": "One body mapping",
+        "url": "https://github.com/facebookresearch/AnimatedDrawings/blob/b859684857519c7424da51a0b0862fbd1fd258f4/examples/config/retarget/fair1_ppf.yaml"
+      },
+      {
+        "label": "Retargeting implementation",
+        "url": "https://github.com/facebookresearch/AnimatedDrawings/blob/b859684857519c7424da51a0b0862fbd1fd258f4/animated_drawings/model/retargeter.py"
+      }
+    ],
+    "advisory": "The original repository is archived. This entry points to its published examples. The creator’s later independent project has its own terms.",
+    "reviewed": "2026-12-30"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -6456,6 +6659,195 @@
       }
     ],
     "advisory": "The documented controls and drawing path were reviewed. No Android render timings were measured.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "expression-rail",
+    "kind": "system",
+    "title": "SmileyRating · An expression between choices",
+    "creators": [
+      "Sujith Niraikulathan · Android implementation",
+      "Bill Labus for Stripe · credited design concept"
+    ],
+    "preview": "https://github.com/sujithkanna/SmileyRating",
+    "previewCheck": "page",
+    "source": "https://github.com/sujithkanna/SmileyRating/blob/8672206af4a1dc13b37dd6bda5defe0ea052754b/smilerating/src/main/java/com/hsalf/smileyrating/SmileyRating.java",
+    "sourceLabel": "Path interpolation and touch handling",
+    "license": {
+      "status": "permissive",
+      "code": "Apache-2.0 · Android library",
+      "media": "Unknown · concept art and demo recording",
+      "scope": "The repository identifies the design reference separately. The code license does not establish a right to redistribute that design presentation or its branding.",
+      "terms": "https://github.com/sujithkanna/SmileyRating/blob/8672206af4a1dc13b37dd6bda5defe0ea052754b/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "playful",
+        "geometric"
+      ],
+      "interaction": [
+        "tap",
+        "drag"
+      ],
+      "motion": [
+        "morph",
+        "snap",
+        "threshold"
+      ],
+      "use": [
+        "selection",
+        "feedback",
+        "forms"
+      ],
+      "technology": [
+        "android",
+        "paths",
+        "color-mixing"
+      ]
+    },
+    "observe": "Follow the face halfway between two labels in the demo. Watch its expression and the scale of the placeholders, then look for the position where the handle finally settles. Compare an unanswered row with its middle choice.",
+    "mechanism": "A continuous fraction interpolates neighboring face paths and colors. The row can settle at one of five choices and keeps an unanswered value outside that scale. Release and cancellation share a handler, so a host that promises cancellation should restore the previous selection explicitly.",
+    "connection": "Soft radio moves one shape between discrete options. Silk slider separates the ripple from its value. Stroke grammar turns a few persistent lines into another sign. Test whether a half-formed face reads as a preview or a submitted rating.",
+    "related": [
+      "membrane",
+      "silk",
+      "glyph"
+    ],
+    "evidence": [
+      {
+        "label": "Original concept credited by the developer",
+        "url": "https://dribbble.com/shots/2790473-Feedback"
+      },
+      {
+        "label": "Developer profile",
+        "url": "https://github.com/sujithkanna"
+      }
+    ],
+    "advisory": "The Android source and demo page were checked. No native gestures were run.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "paired-reactions",
+    "kind": "system",
+    "title": "Teams · When two reactions meet",
+    "creators": [
+      "SamCundall and Nico Nuzzaci · Together Emojis concept",
+      "Microsoft Teams · chat and meeting surfaces"
+    ],
+    "preview": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/celebrate-success-using-together-emojis-in-microsoft-teams/3797936",
+    "previewCheck": "page",
+    "source": "https://support.microsoft.com/en-us/teams/meetings/express-yourself-in-microsoft-teams-meetings-with-live-reactions",
+    "sourceLabel": "Microsoft’s meeting reaction guide",
+    "license": {
+      "status": "limited",
+      "code": "No product source grant identified",
+      "media": "Microsoft terms · product art and recordings",
+      "scope": "Microsoft’s general site terms limit reuse. A license for the separate Fluent Emoji repository does not establish rights to this product interaction or recording. Check the applicable product terms.",
+      "terms": "https://www.microsoft.com/en-us/legal/terms-of-use"
+    },
+    "tags": {
+      "style": [
+        "playful",
+        "sculptural"
+      ],
+      "interaction": [
+        "pick",
+        "tap"
+      ],
+      "motion": [
+        "choreography",
+        "impact",
+        "transfer"
+      ],
+      "use": [
+        "communication",
+        "reward",
+        "feedback"
+      ],
+      "technology": [
+        "layers",
+        "compositing"
+      ]
+    },
+    "observe": "In the launch article, follow the two successive high fives from opposite sides of a chat. Compare their meeting point with reactions floating up from the bottom while content is shared in a meeting.",
+    "mechanism": "Two people’s adjacent messages can form one shared event. A meeting reaction instead starts at the boundary of the presentation and clears the content quickly. The anchor reveals whether a gesture belongs to a pair or to an audience.",
+    "connection": "Magnet clasp makes contact legible. Window handoff changes who holds an object. Milestone medal briefly celebrates the outcome. Try locating the smallest shared area in which both participants could read the gesture.",
+    "related": [
+      "clasp",
+      "handoff",
+      "medal"
+    ],
+    "evidence": [
+      {
+        "label": "Emoji picker in chat",
+        "url": "https://support.microsoft.com/en-us/teams/chat/send-an-emoji-gif-or-sticker-in-microsoft-teams"
+      },
+      {
+        "label": "Related asset collection only",
+        "url": "https://github.com/microsoft/fluentui-emoji-animated"
+      }
+    ],
+    "advisory": "This comparison uses the 2023 announcement and current support text. No messages were sent and present availability of the paired gesture was not tested. Rendering tags describe visible layers.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "parallel-faces",
+    "kind": "system",
+    "title": "Duolingo · Two clocks in one face",
+    "creators": [
+      "Jasmine Vahidsafa and Kevin Lenzo · design and engineering account",
+      "Duolingo · lesson character system"
+    ],
+    "preview": "https://blog.duolingo.com/world-character-visemes/",
+    "previewCheck": "page",
+    "source": "https://blog.duolingo.com/character-voices/",
+    "sourceLabel": "Team’s account of the character voices",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · lesson implementation",
+      "media": "No grant verified for characters, diagrams or voices",
+      "scope": "The service terms address app rights. The article explains the workflow without a verified grant for its character files. Rive documentation is a technical reference only.",
+      "terms": "https://www.duolingo.com/terms"
+    },
+    "tags": {
+      "style": [
+        "playful",
+        "geometric"
+      ],
+      "interaction": [
+        "automatic",
+        "pick"
+      ],
+      "motion": [
+        "morph",
+        "sequence",
+        "choreography"
+      ],
+      "use": [
+        "communication",
+        "feedback",
+        "illustration"
+      ],
+      "technology": [
+        "rive",
+        "layers"
+      ]
+    },
+    "observe": "Read the two state diagrams side by side. Trace a change of mouth shape during a continuing body pose, then locate the separate reaction after an answer. The diagrams work with sound off.",
+    "mechanism": "A viseme represents the visible part of a speech sound. Timed visemes drive one set of states while nods, blinks and lesson outcomes run on another. A common timing format can preserve different silhouettes because each character has its own mouth drawings.",
+    "connection": "Hush bell offsets clapper and shell. Flip-dot status changes only the cells that need to move. Finish loop exchanges a countdown for a result. Compare which layer should keep moving when the meaning changes.",
+    "related": [
+      "hush",
+      "flipdot",
+      "finish"
+    ],
+    "evidence": [
+      {
+        "label": "Rive state machine documentation",
+        "url": "https://rive.app/docs/editor/state-machine/state-machine"
+      }
+    ],
+    "advisory": "The public engineering diagrams were checked. The lesson runtime and its synchronization were not measured.",
     "reviewed": "2026-12-30"
   }
 ]

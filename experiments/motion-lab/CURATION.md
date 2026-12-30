@@ -143,3 +143,13 @@ The water examples compare gesture selection by hit target, a switch from editin
 49 scenes and 50 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 99. Each browser checked 143 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/cf3aab5db73e6862f8f8477bc00f55b0b3678ea6) · 745975 bytes · SHA-256 `77fcd42103636f35d2e1fc93e35285391b207ba6662b80e540eb8a2de0935a36`
+
+## 105 references · From idle poses to shared expressions
+
+[resting-cat](THEMES.md#resting-cat) · [neighborhood-flight](THEMES.md#neighborhood-flight) · [jointed-drawings](THEMES.md#jointed-drawings) · [expression-rail](THEMES.md#expression-rail) · [paired-reactions](THEMES.md#paired-reactions) · [parallel-faces](THEMES.md#parallel-faces)
+
+A resting sprite, a local flock and a projected skeleton locate the decision to move in three different places. The p5.js example responded to drag and Stop sketch. The cat’s sleeping pose was visible, but pursuit remains source evidence. Android cancellation shares a handler with release in SmileyRating. The Teams comparison uses a published chat sequence and the meeting guide. The Duolingo diagrams separate concurrent face and body states. No chat, personal drawing, native app or audio was used.
+
+52 scenes and 53 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 145 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/87623409a23890fcd871a17644520d4c4f2d5c6d) · 759663 bytes · SHA-256 `1df0b393d2d024c72af827f30482c75bb6d8fa868f7008ae0d787b33603202ba`
