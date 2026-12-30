@@ -243,3 +243,13 @@ Chromium’s axe scan reported no violations and left some contrast results inco
 130 Node tests passed. Chromium 152.0.7977.0, Firefox 153.0, Playwright WebKit 26.5 each covered all 147 references, 441 preview and inspector round trips, all 100 local studies and 154 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/1a8fe71bc26d88daa3326af0845315adc1a2ecbb) · 862260 bytes · SHA-256 `f84f63e08d767ff86263682aa4155a0ccb810d7ff772421a03bdf25b27262d9a`
+
+## 153 references · Light, color and the limits of a display
+
+[sight-fan](THEMES.md#sight-fan) · [focus-interval](THEMES.md#focus-interval) · [axicon-ring](THEMES.md#axicon-ring) · [gamut-split](THEMES.md#gamut-split) · [contrast-stop](THEMES.md#contrast-stop) · [hue-alphabet](THEMES.md#hue-alphabet)
+
+Moved the light in Case’s opening example. In Becher’s simulator a vertex edit sent the rays apart, while dragging the sloped edge moved the whole lens and narrowed the gap. Both edits were undone. Restored the initial values in OKLCH and Leonardo. The latter showed 4.17 for a 4.2 target. Opened the Color assist explanation and observed its moving outline. The depth of field example was reviewed through Ciechanowski’s text. These checks cover control behavior, with no display calibration or external speed measurements.
+
+76 scenes and 77 UI sets. 130 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 154 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/0febf8bb6f05aa16246101ddc1acb671ddfd62c6) · 876113 bytes · SHA-256 `8d381f7796df3de4f32c70f6b0f8d7b6b58c8efb7b8b1d96cd82daab2bc5d626`

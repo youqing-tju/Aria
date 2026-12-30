@@ -4639,6 +4639,200 @@
     "reviewed": "2026-12-30"
   },
   {
+    "id": "sight-fan",
+    "kind": "scene",
+    "title": "Sight & Light · Let a corner cast a soft edge",
+    "creators": [
+      "Nicky Case · interactive essay and implementation"
+    ],
+    "preview": "https://ncase.me/sight-and-light/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/ncase/sight-and-light",
+    "sourceLabel": "Sight & Light repository",
+    "license": {
+      "status": "permissive",
+      "code": "CC0 1.0 · creator’s waiver",
+      "media": "The waiver covers Case’s own work. Verify separate contributors and external media independently.",
+      "scope": "The essay links to this repository. Case’s FAQ gives a general waiver that links to CC0 1.0. The scene links below distinguish the masking example from its supporting diagrams.",
+      "terms": "https://ncase.me/faq/"
+    },
+    "tags": {
+      "style": [
+        "diagram",
+        "cinematic"
+      ],
+      "interaction": [
+        "hover",
+        "two-axis"
+      ],
+      "motion": [
+        "illumination",
+        "masking",
+        "tracking"
+      ],
+      "use": [
+        "illustration",
+        "simulation"
+      ],
+      "technology": [
+        "canvas-2d",
+        "compositing",
+        "procedural"
+      ]
+    },
+    "observe": "In the first box, move past one end of a wall and then retrace the movement. Compare the sharp inner boundary to the soft wedge opening behind the corner.",
+    "mechanism": "A ray aimed at a corner cannot explain what appears just beyond it. Case tests each endpoint and both sides of its angle, sorts the nearest intersections, then combines a central polygon with ten offset views. The result masks a second layer.",
+    "connection": "Mist wiper couples a mask to the blade. Sunroom desk swings fixed bands of shade. Eclipse switch hides the light behind a moving disc. Locate the point that controls each boundary.",
+    "related": [
+      "wiper",
+      "sunroom",
+      "eclipse"
+    ],
+    "evidence": [
+      {
+        "label": "First scene and composite",
+        "url": "https://github.com/ncase/sight-and-light/blob/e1e0f15c73df9cadaa0199316655ba1bb9b1e9bf/draft7.html"
+      },
+      {
+        "label": "Overlapping visibility polygons",
+        "url": "https://github.com/ncase/sight-and-light/blob/e1e0f15c73df9cadaa0199316655ba1bb9b1e9bf/draft6.html"
+      },
+      {
+        "label": "CC0 1.0 deed",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "checkNote": "Moved the pointer from the upper left toward the lower right of the opening box and back. The dark wedge changed direction around the fixed obstacle and returned to its first outline.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "focus-interval",
+    "kind": "scene",
+    "title": "Cameras and Lenses · A point inside a band",
+    "creators": [
+      "Bartosz Ciechanowski · interactive essay and figures"
+    ],
+    "preview": "https://ciechanow.ski/cameras-and-lenses/",
+    "previewCheck": "page",
+    "source": "https://ciechanow.ski/archives/",
+    "sourceLabel": "Author’s archive",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · interactive diagrams",
+      "media": "Copyright · Bartosz Ciechanowski",
+      "scope": "The article and author’s archive identify the work. No separate license or public repository for these figures was verified. The GitHub link identifies the author."
+    },
+    "tags": {
+      "style": [
+        "diagram",
+        "cinematic"
+      ],
+      "interaction": [
+        "drag",
+        "scrub"
+      ],
+      "motion": [
+        "aperture",
+        "depth",
+        "projection"
+      ],
+      "use": [
+        "focus",
+        "simulation"
+      ],
+      "technology": [
+        "procedural",
+        "projection"
+      ]
+    },
+    "observe": "In Manipulating Rays, find the depth of field demonstration with black, blue and red sliders. Leave focal length and object position alone. Close the aperture and compare the two dark blue markers with the green one.",
+    "mechanism": "The green point denotes perfect focus. Two more markers give the limits of acceptable sharpness. Rejecting outer rays narrows their cone, so the interval can widen without moving the subject. The preceding iris diagram gives that change a physical cause.",
+    "connection": "Rack focus trades sharpness between planes. Twin brackets surrounds a continuous range. Shutter change lets strips cross a fixed face. Which cues convey an interval and which indicate an instant?",
+    "related": [
+      "focus",
+      "bracket",
+      "shutter"
+    ],
+    "evidence": [
+      {
+        "label": "Author’s developer profile",
+        "url": "https://github.com/Ciechan"
+      },
+      {
+        "label": "Related essay on shadows",
+        "url": "https://ciechanow.ski/lights-and-shadows/"
+      }
+    ],
+    "advisory": "The control colors and optical relationships come from the author’s text. No live focus sweep or camera hardware was tested.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "axicon-ring",
+    "kind": "scene",
+    "title": "Ray Optics · The radius between two beams",
+    "creators": [
+      "Peter Becher · axicon scene",
+      "Yi-Ting Tu and contributors · Ray Optics Simulation"
+    ],
+    "preview": "https://phydemo.app/ray-optics/simulator/#pair-of-axicons-making-a-rainbow-ring",
+    "previewCheck": "interaction",
+    "source": "https://phydemo.app/ray-optics/gallery/pair-of-axicons-making-a-rainbow-ring",
+    "sourceLabel": "Becher’s gallery instructions",
+    "license": {
+      "status": "permissive",
+      "code": "Apache-2.0 · simulator and gallery",
+      "media": "The project explicitly includes gallery contents. Check external references and marks separately.",
+      "scope": "The official About page covers the simulator and gallery under Apache 2.0. The gallery manifest credits the scene separately from the engine authors. Retain applicable notices and mark modifications.",
+      "terms": "https://github.com/ricktu288/ray-optics/blob/79cd50c1d89ae093a65d4b0fc13c5ea4843068e8/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "luminous",
+        "diagram"
+      ],
+      "interaction": [
+        "drag"
+      ],
+      "motion": [
+        "displacement",
+        "projection",
+        "aperture"
+      ],
+      "use": [
+        "simulation",
+        "color"
+      ],
+      "technology": [
+        "paths",
+        "procedural"
+      ]
+    },
+    "observe": "Move the sloping edge of the right axicon toward the crossing. Watch the two parallel bands approach each other. If they fan apart you may have caught a vertex. Use Undo and grab between handles.",
+    "mechanism": "A narrow ring of white light passes through two conical lenses. The cross section shows the ring as two bundles. Sliding the second lens changes where it meets the spreading rays, and the distance between the output bands represents the diameter.",
+    "connection": "Glass kaleidoscope repeats an angle around a center. Ribbon plotter traces a loop from two rotations. Scissor lift turns horizontal travel into height. Compare how much motion one axis can produce on another.",
+    "related": [
+      "kaleidoscope",
+      "plotter",
+      "lift"
+    ],
+    "evidence": [
+      {
+        "label": "Simulation and gallery license scope",
+        "url": "https://phydemo.app/ray-optics/about"
+      },
+      {
+        "label": "Project repository",
+        "url": "https://github.com/ricktu288/ray-optics"
+      },
+      {
+        "label": "Scene contributor manifest",
+        "url": "https://github.com/ricktu288/ray-optics/blob/79cd50c1d89ae093a65d4b0fc13c5ea4843068e8/data/galleryList.json"
+      }
+    ],
+    "checkNote": "Dragging a handle bent the right edge and the two beams diverged. After Undo, moving the sloped edge left narrowed the gap between parallel output bands. Undo restored the wider gap.",
+    "reviewed": "2026-12-30"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -9615,6 +9809,214 @@
       }
     ],
     "advisory": "Design lineage and published Pen markup were checked. No order was placed. In a product, gate confirmation on the service response and announce it in text.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "gamut-split",
+    "kind": "system",
+    "title": "OKLCH · A swatch opens at the gamut edge",
+    "creators": [
+      "Andrey Sitnik and Roman Shamin · Evil Martians"
+    ],
+    "preview": "https://oklch.com/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/evilmartians/oklch-picker",
+    "sourceLabel": "Color picker repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · repository",
+      "media": "No separate clearance for marks, linked illustrations or typefaces",
+      "scope": "The license names both authors. Retain its notice when using project code. The comparison here concerns the controls and sample states. Color reproduction depends on the display.",
+      "terms": "https://github.com/evilmartians/oklch-picker/blob/2821c44a606cbd0724dccd6c00f85cfb0678390f/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "diagram"
+      ],
+      "interaction": [
+        "drag",
+        "type"
+      ],
+      "motion": [
+        "threshold",
+        "reveal",
+        "reflow"
+      ],
+      "use": [
+        "color",
+        "comparison"
+      ],
+      "technology": [
+        "gradients",
+        "color-mixing",
+        "css"
+      ]
+    },
+    "observe": "Try L 0.7 and H 0. Take C from 0.10 to 0.34 and back. Watch the relationship between the handle, the strip boundary and the number of samples above the code.",
+    "mechanism": "The range and input share the requested value even outside the monitor’s gamut. The preview compares two fallbacks and splits the sample when their difference clears a perceptual threshold. Moving back inside the range returns the space to one color.",
+    "connection": "Three-ink mixer pairs a marker with a ratio. Prism picker shifts emphasis between rays. Ripple compare puts a boundary between alternatives. Notice when a second sample earns the extra space.",
+    "related": [
+      "triad",
+      "prism",
+      "compare"
+    ],
+    "evidence": [
+      {
+        "label": "Range and input coupling",
+        "url": "https://github.com/evilmartians/oklch-picker/blob/2821c44a606cbd0724dccd6c00f85cfb0678390f/view/range/index.ts"
+      },
+      {
+        "label": "Display and fallback states",
+        "url": "https://github.com/evilmartians/oklch-picker/blob/2821c44a606cbd0724dccd6c00f85cfb0678390f/stores/visible.ts"
+      },
+      {
+        "label": "Difference threshold",
+        "url": "https://github.com/evilmartians/oklch-picker/blob/2821c44a606cbd0724dccd6c00f85cfb0678390f/view/sample/index.ts"
+      }
+    ],
+    "checkNote": "At C 0.10 the preview read #d2849c. At 0.34 the monitor warning, Spec fallback and Browsers samples appeared with #ff4698 in the field. Returning to 0.10 restored the single sample.",
+    "advisory": "The monitor reported Rec2020 unavailable. The observed UI describes fallback choices. It cannot establish wide-gamut color accuracy.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "contrast-stop",
+    "kind": "system",
+    "title": "Leonardo · A moving target and its nearest gray",
+    "creators": [
+      "Nate Baldwin · package author",
+      "Adobe and contributors · Leonardo"
+    ],
+    "preview": "https://leonardocolor.io/theme.html",
+    "previewCheck": "interaction",
+    "source": "https://github.com/adobe/leonardo",
+    "sourceLabel": "Leonardo repository",
+    "license": {
+      "status": "permissive",
+      "code": "Apache-2.0 · project code",
+      "media": "Project license does not grant trademark rights. Verify imported palettes and other inputs independently.",
+      "scope": "The package credits Baldwin and identifies Apache-2.0. The root license sets the conditions on code. The demonstration used only the built-in gray scale.",
+      "terms": "https://github.com/adobe/leonardo/blob/eb6481da40df27654ac8efa42038007f6fad2431/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "diagram"
+      ],
+      "interaction": [
+        "type",
+        "pick"
+      ],
+      "motion": [
+        "threshold",
+        "choreography"
+      ],
+      "use": [
+        "color",
+        "comparison",
+        "feedback"
+      ],
+      "technology": [
+        "color-mixing",
+        "gradients"
+      ]
+    },
+    "observe": "Choose Lightness stops on the default theme. Reduce the 4.54 target to 4.2 and leave the field. Read across the status, then check the ratio printed beside the generated sample. Restore the target.",
+    "mechanism": "A contrast request drives a search along a scale. Lightness, sample color, output ratio and status change together. The swatch can only show a representable color. Keeping both numbers visible makes the gap between intent and result inspectable.",
+    "connection": "Clock bridge changes state at a boundary. Carry counter holds a higher place until needed. Spring scale separates load from the indicator’s travel. Identify the continuous change and the discrete decision in each.",
+    "related": [
+      "bridge",
+      "carry",
+      "scale"
+    ],
+    "evidence": [
+      {
+        "label": "Package author and terms",
+        "url": "https://github.com/adobe/leonardo/blob/eb6481da40df27654ac8efa42038007f6fad2431/packages/contrast-colors/package.json"
+      },
+      {
+        "label": "Theme recalculation",
+        "url": "https://github.com/adobe/leonardo/blob/eb6481da40df27654ac8efa42038007f6fad2431/packages/contrast-colors/lib/theme.js"
+      },
+      {
+        "label": "Color search",
+        "url": "https://github.com/adobe/leonardo/blob/eb6481da40df27654ac8efa42038007f6fad2431/packages/contrast-colors/lib/utils.js"
+      },
+      {
+        "label": "Project overview",
+        "url": "https://leonardocolor.io/"
+      }
+    ],
+    "checkNote": "Changing 4.54 to 4.2 moved lightness from 49.64 to 52.01 and Pass to +18px. The output showed #7c7c7c and 4.17. Restoring 4.54 returned #767676 and Pass.",
+    "advisory": "The labels belong to the example tool. Verify contrast independently for the actual foreground, background, size and weight.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "hue-alphabet",
+    "kind": "system",
+    "title": "Color · A hue you can trace by outline",
+    "creators": [
+      "María Munuera and Mark MacKay · Method of Action",
+      "Mark MacKay · implementation and touch revision"
+    ],
+    "preview": "https://color.method.ac/",
+    "previewCheck": "interaction",
+    "source": "https://method.ac/blog/design/color.html",
+    "sourceLabel": "MacKay’s original design note",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · interactive color exercise",
+      "media": "No reuse grant verified for the training graphics or demonstrations",
+      "scope": "The authors credit the collaboration on the exercise and describe the later touch update. The developer profile is an identity reference. No matching licensed source release was verified."
+    },
+    "tags": {
+      "style": [
+        "geometric",
+        "playful"
+      ],
+      "interaction": [
+        "pick",
+        "automatic"
+      ],
+      "motion": [
+        "morph",
+        "rotation",
+        "tracking"
+      ],
+      "use": [
+        "color",
+        "comparison",
+        "selection"
+      ],
+      "technology": [
+        "svg",
+        "paths"
+      ]
+    },
+    "observe": "Open Color blind assist before starting a round. Trace the three symbols on the outer ring. Compare their corners to the outlines that appear between them in the teaching animation.",
+    "mechanism": "A few primary hues have distinct silhouettes. Between them the outline blends continuously, turning an angle on a wheel into a change in curvature. The outline gives a second cue when the difference between two colors is hard to see.",
+    "connection": "Marking menu follows the shorter path across a circular seam. Stroke grammar preserves strokes during a change of meaning. Detent dial lets the hand feel a stop. Compare the value of landmarks between labeled endpoints.",
+    "related": [
+      "marking",
+      "glyph",
+      "detent"
+    ],
+    "evidence": [
+      {
+        "label": "Method of Action credits",
+        "url": "https://method.ac/writing/aboutv1.html"
+      },
+      {
+        "label": "Author’s touch revision",
+        "url": "https://method.ac/writing/work_journal/working_on_color.html"
+      },
+      {
+        "label": "MacKay’s GitHub profile",
+        "url": "https://github.com/methodofaction/"
+      }
+    ],
+    "checkNote": "Opened the assist explanation and observed the ring with triangle, circle and square markers. Its central SVG outline passed through curved intermediate shapes. No scored round was needed.",
+    "advisory": "The creators call this an experimental guide. No claim about accessibility for a specific viewer follows from this observation.",
     "reviewed": "2026-12-30"
   }
 ]

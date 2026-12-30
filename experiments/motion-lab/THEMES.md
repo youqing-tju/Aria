@@ -1,6 +1,6 @@
 # Theme field guide
 
-73 whole animated scenes and 74 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+76 whole animated scenes and 77 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,12 +8,12 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 74 | Playback or gesture observed | 40 |
-| Project declaration | 7 | Page or shell checked | 104 |
+| Permissive notice or public domain dedication | 78 | Playback or gesture observed | 45 |
+| Project declaration | 7 | Page or shell checked | 105 |
 | Conflicting terms | 4 | Creator link only | 3 |
 | Copyleft | 9 |  |  |
 | Restricted or no grant | 17 |  |  |
-| Unknown | 36 |  |  |
+| Unknown | 38 |  |  |
 
 ## Animated scenes
 
@@ -92,6 +92,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [pivot-pose](#pivot-pose) | Zdog · A smile on the far side | MIT · engine declaration |
 | [route-stack](#route-stack) | snk · A calendar turns into a strip | Unknown · solver and renderer |
 | [fan-breath](#fan-breath) | Chill the Lion · A breeze with a tail | Conflict · educational terms and platform default |
+| [sight-fan](#sight-fan) | Sight & Light · Let a corner cast a soft edge | CC0 1.0 · creator’s waiver |
+| [focus-interval](#focus-interval) | Cameras and Lenses · A point inside a band | Unknown · interactive diagrams |
+| [axicon-ring](#axicon-ring) | Ray Optics · The radius between two beams | Apache-2.0 · simulator and gallery |
 
 ## UI motion sets
 
@@ -171,6 +174,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [mood-cast](#mood-cast) | Form Friends · Four witnesses, one secret | MIT · repository |
 | [soft-identity](#soft-identity) | Squishmoji · A quick glance inside a slow shape | MIT · Squishmoji repository |
 | [parcel-confirmation](#parcel-confirmation) | Complete order · One button becomes a street | MIT default · public Pen code only |
+| [gamut-split](#gamut-split) | OKLCH · A swatch opens at the gamut edge | MIT · repository |
+| [contrast-stop](#contrast-stop) | Leonardo · A moving target and its nearest gray | Apache-2.0 · project code |
+| [hue-alphabet](#hue-alphabet) | Color · A hue you can trace by outline | Unknown · interactive color exercise |
 
 ## canvas-cycle
 
@@ -2763,6 +2769,110 @@ EPIC describes its collection’s CodePen sources as educational only. CodePen g
 - Motion · Tracking, Rotation, Inertia, Follow-through
 - Use · Illustration, Simulation
 - Technology · WebGL, Three.js
+
+## sight-fan
+
+**Sight & Light · Let a corner cast a soft edge** · Animated scenes
+
+Nicky Case · interactive essay and implementation
+
+[Local guide](index.html#theme/sight-fan) · [External preview](https://ncase.me/sight-and-light/) · [Sight & Light repository](https://github.com/ncase/sight-and-light) · [First scene and composite](https://github.com/ncase/sight-and-light/blob/e1e0f15c73df9cadaa0199316655ba1bb9b1e9bf/draft7.html) · [Overlapping visibility polygons](https://github.com/ncase/sight-and-light/blob/e1e0f15c73df9cadaa0199316655ba1bb9b1e9bf/draft6.html) · [CC0 1.0 deed](https://creativecommons.org/publicdomain/zero/1.0/) · [License evidence](https://ncase.me/faq/)
+
+Reviewed 2026-12-30 UTC · Moved the pointer from the upper left toward the lower right of the opening box and back. The dark wedge changed direction around the fixed obstacle and returned to its first outline.
+
+**Watch**
+
+In the first box, move past one end of a wall and then retrace the movement. Compare the sharp inner boundary to the soft wedge opening behind the corner.
+
+A ray aimed at a corner cannot explain what appears just beyond it. Case tests each endpoint and both sides of its angle, sorts the nearest intersections, then combines a central polygon with ten offset views. The result masks a second layer.
+
+**Compare locally**
+
+Mist wiper couples a mask to the blade. Sunroom desk swings fixed bands of shade. Eclipse switch hides the light behind a moving disc. Locate the point that controls each boundary.
+
+[85 · Mist wiper](index.html#wiper) · [86 · Sunroom desk](index.html#sunroom) · [1 · Eclipse switch](index.html#eclipse)
+
+**Rights**
+
+Code · CC0 1.0 · creator’s waiver / Media · The waiver covers Case’s own work. Verify separate contributors and external media independently.
+
+The essay links to this repository. Case’s FAQ gives a general waiver that links to CC0 1.0. The scene links below distinguish the masking example from its supporting diagrams.
+
+- Style · Diagram, Cinematic
+- Input · Hover, Two axes
+- Motion · Illumination, Masking, Tracking
+- Use · Illustration, Simulation
+- Technology · Canvas 2D, Compositing, Procedural
+
+## focus-interval
+
+**Cameras and Lenses · A point inside a band** · Animated scenes
+
+Bartosz Ciechanowski · interactive essay and figures
+
+[Local guide](index.html#theme/focus-interval) · [External preview](https://ciechanow.ski/cameras-and-lenses/) · [Author’s archive](https://ciechanow.ski/archives/) · [Author’s developer profile](https://github.com/Ciechan) · [Related essay on shadows](https://ciechanow.ski/lights-and-shadows/)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The control colors and optical relationships come from the author’s text. No live focus sweep or camera hardware was tested.
+
+**Watch**
+
+In Manipulating Rays, find the depth of field demonstration with black, blue and red sliders. Leave focal length and object position alone. Close the aperture and compare the two dark blue markers with the green one.
+
+The green point denotes perfect focus. Two more markers give the limits of acceptable sharpness. Rejecting outer rays narrows their cone, so the interval can widen without moving the subject. The preceding iris diagram gives that change a physical cause.
+
+**Compare locally**
+
+Rack focus trades sharpness between planes. Twin brackets surrounds a continuous range. Shutter change lets strips cross a fixed face. Which cues convey an interval and which indicate an instant?
+
+[95 · Rack focus](index.html#focus) · [21 · Twin brackets](index.html#bracket) · [28 · Shutter change](index.html#shutter)
+
+**Rights**
+
+Code · Unknown · interactive diagrams / Media · Copyright · Bartosz Ciechanowski
+
+The article and author’s archive identify the work. No separate license or public repository for these figures was verified. The GitHub link identifies the author.
+
+- Style · Diagram, Cinematic
+- Input · Drag, Scrub
+- Motion · Aperture, Depth, Projection
+- Use · Focus, Simulation
+- Technology · Procedural, Projection
+
+## axicon-ring
+
+**Ray Optics · The radius between two beams** · Animated scenes
+
+Peter Becher · axicon scene / Yi-Ting Tu and contributors · Ray Optics Simulation
+
+[Local guide](index.html#theme/axicon-ring) · [External preview](https://phydemo.app/ray-optics/simulator/#pair-of-axicons-making-a-rainbow-ring) · [Becher’s gallery instructions](https://phydemo.app/ray-optics/gallery/pair-of-axicons-making-a-rainbow-ring) · [Simulation and gallery license scope](https://phydemo.app/ray-optics/about) · [Project repository](https://github.com/ricktu288/ray-optics) · [Scene contributor manifest](https://github.com/ricktu288/ray-optics/blob/79cd50c1d89ae093a65d4b0fc13c5ea4843068e8/data/galleryList.json) · [License evidence](https://github.com/ricktu288/ray-optics/blob/79cd50c1d89ae093a65d4b0fc13c5ea4843068e8/LICENSE)
+
+Reviewed 2026-12-30 UTC · Dragging a handle bent the right edge and the two beams diverged. After Undo, moving the sloped edge left narrowed the gap between parallel output bands. Undo restored the wider gap.
+
+**Watch**
+
+Move the sloping edge of the right axicon toward the crossing. Watch the two parallel bands approach each other. If they fan apart you may have caught a vertex. Use Undo and grab between handles.
+
+A narrow ring of white light passes through two conical lenses. The cross section shows the ring as two bundles. Sliding the second lens changes where it meets the spreading rays, and the distance between the output bands represents the diameter.
+
+**Compare locally**
+
+Glass kaleidoscope repeats an angle around a center. Ribbon plotter traces a loop from two rotations. Scissor lift turns horizontal travel into height. Compare how much motion one axis can produce on another.
+
+[91 · Glass kaleidoscope](index.html#kaleidoscope) · [93 · Ribbon plotter](index.html#plotter) · [71 · Scissor lift](index.html#lift)
+
+**Rights**
+
+Code · Apache-2.0 · simulator and gallery / Media · The project explicitly includes gallery contents. Check external references and marks separately.
+
+The official About page covers the simulator and gallery under Apache 2.0. The gallery manifest credits the scene separately from the engine authors. Retain applicable notices and mark modifications.
+
+- Style · Luminous, Diagram
+- Input · Drag
+- Motion · Displacement, Projection, Aperture
+- Use · Simulation, Color
+- Technology · Paths, Procedural
 
 ## mochi-clay
 
@@ -5371,3 +5481,111 @@ The public Pen links to Iker’s shot. CodePen states a default for public code.
 - Motion · Choreography, Transfer, Sequence
 - Use · Confirmation, Completion
 - Technology · GSAP, CSS, SVG
+
+## gamut-split
+
+**OKLCH · A swatch opens at the gamut edge** · UI motion sets
+
+Andrey Sitnik and Roman Shamin · Evil Martians
+
+[Local guide](index.html#theme/gamut-split) · [External preview](https://oklch.com/) · [Color picker repository](https://github.com/evilmartians/oklch-picker) · [Range and input coupling](https://github.com/evilmartians/oklch-picker/blob/2821c44a606cbd0724dccd6c00f85cfb0678390f/view/range/index.ts) · [Display and fallback states](https://github.com/evilmartians/oklch-picker/blob/2821c44a606cbd0724dccd6c00f85cfb0678390f/stores/visible.ts) · [Difference threshold](https://github.com/evilmartians/oklch-picker/blob/2821c44a606cbd0724dccd6c00f85cfb0678390f/view/sample/index.ts) · [License evidence](https://github.com/evilmartians/oklch-picker/blob/2821c44a606cbd0724dccd6c00f85cfb0678390f/LICENSE)
+
+Reviewed 2026-12-30 UTC · At C 0.10 the preview read #d2849c. At 0.34 the monitor warning, Spec fallback and Browsers samples appeared with #ff4698 in the field. Returning to 0.10 restored the single sample.
+
+The monitor reported Rec2020 unavailable. The observed UI describes fallback choices. It cannot establish wide-gamut color accuracy.
+
+**Watch**
+
+Try L 0.7 and H 0. Take C from 0.10 to 0.34 and back. Watch the relationship between the handle, the strip boundary and the number of samples above the code.
+
+The range and input share the requested value even outside the monitor’s gamut. The preview compares two fallbacks and splits the sample when their difference clears a perceptual threshold. Moving back inside the range returns the space to one color.
+
+**Compare locally**
+
+Three-ink mixer pairs a marker with a ratio. Prism picker shifts emphasis between rays. Ripple compare puts a boundary between alternatives. Notice when a second sample earns the extra space.
+
+[99 · Three-ink mixer](index.html#triad) · [20 · Prism picker](index.html#prism) · [32 · Ripple compare](index.html#compare)
+
+**Rights**
+
+Code · MIT · repository / Media · No separate clearance for marks, linked illustrations or typefaces
+
+The license names both authors. Retain its notice when using project code. The comparison here concerns the controls and sample states. Color reproduction depends on the display.
+
+- Style · Minimal, Diagram
+- Input · Drag, Type
+- Motion · Threshold, Reveal, Reflow
+- Use · Color, Comparison
+- Technology · Gradients, Color mixing, CSS
+
+## contrast-stop
+
+**Leonardo · A moving target and its nearest gray** · UI motion sets
+
+Nate Baldwin · package author / Adobe and contributors · Leonardo
+
+[Local guide](index.html#theme/contrast-stop) · [External preview](https://leonardocolor.io/theme.html) · [Leonardo repository](https://github.com/adobe/leonardo) · [Package author and terms](https://github.com/adobe/leonardo/blob/eb6481da40df27654ac8efa42038007f6fad2431/packages/contrast-colors/package.json) · [Theme recalculation](https://github.com/adobe/leonardo/blob/eb6481da40df27654ac8efa42038007f6fad2431/packages/contrast-colors/lib/theme.js) · [Color search](https://github.com/adobe/leonardo/blob/eb6481da40df27654ac8efa42038007f6fad2431/packages/contrast-colors/lib/utils.js) · [Project overview](https://leonardocolor.io/) · [License evidence](https://github.com/adobe/leonardo/blob/eb6481da40df27654ac8efa42038007f6fad2431/LICENSE)
+
+Reviewed 2026-12-30 UTC · Changing 4.54 to 4.2 moved lightness from 49.64 to 52.01 and Pass to +18px. The output showed #7c7c7c and 4.17. Restoring 4.54 returned #767676 and Pass.
+
+The labels belong to the example tool. Verify contrast independently for the actual foreground, background, size and weight.
+
+**Watch**
+
+Choose Lightness stops on the default theme. Reduce the 4.54 target to 4.2 and leave the field. Read across the status, then check the ratio printed beside the generated sample. Restore the target.
+
+A contrast request drives a search along a scale. Lightness, sample color, output ratio and status change together. The swatch can only show a representable color. Keeping both numbers visible makes the gap between intent and result inspectable.
+
+**Compare locally**
+
+Clock bridge changes state at a boundary. Carry counter holds a higher place until needed. Spring scale separates load from the indicator’s travel. Identify the continuous change and the discrete decision in each.
+
+[92 · Clock bridge](index.html#bridge) · [19 · Carry counter](index.html#carry) · [66 · Spring scale](index.html#scale)
+
+**Rights**
+
+Code · Apache-2.0 · project code / Media · Project license does not grant trademark rights. Verify imported palettes and other inputs independently.
+
+The package credits Baldwin and identifies Apache-2.0. The root license sets the conditions on code. The demonstration used only the built-in gray scale.
+
+- Style · Minimal, Diagram
+- Input · Type, Pick
+- Motion · Threshold, Choreography
+- Use · Color, Comparison, Feedback
+- Technology · Color mixing, Gradients
+
+## hue-alphabet
+
+**Color · A hue you can trace by outline** · UI motion sets
+
+María Munuera and Mark MacKay · Method of Action / Mark MacKay · implementation and touch revision
+
+[Local guide](index.html#theme/hue-alphabet) · [External preview](https://color.method.ac/) · [MacKay’s original design note](https://method.ac/blog/design/color.html) · [Method of Action credits](https://method.ac/writing/aboutv1.html) · [Author’s touch revision](https://method.ac/writing/work_journal/working_on_color.html) · [MacKay’s GitHub profile](https://github.com/methodofaction/)
+
+Reviewed 2026-12-30 UTC · Opened the assist explanation and observed the ring with triangle, circle and square markers. Its central SVG outline passed through curved intermediate shapes. No scored round was needed.
+
+The creators call this an experimental guide. No claim about accessibility for a specific viewer follows from this observation.
+
+**Watch**
+
+Open Color blind assist before starting a round. Trace the three symbols on the outer ring. Compare their corners to the outlines that appear between them in the teaching animation.
+
+A few primary hues have distinct silhouettes. Between them the outline blends continuously, turning an angle on a wheel into a change in curvature. The outline gives a second cue when the difference between two colors is hard to see.
+
+**Compare locally**
+
+Marking menu follows the shorter path across a circular seam. Stroke grammar preserves strokes during a change of meaning. Detent dial lets the hand feel a stop. Compare the value of landmarks between labeled endpoints.
+
+[94 · Marking menu](index.html#marking) · [30 · Stroke grammar](index.html#glyph) · [16 · Detent dial](index.html#detent)
+
+**Rights**
+
+Code · Unknown · interactive color exercise / Media · No reuse grant verified for the training graphics or demonstrations
+
+The authors credit the collaboration on the exercise and describe the later touch update. The developer profile is an identity reference. No matching licensed source release was verified.
+
+- Style · Geometric, Playful
+- Input · Pick, Automatic
+- Motion · Morph, Rotation, Tracking
+- Use · Color, Comparison, Selection
+- Technology · SVG, Paths
