@@ -1,6 +1,6 @@
 # Theme field guide
 
-40 whole animated scenes and 41 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+43 whole animated scenes and 44 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,12 +8,12 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 48 | Playback or gesture observed | 25 |
-| Project declaration | 2 | Page or shell checked | 54 |
-| Conflicting terms | 2 | Creator link only | 2 |
-| Copyleft | 4 |  |  |
+| Permissive notice or public domain dedication | 51 | Playback or gesture observed | 27 |
+| Project declaration | 2 | Page or shell checked | 58 |
+| Conflicting terms | 3 | Creator link only | 2 |
+| Copyleft | 5 |  |  |
 | Restricted or no grant | 8 |  |  |
-| Unknown | 17 |  |  |
+| Unknown | 18 |  |  |
 
 ## Animated scenes
 
@@ -59,6 +59,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [orbital-table](#orbital-table) | Three.js · a table in four formations | MIT · Three.js example |
 | [room-hitboxes](#room-hitboxes) | Soo-ah’s Room Folio | MIT · project code |
 | [projection-steps](#projection-steps) | How to Use t-SNE Effectively | Apache-2.0 · code per project README |
+| [pen-influence](#pen-influence) | Curves and Surfaces | Unknown · interactive article |
+| [probability-ink](#probability-ink) | Seeing Theory · Probability Distributions | Apache-2.0 file alongside a separate usage request |
+| [search-footprint](#search-footprint) | PathFinding.js · Search and replay | MIT · project notice in README |
 
 ## UI motion sets
 
@@ -105,6 +108,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [strip-workspaces](#strip-workspaces) | niri · a desk longer than the screen | GPL-3.0-or-later · project manifest |
 | [swap-on-arrival](#swap-on-arrival) | Swapy · the path or the destination | GPL-3.0 · open-source option |
 | [toast-pause](#toast-pause) | Sonner · time to read a stack | MIT · Sonner |
+| [two-timing-curves](#two-timing-curves) | cubic-bezier.com · Paired previews | MIT · editor code |
+| [theatre-playhead](#theatre-playhead) | Theatre.js · One playhead, many tracks | AGPL-3.0-only · Studio. Apache-2.0 · core |
+| [character-cues](#character-cues) | Rive · Character and button cues | MIT · Rive web runtime only |
 
 ## canvas-cycle
 
@@ -1525,6 +1531,110 @@ The project explicitly separates code and content. The root license text covers 
 - Motion · Reflow, Particles, Sequence
 - Use · Comparison, Data, Playback
 - Technology · Canvas 2D, Procedural
+
+## pen-influence
+
+**Curves and Surfaces** · Animated scenes
+
+Bartosz Ciechanowski
+
+[Local guide](index.html#theme/pen-influence) · [External preview](https://ciechanow.ski/curves-and-surfaces/) · [Author’s illustrated archive](https://ciechanow.ski/archives/) · [Author profile on GitHub](https://github.com/Ciechan)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+**Watch**
+
+In the first line drawing, move the red pen close to B. Drag A a short distance, undo the move by hand and drag B just as far. Put the pen halfway along the line and repeat.
+
+The pen occupies a fraction of the segment. Near B, even a long move at A barely nudges it. Bringing those weights into view prepares the reader to see a whole surface respond to a small number of handles.
+
+**Compare locally**
+
+Look at the sample spacing in Curve handle, the bulbs on Slack line and the crest in Silk slider. Which marks represent a location on the shape and which only follow the gesture?
+
+[22 · Curve handle](index.html#curve) · [69 · Slack line](index.html#cable) · [17 · Silk slider](index.html#silk)
+
+**Rights**
+
+Code · Unknown · interactive article / Media · Unknown · text, illustrations and models
+
+The byline and the archive identify the author. The developer profile establishes identity only. No reuse grant or project repository for these figures was verified.
+
+- Style · Diagram, Sculptural
+- Input · Drag, Scrub
+- Motion · Drawing, Projection, Morph
+- Use · Illustration, Comparison
+- Technology · Paths, Projection
+
+## probability-ink
+
+**Seeing Theory · Probability Distributions** · Animated scenes
+
+Daniel Kunin · creator / Jingru Guo, Tyler Dae Devlin and Daniel Xiang · project team / Brown University
+
+[Local guide](index.html#theme/probability-ink) · [External preview](https://seeing-theory.brown.edu/probability-distributions/index.html) · [Seeing Theory repository](https://github.com/seeingtheory/Seeing-Theory) · [Team and credits](https://seeing-theory.brown.edu/) · [Authors’ usage request](https://github.com/seeingtheory/Seeing-Theory/blob/da4a3a097c769906f938017e11386218168da551/README.md) · [Sample marks and bar updates](https://github.com/seeingtheory/Seeing-Theory/blob/da4a3a097c769906f938017e11386218168da551/probability-distributions/distributions.js) · [License evidence](https://github.com/seeingtheory/Seeing-Theory/blob/da4a3a097c769906f938017e11386218168da551/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The two rights statements merit review. This guide links to the original teaching material and includes none of its graphics.
+
+**Watch**
+
+In Random Variables, paint a small region and submit a number. Give a larger region a different value. Choose Sample Distribution. Match a flash in the field to the bar that changes, then try Reset.
+
+The short-lived point starts dark, takes the color of its region and disappears. The bar retains the consequence of the sample. The separation gives a viewer time to connect one event to a changing proportion without covering the input with history.
+
+**Compare locally**
+
+Sand ledger connects a short stream to a running total. Linked vessels makes two totals interdependent. Breathing room shows an individual disturbance spreading through a group.
+
+[96 · Sand ledger](index.html#hourglass) · [68 · Linked vessels](index.html#vessels) · [72 · Breathing room](index.html#packing)
+
+**Rights**
+
+Code · Apache-2.0 file alongside a separate usage request / Media · Authors request noncommercial use of visualizations
+
+The repository includes an Apache license. The README invites educational use and asks readers to avoid commercial use of the visualizations. Preserve both statements and seek clarification before reusing the work.
+
+- Style · Diagram, Geometric
+- Input · Drag, Pick, Tap
+- Motion · Sequence, Growth, Reveal
+- Use · Data, Simulation
+- Technology · SVG, Grid, D3
+
+## search-footprint
+
+**PathFinding.js · Search and replay** · Animated scenes
+
+Xueqiao Xu and contributors
+
+[Local guide](index.html#theme/search-footprint) · [External preview](https://qiao.github.io/PathFinding.js/visual/) · [Library and visualizer](https://github.com/qiao/PathFinding.js) · [Author and package](https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/package.json) · [Search operations](https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/visual/js/controller.js) · [Cell colors and solution path](https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/visual/js/view.js) · [License evidence](https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/README.md)
+
+Reviewed 2026-12-30 UTC · A yellow route bent over the wall. The panel reported length 12.49 and 109 operations. Clear Path removed the route and colored cells, kept both endpoints and the wall, and left the last figures on screen.
+
+**Watch**
+
+Draw a five-cell wall across the path between the markers. Start the search and follow the leading edge of the colored cells. Use Clear Path, change the algorithm and run on the same wall.
+
+The occupied cells explain where the search looked. A bright line identifies the solution only after the search reaches its destination. Selective clearing removes that record while leaving the test terrain intact.
+
+**Compare locally**
+
+Route finder keeps the trace legible against a widening wave. Find beacon singles out one destination. Proof mark leaves an earlier state visible long enough to see what changed.
+
+[75 · Route finder](index.html#pathfinder) · [56 · Find beacon](index.html#beacon) · [61 · Proof mark](index.html#proof)
+
+**Rights**
+
+Code · MIT · project notice in README / Media · Unknown · bundled third-party items
+
+The repository supplies an MIT notice and identifies the visualizer. Check the licenses of bundled libraries and any independent media separately.
+
+- Style · Pixel, Diagram
+- Input · Drag, Press
+- Motion · Growth, Drawing, Sequence
+- Use · Search, Simulation
+- Technology · Grid, Paths, SVG
 
 ## mochi-clay
 
@@ -2949,3 +3059,109 @@ The repository notice covers the component. The author’s post, demonstration f
 - Motion · Depth, Reflow, Follow-through
 - Use · Notification, Feedback
 - Technology · React, CSS, DOM layers
+
+## two-timing-curves
+
+**cubic-bezier.com · Paired previews** · UI motion sets
+
+Lea Verou
+
+[Local guide](index.html#theme/two-timing-curves) · [External preview](https://cubic-bezier.com/) · [Author’s source repository](https://github.com/LeaVerou/cubic-bezier) · [Creator’s design notes](https://lea.verou.me/2011/09/a-better-tool-for-cubic-bezier-easing/) · [Comparison and duration logic](https://github.com/LeaVerou/cubic-bezier/blob/a95f0a4674ef56eb760e0413276dc13d9a70f2fa/interaction.js) · [Canvas and controls](https://github.com/LeaVerou/cubic-bezier/blob/a95f0a4674ef56eb760e0413276dc13d9a70f2fa/index.html) · [License evidence](https://github.com/LeaVerou/cubic-bezier/blob/a95f0a4674ef56eb760e0413276dc13d9a70f2fa/LICENSE)
+
+Reviewed 2026-12-30 UTC · Moving the pink handle changed the displayed tuple to .18,1.12,.83,.67. With ease-in selected and Duration at 4.4 seconds, the pink preview moved visibly ahead of the blue one.
+
+**Watch**
+
+Pull the pink handle above the graph. Select ease-in in the library, slow both previews with Duration and press Go. Follow the gap between the two little graphs as they move across the page.
+
+Each runner carries a miniature of its own timing curve. Editing the plot, selecting a comparison and changing the shared duration solve three different problems. A high first handle gives a head start without guaranteeing that the object passes its destination.
+
+**Compare locally**
+
+Curve handle makes sample spacing visible. Elastic scrub separates the hand from its trail. Detent dial lets you distinguish deliberately timed motion from a jump between values.
+
+[22 · Curve handle](index.html#curve) · [18 · Elastic scrub](index.html#elastic) · [16 · Detent dial](index.html#detent)
+
+**Rights**
+
+Code · MIT · editor code / Media · Unknown · third-party media and marks
+
+The license covers the project software and accompanying documentation. Keep independent content and dependencies under their own terms.
+
+- Style · Minimal, Diagram
+- Input · Drag, Pick, Press
+- Motion · Tracking, Choreography
+- Use · Comparison, Playback, Settings
+- Technology · Canvas 2D, CSS, Paths
+
+## theatre-playhead
+
+**Theatre.js · One playhead, many tracks** · UI motion sets
+
+TheaterJS Oy · Studio package author / Aria Minaei and the Theatre.js contributors
+
+[Local guide](index.html#theme/theatre-playhead) · [External preview](https://www.theatrejs.com/) · [Public Theatre.js repository](https://github.com/theatre-js/theatre) · [Sequence and curve editors](https://www.theatrejs.com/docs/latest/manual/sequences) · [Studio package declaration](https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/studio/package.json) · [Core license](https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/core/LICENSE) · [Public development notice](https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/README.md) · [Team announcement](https://www.theatrejs.com/blog/announcing-seed) · [License evidence](https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/studio/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The product page includes recorded demonstrations. Editing a local Studio project was outside this check.
+
+**Watch**
+
+In the butterfly demonstration, follow the playhead as the subject changes both location and heading. In the sequence guide, compare dragging a keyframe with bending the velocity curve between a pair of keys.
+
+A single time coordinate crosses several tracks. Separating the position of a key from the shape of the interval lets a designer retime a turn while preserving where it starts and ends. The preview shows the spatial consequence of a tiny edit to a graph.
+
+**Compare locally**
+
+Time lens opens space around an edit. Twin brackets frames an interval. Curve handle changes the distribution of intermediate positions. Try keeping the endpoints fixed through all three.
+
+[4 · Time lens](index.html#timeline) · [21 · Twin brackets](index.html#bracket) · [22 · Curve handle](index.html#curve)
+
+**Rights**
+
+Code · AGPL-3.0-only · Studio. Apache-2.0 · core / Media · Unknown · example scenes, videos and marks
+
+The studio editor and runtime have different terms. This entry covers the linked public revision. The repository describes development in a separate private repository. The references here make no claim about that code.
+
+- Style · Cinematic, Diagram
+- Input · Drag, Scrub, Pick
+- Motion · Sequence, Choreography, Rotation
+- Use · Playback, Time, Settings
+- Technology · React, Paths
+
+## character-cues
+
+**Rive · Character and button cues** · UI motion sets
+
+kkkkatsiaryna · UI animation / Rive · runtime and authoring guidance
+
+[Local guide](index.html#theme/character-cues) · [External preview](https://rive.app/marketplace/21177-39800-ui-animation/) · [Creator’s Rive profile](https://rive.app/@kkkkatsiaryna/) · [Artwork attribution license](https://creativecommons.org/licenses/by/4.0/) · [State machine overview](https://rive.app/docs/editor/state-machine/state-machine) · [Transitions and conditions](https://rive.app/docs/editor/state-machine/transitions) · [Web runtime on GitHub](https://github.com/rive-app/rive-wasm) · [Web runtime events](https://github.com/rive-app/rive-wasm/blob/9f5e6af6c63a5d81a993cd48258935f6734dfcf2/js/src/rive.ts) · [License evidence](https://github.com/rive-app/rive-wasm/blob/9f5e6af6c63a5d81a993cd48258935f6734dfcf2/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+This is a reference to the author’s published interaction instructions. Live state changes in this artwork were not independently verified. Use the controls inside the artwork only.
+
+**Watch**
+
+In the artwork, move onto Play and away without clicking. Return and click, then compare the Log out and Start cues in the illustration. Ask which gesture merely invites a response and which advances the scene.
+
+A character can acknowledge a pointer before the button commits an action. The state-machine guide offers a way to build that distinction with conditions for entering and leaving a pose. The author’s internal graph has not been inspected.
+
+**Compare locally**
+
+Focus key shows pressure, Rocker relay signals contact and Cat nap delays the tail behind the ears. Compare the minimum movement needed to acknowledge intent with the extra beat that expresses personality.
+
+[2 · Focus key](index.html#keycap) · [8 · Rocker relay](index.html#rocker) · [80 · Cat nap](index.html#nap)
+
+**Rights**
+
+Code · MIT · Rive web runtime only / Media · CC BY 4.0 · linked marketplace entry
+
+The author links the illustration and animation to a Creative Commons attribution license. The runtime grant applies independently. The editor, platform branding and any third-party rights require separate review.
+
+- Style · Playful
+- Input · Hover, Press
+- Motion · Choreography, Follow-through
+- Use · Feedback, Navigation
+- Technology · Rive, WebAssembly

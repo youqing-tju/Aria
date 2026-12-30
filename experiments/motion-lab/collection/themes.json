@@ -2494,6 +2494,199 @@
     "reviewed": "2026-12-30"
   },
   {
+    "id": "pen-influence",
+    "kind": "scene",
+    "title": "Curves and Surfaces",
+    "creators": [
+      "Bartosz Ciechanowski"
+    ],
+    "preview": "https://ciechanow.ski/curves-and-surfaces/",
+    "previewCheck": "page",
+    "source": "https://ciechanow.ski/archives/",
+    "sourceLabel": "Author’s illustrated archive",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · interactive article",
+      "media": "Unknown · text, illustrations and models",
+      "scope": "The byline and the archive identify the author. The developer profile establishes identity only. No reuse grant or project repository for these figures was verified."
+    },
+    "tags": {
+      "style": [
+        "diagram",
+        "sculptural"
+      ],
+      "interaction": [
+        "drag",
+        "scrub"
+      ],
+      "motion": [
+        "drawing",
+        "projection",
+        "morph"
+      ],
+      "use": [
+        "illustration",
+        "comparison"
+      ],
+      "technology": [
+        "paths",
+        "projection"
+      ]
+    },
+    "observe": "In the first line drawing, move the red pen close to B. Drag A a short distance, undo the move by hand and drag B just as far. Put the pen halfway along the line and repeat.",
+    "mechanism": "The pen occupies a fraction of the segment. Near B, even a long move at A barely nudges it. Bringing those weights into view prepares the reader to see a whole surface respond to a small number of handles.",
+    "connection": "Look at the sample spacing in Curve handle, the bulbs on Slack line and the crest in Silk slider. Which marks represent a location on the shape and which only follow the gesture?",
+    "related": [
+      "curve",
+      "cable",
+      "silk"
+    ],
+    "evidence": [
+      {
+        "label": "Author profile on GitHub",
+        "url": "https://github.com/Ciechan"
+      }
+    ],
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "probability-ink",
+    "kind": "scene",
+    "title": "Seeing Theory · Probability Distributions",
+    "creators": [
+      "Daniel Kunin · creator",
+      "Jingru Guo, Tyler Dae Devlin and Daniel Xiang · project team",
+      "Brown University"
+    ],
+    "preview": "https://seeing-theory.brown.edu/probability-distributions/index.html",
+    "previewCheck": "page",
+    "source": "https://github.com/seeingtheory/Seeing-Theory",
+    "sourceLabel": "Seeing Theory repository",
+    "license": {
+      "status": "conflict",
+      "code": "Apache-2.0 file alongside a separate usage request",
+      "media": "Authors request noncommercial use of visualizations",
+      "scope": "The repository includes an Apache license. The README invites educational use and asks readers to avoid commercial use of the visualizations. Preserve both statements and seek clarification before reusing the work.",
+      "terms": "https://github.com/seeingtheory/Seeing-Theory/blob/da4a3a097c769906f938017e11386218168da551/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "diagram",
+        "geometric"
+      ],
+      "interaction": [
+        "drag",
+        "pick",
+        "tap"
+      ],
+      "motion": [
+        "sequence",
+        "growth",
+        "reveal"
+      ],
+      "use": [
+        "data",
+        "simulation"
+      ],
+      "technology": [
+        "svg",
+        "grid",
+        "d3"
+      ]
+    },
+    "observe": "In Random Variables, paint a small region and submit a number. Give a larger region a different value. Choose Sample Distribution. Match a flash in the field to the bar that changes, then try Reset.",
+    "mechanism": "The short-lived point starts dark, takes the color of its region and disappears. The bar retains the consequence of the sample. The separation gives a viewer time to connect one event to a changing proportion without covering the input with history.",
+    "connection": "Sand ledger connects a short stream to a running total. Linked vessels makes two totals interdependent. Breathing room shows an individual disturbance spreading through a group.",
+    "related": [
+      "hourglass",
+      "vessels",
+      "packing"
+    ],
+    "evidence": [
+      {
+        "label": "Team and credits",
+        "url": "https://seeing-theory.brown.edu/"
+      },
+      {
+        "label": "Authors’ usage request",
+        "url": "https://github.com/seeingtheory/Seeing-Theory/blob/da4a3a097c769906f938017e11386218168da551/README.md"
+      },
+      {
+        "label": "Sample marks and bar updates",
+        "url": "https://github.com/seeingtheory/Seeing-Theory/blob/da4a3a097c769906f938017e11386218168da551/probability-distributions/distributions.js"
+      }
+    ],
+    "advisory": "The two rights statements merit review. This guide links to the original teaching material and includes none of its graphics.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "search-footprint",
+    "kind": "scene",
+    "title": "PathFinding.js · Search and replay",
+    "creators": [
+      "Xueqiao Xu and contributors"
+    ],
+    "preview": "https://qiao.github.io/PathFinding.js/visual/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/qiao/PathFinding.js",
+    "sourceLabel": "Library and visualizer",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · project notice in README",
+      "media": "Unknown · bundled third-party items",
+      "scope": "The repository supplies an MIT notice and identifies the visualizer. Check the licenses of bundled libraries and any independent media separately.",
+      "terms": "https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/README.md"
+    },
+    "tags": {
+      "style": [
+        "pixel",
+        "diagram"
+      ],
+      "interaction": [
+        "drag",
+        "press"
+      ],
+      "motion": [
+        "growth",
+        "drawing",
+        "sequence"
+      ],
+      "use": [
+        "search",
+        "simulation"
+      ],
+      "technology": [
+        "grid",
+        "paths",
+        "svg"
+      ]
+    },
+    "observe": "Draw a five-cell wall across the path between the markers. Start the search and follow the leading edge of the colored cells. Use Clear Path, change the algorithm and run on the same wall.",
+    "mechanism": "The occupied cells explain where the search looked. A bright line identifies the solution only after the search reaches its destination. Selective clearing removes that record while leaving the test terrain intact.",
+    "connection": "Route finder keeps the trace legible against a widening wave. Find beacon singles out one destination. Proof mark leaves an earlier state visible long enough to see what changed.",
+    "related": [
+      "pathfinder",
+      "beacon",
+      "proof"
+    ],
+    "evidence": [
+      {
+        "label": "Author and package",
+        "url": "https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/package.json"
+      },
+      {
+        "label": "Search operations",
+        "url": "https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/visual/js/controller.js"
+      },
+      {
+        "label": "Cell colors and solution path",
+        "url": "https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/visual/js/view.js"
+      }
+    ],
+    "checkNote": "A yellow route bent over the wall. The panel reported length 12.49 and 109 operations. Clear Path removed the route and colored cells, kept both endpoints and the wall, and left the last figures on screen.",
+    "reviewed": "2026-12-30"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -5230,6 +5423,224 @@
       }
     ],
     "checkNote": "Three overlapping toasts spread into separate full-width messages on hover. Alt+T focused the list. After Escape and the emptying of the list, focus was back on Render a toast.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "two-timing-curves",
+    "kind": "system",
+    "title": "cubic-bezier.com · Paired previews",
+    "creators": [
+      "Lea Verou"
+    ],
+    "preview": "https://cubic-bezier.com/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/LeaVerou/cubic-bezier",
+    "sourceLabel": "Author’s source repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · editor code",
+      "media": "Unknown · third-party media and marks",
+      "scope": "The license covers the project software and accompanying documentation. Keep independent content and dependencies under their own terms.",
+      "terms": "https://github.com/LeaVerou/cubic-bezier/blob/a95f0a4674ef56eb760e0413276dc13d9a70f2fa/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "diagram"
+      ],
+      "interaction": [
+        "drag",
+        "pick",
+        "press"
+      ],
+      "motion": [
+        "tracking",
+        "choreography"
+      ],
+      "use": [
+        "comparison",
+        "playback",
+        "settings"
+      ],
+      "technology": [
+        "canvas-2d",
+        "css",
+        "paths"
+      ]
+    },
+    "observe": "Pull the pink handle above the graph. Select ease-in in the library, slow both previews with Duration and press Go. Follow the gap between the two little graphs as they move across the page.",
+    "mechanism": "Each runner carries a miniature of its own timing curve. Editing the plot, selecting a comparison and changing the shared duration solve three different problems. A high first handle gives a head start without guaranteeing that the object passes its destination.",
+    "connection": "Curve handle makes sample spacing visible. Elastic scrub separates the hand from its trail. Detent dial lets you distinguish deliberately timed motion from a jump between values.",
+    "related": [
+      "curve",
+      "elastic",
+      "detent"
+    ],
+    "evidence": [
+      {
+        "label": "Creator’s design notes",
+        "url": "https://lea.verou.me/2011/09/a-better-tool-for-cubic-bezier-easing/"
+      },
+      {
+        "label": "Comparison and duration logic",
+        "url": "https://github.com/LeaVerou/cubic-bezier/blob/a95f0a4674ef56eb760e0413276dc13d9a70f2fa/interaction.js"
+      },
+      {
+        "label": "Canvas and controls",
+        "url": "https://github.com/LeaVerou/cubic-bezier/blob/a95f0a4674ef56eb760e0413276dc13d9a70f2fa/index.html"
+      }
+    ],
+    "checkNote": "Moving the pink handle changed the displayed tuple to .18,1.12,.83,.67. With ease-in selected and Duration at 4.4 seconds, the pink preview moved visibly ahead of the blue one.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "theatre-playhead",
+    "kind": "system",
+    "title": "Theatre.js · One playhead, many tracks",
+    "creators": [
+      "TheaterJS Oy · Studio package author",
+      "Aria Minaei and the Theatre.js contributors"
+    ],
+    "preview": "https://www.theatrejs.com/",
+    "previewCheck": "page",
+    "source": "https://github.com/theatre-js/theatre",
+    "sourceLabel": "Public Theatre.js repository",
+    "license": {
+      "status": "copyleft",
+      "code": "AGPL-3.0-only · Studio. Apache-2.0 · core",
+      "media": "Unknown · example scenes, videos and marks",
+      "scope": "The studio editor and runtime have different terms. This entry covers the linked public revision. The repository describes development in a separate private repository. The references here make no claim about that code.",
+      "terms": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/studio/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "cinematic",
+        "diagram"
+      ],
+      "interaction": [
+        "drag",
+        "scrub",
+        "pick"
+      ],
+      "motion": [
+        "sequence",
+        "choreography",
+        "rotation"
+      ],
+      "use": [
+        "playback",
+        "time",
+        "settings"
+      ],
+      "technology": [
+        "react",
+        "paths"
+      ]
+    },
+    "observe": "In the butterfly demonstration, follow the playhead as the subject changes both location and heading. In the sequence guide, compare dragging a keyframe with bending the velocity curve between a pair of keys.",
+    "mechanism": "A single time coordinate crosses several tracks. Separating the position of a key from the shape of the interval lets a designer retime a turn while preserving where it starts and ends. The preview shows the spatial consequence of a tiny edit to a graph.",
+    "connection": "Time lens opens space around an edit. Twin brackets frames an interval. Curve handle changes the distribution of intermediate positions. Try keeping the endpoints fixed through all three.",
+    "related": [
+      "timeline",
+      "bracket",
+      "curve"
+    ],
+    "evidence": [
+      {
+        "label": "Sequence and curve editors",
+        "url": "https://www.theatrejs.com/docs/latest/manual/sequences"
+      },
+      {
+        "label": "Studio package declaration",
+        "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/studio/package.json"
+      },
+      {
+        "label": "Core license",
+        "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/core/LICENSE"
+      },
+      {
+        "label": "Public development notice",
+        "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/README.md"
+      },
+      {
+        "label": "Team announcement",
+        "url": "https://www.theatrejs.com/blog/announcing-seed"
+      }
+    ],
+    "advisory": "The product page includes recorded demonstrations. Editing a local Studio project was outside this check.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "character-cues",
+    "kind": "system",
+    "title": "Rive · Character and button cues",
+    "creators": [
+      "kkkkatsiaryna · UI animation",
+      "Rive · runtime and authoring guidance"
+    ],
+    "preview": "https://rive.app/marketplace/21177-39800-ui-animation/",
+    "previewCheck": "page",
+    "source": "https://rive.app/@kkkkatsiaryna/",
+    "sourceLabel": "Creator’s Rive profile",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · Rive web runtime only",
+      "media": "CC BY 4.0 · linked marketplace entry",
+      "scope": "The author links the illustration and animation to a Creative Commons attribution license. The runtime grant applies independently. The editor, platform branding and any third-party rights require separate review.",
+      "terms": "https://github.com/rive-app/rive-wasm/blob/9f5e6af6c63a5d81a993cd48258935f6734dfcf2/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "playful"
+      ],
+      "interaction": [
+        "hover",
+        "press"
+      ],
+      "motion": [
+        "choreography",
+        "follow-through"
+      ],
+      "use": [
+        "feedback",
+        "navigation"
+      ],
+      "technology": [
+        "rive",
+        "webassembly"
+      ]
+    },
+    "observe": "In the artwork, move onto Play and away without clicking. Return and click, then compare the Log out and Start cues in the illustration. Ask which gesture merely invites a response and which advances the scene.",
+    "mechanism": "A character can acknowledge a pointer before the button commits an action. The state-machine guide offers a way to build that distinction with conditions for entering and leaving a pose. The author’s internal graph has not been inspected.",
+    "connection": "Focus key shows pressure, Rocker relay signals contact and Cat nap delays the tail behind the ears. Compare the minimum movement needed to acknowledge intent with the extra beat that expresses personality.",
+    "related": [
+      "keycap",
+      "rocker",
+      "nap"
+    ],
+    "evidence": [
+      {
+        "label": "Artwork attribution license",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "label": "State machine overview",
+        "url": "https://rive.app/docs/editor/state-machine/state-machine"
+      },
+      {
+        "label": "Transitions and conditions",
+        "url": "https://rive.app/docs/editor/state-machine/transitions"
+      },
+      {
+        "label": "Web runtime on GitHub",
+        "url": "https://github.com/rive-app/rive-wasm"
+      },
+      {
+        "label": "Web runtime events",
+        "url": "https://github.com/rive-app/rive-wasm/blob/9f5e6af6c63a5d81a993cd48258935f6734dfcf2/js/src/rive.ts"
+      }
+    ],
+    "advisory": "This is a reference to the author’s published interaction instructions. Live state changes in this artwork were not independently verified. Use the controls inside the artwork only.",
     "reviewed": "2026-12-30"
   }
 ]

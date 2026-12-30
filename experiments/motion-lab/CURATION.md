@@ -113,3 +113,13 @@ In Three.js the Oxygen label returned to its original position after an interrup
 40 scenes and 41 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 137 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/491f28f549d900f9a8ea747d70a525fe3ebdff1d) · 703725 bytes · SHA-256 `17c910a710ad13af36ddf6519dcac3de3190bcd0f794de3391b316160916f009`
+
+## 87 references · Teaching motion and editing it
+
+[pen-influence](THEMES.md#pen-influence) · [probability-ink](THEMES.md#probability-ink) · [search-footprint](THEMES.md#search-footprint) · [two-timing-curves](THEMES.md#two-timing-curves) · [theatre-playhead](THEMES.md#theatre-playhead) · [character-cues](THEMES.md#character-cues)
+
+A five-cell wall survived Clear Path in the original PathFinding.js demo. A paired 4.4-second run in Lea Verou’s editor showed the early lead of the adjusted curve. The Rive entry uses the creator’s gesture description. Its artwork and the web runtime carry independent notices. Seeing Theory retains both the repository license and the authors’ separate usage request.
+
+43 scenes and 44 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 140 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/b8e1e61b1ad11740f258eb1149dbcf8c4b0391c9) · 717018 bytes · SHA-256 `62a311400b121f442c6211a3d21ddf0108ad8654c58edba802b5d55b3e5e8115`
