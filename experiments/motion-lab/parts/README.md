@@ -34,6 +34,10 @@ Use the arrow buttons, the list or a direct link. Search by name, creator, techn
 | [Dive Bell](index.html#part/dive-bell) | Slide a brass lever through the waterline | Boolean dive mode | Swell |
 | [Studio Beam](index.html#part/studio-beam) | Light a small ceramic still life | 2200–7200 K in 100 K steps | Beam radius |
 | [Ink Away](index.html#part/ink-away) | Sweep an ink notice away and restore it | Boolean hidden flag | Dry edge |
+| [Wool Meter](index.html#part/wool-meter) | Choose a feeling on a row of patches | Radio index 0–4 | Fleece |
+| [Type Stretch](index.html#part/type-stretch) | Drag a blue edge to resize drawn lettering | Width 60–140 percent | Ink width |
+| [Flight Trim](index.html#part/flight-trim) | Trim or translate a flight interval | Paired seconds such as 02-09 | Wing offset |
+| [Tracer Steps](index.html#part/tracer-steps) | Light a path through four print stages | Current step 0–3 | Halo spread |
 
 **Save part** exports a self-contained HTML file of just that control with the current value and settings. Under **Reuse**, **Download JS** exports the shared runtime and the selected factory together. Each file carries the MIT notice. Multiple different downloads can share one runtime. In a checkout, load the runtime once, followed by the files for the controls you need.
 

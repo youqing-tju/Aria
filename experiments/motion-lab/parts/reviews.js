@@ -1127,5 +1127,193 @@ globalThis.PartReviews = {
       "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
       "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
     }
+  },
+  "wool-meter": {
+    "visual": {
+      "score": 9,
+      "note": "The stitched face uses brows, ears and a small tear to separate five responses. The middle two expressions still depend on their labels."
+    },
+    "motion": {
+      "score": 9,
+      "note": "A soft patch lifts first and the ear tips trail the face. A quick crossing can compress several expressions into one short hop."
+    },
+    "interaction": {
+      "score": 9,
+      "note": "The preview is forgiving on a long slide and commits only at release. Each of the five patches is fairly narrow on a phone."
+    },
+    "performance": {
+      "score": 8,
+      "note": "Median first draw 4.1 ms, draw P95 0.7 ms and gap P95 20.9 ms. The largest trial gap P95 was 23.4 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        4.1,
+        0.7,
+        20.9,
+        60
+      ],
+      [
+        12.9,
+        0.7,
+        23.4,
+        58
+      ],
+      [
+        0.9,
+        0.9,
+        19.5,
+        60
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on Great · 1360 × 960 · 1×",
+    "record": "evidence/editor.json",
+    "checks": {
+      "behavior": "Checked off-strip release, Escape, cross-row dragging, both wrapping directions and six navigation keys with one roving stop.",
+      "accessibility": "Checked the radio group, selected state, focus and keyboard input with a visible checked choice in forced colors. Speech remains untested.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
+  },
+  "type-stretch": {
+    "visual": {
+      "score": 9,
+      "note": "Hand-built letter counters and the blue edge hold together as a compact poster. The narrowest width constrains the heavier ink settings."
+    },
+    "motion": {
+      "score": 9,
+      "note": "The four letter widths settle at different rates while their sum stays locked to the blue edge. The stagger is subtle on a single key step."
+    },
+    "interaction": {
+      "score": 8,
+      "note": "A large drag surface and keyboard nudges support fine adjustment. Pressing to the left of the marked scale selects its minimum immediately."
+    },
+    "performance": {
+      "score": 9,
+      "note": "Median first draw 2.1 ms, draw P95 0.3 ms and gap P95 19.2 ms. The largest trial gap P95 was 20.4 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        3.1,
+        0.3,
+        20.4,
+        64
+      ],
+      [
+        2,
+        0.3,
+        18.4,
+        64
+      ],
+      [
+        2.1,
+        0.3,
+        19.2,
+        62
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · End on Type width · 1360 × 960 · 1×",
+    "record": "evidence/editor.json",
+    "checks": {
+      "behavior": "Checked both ends, drag cancellation, repeated boundary keys and a change of ink width without a value event.",
+      "accessibility": "Checked native slider arrows, Home and End, percentage text and the forced-color reading. No assistive hardware was used.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
+  },
+  "flight-trim": {
+    "visual": {
+      "score": 8,
+      "note": "Sprockets and a short sequence of birds make it easy to see what remains inside the cut. At thumbnail size the birds are nearly abstract."
+    },
+    "motion": {
+      "score": 8,
+      "note": "Linked nudges move both brackets in parallel while an individual trim follows the pointer directly. A single step is intentionally brief."
+    },
+    "interaction": {
+      "score": 9,
+      "note": "Separate sliders, dynamic limits and whole-window shifts preserve duration when needed. Two seconds is the shortest representable interval."
+    },
+    "performance": {
+      "score": 9,
+      "note": "Median first draw 1.7 ms, draw P95 1.7 ms and gap P95 19.3 ms. The largest trial gap P95 was 24.3 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        1.7,
+        1.1,
+        19.3,
+        29
+      ],
+      [
+        26.5,
+        2.5,
+        24.3,
+        26
+      ],
+      [
+        1.4,
+        1.7,
+        18.3,
+        29
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on Later · 1360 × 960 · 1×",
+    "record": "evidence/editor.json",
+    "checks": {
+      "behavior": "Checked handle crossover, cancellation, changing bounds, ten consecutive shifts, disabled edges and rejection of five malformed ranges.",
+      "accessibility": "Checked the two slider names, stable tab order, dependent limits and a forced-color range label. Touch screen reader gestures remain unverified.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
+  },
+  "tracer-steps": {
+    "visual": {
+      "score": 8,
+      "note": "A dark wall, distinct numbered lamps and a two-tone tube give each stop an identity. The zigzag uses more height than a plain row."
+    },
+    "motion": {
+      "score": 9,
+      "note": "The moving light leaves a short pink tail and can reverse without queuing. The leading edge can cover most of the trail on short jumps."
+    },
+    "interaction": {
+      "score": 8,
+      "note": "Direct selection and clamped arrows keep all four stops reachable. The selected label can arrive before the check marks catch up."
+    },
+    "performance": {
+      "score": 9,
+      "note": "Median first draw 3.4 ms, draw P95 1.7 ms and gap P95 18.1 ms. The largest trial gap P95 was 22 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        3.4,
+        1.7,
+        17.2,
+        62
+      ],
+      [
+        0.6,
+        2,
+        22,
+        62
+      ],
+      [
+        4.6,
+        1.1,
+        18.1,
+        63
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on Done · 1360 × 960 · 1×",
+    "record": "evidence/editor.json",
+    "checks": {
+      "behavior": "Checked off-target release, canceled pressure, both boundaries, repeated jumps and the single current step during fast reversals.",
+      "accessibility": "Checked focus, named stage buttons, the current step and the forced-color status. Live output has not been evaluated with speech.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
   }
 };

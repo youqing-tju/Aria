@@ -46,6 +46,10 @@ CASES = {
     "dive-bell": ("switch", "Dive mode", True),
     "studio-beam": ("slider", "Color temperature", 4100),
     "ink-away": ("button", "Dismiss notice", True),
+    "wool-meter": ("radio", "Great", 4),
+    "type-stretch": ("slider", "Type width", 93),
+    "flight-trim": ("button", "Later", "03-10"),
+    "tracer-steps": ("button", "Done", 3),
 }
 
 
@@ -107,7 +111,10 @@ def gesture(page, key, mode="pointer", standalone=False):
     if mode == "keyboard":
         target.press("ArrowRight" if CASES[key][0]=="slider" else "Space")
     else:
-        if key == "studio-beam":
+        if key == "type-stretch":
+            rect = target.bounding_box()
+            pos = {"x": rect["width"] * (142 + .75*191)/354, "y": rect["height"]*.46}
+        elif key == "studio-beam":
             rect = target.bounding_box()
             pos = {"x": rect["width"] * (22 + .8*312)/356, "y": rect["height"]*.48}
         elif key == "iris-fader":
@@ -153,7 +160,7 @@ def gesture(page, key, mode="pointer", standalone=False):
         settle(page)
     new = CASES[key][2]
     if mode != "keyboard":
-        new = {"iris-fader":77, "studio-beam":6200}.get(key,new)
+        new = {"iris-fader":77, "studio-beam":6200, "type-stretch":120}.get(key,new)
     events = page.evaluate("changes.map(x=>[x.id,x.value])")
     assert events == [[key, new]], (key, mode, events, new)
     if not standalone:
@@ -642,6 +649,82 @@ def fast(page, key):
             hide.press("Enter")
             undo.press("Space")
         assert value(page) is False and page.evaluate("changes.length")==10
+    elif key == "wool-meter":
+        choices=[page.get_by_role("radio",name=name,exact=True) for name in ("Low","Meh","Okay","Good","Great")]
+        drag(page,(188,173),(52,172),True)
+        drag(page,(185,174),(324,92))
+        assert value(page)==2 and page.evaluate("changes.length")==0
+        expect(choices[2]).to_have_attribute("aria-checked","true")
+        drag(page,(188,174),(51,172))
+        assert value(page)==0
+        for k,i in [("ArrowLeft",4),("ArrowRight",0),("End",4),("ArrowUp",3),("Home",0),("ArrowDown",1)]:
+            page.keyboard.press(k)
+            expect(choices[i]).to_be_focused()
+            expect(choices[i]).to_have_attribute("aria-checked","true")
+            assert value(page)==i
+            assert page.locator("#mount [role=radio][tabindex='0']").count()==1
+        assert page.evaluate("changes.length")==7
+    elif key == "type-stretch":
+        rail=control(page,key)
+        drag(page,(229,95),(339,91),True)
+        assert value(page)==92 and page.evaluate("changes.length")==0
+        drag(page,(229,95),(22,92))
+        expect(rail).to_have_value("60")
+        drag(page,(153,94),(361,85))
+        expect(rail).to_have_attribute("aria-valuetext","140 percent width")
+        for k,v in [("ArrowRight",140),("ArrowLeft",139),("Home",60),("End",140),("Home",60)]:
+            rail.press(k)
+            assert value(page)==v
+        assert page.evaluate("changes.length")==6
+        page.locator("#parameter").press("End")
+        assert value(page)==60 and page.evaluate("changes.length")==6
+        page.locator("#reset").click()
+    elif key == "flight-trim":
+        start=page.get_by_role("slider",name="Start time")
+        end=page.get_by_role("slider",name="End time")
+        earlier=page.get_by_role("button",name="Earlier",exact=True)
+        later=control(page,key)
+        drag(page,(85,86),(239,86),True)
+        assert value(page)=="02-09" and page.evaluate("changes.length")==0
+        start.focus()
+        page.keyboard.press("Tab")
+        expect(end).to_be_focused()
+        drag(page,(85,86),(337,86))
+        assert value(page)=="07-09"
+        expect(end).to_have_attribute("min","9")
+        drag(page,(274,86),(150,87))
+        assert value(page)=="07-09" and page.evaluate("changes.length")==1
+        end.press("End")
+        expect(start).to_have_attribute("max","10")
+        assert value(page)=="07-12"
+        expect(later).to_have_attribute("aria-disabled","true")
+        later.press("Space")
+        start.press("Home")
+        end.press("Home")
+        assert value(page)=="00-02"
+        expect(earlier).to_have_attribute("aria-disabled","true")
+        for _ in range(10):
+            later.press("Enter")
+        assert value(page)=="10-12"
+        earlier.press("Space")
+        assert value(page)=="09-11" and page.evaluate("changes.length")==15
+        for bad in ["02-03","10-09","07-13","0-2",None]:
+            assert page.evaluate("""v=>{try{PartDesk.current.set(v);return false}
+              catch(e){return e instanceof TypeError||e instanceof RangeError}}""",bad),bad
+        assert value(page)=="09-11" and page.evaluate("changes.length")==15
+    elif key == "tracer-steps":
+        nodes=[page.get_by_role("button",name=s,exact=True) for s in ["Draft","Ink","Proof","Done"]]
+        drag(page,(239,117),(191,64),True)
+        drag(page,(330,71),(170,71))
+        assert value(page)==0 and page.evaluate("changes.length")==0
+        nodes[0].focus()
+        for k,i in [("End",3),("ArrowRight",3),("Home",0),("ArrowLeft",0),
+                    ("ArrowRight",1),("End",3),("ArrowLeft",2),("Home",0),("End",3)]:
+            page.keyboard.press(k)
+            expect(nodes[i]).to_be_focused()
+            expect(nodes[i]).to_have_attribute("aria-current","step")
+            assert value(page)==i and page.locator("#mount [aria-current=step]").count()==1
+        assert page.evaluate("changes.length")==7
     else:
         raise AssertionError("Missing boundary checks " + key)
     assert_still(page)
@@ -872,6 +955,10 @@ def forced_colors(browser, entry, keys, issues):
         "dive-bell": ("span", "On"),
         "studio-beam": ("span", "Color temperature · 4100 K"),
         "ink-away": ("output", "Notice hidden"),
+        "wool-meter": ("[role=radio][aria-checked=true]", "Great"),
+        "type-stretch": ("span", "Width 93%"),
+        "flight-trim": ("output", "Start 3 s, end 10 s"),
+        "tracer-steps": ("output", "Step 4 of 4, Done"),
     }
     selected = [key for key in keys if key in expected]
     if not selected:

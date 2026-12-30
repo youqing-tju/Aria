@@ -1591,6 +1591,264 @@ globalThis.PartCatalog = {
       "relationship": "original",
       "creator": "Aria Motion Lab",
       "license": "MIT"
+    },
+    {
+      "no": 25,
+      "id": "wool-meter",
+      "name": "Wool Meter",
+      "kind": "Mood scale",
+      "style": "Needle felt",
+      "surface": [
+        "#ffe0bd",
+        "#e2bfde"
+      ],
+      "ink": "#4d3342",
+      "summary": "Five answers, one expressive stitched face.",
+      "action": "Choose a patch or slide along the row to preview a feeling.",
+      "keys": "The selected patch is the single Tab stop. Use any arrow to wrap between answers. Home and End jump to the first and last. Escape while sliding or release outside the strip to cancel.",
+      "motion": "The eyes, mouth and brow track the proposed feeling. The ears move on a softer spring and the patch lifts before the face settles. A small tear belongs only to the lowest response.",
+      "contract": "One integer from 0 through 4 records a single response. Radio selection and host events change on release or keyboard selection. A pointer preview does not submit a survey or store any personal data.",
+      "still": "The face and lifted patch follow the proposal directly. Release or cancellation resolves the radio selection without a bounce.",
+      "tags": {
+        "style": [
+          "felt",
+          "sewn",
+          "character"
+        ],
+        "interaction": [
+          "slide",
+          "tap",
+          "keyboard"
+        ],
+        "motion": [
+          "expression",
+          "squash",
+          "spring"
+        ],
+        "use": [
+          "rating",
+          "feedback",
+          "selection"
+        ],
+        "technology": [
+          "canvas",
+          "radio",
+          "button"
+        ]
+      },
+      "pattern": "radio",
+      "labels": [
+        "Low",
+        "Meh",
+        "Okay",
+        "Good",
+        "Great"
+      ],
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Checked the project's rating behavior and full terms",
+        "scope": "The Android project uses Apache 2.0. Its code, example images and specific faces are not included.",
+        "name": "Smiley Rating",
+        "creator": "sujithkanna and contributors",
+        "url": "https://github.com/sujithkanna/SmileyRating",
+        "source": "https://github.com/sujithkanna/SmileyRating/blob/8672206af4a1dc13b37dd6bda5defe0ea052754b/README.md",
+        "terms": "https://github.com/sujithkanna/SmileyRating/blob/8672206af4a1dc13b37dd6bda5defe0ea052754b/LICENSE",
+        "relation": "Expressive feedback",
+        "note": "The reference uses animated faces to choose a rating. Here an original felt creature reacts to a set of five labeled radio choices, with separate preview and selection."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
+    },
+    {
+      "no": 26,
+      "id": "type-stretch",
+      "name": "Type Stretch",
+      "kind": "Width control",
+      "style": "Swiss poster",
+      "surface": [
+        "#dfd6b7",
+        "#ef9977"
+      ],
+      "ink": "#29211e",
+      "summary": "Pull four custom letters open like an accordion.",
+      "action": "Drag the blue edge or tap a width across the word.",
+      "keys": "Use the arrows for one percentage point, Home for 60% and End for 140%. Drag outside to clamp. Escape during the drag restores the original width.",
+      "motion": "The blue edge follows the pointer while the four letters redistribute the space behind it. Unequal springs briefly compress individual counters. The total width stays tied to the edge and the ink has a separate limit.",
+      "contract": "An integer from 60 to 140 describes a relative width setting. A host can map it into a supported font axis after checking that font's range. These four vector constructions are not a font file.",
+      "still": "The word adopts its final proportions on each proposal without intermediate compression.",
+      "tags": {
+        "style": [
+          "swiss",
+          "type",
+          "poster"
+        ],
+        "interaction": [
+          "drag",
+          "tap",
+          "keyboard"
+        ],
+        "motion": [
+          "stretch",
+          "redistribution",
+          "spring"
+        ],
+        "use": [
+          "typography",
+          "width",
+          "slider"
+        ],
+        "technology": [
+          "canvas",
+          "range",
+          "paths"
+        ]
+      },
+      "pattern": "slider",
+      "unit": "%",
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Checked the axis list, project description and license section",
+        "scope": "Unknown. The README license heading describes the project's purpose without granting reuse. No font data or project code is included.",
+        "name": "Variable Fonts Playground",
+        "creator": "sugrarin",
+        "url": "https://github.com/sugrarin/fonts-playground",
+        "source": "https://github.com/sugrarin/fonts-playground/blob/d5ee2f6703fb90308c2f27f51a7f8ef468a413be/README.md",
+        "relation": "Type adjustment",
+        "note": "The playground exposes a font's width and weight as independent axes. This experiment draws four bespoke letterforms from geometry and changes their counters as the word expands."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
+    },
+    {
+      "no": 27,
+      "id": "flight-trim",
+      "name": "Flight Trim",
+      "kind": "Range editor",
+      "style": "Contact strip",
+      "surface": [
+        "#c8eaee",
+        "#859bbc"
+      ],
+      "ink": "#192940",
+      "summary": "Trim a little flight between two amber brackets.",
+      "action": "Drag either end or move the entire selection one second.",
+      "keys": "Tab reaches Start time, End time, Earlier and Later in order. Use arrows or Home and End on either slider. Space or Enter shifts the interval using the buttons. Escape during a drag restores both ends.",
+      "motion": "A pair of gates reveals the selected frames of a procedurally drawn bird in flight. Linked button steps translate both gates on matched springs. Direct trimming leaves the other side in place.",
+      "contract": "The value is a pair of two-digit seconds separated by an ASCII hyphen, for example 02-09. It represents a half-open interval in a 12-second sample. The minimum span is two seconds. The host retains the actual clip. This control does not play or edit media.",
+      "still": "The handles still move directly. Linked shifts jump to the new interval while preserving its span.",
+      "tags": {
+        "style": [
+          "cinematic",
+          "film",
+          "illustrated"
+        ],
+        "interaction": [
+          "drag",
+          "press",
+          "keyboard"
+        ],
+        "motion": [
+          "clip",
+          "tracking",
+          "translation"
+        ],
+        "use": [
+          "range",
+          "timeline",
+          "editor"
+        ],
+        "technology": [
+          "canvas",
+          "range",
+          "button"
+        ]
+      },
+      "pattern": "multi-thumb",
+      "unit": " s",
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Checked the official value model, project license and component source header",
+        "scope": "The React Spectrum project uses Apache 2.0. Its components, design assets and documentation are not distributed here.",
+        "name": "RangeSlider",
+        "creator": "Adobe and React Spectrum contributors",
+        "url": "https://react-spectrum.adobe.com/RangeSlider",
+        "source": "https://github.com/adobe/react-spectrum/blob/5b5b089cd856dbf76a2b893fb75a588fb381838c/packages/react-aria-components/src/Slider.tsx",
+        "terms": "https://github.com/adobe/react-spectrum/blob/5b5b089cd856dbf76a2b893fb75a588fb381838c/LICENSE",
+        "relation": "Paired controls",
+        "note": "The official slider models an interval with a start and an end. Here two native controls bound a selected interval. A single string carries both endpoints in one change."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
+    },
+    {
+      "no": 28,
+      "id": "tracer-steps",
+      "name": "Tracer Steps",
+      "kind": "Stage selector",
+      "style": "Neon sign",
+      "surface": [
+        "#c0a2cf",
+        "#7d86bb"
+      ],
+      "ink": "#272039",
+      "summary": "Route a two-tone light through a small print shop.",
+      "action": "Choose a step before the trailing light catches up.",
+      "keys": "Choose any numbered stop with a tap, Space or Enter. Left and Right select neighboring steps. Home and End jump across the sign. Escape during a press or release away to cancel.",
+      "motion": "A pink trail connects two moving positions on a continuous bent tube. The leading edge illuminates each numbered node in turn. Reversing leaves their separate velocities intact and the light never flashes in a loop.",
+      "contract": "Indices 0 to 3 denote Draft, Ink, Proof and Done. This is a freely navigable view of local steps. The current button is marked immediately. The host is responsible for validation before relying on any completion state.",
+      "still": "The selected stop, completed checks and lit path appear together. Direct pressure can still sink the numbered key.",
+      "tags": {
+        "style": [
+          "neon",
+          "signage",
+          "night"
+        ],
+        "interaction": [
+          "press",
+          "tap",
+          "keyboard"
+        ],
+        "motion": [
+          "trail",
+          "path",
+          "spring"
+        ],
+        "use": [
+          "stepper",
+          "progress",
+          "navigation"
+        ],
+        "technology": [
+          "canvas",
+          "button",
+          "paths"
+        ]
+      },
+      "pattern": "button",
+      "labels": [
+        "Draft",
+        "Ink",
+        "Proof",
+        "Done"
+      ],
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Read the project overview, stepper feedback notes and full terms",
+        "scope": "The project uses Apache 2.0. This control uses no Android code, icons, fonts or demo assets.",
+        "name": "Android Material Stepper",
+        "creator": "StepStone and contributors",
+        "url": "https://github.com/stepstone-tech/android-material-stepper",
+        "source": "https://github.com/stepstone-tech/android-material-stepper/blob/c847fbfa6c1691560d7a2286dc0432f4ae38741e/README.md",
+        "terms": "https://github.com/stepstone-tech/android-material-stepper/blob/c847fbfa6c1691560d7a2286dc0432f4ae38741e/LICENSE",
+        "relation": "Sequential progress",
+        "note": "The project distinguishes individual steps from progress through the whole sequence. This sample lights one continuous tube, with a separate indicator for the current stop."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
     }
   ],
   "guidance": {
@@ -1638,6 +1896,11 @@ globalThis.PartCatalog = {
         "title": "Tabs Pattern",
         "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
         "source": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/tabs/tabs-pattern.html"
+      },
+      "multi-thumb": {
+        "title": "Slider (Multi-Thumb) Pattern",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/",
+        "source": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/slider-multithumb/slider-multithumb-pattern.html"
       }
     }
   }
