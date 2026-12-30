@@ -63,3 +63,13 @@ The Recursive specimen kept Monospace fixed through a pair of axis edits. In the
 25 scenes and 26 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 129 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/ee7635436896801a029d3af3f73f254f2916f508) · 638564 bytes · SHA-256 `a9df5c8c7b8b0e14f05476c76f4999ea4d612374f339b6e21201999e10640061`
+
+## 57 references · Contact, delayed signals and constraint feedback
+
+[cradle-pairs](THEMES.md#cradle-pairs) · [period-lab](THEMES.md#period-lab) · [signed-loops](THEMES.md#signed-loops) · [elastic-boundaries](THEMES.md#elastic-boundaries) · [spring-dependencies](THEMES.md#spring-dependencies) · [drag-obstacles](THEMES.md#drag-obstacles)
+
+A drag disturbed the five-body row in the Matter.js example while the seven-body row continued beneath it. LOOPY showed a pulse on each side of the default cycle and Reset cleared the moving glyph. PhET’s current terms and its retired repository are separate records of evidence. The UI comparisons distinguish pressure during a drag, timing between spring controllers and a blocked move. The Draggable gallery discloses an unfinished two-axis swap example.
+
+28 scenes and 29 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 131 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/7c6fb727188bf6cdab93090e598a40577031ca33) · 651457 bytes · SHA-256 `5ed6b0b069f79f1c5ed947bb1ed2e47d7a7e59a8021906e285398ac132214e93`

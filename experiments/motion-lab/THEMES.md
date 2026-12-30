@@ -1,6 +1,6 @@
 # Theme field guide
 
-25 whole animated scenes and 26 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+28 whole animated scenes and 29 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,11 +8,11 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 28 | Playback or gesture observed | 13 |
-| Project declaration | 1 | Page or shell checked | 36 |
+| Permissive notice or public domain dedication | 33 | Playback or gesture observed | 15 |
+| Project declaration | 1 | Page or shell checked | 40 |
 | Conflicting terms | 1 | Creator link only | 2 |
 | Copyleft | 2 |  |  |
-| Restricted or no grant | 6 |  |  |
+| Restricted or no grant | 7 |  |  |
 | Unknown | 13 |  |  |
 
 ## Animated scenes
@@ -44,6 +44,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [type-flag](#type-flag) | Space Type Generator · Flag | Unknown · Flag generator |
 | [recursive-specimen](#recursive-specimen) | Recursive Sans & Mono · live specimen | Unknown · specimen website |
 | [pocket-fit](#pocket-fit) | Women’s Pockets · an object for scale | MIT · repository notice |
+| [cradle-pairs](#cradle-pairs) | Matter.js · paired Newton’s cradles | MIT · Matter.js |
+| [period-lab](#period-lab) | Pendulum Lab · two ways to tell time | Current implementation unavailable · commercial license required for commercial simulation use |
+| [signed-loops](#signed-loops) | LOOPY · a signal returns | CC0-1.0 · LOOPY |
 
 ## UI motion sets
 
@@ -75,6 +78,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [number-columns](#number-columns) | NumberFlow · place value in motion | MIT · NumberFlow |
 | [typed-phrases](#typed-phrases) | Typed.js · editable phrases | GPL-3.0-or-later · reviewed source |
 | [code-continuity](#code-continuity) | Shiki Magic Move · the same token twice | MIT · Shiki repository |
+| [elastic-boundaries](#elastic-boundaries) | Anime.js · the edge under pressure | MIT · Anime.js |
+| [spring-dependencies](#spring-dependencies) | React Spring · followers and handovers | MIT · React Spring |
+| [drag-obstacles](#drag-obstacles) | Draggable · a boundary you can feel | MIT · Draggable |
 
 ## canvas-cycle
 
@@ -959,6 +965,110 @@ The repository carries a 2016 notice credited to Russell Goldenberg. Do not infe
 - Motion · Choreography, Displacement, Sequence
 - Use · Data, Comparison, Storytelling
 - Technology · SVG, Paths
+
+## cradle-pairs
+
+**Matter.js · paired Newton’s cradles** · Animated scenes
+
+Liam Brummitt and Matter.js contributors
+
+[Local guide](index.html#theme/cradle-pairs) · [External preview](https://brm.io/matter-js/demo/#newtonsCradle) · [Physics engine and examples](https://github.com/liabru/matter-js) · [Bodies, constraints and pointer input](https://github.com/liabru/matter-js/blob/b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5/examples/newtonsCradle.js) · [License evidence](https://github.com/liabru/matter-js/blob/b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5/LICENSE)
+
+Reviewed 2026-12-30 UTC · In the active Newton’s Cradle view, dragging the upper right bob displaced it away from its row. It swung back across the upper group while the seven smaller bobs continued below.
+
+**Watch**
+
+Let both rows swing. Pull one of the larger end balls sideways and release it. Follow the suspension point as the ball hits its neighbor. Compare the cadence below.
+
+The example combines five large bodies on long constraints with seven smaller ones on short constraints. Contact transmits motion across a row. Each line pivots about a fixed point, making the brief exchange near the bottom readable.
+
+**Compare locally**
+
+Impulse relay isolates the moment of transfer. Slack line changes tension along a curve. Bounce drop makes contact visible by flattening the shape. Decide which cue still reads if the movement lasts only a few frames.
+
+[65 · Impulse relay](index.html#cradle) · [69 · Slack line](index.html#cable) · [67 · Bounce drop](index.html#bounce)
+
+**Rights**
+
+Code · MIT · Matter.js / Media · Unknown · separate site content
+
+The pinned example belongs to the library repository. Retain the copyright and permission notice when using covered code.
+
+- Style · Mechanical, Minimal
+- Input · Drag, Automatic
+- Motion · Collision, Gravity, Impact
+- Use · Simulation, Comparison
+- Technology · Canvas 2D, Procedural
+
+## period-lab
+
+**Pendulum Lab · two ways to tell time** · Animated scenes
+
+PhET Interactive Simulations · University of Colorado Boulder
+
+[Local guide](index.html#theme/period-lab) · [External preview](https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_all.html) · [Simulation and learning objectives](https://phet.colorado.edu/en/simulations/pendulum-lab) · [Historical repository and current availability](https://github.com/phetsims/pendulum-lab/blob/6736a0649688c4f76a49a3daf38c409c9e7f0ab3/README.md) · [License evidence](https://phet.colorado.edu/en/licensing)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The launch page and simulation description were checked. The older public source is out of date according to its maintainers. No claim is made about the current solver or its accuracy.
+
+**Watch**
+
+Start a pair of pendulums at similar angles. Lengthen one suspension and compare the period timer with the visible swing. Add friction and follow the energy display.
+
+Two neighboring pivots make a difference in period visible as a growing phase gap. The time readout expresses a whole cycle. The energy display changes within that cycle and helps explain what is happening at either extreme.
+
+**Compare locally**
+
+Watch Pendulum bookmark restore vertical alignment and Spirit level lag behind a tilt. Sand ledger turns elapsed time into a quantity. Compare a repeating indicator with one that simply settles.
+
+[47 · Pendulum bookmark](index.html#pendulum) · [97 · Spirit level](index.html#level) · [96 · Sand ledger](index.html#hourglass)
+
+**Rights**
+
+Code · Current implementation unavailable · commercial license required for commercial simulation use / Media · CC BY-NC 4.0 · simulation under the linked noncommercial terms
+
+PhET specifies attribution for the simulation and its derivatives, including screenshots. Consult its licensing page for permitted uses. The old public repository cannot establish the license of the current implementation.
+
+- Style · Diagram, Mechanical
+- Input · Drag, Pick, Scrub
+- Motion · Gravity, Balance, Rotation
+- Use · Simulation, Time, Comparison
+- Technology · Procedural
+
+## signed-loops
+
+**LOOPY · a signal returns** · Animated scenes
+
+Nicky Case · LOOPY
+
+[Local guide](index.html#theme/signed-loops) · [External preview](https://ncase.me/loopy/v1.1/) · [Simulation repository](https://github.com/ncase/loopy) · [Creator’s examples and introduction](https://ncase.me/loopy/) · [Signals and polarity](https://github.com/ncase/loopy/blob/2d8e13f0a006f4024f27ad1712d7f9c2c1ad7cd9/v1.1/js/Edge.js) · [Node response](https://github.com/ncase/loopy/blob/2d8e13f0a006f4024f27ad1712d7f9c2c1ad7cd9/v1.1/js/Node.js) · [Third-party credits](https://github.com/ncase/loopy/blob/2d8e13f0a006f4024f27ad1712d7f9c2c1ad7cd9/README.md) · [License evidence](https://github.com/ncase/loopy/blob/2d8e13f0a006f4024f27ad1712d7f9c2c1ad7cd9/LICENSE.txt)
+
+Reviewed 2026-12-30 UTC · Play exposed the node arrows. A click on the upper increase arrow sent a pulse along the right curve. A later pulse was visible on the left curve and Reset cleared it.
+
+**Watch**
+
+Press Play. Hover over the upper node and give it a single increase. Follow the little arrow down one edge and back along the other. Reset while it is in flight.
+
+A signed pulse has a direction of travel and a direction of change. The curve tells you which variable comes next. The glyph tells you what the signal will do when it arrives. A negative edge can reverse the change on the return trip.
+
+**Compare locally**
+
+Route finder traces a path through a field. Schedule cascade passes a change through later items. Linked vessels couples both levels continuously. Compare discrete arrival with continuous feedback.
+
+[75 · Route finder](index.html#pathfinder) · [39 · Schedule cascade](index.html#cascade) · [68 · Linked vessels](index.html#vessels)
+
+**Rights**
+
+Code · CC0-1.0 · LOOPY / Media · CC0-1.0 · original project material
+
+The author dedicates the project to the public domain. Review the separately credited libraries, sharing controls and user-made examples on their own terms.
+
+- Style · Diagram, Playful
+- Input · Tap, Press, Drag
+- Motion · Transfer, Sequence, Flow
+- Use · Simulation, Feedback, Data
+- Technology · Canvas 2D, Paths
 
 ## mochi-clay
 
@@ -1861,3 +1971,109 @@ The current repository notice applies to the project code. Inspect the terms of 
 - Motion · Shared element, Reflow, Transfer
 - Use · Reading, Comparison
 - Technology · Text, DOM layers
+
+## elastic-boundaries
+
+**Anime.js · the edge under pressure** · UI motion sets
+
+Julian Garnier · Anime.js
+
+[Local guide](index.html#theme/elastic-boundaries) · [External preview](https://animejs.com/documentation/draggable/draggable-settings/releasecontainerfriction/) · [Animation engine repository](https://github.com/juliangarnier/anime) · [Drag resistance](https://animejs.com/documentation/draggable/draggable-settings/containerfriction) · [Release easing](https://animejs.com/documentation/draggable/draggable-settings/releaseease/) · [Resolution logic](https://github.com/juliangarnier/anime/blob/271ec6787976305647d63cb4d406a8b3ca4fe447/src/draggable/draggable.js) · [License evidence](https://github.com/juliangarnier/anime/blob/271ec6787976305647d63cb4d406a8b3ca4fe447/LICENSE.md)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+**Watch**
+
+Compare two releases at the same boundary. Push slowly beyond the edge once, then throw the target toward it. Compare the resistance under your finger with the resistance after release.
+
+The drag and release paths read separate container friction settings. Maximum resistance can hold an edge still in one phase while the other phase allows an overshoot. A release easing and snap target determine how the free motion resolves.
+
+**Compare locally**
+
+Magnet clasp resists separation. Spring scale carries a small overshoot into the reading. Anchor grid resolves a two-axis choice. Identify the point where each stops following input and commits to its destination.
+
+[14 · Magnet clasp](index.html#clasp) · [66 · Spring scale](index.html#scale) · [23 · Anchor grid](index.html#anchor)
+
+**Rights**
+
+Code · MIT · Anime.js / Media · Unknown · documentation assets
+
+This notice is for the engine. Check original terms for site design, illustrations and other assets used in documentation.
+
+- Style · Geometric, Minimal
+- Input · Drag, Flick
+- Motion · Inertia, Elastic, Snap
+- Use · Feedback, Layout
+- Technology · DOM layers, CSS
+
+## spring-dependencies
+
+**React Spring · followers and handovers** · UI motion sets
+
+Paul Henschel and React Spring contributors
+
+[Local guide](index.html#theme/spring-dependencies) · [External preview](https://www.react-spring.dev/examples) · [Animation library repository](https://github.com/pmndrs/react-spring) · [Neighboring controllers](https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/packages/core/src/hooks/useTrail.ts) · [Group sequencing](https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/packages/core/src/hooks/useChain.ts) · [License evidence](https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The index links to separate CodeSandbox previews. The example descriptions and hooks were reviewed. Sandbox execution was not verified.
+
+**Watch**
+
+Compare Basic Trail, Chaining Transition and a Spring, and Exit Before Enter. Watch whether the next element moves while its predecessor is still moving.
+
+A trail links neighboring controllers. A chain can schedule groups with offsets or wait for completion before proceeding. An exit gate gives two panels exclusive use of the same space. These choices determine how many actions the eye has to follow at once.
+
+**Compare locally**
+
+Reed breeze gives each tip a different lag. Notice queue lets a second card take over. Finish loop hands the ring to a check mark. Compare their overlap at the halfway point.
+
+[88 · Reed breeze](index.html#breeze) · [58 · Notice queue](index.html#notices) · [54 · Finish loop](index.html#finish)
+
+**Rights**
+
+Code · MIT · React Spring / Media · Unknown · independently hosted examples
+
+The repository covers the library and its notice. Third-party sandboxes, example content and their dependencies may have separate terms.
+
+- Style · Minimal, Geometric
+- Input · Tap, Automatic
+- Motion · Follow-through, Stagger, Choreography
+- Use · Grouping, Feedback, Layout
+- Technology · React, DOM layers
+
+## drag-obstacles
+
+**Draggable · a boundary you can feel** · UI motion sets
+
+Max Hoffmann · draggable.js / Curtis Dulmage · website and examples / Shopify and project contributors
+
+[Local guide](index.html#theme/drag-obstacles) · [External preview](https://shopify.github.io/draggable/examples/collidable.html) · [Draggable repository](https://github.com/Shopify/draggable) · [Creator credits](https://shopify.github.io/draggable/) · [Unique dropzone](https://shopify.github.io/draggable/examples/unique-dropzone.html) · [Multiple containers](https://shopify.github.io/draggable/examples/multiple-containers.html) · [Collision plugin](https://github.com/Shopify/draggable/blob/8a1eed57f3ab2dff9371e8ce60fb39ac85871e8d/src/Plugins/Collidable/README.md) · [Grid sorting motion](https://github.com/Shopify/draggable/blob/8a1eed57f3ab2dff9371e8ce60fb39ac85871e8d/src/Plugins/SortAnimation/README.md) · [Two-axis example status](https://shopify.github.io/draggable/examples/swap-animation.html) · [License evidence](https://github.com/Shopify/draggable/blob/8a1eed57f3ab2dff9371e8ce60fb39ac85871e8d/LICENSE.md)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The examples distinguish sortable movement from swap animation. The separate Swap Animation page warns that its two-axis example is incomplete.
+
+**Watch**
+
+Move the drag item toward a collision obstacle. Compare a blocked move with entry into an empty slot in Unique dropzone and a cross-list insertion in Multiple containers.
+
+The collision plugin can freeze the moving copy while the pointer keeps moving. A drop zone decides whether it can accept an item. A sortable list gives neighbors a chance to move aside. Together these states locate a refusal at its cause.
+
+**Compare locally**
+
+Compare the destination outline in Window handoff with the insertion gap in Ribbon reorder. Archive slot delays its count until the page clears the rim. Look for the earliest point at which accepting a move is safe.
+
+[36 · Window handoff](index.html#handoff) · [35 · Ribbon reorder](index.html#ribbon) · [41 · Archive slot](index.html#archive)
+
+**Rights**
+
+Code · MIT · Draggable / Media · Unknown · separately hosted page assets
+
+Shopify holds the library notice. The repository describes a change in maintenance. Confirm current support and terms for any example assets separately.
+
+- Style · Geometric, Playful
+- Input · Drag, Hold
+- Motion · Collision, Tracking, Reflow
+- Use · Grouping, Transfer, Layout
+- Technology · DOM layers, CSS

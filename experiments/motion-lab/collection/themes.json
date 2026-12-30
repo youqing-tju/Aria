@@ -1537,6 +1537,195 @@
     "reviewed": "2026-12-30"
   },
   {
+    "id": "cradle-pairs",
+    "kind": "scene",
+    "title": "Matter.js · paired Newton’s cradles",
+    "creators": [
+      "Liam Brummitt and Matter.js contributors"
+    ],
+    "preview": "https://brm.io/matter-js/demo/#newtonsCradle",
+    "previewCheck": "interaction",
+    "source": "https://github.com/liabru/matter-js",
+    "sourceLabel": "Physics engine and examples",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · Matter.js",
+      "media": "Unknown · separate site content",
+      "scope": "The pinned example belongs to the library repository. Retain the copyright and permission notice when using covered code.",
+      "terms": "https://github.com/liabru/matter-js/blob/b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "mechanical",
+        "minimal"
+      ],
+      "interaction": [
+        "drag",
+        "automatic"
+      ],
+      "motion": [
+        "collision",
+        "gravity",
+        "impact"
+      ],
+      "use": [
+        "simulation",
+        "comparison"
+      ],
+      "technology": [
+        "canvas-2d",
+        "procedural"
+      ]
+    },
+    "observe": "Let both rows swing. Pull one of the larger end balls sideways and release it. Follow the suspension point as the ball hits its neighbor. Compare the cadence below.",
+    "mechanism": "The example combines five large bodies on long constraints with seven smaller ones on short constraints. Contact transmits motion across a row. Each line pivots about a fixed point, making the brief exchange near the bottom readable.",
+    "connection": "Impulse relay isolates the moment of transfer. Slack line changes tension along a curve. Bounce drop makes contact visible by flattening the shape. Decide which cue still reads if the movement lasts only a few frames.",
+    "related": [
+      "cradle",
+      "cable",
+      "bounce"
+    ],
+    "evidence": [
+      {
+        "label": "Bodies, constraints and pointer input",
+        "url": "https://github.com/liabru/matter-js/blob/b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5/examples/newtonsCradle.js"
+      }
+    ],
+    "checkNote": "In the active Newton’s Cradle view, dragging the upper right bob displaced it away from its row. It swung back across the upper group while the seven smaller bobs continued below.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "period-lab",
+    "kind": "scene",
+    "title": "Pendulum Lab · two ways to tell time",
+    "creators": [
+      "PhET Interactive Simulations · University of Colorado Boulder"
+    ],
+    "preview": "https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_all.html",
+    "previewCheck": "page",
+    "source": "https://phet.colorado.edu/en/simulations/pendulum-lab",
+    "sourceLabel": "Simulation and learning objectives",
+    "license": {
+      "status": "limited",
+      "code": "Current implementation unavailable · commercial license required for commercial simulation use",
+      "media": "CC BY-NC 4.0 · simulation under the linked noncommercial terms",
+      "scope": "PhET specifies attribution for the simulation and its derivatives, including screenshots. Consult its licensing page for permitted uses. The old public repository cannot establish the license of the current implementation.",
+      "terms": "https://phet.colorado.edu/en/licensing"
+    },
+    "tags": {
+      "style": [
+        "diagram",
+        "mechanical"
+      ],
+      "interaction": [
+        "drag",
+        "pick",
+        "scrub"
+      ],
+      "motion": [
+        "gravity",
+        "balance",
+        "rotation"
+      ],
+      "use": [
+        "simulation",
+        "time",
+        "comparison"
+      ],
+      "technology": [
+        "procedural"
+      ]
+    },
+    "observe": "Start a pair of pendulums at similar angles. Lengthen one suspension and compare the period timer with the visible swing. Add friction and follow the energy display.",
+    "mechanism": "Two neighboring pivots make a difference in period visible as a growing phase gap. The time readout expresses a whole cycle. The energy display changes within that cycle and helps explain what is happening at either extreme.",
+    "connection": "Watch Pendulum bookmark restore vertical alignment and Spirit level lag behind a tilt. Sand ledger turns elapsed time into a quantity. Compare a repeating indicator with one that simply settles.",
+    "related": [
+      "pendulum",
+      "level",
+      "hourglass"
+    ],
+    "evidence": [
+      {
+        "label": "Historical repository and current availability",
+        "url": "https://github.com/phetsims/pendulum-lab/blob/6736a0649688c4f76a49a3daf38c409c9e7f0ab3/README.md"
+      }
+    ],
+    "advisory": "The launch page and simulation description were checked. The older public source is out of date according to its maintainers. No claim is made about the current solver or its accuracy.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "signed-loops",
+    "kind": "scene",
+    "title": "LOOPY · a signal returns",
+    "creators": [
+      "Nicky Case · LOOPY"
+    ],
+    "preview": "https://ncase.me/loopy/v1.1/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/ncase/loopy",
+    "sourceLabel": "Simulation repository",
+    "license": {
+      "status": "permissive",
+      "code": "CC0-1.0 · LOOPY",
+      "media": "CC0-1.0 · original project material",
+      "scope": "The author dedicates the project to the public domain. Review the separately credited libraries, sharing controls and user-made examples on their own terms.",
+      "terms": "https://github.com/ncase/loopy/blob/2d8e13f0a006f4024f27ad1712d7f9c2c1ad7cd9/LICENSE.txt"
+    },
+    "tags": {
+      "style": [
+        "diagram",
+        "playful"
+      ],
+      "interaction": [
+        "tap",
+        "press",
+        "drag"
+      ],
+      "motion": [
+        "transfer",
+        "sequence",
+        "flow"
+      ],
+      "use": [
+        "simulation",
+        "feedback",
+        "data"
+      ],
+      "technology": [
+        "canvas-2d",
+        "paths"
+      ]
+    },
+    "observe": "Press Play. Hover over the upper node and give it a single increase. Follow the little arrow down one edge and back along the other. Reset while it is in flight.",
+    "mechanism": "A signed pulse has a direction of travel and a direction of change. The curve tells you which variable comes next. The glyph tells you what the signal will do when it arrives. A negative edge can reverse the change on the return trip.",
+    "connection": "Route finder traces a path through a field. Schedule cascade passes a change through later items. Linked vessels couples both levels continuously. Compare discrete arrival with continuous feedback.",
+    "related": [
+      "pathfinder",
+      "cascade",
+      "vessels"
+    ],
+    "evidence": [
+      {
+        "label": "Creator’s examples and introduction",
+        "url": "https://ncase.me/loopy/"
+      },
+      {
+        "label": "Signals and polarity",
+        "url": "https://github.com/ncase/loopy/blob/2d8e13f0a006f4024f27ad1712d7f9c2c1ad7cd9/v1.1/js/Edge.js"
+      },
+      {
+        "label": "Node response",
+        "url": "https://github.com/ncase/loopy/blob/2d8e13f0a006f4024f27ad1712d7f9c2c1ad7cd9/v1.1/js/Node.js"
+      },
+      {
+        "label": "Third-party credits",
+        "url": "https://github.com/ncase/loopy/blob/2d8e13f0a006f4024f27ad1712d7f9c2c1ad7cd9/README.md"
+      }
+    ],
+    "checkNote": "Play exposed the node arrows. A click on the upper increase arrow sent a pulse along the right curve. A later pulse was visible on the left curve and Reset cleared it.",
+    "reviewed": "2026-12-30"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -3246,6 +3435,215 @@
       }
     ],
     "checkNote": "Toggle Examples switched the Vue component to script setup and back. The count and computed tokens could be followed between positions in the transition.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "elastic-boundaries",
+    "kind": "system",
+    "title": "Anime.js · the edge under pressure",
+    "creators": [
+      "Julian Garnier · Anime.js"
+    ],
+    "preview": "https://animejs.com/documentation/draggable/draggable-settings/releasecontainerfriction/",
+    "previewCheck": "page",
+    "source": "https://github.com/juliangarnier/anime",
+    "sourceLabel": "Animation engine repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · Anime.js",
+      "media": "Unknown · documentation assets",
+      "scope": "This notice is for the engine. Check original terms for site design, illustrations and other assets used in documentation.",
+      "terms": "https://github.com/juliangarnier/anime/blob/271ec6787976305647d63cb4d406a8b3ca4fe447/LICENSE.md"
+    },
+    "tags": {
+      "style": [
+        "geometric",
+        "minimal"
+      ],
+      "interaction": [
+        "drag",
+        "flick"
+      ],
+      "motion": [
+        "inertia",
+        "elastic",
+        "snap"
+      ],
+      "use": [
+        "feedback",
+        "layout"
+      ],
+      "technology": [
+        "layers-dom",
+        "css"
+      ]
+    },
+    "observe": "Compare two releases at the same boundary. Push slowly beyond the edge once, then throw the target toward it. Compare the resistance under your finger with the resistance after release.",
+    "mechanism": "The drag and release paths read separate container friction settings. Maximum resistance can hold an edge still in one phase while the other phase allows an overshoot. A release easing and snap target determine how the free motion resolves.",
+    "connection": "Magnet clasp resists separation. Spring scale carries a small overshoot into the reading. Anchor grid resolves a two-axis choice. Identify the point where each stops following input and commits to its destination.",
+    "related": [
+      "clasp",
+      "scale",
+      "anchor"
+    ],
+    "evidence": [
+      {
+        "label": "Drag resistance",
+        "url": "https://animejs.com/documentation/draggable/draggable-settings/containerfriction"
+      },
+      {
+        "label": "Release easing",
+        "url": "https://animejs.com/documentation/draggable/draggable-settings/releaseease/"
+      },
+      {
+        "label": "Resolution logic",
+        "url": "https://github.com/juliangarnier/anime/blob/271ec6787976305647d63cb4d406a8b3ca4fe447/src/draggable/draggable.js"
+      }
+    ],
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "spring-dependencies",
+    "kind": "system",
+    "title": "React Spring · followers and handovers",
+    "creators": [
+      "Paul Henschel and React Spring contributors"
+    ],
+    "preview": "https://www.react-spring.dev/examples",
+    "previewCheck": "page",
+    "source": "https://github.com/pmndrs/react-spring",
+    "sourceLabel": "Animation library repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · React Spring",
+      "media": "Unknown · independently hosted examples",
+      "scope": "The repository covers the library and its notice. Third-party sandboxes, example content and their dependencies may have separate terms.",
+      "terms": "https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "geometric"
+      ],
+      "interaction": [
+        "tap",
+        "automatic"
+      ],
+      "motion": [
+        "follow-through",
+        "stagger",
+        "choreography"
+      ],
+      "use": [
+        "grouping",
+        "feedback",
+        "layout"
+      ],
+      "technology": [
+        "react",
+        "layers-dom"
+      ]
+    },
+    "observe": "Compare Basic Trail, Chaining Transition and a Spring, and Exit Before Enter. Watch whether the next element moves while its predecessor is still moving.",
+    "mechanism": "A trail links neighboring controllers. A chain can schedule groups with offsets or wait for completion before proceeding. An exit gate gives two panels exclusive use of the same space. These choices determine how many actions the eye has to follow at once.",
+    "connection": "Reed breeze gives each tip a different lag. Notice queue lets a second card take over. Finish loop hands the ring to a check mark. Compare their overlap at the halfway point.",
+    "related": [
+      "breeze",
+      "notices",
+      "finish"
+    ],
+    "evidence": [
+      {
+        "label": "Neighboring controllers",
+        "url": "https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/packages/core/src/hooks/useTrail.ts"
+      },
+      {
+        "label": "Group sequencing",
+        "url": "https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/packages/core/src/hooks/useChain.ts"
+      }
+    ],
+    "advisory": "The index links to separate CodeSandbox previews. The example descriptions and hooks were reviewed. Sandbox execution was not verified.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "drag-obstacles",
+    "kind": "system",
+    "title": "Draggable · a boundary you can feel",
+    "creators": [
+      "Max Hoffmann · draggable.js",
+      "Curtis Dulmage · website and examples",
+      "Shopify and project contributors"
+    ],
+    "preview": "https://shopify.github.io/draggable/examples/collidable.html",
+    "previewCheck": "page",
+    "source": "https://github.com/Shopify/draggable",
+    "sourceLabel": "Draggable repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · Draggable",
+      "media": "Unknown · separately hosted page assets",
+      "scope": "Shopify holds the library notice. The repository describes a change in maintenance. Confirm current support and terms for any example assets separately.",
+      "terms": "https://github.com/Shopify/draggable/blob/8a1eed57f3ab2dff9371e8ce60fb39ac85871e8d/LICENSE.md"
+    },
+    "tags": {
+      "style": [
+        "geometric",
+        "playful"
+      ],
+      "interaction": [
+        "drag",
+        "hold"
+      ],
+      "motion": [
+        "collision",
+        "tracking",
+        "reflow"
+      ],
+      "use": [
+        "grouping",
+        "transfer",
+        "layout"
+      ],
+      "technology": [
+        "layers-dom",
+        "css"
+      ]
+    },
+    "observe": "Move the drag item toward a collision obstacle. Compare a blocked move with entry into an empty slot in Unique dropzone and a cross-list insertion in Multiple containers.",
+    "mechanism": "The collision plugin can freeze the moving copy while the pointer keeps moving. A drop zone decides whether it can accept an item. A sortable list gives neighbors a chance to move aside. Together these states locate a refusal at its cause.",
+    "connection": "Compare the destination outline in Window handoff with the insertion gap in Ribbon reorder. Archive slot delays its count until the page clears the rim. Look for the earliest point at which accepting a move is safe.",
+    "related": [
+      "handoff",
+      "ribbon",
+      "archive"
+    ],
+    "evidence": [
+      {
+        "label": "Creator credits",
+        "url": "https://shopify.github.io/draggable/"
+      },
+      {
+        "label": "Unique dropzone",
+        "url": "https://shopify.github.io/draggable/examples/unique-dropzone.html"
+      },
+      {
+        "label": "Multiple containers",
+        "url": "https://shopify.github.io/draggable/examples/multiple-containers.html"
+      },
+      {
+        "label": "Collision plugin",
+        "url": "https://github.com/Shopify/draggable/blob/8a1eed57f3ab2dff9371e8ce60fb39ac85871e8d/src/Plugins/Collidable/README.md"
+      },
+      {
+        "label": "Grid sorting motion",
+        "url": "https://github.com/Shopify/draggable/blob/8a1eed57f3ab2dff9371e8ce60fb39ac85871e8d/src/Plugins/SortAnimation/README.md"
+      },
+      {
+        "label": "Two-axis example status",
+        "url": "https://shopify.github.io/draggable/examples/swap-animation.html"
+      }
+    ],
+    "advisory": "The examples distinguish sortable movement from swap animation. The separate Swap Animation page warns that its two-axis example is incomplete.",
     "reviewed": "2026-12-30"
   }
 ]
