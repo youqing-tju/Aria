@@ -26,6 +26,10 @@ Use the arrow buttons, the list or a direct link. Search by name, creator, techn
 | [Split Time](index.html#part/split-time) | Step minutes and hours across midnight | 24-hour HH:MM | Leaf shadow |
 | [Press Tips](index.html#part/comic-tip) | Turn a help bubble on or hand it to another topic | 0 closed, 1–3 topics | Kick |
 | [Gator Tag](index.html#part/gator-tag) | Print two to five ASCII letters on a local label | Empty or uppercase text | Chomp |
+| [Night Line](index.html#part/night-line) | Pull a sunset itinerary to one of three stops | Drawer height 0–2 | Parallax |
+| [Sprig Menu](index.html#part/sprig-menu) | Grow a shortcut menu and slide or choose twice | Tool index 0–2 | Stem bend |
+| [Field Stack](index.html#part/field-stack) | Slide between illustrated field records | Selected tab 0–2 | Card swing |
+| [Nudge Pad](index.html#part/nudge-pad) | Rock a cross to place a bee on a five-by-five grid | Row-major cell 0–24 | Key travel |
 
 **Save part** exports a self-contained HTML file of just that control with the current value and settings. Under **Reuse**, **Download JS** exports the shared runtime and the selected factory together. Each file carries the MIT notice. Multiple different downloads can share one runtime. In a checkout, load the runtime once, followed by the files for the controls you need.
 

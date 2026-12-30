@@ -97,3 +97,18 @@ The reviewed 214,552-byte HTML had SHA-256 `9fc09dca3291348fab27cb1529ccdd5626f0
 The 221,074-byte offline workbench had SHA-256 `7e94f2410b38745665842fa7079b89add59791365123764c339fca65e27cf4ae`. A rebuild from the retained sources matched the tested bytes. Headless Chromium 152.0.7977.0, Firefox 153.0 and Playwright WebKit 26.5 each opened the sheet directly and made 16 round trips through the cards with one reduced-motion keyboard action per part. Chromium also passed the same 16 actions from the unpacked index. No unexpected network requests or page errors were observed. The Chromium axe scan of the sheet reported no violations or incomplete results. It does not certify the individual controls or a screen reader.
 
 The sheet began with no live part and a subset of the posters loaded. The checks covered tag and text filters, sorting, empty results, Back and Forward, dark layout, widths from 320 to 1280 CSS pixels and a return to a draft in Gator Tag. The hidden mount issued no additional draws across a 260 ms observation. These checks cover navigation and reuse of the existing controls. The preceding timing samples and their limitations still apply.
+
+## Parts 17–20 · Transit, petals, field cards and a direction pad
+
+[Raw samples](evidence/navigation.json) · [Parent revision](https://github.com/youqing-tju/Aria/commit/e443d17917d67a0e9e49a745035dee1143657dbe)
+
+| ID | Command | First draw median | Draw P95 median | Gap P95 median | Boundary observed |
+| --- | --- | ---: | ---: | ---: | --- |
+| night-line | Enter on Night line | 6.9 ms | 0.9 ms | 19.3 ms | Both pull directions, hidden stops, collapse and cancellation |
+| sprig-menu | Enter on Quick tools | 1.9 ms | 1.5 ms | 25.4 ms | Drag to a bloom, release in a gap, type a letter, dismiss and recover focus |
+| field-stack | Enter on Next | 4.3 ms | 0.7 ms | 22.9 ms | Preview, cancel, wrap, select and focus the linked panel |
+| nudge-pad | Enter on Right | 2.5 ms | 0.7 ms | 20.2 ms | All 25 positions, direction changes, boundaries, center and Home |
+
+Six poses per command at half speed showed a bare divider during the card exchange. A stamped landscape now appears on the divider. WebKit exposed a one-pixel difference along a leaf vein and two differing pixels in the wooden rail between ordinary and reduced motion. Tapered filled paths replaced the thin strokes. Each corrected surface matched in four alternating trials, and both sequences received a second six-pose inspection. The menu sample times opening the flowers. Selection and focus recovery are exercised separately.
+
+The 20-part workbench measured 265,615 bytes with SHA-256 `c82480cb1c1badab769e83375d6d5aeccceff3dca604a9a3463ae45d8688a78d`. Chromium 152.0.7977.0, Firefox 153.0 and Playwright WebKit 26.5 each checked the 4 new parts by pointer, keyboard and touch, exact normal and reduced endpoints, idle and simulated suspension, independent HTML downloads, and 8 mounts and disposals from the exported scripts. Search, tag filters, individual score sorts and cutoffs, history, empty state and single mounting covered the catalog. Each engine made 20 keyboard round trips from the lazy contact sheet and checked dark mode, widths from 320 to 1280 CSS pixels, hidden draws and draft recovery. Chromium also checked the new keyboard actions from the source index and compared every record and review against the pack. No unexpected requests or page errors appeared. Chromium axe-core found no violations in the new review states, dark touch credits or sheet. Contrast remained inconclusive in the review checks. The browser and device limits above apply.

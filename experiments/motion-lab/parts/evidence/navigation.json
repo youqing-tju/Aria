@@ -1,0 +1,173 @@
+{
+  "viewport": {
+    "width": 1360,
+    "height": 960
+  },
+  "scale": 1,
+  "rate": 1,
+  "platform": "Linux x86_64",
+  "runtimeHash": "5578cb8cdb2fa126c22a0a985bd9dfb66eb745f1918d6dbc3c0474013281e975",
+  "columns": [
+    "dispatchToFirstDrawMs",
+    "drawP95Ms",
+    "drawStartGapP95Ms",
+    "drawCount"
+  ],
+  "samples": {
+    "night-line": {
+      "input": "Enter on Night line",
+      "trials": [
+        [
+          12.9,
+          3.1,
+          18.8,
+          41
+        ],
+        [
+          6.9,
+          0.6,
+          20.9,
+          41
+        ],
+        [
+          2.1,
+          0.9,
+          19.3,
+          42
+        ]
+      ],
+      "settledMs": [
+        686.1,
+        690.2,
+        678.8
+      ],
+      "idleDraws": [
+        0,
+        0,
+        0
+      ],
+      "pagehideDraws": 0,
+      "reducedPixels": true,
+      "pieceHash": "88cd5fc15ca4d3b4dfa50d3796bb3e6c15a436751f44da04a75c5f0efa8d75d6"
+    },
+    "sprig-menu": {
+      "input": "Enter on Quick tools",
+      "trials": [
+        [
+          1.9,
+          1.4,
+          20.8,
+          47
+        ],
+        [
+          4.5,
+          1.7,
+          28.2,
+          45
+        ],
+        [
+          1.4,
+          1.5,
+          25.4,
+          43
+        ]
+      ],
+      "settledMs": [
+        759.7,
+        770.8,
+        791.9
+      ],
+      "idleDraws": [
+        0,
+        0,
+        0
+      ],
+      "pagehideDraws": 0,
+      "reducedPixels": true,
+      "pieceHash": "d7ace953dc85ebfca894479eaf6aa54dab568acff9b64cb108858b5f62b88a59"
+    },
+    "field-stack": {
+      "input": "Enter on Next",
+      "trials": [
+        [
+          6.5,
+          0.5,
+          19.6,
+          42
+        ],
+        [
+          4.0,
+          0.9,
+          22.9,
+          41
+        ],
+        [
+          4.3,
+          0.7,
+          23.2,
+          41
+        ]
+      ],
+      "settledMs": [
+        690.9,
+        678.3,
+        685.1
+      ],
+      "idleDraws": [
+        0,
+        0,
+        0
+      ],
+      "pagehideDraws": 0,
+      "reducedPixels": true,
+      "pieceHash": "3e9d7a6271c0330a507c7c9ca89bbfcb95c26474b26ed908f52392b8739cbb10"
+    },
+    "nudge-pad": {
+      "input": "Enter on Right",
+      "trials": [
+        [
+          1.3,
+          1.1,
+          20.2,
+          28
+        ],
+        [
+          2.5,
+          0.7,
+          20.2,
+          28
+        ],
+        [
+          5.4,
+          0.4,
+          22.4,
+          26
+        ]
+      ],
+      "settledMs": [
+        445.6,
+        451.9,
+        422.1
+      ],
+      "idleDraws": [
+        0,
+        0,
+        0
+      ],
+      "pagehideDraws": 0,
+      "reducedPixels": true,
+      "pieceHash": "47e2cc3669c35a8ff691f15076374a33a4983fbe497fd30ff478be538ade05a8"
+    }
+  },
+  "engine": "Headless Chromium 152.0.7977.0",
+  "pageBefore": {
+    "TaskDuration": 0.001797,
+    "JSHeapUsedSize": 3216840,
+    "Timestamp": 21611.613917
+  },
+  "pageAfter": {
+    "TaskDuration": 3.696533,
+    "JSHeapUsedSize": 4811392,
+    "Timestamp": 21626.122252
+  }
+}

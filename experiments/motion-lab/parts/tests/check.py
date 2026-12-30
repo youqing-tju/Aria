@@ -38,6 +38,10 @@ CASES = {
     "split-time": ("button", "+ 5 min", "00:00"),
     "comic-tip": ("button", "Ink hint", 2),
     "gator-tag": ("button", "Print", "MINT"),
+    "night-line": ("button", "Night line", 1),
+    "sprig-menu": ("button", "Quick tools", 1),
+    "field-stack": ("tab", "Next", 1),
+    "nudge-pad": ("button", "Right", 13),
 }
 
 
@@ -108,6 +112,20 @@ def gesture(page, key, mode="pointer", standalone=False):
             target.tap(position=pos)
         else:
             target.click(position=pos)
+    if key == "sprig-menu":
+        pin = page.get_by_role("menuitemradio",name="Pin",exact=True)
+        if mode == "keyboard":
+            expect(page.get_by_role("menuitemradio",name="Note",exact=True)).to_be_focused()
+            page.keyboard.press("ArrowRight")
+            expect(pin).to_be_focused()
+            page.keyboard.press("Enter")
+        else:
+            if not standalone:
+                settle(page)
+            if mode == "touch":
+                pin.tap()
+            else:
+                pin.click()
     if key == "fold-note":
         last = page.get_by_role("menuitemradio", name="Next week")
         if mode == "keyboard":
@@ -457,6 +475,95 @@ def fast(page, key):
         submit.press("Enter")
         submit.press("Enter")
         assert value(page)=="GO" and page.evaluate("changes.length")==2
+    elif key == "night-line":
+        handle=control(page,key)
+        visible=page.locator("#mount #itinerary li:not([hidden])")
+        drag(page,(159,205),(169,70),True)
+        drag(page,(167,204),(359,84))
+        assert value(page)==0 and page.evaluate("changes.length")==0
+        drag(page,(162,204),(162,141))
+        assert value(page)==1 and visible.count()==2
+        drag(page,(185,141),(184,75))
+        assert value(page)==2 and visible.count()==3
+        drag(page,(175,77),(175,193),True)
+        assert value(page)==2
+        drag(page,(178,74),(178,199))
+        assert value(page)==0 and visible.count()==0
+        for k,want in [("End",2),("Home",0),("ArrowDown",0),("ArrowUp",1),
+                       ("ArrowUp",2),("ArrowDown",1),("Escape",0)]:
+            handle.press(k)
+            assert value(page)==want
+        assert page.evaluate("changes.length")==9
+    elif key == "sprig-menu":
+        trigger=control(page,key)
+        flowers=[page.get_by_role("menuitemradio",name=n,exact=True)
+                 for n in ["Note","Pin","Timer"]]
+        drag(page,(178,193),(295,99),True)
+        drag(page,(178,193),(156,112))
+        assert value(page)==0 and page.evaluate("changes.length")==0
+        drag(page,(179,193),(299,97))
+        assert value(page)==2
+        expect(trigger).to_have_attribute("aria-expanded","false")
+        trigger.press("Space")
+        expect(flowers[2]).to_be_focused()
+        for k,i in [("ArrowRight",0),("ArrowLeft",2),("Home",0),("End",2),("p",1)]:
+            page.keyboard.press(k)
+            expect(flowers[i]).to_be_focused()
+        page.keyboard.press("Escape")
+        expect(trigger).to_be_focused()
+        trigger.press("ArrowDown")
+        expect(flowers[0]).to_be_focused()
+        page.keyboard.press("Tab")
+        expect(trigger).to_have_attribute("aria-expanded","false")
+        trigger.press("Enter")
+        page.locator("#title").click()
+        expect(trigger).to_have_attribute("aria-expanded","false")
+        for _ in range(4):
+            trigger.press("Enter")
+            page.keyboard.press("Escape")
+        assert value(page)==2 and page.evaluate("changes.length")==1
+    elif key == "field-stack":
+        tabs=[page.get_by_role("tab",name=n,exact=True) for n in ["Now","Next","Later"]]
+        drag(page,(57,33),(285,31),True)
+        drag(page,(57,33),(181,101))
+        assert value(page)==0 and page.evaluate("changes.length")==0
+        drag(page,(64,30),(286,30))
+        assert value(page)==2
+        expect(tabs[2]).to_be_focused()
+        for k,i in [("ArrowRight",0),("ArrowLeft",2),("Home",0),("End",2),("ArrowLeft",1)]:
+            page.keyboard.press(k)
+            expect(tabs[i]).to_be_focused()
+            expect(tabs[i]).to_have_attribute("aria-selected","true")
+            assert value(page)==i and page.locator("#mount [role=tab][tabindex='0']").count()==1
+        expect(page.get_by_role("tabpanel",name="Next")).to_contain_text("Chart the tide")
+        page.keyboard.press("Tab")
+        expect(page.get_by_role("tabpanel",name="Next")).to_be_focused()
+        assert page.evaluate("changes.length")==6
+    elif key == "nudge-pad":
+        right=control(page,key)
+        drag(page,(149,105),(255,59))
+        drag(page,(146,106),(102,149),True)
+        assert value(page)==12 and page.evaluate("changes.length")==0
+        drag(page,(146,105),(100,149))
+        assert value(page)==17
+        right.press("Home")
+        visited={12}
+        for row in range(5):
+            page.evaluate("v=>PartDesk.current.set(v)",row*5)
+            visited.add(value(page))
+            for col in range(1,5):
+                right.press("ArrowRight")
+                visited.add(value(page))
+                assert value(page)==5*row+col
+            expect(right).to_have_attribute("aria-disabled","true")
+            right.press("Space")
+        assert visited==set(range(25)) and page.evaluate("changes.length")==22
+        for name,want in [("ArrowDown",24),("ArrowUp",19),("ArrowLeft",18),("Home",12)]:
+            right.press(name)
+            assert value(page)==want
+        center=page.get_by_role("button",name="Center",exact=True)
+        expect(center).to_have_attribute("aria-disabled","true")
+        assert page.evaluate("changes.length")==25
     else:
         raise AssertionError("Missing boundary checks " + key)
     assert_still(page)
@@ -605,7 +712,7 @@ def coverage(page, key, args, tmp):
         expect(page.locator("#notes tbody tr")).to_have_count(3)
     axe(page, args.axe, key + " review")
     page.click("#how")
-    if key == "fold-note":
+    if key in ("fold-note","sprig-menu"):
         control(page,key).press("Enter")
         settle(page)
         axe(page,args.axe,key + " open")

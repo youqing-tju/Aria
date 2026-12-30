@@ -1046,6 +1046,293 @@ globalThis.PartCatalog = {
       "relationship": "original",
       "creator": "Aria Motion Lab",
       "license": "MIT"
+    },
+    {
+      "no": 17,
+      "id": "night-line",
+      "name": "Night Line",
+      "kind": "Snap drawer",
+      "style": "City pop",
+      "surface": [
+        "#f2b7b3",
+        "#9b97e5"
+      ],
+      "ink": "#29224e",
+      "summary": "Uncover a route against a sunset skyline.",
+      "action": "Pull the grip up to peek, then open the whole line.",
+      "keys": "Tap, Enter or Space cycles the three stops. Up and Down move to a neighbor. Home, End and Escape reach the extremes or collapse. Escape while pulling or release beyond the drawer to cancel.",
+      "motion": "The grip moves with the finger. The sky, near buildings and tram travel at different rates on a slower spring. Two station rows emerge at the middle position. The final station appears at full height.",
+      "contract": "An integer from 0 to 2 denotes collapsed, two stops visible or the complete list. The sample tram, places and times are fictional. The host can replace the rows and their semantic list with its own data. Keep the grip distinct from a scrolling region.",
+      "still": "A tap changes stops instantly. The grip follows a drag directly and the visible list has the same rows at rest.",
+      "tags": {
+        "style": [
+          "city-pop",
+          "dusk",
+          "illustrated"
+        ],
+        "interaction": [
+          "pull",
+          "tap",
+          "keyboard"
+        ],
+        "motion": [
+          "parallax",
+          "snap",
+          "spring"
+        ],
+        "use": [
+          "drawer",
+          "schedule",
+          "navigation"
+        ],
+        "technology": [
+          "canvas",
+          "button",
+          "list"
+        ]
+      },
+      "pattern": "disclosure",
+      "labels": [
+        "Closed",
+        "Two stops",
+        "Full line"
+      ],
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Read the creator's article, project README and license",
+        "scope": "Vaul uses MIT terms and its README marks it unmaintained. The article and media are separate. No code or media is embedded.",
+        "name": "Building a drawer component",
+        "creator": "Emil Kowalski",
+        "url": "https://emilkowal.ski/ui/building-a-drawer-component",
+        "source": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/README.md",
+        "terms": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/LICENSE.md",
+        "relation": "Drawer interaction reference",
+        "note": "Kowalski discusses drag latency and momentum. This small non-scrolling itinerary uses a dedicated grip and three positional stops, making short pulls predictable without a velocity threshold."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
+    },
+    {
+      "no": 18,
+      "id": "sprig-menu",
+      "name": "Sprig Menu",
+      "kind": "Shortcut menu",
+      "style": "Botanical",
+      "surface": [
+        "#faf3c8",
+        "#b9d6aa"
+      ],
+      "ink": "#1c513d",
+      "summary": "Grow a tool palette from three small buds.",
+      "action": "Press and slide to a flower or tap to open the menu.",
+      "keys": "Open with Enter or Space. Move by arrow, Home, End or the initial of a tool. Activate a flower to select it. Escape, Tab and an outside press dismiss the menu. A release between flowers discards the slide.",
+      "motion": "Each stem bends toward its own target and opens on a different spring. The flower under a continuous press grows an outer ring. The pot stays in place while its plus rotates into a close mark.",
+      "contract": "Indices 0, 1 and 2 choose Note, Pin and Timer. Only a changed selection emits an event. Opening and closing are local. Treat this as a tool selector, with repeated use of the same command handled separately.",
+      "still": "The menu and selection resolve immediately. Press-slide-release and the two-step route still work.",
+      "tags": {
+        "style": [
+          "botanical",
+          "folk-art",
+          "playful"
+        ],
+        "interaction": [
+          "press",
+          "slide",
+          "tap",
+          "keyboard"
+        ],
+        "motion": [
+          "growth",
+          "stagger",
+          "spring"
+        ],
+        "use": [
+          "menu",
+          "shortcut",
+          "selection"
+        ],
+        "technology": [
+          "canvas",
+          "menu",
+          "button"
+        ]
+      },
+      "pattern": "menu-button",
+      "labels": [
+        "Note",
+        "Pin",
+        "Timer"
+      ],
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Checked the Android project README and full terms",
+        "scope": "Apache 2.0 covers the Android project. Its demo media, names and icons are outside this implementation.",
+        "name": "Floating Action Button Speed Dial",
+        "creator": "Roberto Leinardi and contributors",
+        "url": "https://github.com/leinardi/FloatingActionButtonSpeedDial",
+        "source": "https://github.com/leinardi/FloatingActionButtonSpeedDial/blob/20daccfd1ed718f3dfbf18ce2712090ededd9fdc/README.md",
+        "terms": "https://github.com/leinardi/FloatingActionButtonSpeedDial/blob/20daccfd1ed718f3dfbf18ce2712090ededd9fdc/LICENSE",
+        "relation": "Action menu reference",
+        "note": "The project presents several actions from one expandable control. Here three tools grow on individual stems, with local pointer capture and a keyboard menu."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
+    },
+    {
+      "no": 19,
+      "id": "field-stack",
+      "name": "Field Stack",
+      "kind": "Task tabs",
+      "style": "Naturalist",
+      "surface": [
+        "#f8d6a0",
+        "#c39968"
+      ],
+      "ink": "#423629",
+      "summary": "A tiny field cabinet for three task horizons.",
+      "action": "Slide along the tabs or choose a field card directly.",
+      "keys": "Left and Right select adjacent tabs and wrap. Home and End jump to the first or last. Tab reaches the selected panel. During a drag, Escape or release off the strip restores the original selection.",
+      "motion": "A card drops behind a wooden rail before another rises. The two identities change places only while hidden. A third choice can replace a concealed card, so a reversal never has to finish a queued sequence.",
+      "contract": "Indices 0 through 2 select Now, Next or Later. The drawing and semantic panels share the titles, locations and times. Treat a tab change as a view selection. The host retains real task identity and scheduling data.",
+      "still": "The active tab, its illustration and its text switch in one update. Pointer previews are still reversible.",
+      "tags": {
+        "style": [
+          "naturalist",
+          "stationery",
+          "wood"
+        ],
+        "interaction": [
+          "drag",
+          "tap",
+          "keyboard"
+        ],
+        "motion": [
+          "occlusion",
+          "slide",
+          "rotation"
+        ],
+        "use": [
+          "tasks",
+          "tabs",
+          "navigation"
+        ],
+        "technology": [
+          "canvas",
+          "tablist",
+          "button"
+        ]
+      },
+      "pattern": "tabs",
+      "labels": [
+        "Now",
+        "Next",
+        "Later"
+      ],
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Read the original SwiftUI project's interaction notes and license declaration",
+        "scope": "The README declares MIT. A full grant for the referenced materials was not verified. Design reference only.",
+        "name": "Card Deck Interactions",
+        "creator": "framara",
+        "url": "https://github.com/framara/CardDeckInteractions",
+        "source": "https://github.com/framara/CardDeckInteractions/blob/54c077cf56b1cb8e890527f13e968b92b004953d/README.md",
+        "terms": "https://github.com/framara/CardDeckInteractions/blob/54c077cf56b1cb8e890527f13e968b92b004953d/README.md#license",
+        "relation": "Deck behavior",
+        "note": "The author discusses separating a stack and preserving card identity. This task file uses bespoke paper tabs and local depth order. No Swift code, wallet designs or card images are reproduced."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
+    },
+    {
+      "no": 20,
+      "id": "nudge-pad",
+      "name": "Nudge Pad",
+      "kind": "Position control",
+      "style": "Handheld",
+      "surface": [
+        "#c0d5d0",
+        "#c4bfd9"
+      ],
+      "ink": "#292c45",
+      "summary": "Rock a cross key to place a tiny pixel marker.",
+      "action": "Nudge one cell or slide to change direction before release.",
+      "keys": "Tab to an available arm and press Space or Enter, or use any arrow key. Center or Home restores C3. An off-pad release or Escape cancels the press. Arrows stop at the edge of the grid.",
+      "motion": "The face shears toward a pressed arm and springs up on release. A fresh outline identifies the requested cell while a pixel bee follows on separate horizontal and vertical tracks. Fast changes can bend the path.",
+      "contract": "A row-major integer from 0 to 24 maps A1 to E5. The center is 12. The host can translate the index into an alignment point. The four directions do not wrap at an edge.",
+      "still": "The cell, marker and coordinate move together. The face responds to direct pressure and releases without a bounce.",
+      "tags": {
+        "style": [
+          "handheld",
+          "pixel",
+          "tactile"
+        ],
+        "interaction": [
+          "press",
+          "slide",
+          "keyboard"
+        ],
+        "motion": [
+          "tilt",
+          "spring",
+          "tracking"
+        ],
+        "use": [
+          "alignment",
+          "position",
+          "stepper"
+        ],
+        "technology": [
+          "canvas",
+          "button",
+          "live-region"
+        ]
+      },
+      "pattern": "button",
+      "labels": [
+        "A1",
+        "B1",
+        "C1",
+        "D1",
+        "E1",
+        "A2",
+        "B2",
+        "C2",
+        "D2",
+        "E2",
+        "A3",
+        "B3",
+        "C3",
+        "D3",
+        "E3",
+        "A4",
+        "B4",
+        "C4",
+        "D4",
+        "E4",
+        "A5",
+        "B5",
+        "C5",
+        "D5",
+        "E5"
+      ],
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Read the project README and package manifest",
+        "scope": "The package declares MIT. No separate full license text was verified here. No code, imagery or styling is imported.",
+        "name": "React Tilt Button",
+        "creator": "archisvaze",
+        "url": "https://github.com/archisvaze/react-tilt-button",
+        "source": "https://github.com/archisvaze/react-tilt-button/blob/20adb0d5e5c23b1e319a5223425db6470dee7fbf/README.md",
+        "terms": "https://github.com/archisvaze/react-tilt-button/blob/20adb0d5e5c23b1e319a5223425db6470dee7fbf/package.json",
+        "relation": "Tactile control reference",
+        "note": "The README describes a face that tilts under the pointer and cancels on outside release. This separate implementation uses a rocking directional pad, four distinct actions and a miniature display."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
     }
   ],
   "guidance": {
@@ -1088,6 +1375,11 @@ globalThis.PartCatalog = {
         "title": "Disclosure Pattern",
         "url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
         "source": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/disclosure/disclosure-pattern.html"
+      },
+      "tabs": {
+        "title": "Tabs Pattern",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+        "source": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/tabs/tabs-pattern.html"
       }
     }
   }

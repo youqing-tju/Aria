@@ -751,5 +751,193 @@ globalThis.PartReviews = {
       "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
       "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
     }
+  },
+  "night-line": {
+    "visual": {
+      "score": 9,
+      "note": "Layered roofs, small lit windows and a late train give the trip a particular time and place. The route code is tiny at narrow widths."
+    },
+    "motion": {
+      "score": 8,
+      "note": "The grip arrives before the skyline settles, with a separate drift for the tram. A short move near the upper stop hides most of the scenery."
+    },
+    "interaction": {
+      "score": 8,
+      "note": "The three positions support both a quick peek and an explicit full list. A tap at the top cycles all the way back to closed."
+    },
+    "performance": {
+      "score": 9,
+      "note": "Median first draw 6.9 ms, draw P95 0.9 ms and gap P95 19.3 ms. The largest trial gap P95 was 20.9 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        12.9,
+        3.1,
+        18.8,
+        41
+      ],
+      [
+        6.9,
+        0.6,
+        20.9,
+        41
+      ],
+      [
+        2.1,
+        0.9,
+        19.3,
+        42
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on Night line · 1360 × 960 · 1×",
+    "record": "evidence/navigation.json",
+    "checks": {
+      "behavior": "Pulled both ways, checked visible stops, off-grip release, Escape during a pull and repeated boundary keys without extra commits.",
+      "accessibility": "Checked the expanded button, ordered stop list and keyboard positions. The simulated route and browser tests do not establish spoken output.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
+  },
+  "sprig-menu": {
+    "visual": {
+      "score": 9,
+      "note": "The pot, petal colors and inked leaves read as one small illustration. The tiny buds cannot name all three commands while closed."
+    },
+    "motion": {
+      "score": 9,
+      "note": "Stems unfurl on distinct beats around a stationary pot. The center opens first, though a fast slide can beat the appearance of the outer labels."
+    },
+    "interaction": {
+      "score": 9,
+      "note": "A practiced slide and a deliberate two-step choice reach the same tools. An imprecise release between blossoms cancels the gesture."
+    },
+    "performance": {
+      "score": 7,
+      "note": "Median first draw 1.9 ms, draw P95 1.5 ms and gap P95 25.4 ms. The largest trial gap P95 was 28.2 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        1.9,
+        1.4,
+        20.8,
+        47
+      ],
+      [
+        4.5,
+        1.7,
+        28.2,
+        45
+      ],
+      [
+        1.4,
+        1.5,
+        25.4,
+        43
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on Quick tools · 1360 × 960 · 1×",
+    "record": "evidence/navigation.json",
+    "checks": {
+      "behavior": "Selected by slide and by opening first. Checked empty space, cancellation, re-entry, repeated dismissal and one change per new tool.",
+      "accessibility": "Checked menu radio focus, wrapped arrows, Home, End, initial letters, Tab, Escape and outside dismissal. Screen reader narration remains unverified.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
+  },
+  "field-stack": {
+    "visual": {
+      "score": 9,
+      "note": "Individually drawn specimens, ruled paper and a brass label make the three records easy to tell apart. The small location line is dense."
+    },
+    "motion": {
+      "score": 8,
+      "note": "The wood lip hides the exchange and the divider stamp carries the pause. The pause can feel long when skipping through the file."
+    },
+    "interaction": {
+      "score": 8,
+      "note": "A reversible slide lets a reader compare tabs before committing. The new tab is selected before the next record has fully risen."
+    },
+    "performance": {
+      "score": 8,
+      "note": "Median first draw 4.3 ms, draw P95 0.7 ms and gap P95 22.9 ms. The largest trial gap P95 was 23.2 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        6.5,
+        0.5,
+        19.6,
+        42
+      ],
+      [
+        4,
+        0.9,
+        22.9,
+        41
+      ],
+      [
+        4.3,
+        0.7,
+        23.2,
+        41
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on Next · 1360 × 960 · 1×",
+    "record": "evidence/navigation.json",
+    "checks": {
+      "behavior": "Checked off-strip release, Escape, cross-tab drag, wrapping arrows, Home and End. Exactly one tab owns the active stop.",
+      "accessibility": "Checked a roving tab stop, the selected tab, panel name, focus transfer and task text. No screen reader session was run.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
+  },
+  "nudge-pad": {
+    "visual": {
+      "score": 8,
+      "note": "A small pixel bee and an LCD grid pair well with the sculpted cross. The marker needs the coordinate readout at smaller sizes."
+    },
+    "motion": {
+      "score": 9,
+      "note": "The face rocks on a short beat and a separate spring carries the bee to the outline. The two stages are less distinct for a single step."
+    },
+    "interaction": {
+      "score": 9,
+      "note": "Sliding between arms before release avoids a mistaken step and a center key resets the grid. Moving several cells takes repeated presses."
+    },
+    "performance": {
+      "score": 8,
+      "note": "Median first draw 2.5 ms, draw P95 0.7 ms and gap P95 20.2 ms. The largest trial gap P95 was 22.4 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        1.3,
+        1.1,
+        20.2,
+        28
+      ],
+      [
+        2.5,
+        0.7,
+        20.2,
+        28
+      ],
+      [
+        5.4,
+        0.4,
+        22.4,
+        26
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on Right · 1360 × 960 · 1×",
+    "record": "evidence/navigation.json",
+    "checks": {
+      "behavior": "Reached all 25 cells. Checked boundaries, off-pad cancellation, a change of direction under capture and return to center.",
+      "accessibility": "Checked named buttons, disabled edge states, arrow input and Home. Live coordinate announcements have not been tested with speech.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
   }
 };
