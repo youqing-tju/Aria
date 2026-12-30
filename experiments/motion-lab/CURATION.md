@@ -83,3 +83,13 @@ Infinite Flowers reversed with a negative speed and held at zero. React Flow red
 31 scenes and 32 UI sets. 128 Node tests passed. Browser coverage included Chromium 63, Firefox 6, Playwright WebKit 6. Each browser checked 133 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/6e0da9a3218b87f9ce9776482ce651de09eb7623) · 663876 bytes · SHA-256 `3e76f8c3a27ac68bd933d7e90391b86a33b6b505b84eec7f77a67873e4613484`
+
+## 69 references · Drawing with matter and folding a sheet
+
+[sandbox-wind](THEMES.md#sandbox-wind) · [ink-furrows](THEMES.md#ink-furrows) · [pattern-wake](THEMES.md#pattern-wake) · [hard-cover](THEMES.md#hard-cover) · [ink-selection](THEMES.md#ink-selection) · [card-afterimages](THEMES.md#card-afterimages)
+
+The growth playground turned a drawn oval into a fluted outline. Its node overlay obscured part of the drawing. Its repository license and manifest disagree, so the entry flags both. StPageFlip retained the departing number during a turn, then reported pages 1, 2, 4 and 2 at rest. The stack effect distinguishes a script header from the narrower permission for the full resource. No upstream software or images were embedded.
+
+34 scenes and 35 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 135 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/14b620af5df0b15685ef69d746a3a3f1277c601a) · 676997 bytes · SHA-256 `3f7356855bb7056c5920f943616fc5116a4ff3408fb7c13c7bdb561775e11aba`

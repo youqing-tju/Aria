@@ -1,6 +1,6 @@
 # Theme field guide
 
-31 whole animated scenes and 32 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+34 whole animated scenes and 35 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,11 +8,11 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 36 | Playback or gesture observed | 17 |
-| Project declaration | 1 | Page or shell checked | 44 |
-| Conflicting terms | 1 | Creator link only | 2 |
+| Permissive notice or public domain dedication | 39 | Playback or gesture observed | 19 |
+| Project declaration | 2 | Page or shell checked | 48 |
+| Conflicting terms | 2 | Creator link only | 2 |
 | Copyleft | 2 |  |  |
-| Restricted or no grant | 7 |  |  |
+| Restricted or no grant | 8 |  |  |
 | Unknown | 16 |  |  |
 
 ## Animated scenes
@@ -50,6 +50,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [flower-descent](#flower-descent) | Infinite Flowers · a reversible zoom | Unknown · viewer |
 | [orders-of-size](#orders-of-size) | Scale of the Universe · keeping a ruler | Unknown · current web remaster |
 | [elastic-history](#elastic-history) | Histography · unequal time | Unknown · application |
+| [sandbox-wind](#sandbox-wind) | Sandspiel · a brush for weather | MIT · repository notice |
+| [ink-furrows](#ink-furrows) | Differential growth playground | Conflict · CC BY-NC-SA 4.0 / ISC field |
+| [pattern-wake](#pattern-wake) | Gray–Scott · a stroke that outlives the brush | BSD-3-Clause · experiment repository |
 
 ## UI motion sets
 
@@ -87,6 +90,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [persistent-viewport](#persistent-viewport) | OpenSeadragon · turn a page without losing your place | BSD-3-Clause · viewer |
 | [thumbnail-return](#thumbnail-return) | PhotoSwipe · the return to a crop | MIT · PhotoSwipe |
 | [semantic-zoom](#semantic-zoom) | React Flow · detail at reading size | MIT · xyflow repository |
+| [hard-cover](#hard-cover) | StPageFlip · the spine and the corner | MIT · StPageFlip |
+| [ink-selection](#ink-selection) | Animated Checkboxes and Radio Buttons with SVG | MIT · publisher default for downloadable demos |
+| [card-afterimages](#card-afterimages) | Stack Motion Hover Effects · the deck behind a cover | Custom · full demo / MIT header in main.js |
 
 ## canvas-cycle
 
@@ -1183,6 +1189,114 @@ The creator’s public repository was empty at review. The event sources have th
 - Motion · Zoom, Reflow, Threshold
 - Use · Time, Storytelling, Data
 - Technology · Projection, Text
+
+## sandbox-wind
+
+**Sandspiel · a brush for weather** · Animated scenes
+
+Max Bittker · Sandspiel / Pavel Dobryakov · credited fluid simulation
+
+[Local guide](index.html#theme/sandbox-wind) · [External preview](https://sandspiel.club/) · [Author’s project repository](https://github.com/MaxBittker/sandspiel) · [Creator’s development account](https://maxbittker.com/making-sandspiel) · [Materials and local updates](https://github.com/MaxBittker/sandspiel/blob/9936e06b07a583aedfba9589c0cead2917f405fb/crate/src/species.rs) · [Fluid credit](https://github.com/MaxBittker/sandspiel/blob/9936e06b07a583aedfba9589c0cead2917f405fb/README.md) · [Package options](https://github.com/MaxBittker/sandspiel/blob/9936e06b07a583aedfba9589c0cead2917f405fb/package.json) · [License evidence](https://github.com/MaxBittker/sandspiel/blob/9936e06b07a583aedfba9589c0cead2917f405fb/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+This link opens an external sandbox with user-created content. The entry page and implementation were checked. The guide does not include any saved world.
+
+**Watch**
+
+In a blank area draw a shallow wall, dust it with sand and add water. Compare the shape of the pile with the moving waterline, then try a gust of wind. There is no need to save or share a drawing.
+
+A stroke places material into a field. Sand can accumulate in a heap, water can spread across a basin and wind can carry a disturbance beyond the brush. A persistent mark becomes a boundary for the next gesture.
+
+**Compare locally**
+
+Snow globe separates lifting from settling. Sand ledger tracks the transfer between chambers. Linked vessels keeps a moving surface within two containers. Compare the evidence that a previous gesture still matters.
+
+[64 · Snow globe](index.html#globe) · [96 · Sand ledger](index.html#hourglass) · [68 · Linked vessels](index.html#vessels)
+
+**Rights**
+
+Code · MIT · repository notice / Media · Unknown · shared creations
+
+The package field offers MIT or Apache-2.0. The root MIT text supports the MIT option. Check the separately credited fluid code and other dependencies. The gallery of player uploads has distinct authors.
+
+- Style · Pixel, Playful
+- Input · Drag, Pick, Automatic
+- Motion · Particles, Gravity, Flow
+- Use · Simulation, Illustration
+- Technology · Pixel art, WebGL, WebAssembly
+
+## ink-furrows
+
+**Differential growth playground** · Animated scenes
+
+Jason Webb · experiments and playground
+
+[Local guide](index.html#theme/ink-furrows) · [External preview](https://jasonwebb.github.io/2d-differential-growth-experiments/experiments/playground/) · [Project and algorithm notes](https://github.com/jasonwebb/2d-differential-growth-experiments) · [Conflicting package field](https://github.com/jasonwebb/2d-differential-growth-experiments/blob/3d846dda6f08aa80eb68de55ddd723c9fe94d016/package.json) · [Path implementation in project documentation](https://github.com/jasonwebb/2d-differential-growth-experiments/blob/3d846dda6f08aa80eb68de55ddd723c9fe94d016/docs/Path.js.html) · [License evidence](https://github.com/jasonwebb/2d-differential-growth-experiments/blob/3d846dda6f08aa80eb68de55ddd723c9fe94d016/LICENSE)
+
+Reviewed 2026-12-30 UTC · A small oval grew into a lobed outline. Pause held it still. Pressing N brought up a large dark arc over the drawing. Pressing N again removed the arc.
+
+The node overlay obscured part of the drawing in this check. The default outline remained readable.
+
+**Watch**
+
+Select Draw circle and drag out a small oval. Press Play, wait for the first folds, then Pause. Compare the local folds with the part of the outline that started out straightest.
+
+Neighboring points draw together while nearby sections avoid each other. Long edges admit new points. The extra path length has to go somewhere, so a single outline folds back on itself and acquires a scalloped edge.
+
+**Compare locally**
+
+Slack line shows the effect of tension, Ribbon plotter leaves a continuous trace and Pocket loom builds detail by extending a path. Compare where each drawing stores the history of a movement.
+
+[69 · Slack line](index.html#cable) · [93 · Ribbon plotter](index.html#plotter) · [77 · Pocket loom](index.html#loom)
+
+**Rights**
+
+Code · Conflict · CC BY-NC-SA 4.0 / ISC field / Media · Unresolved · example drawings and exported work
+
+The license file specifies attribution, noncommercial use and share-alike. The package manifest lists ISC. The mismatch is unresolved. Do not infer unrestricted use of code or exported artwork.
+
+- Style · Ink, Natural
+- Input · Drag, Keyboard, Press
+- Motion · Growth, Drawing, Morph
+- Use · Simulation, Illustration
+- Technology · Canvas 2D, Paths
+
+## pattern-wake
+
+**Gray–Scott · a stroke that outlives the brush** · Animated scenes
+
+P. M. Neila · interactive visualization
+
+[Local guide](index.html#theme/pattern-wake) · [External preview](https://pmneila.github.io/jsexp/grayscott/) · [Simulation gallery and source](https://github.com/pmneila/jsexp) · [Interaction, shaders and display mapping](https://github.com/pmneila/jsexp/blob/09dca9404667417201017501498f2833622e51d3/grayscott/index.html) · [License evidence](https://github.com/pmneila/jsexp/blob/09dca9404667417201017501498f2833622e51d3/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The author lists floating-point textures and framebuffer support as requirements. The page and shader source were checked. GPU playback was not verified.
+
+**Watch**
+
+Paint a short curve in the visualizer. Watch the boundary after lifting the pointer. Compare changing a display color with switching the pattern preset.
+
+The renderer reads a field at each pixel and at its neighbors. A brush mark alters the field, so its boundary can keep dividing or smoothing after the stroke. A separate color mapping makes it possible to change the appearance without changing the rule.
+
+**Compare locally**
+
+Tea infusion lets color travel away from its source. Cell garden advances in visible generations. Two-ink press changes how a field is represented on screen. Separate the update rule from the final shading.
+
+[90 · Tea infusion](index.html#steep) · [76 · Cell garden](index.html#automaton) · [74 · Two-ink press](index.html#dither)
+
+**Rights**
+
+Code · BSD-3-Clause · experiment repository / Media · Unknown · separately credited resources
+
+The source and binary conditions and non-endorsement clause apply to covered code. The linked page also references third-party scripts with their own notices.
+
+- Style · Ambient, Natural
+- Input · Drag, Pick
+- Motion · Growth, Flow, Morph
+- Use · Illustration, Simulation, Color
+- Technology · WebGL, Shading, Color mixing
 
 ## mochi-clay
 
@@ -2293,3 +2407,109 @@ The code notice applies to the public repository. This comparison uses a public 
 - Motion · Threshold, Zoom, Reflow
 - Use · Layout, Reading, Navigation
 - Technology · React, Text, DOM layers
+
+## hard-cover
+
+**StPageFlip · the spine and the corner** · UI motion sets
+
+Oleg (Nodlik) · StPageFlip
+
+[Local guide](index.html#theme/hard-cover) · [External preview](https://nodlik.github.io/StPageFlip/demo.html) · [Book component repository](https://github.com/Nodlik/StPageFlip) · [Creator profile](https://github.com/Nodlik) · [HTML and canvas comparison](https://nodlik.github.io/StPageFlip/) · [Page controller](https://github.com/Nodlik/StPageFlip/blob/ab30ecc1d9f6d98de1a99b8e296469382f41c120/src/Flip/Flip.ts) · [Shadow renderer](https://github.com/Nodlik/StPageFlip/blob/ab30ecc1d9f6d98de1a99b8e296469382f41c120/src/Render/HTMLRender.ts) · [License evidence](https://github.com/Nodlik/StPageFlip/blob/ab30ecc1d9f6d98de1a99b8e296469382f41c120/LICENSE)
+
+Reviewed 2026-12-30 UTC · In landscape, the 18-page example went from 1 to 2 to 4 and back to 2. During each turn it showed flipping alongside the departing number, then read with the new number.
+
+**Watch**
+
+Use Next page twice and then Previous page. Compare the cover with the inside leaf. Try stopping a corner drag before it crosses the spine and check the page indicator.
+
+HTML mode distinguishes a rigid cover from a soft leaf. The renderer handles fold shadows and the controller distinguishes a temporary fold from a completed turn. A reader can preview a destination while retaining the current page.
+
+**Compare locally**
+
+Layer peel carries a thin edge shadow. Concertina map keeps a route connected across folds. Tear ticket places the confirmation on the piece that stays. Watch for the line between preview and commitment.
+
+[29 · Layer peel](index.html#peel) · [33 · Concertina map](index.html#concertina) · [13 · Tear ticket](index.html#ticket)
+
+**Rights**
+
+Code · MIT · StPageFlip / Media · Unknown · demonstration photographs and book design
+
+The library notice does not establish redistribution rights for the photographs, sample spreads or other page content.
+
+- Style · Paper, Editorial
+- Input · Drag, Swipe, Press
+- Motion · Fold, Rotation, Masking
+- Use · Reading, Navigation
+- Technology · Clipping, DOM layers, Canvas 2D
+
+## ink-selection
+
+**Animated Checkboxes and Radio Buttons with SVG** · UI motion sets
+
+Manoela Ilic · Codrops
+
+[Local guide](index.html#theme/ink-selection) · [External preview](https://tympanus.net/Development/AnimatedCheckboxes/) · [Author’s walkthrough and limitations](https://tympanus.net/codrops/2013/10/15/animated-checkboxes-and-radio-buttons-with-svg/) · [License evidence](https://tympanus.net/codrops/licensing/)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The creator labels this a proof of concept and describes browser limitations. Keep native focus, checked state and a static indication available independently of the SVG stroke.
+
+**Watch**
+
+Compare the encircling radio mark with the check stroke. Choose a different radio option and watch where the previous mark goes. Toggle one checkbox a second time.
+
+The input carries selection state. A path draws the new mark and the label changes emphasis. The timing of the outgoing mark matters more in a mutually exclusive set because a lingering pair can suggest two valid choices.
+
+**Compare locally**
+
+Ink seal builds a lasting mark after contact. Rocker relay makes two positions mutually exclusive. Soft radio carries a single indicator from one choice to another. Compare the number of marks visible halfway through.
+
+[7 · Ink seal](index.html#seal) · [8 · Rocker relay](index.html#rocker) · [10 · Soft radio](index.html#membrane)
+
+**Rights**
+
+Code · MIT · publisher default for downloadable demos / Media · Separate · editorial content and sample text
+
+Codrops states a default for downloadable demos unless otherwise indicated. A standalone file-level notice was not confirmed here. The article credits Corporate Ipsum for the sample text.
+
+- Style · Ink, Paper
+- Input · Tap, Pick
+- Motion · Drawing, Sequence
+- Use · Forms, Selection, Confirmation
+- Technology · SVG, Paths, CSS
+
+## card-afterimages
+
+**Stack Motion Hover Effects · the deck behind a cover** · UI motion sets
+
+Manoela Ilic · Codrops / Merci-Michel · credited inspiration
+
+[Local guide](index.html#theme/card-afterimages) · [External preview](https://tympanus.net/Development/StackMotionHoverEffects/) · [Effect repository](https://github.com/codrops/StackMotionHoverEffects) · [Creator’s article](https://tympanus.net/codrops/2017/03/15/stack-motion-hover-effects/) · [Script header and interrupted transitions](https://github.com/codrops/StackMotionHoverEffects/blob/5ecaae4d7fc754105c49cd89e3b32742b560dcd9/js/main.js) · [Credited studio’s current projects](https://www.merci-michel.com/projects/) · [License evidence](https://github.com/codrops/StackMotionHoverEffects/blob/5ecaae4d7fc754105c49cd89e3b32742b560dcd9/README.md)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The demo targets desktop hover. The studio’s current page is context for the author’s credit. The original historical gesture was not independently established.
+
+**Watch**
+
+Enter a poster from a corner and leave before the stack fully opens. Compare the moving title and side captions with the colored layers that appear under the picture.
+
+Separate depth offsets give a flat poster thickness. A stagger exposes the layers in order. The script clears active animation targets on a new pointer event, letting an early exit change course while the layers are still apart.
+
+**Compare locally**
+
+Swatch fan varies how far each layer travels. Lasso bundle compresses a group into one visible object. Carbon copy lifts a distinct sheet away from the original. Compare which layers suggest more content and which only add depth.
+
+[31 · Swatch fan](index.html#fan) · [40 · Lasso bundle](index.html#lasso) · [59 · Carbon copy](index.html#carbon)
+
+**Rights**
+
+Code · Custom · full demo / MIT header in main.js / Media · Separate · Freepik-based imagery and fonts
+
+The README permits incorporation with conditions and restricts as-is redistribution and plugin sales. The MIT header in the script has a narrower scope. Neither supplies a blanket grant for the example art.
+
+- Style · Paper, Geometric
+- Input · Hover
+- Motion · Depth, Stagger, Follow-through
+- Use · Display, Selection, Layout
+- Technology · CSS, DOM layers

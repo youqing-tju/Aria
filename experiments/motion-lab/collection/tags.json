@@ -151,6 +151,7 @@
     "three-js": "Three.js",
     "tiles": "Image tiles",
     "variable-font": "Variable font",
+    "webassembly": "WebAssembly",
     "webgl": "WebGL"
   }
 }
