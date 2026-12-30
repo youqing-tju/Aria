@@ -791,6 +791,261 @@ globalThis.PartCatalog = {
       "relationship": "original",
       "creator": "Aria Motion Lab",
       "license": "MIT"
+    },
+    {
+      "no": 13,
+      "id": "gold-mend",
+      "name": "Gold Mend",
+      "kind": "Progress",
+      "style": "Glazed ceramic",
+      "surface": [
+        "#ebdfc5",
+        "#d9b991"
+      ],
+      "ink": "#443424",
+      "summary": "A quiet record of four steps, joined in gold.",
+      "action": "Mend the bowl one piece at a time. Undo any step.",
+      "keys": "Tab between Mend and Back. Use Enter or Space. Release outside or cancel a press with Escape. The first and last values have quiet stops.",
+      "motion": "Each shard rotates around its own attachment point, then a warm seam traces its edge. The lacquer lines stay visible as a record of progress. Back runs the same construction in reverse.",
+      "contract": "An integer from 0 to 4 represents completed steps. In a read-only progress view the host should remove the step actions and set the value from actual job events. The artwork does not estimate remaining time.",
+      "still": "Each joint and the numeric reading settle immediately. The progress element remains available.",
+      "tags": {
+        "style": [
+          "ceramic",
+          "kintsugi",
+          "gold"
+        ],
+        "interaction": [
+          "press",
+          "tap",
+          "keyboard"
+        ],
+        "motion": [
+          "assembly",
+          "stroke",
+          "rotation"
+        ],
+        "use": [
+          "progress",
+          "stepper",
+          "feedback"
+        ],
+        "technology": [
+          "canvas",
+          "button",
+          "progress"
+        ]
+      },
+      "labels": [
+        "0 of 4",
+        "1 of 4",
+        "2 of 4",
+        "3 of 4",
+        "4 of 4"
+      ],
+      "pattern": "button",
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Primary explanation read",
+        "scope": "No permission to republish text, code or images verified. Reference only.",
+        "name": "Kintsugi · Japanese repair technique",
+        "creator": "Japan House London",
+        "url": "https://www.japanhouselondon.uk/read-and-watch/kintsugi/",
+        "relation": "Material reference",
+        "note": "The article describes lacquer joins finished with powdered gold. The bowl, fracture paths and sequence here were designed for a four-step indicator. They are not a record of a real restoration."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
+    },
+    {
+      "no": 14,
+      "id": "split-time",
+      "name": "Split Time",
+      "kind": "Time field",
+      "style": "Departure board",
+      "surface": [
+        "#e2d4ab",
+        "#86b8b5"
+      ],
+      "ink": "#1b3e42",
+      "summary": "Turn midnight over on four mechanical leaves.",
+      "action": "Use the five-minute keys to cross midnight.",
+      "keys": "Tab between the two keys. Space or Enter steps five minutes. Left or Right changes one minute, Shift adds an hour instead. Home and End reach 00:00 and 23:59. Cancel a press with Escape or an outside release.",
+      "motion": "Each changed digit presents two fixed half faces behind a turning leaf. A cosine compresses the leaf to its hinge before revealing the next lower half. A reversal keeps the moving leaf. A third target replaces its less visible face.",
+      "contract": "A strict HH:MM string covers all 1,440 wall-clock minutes. The control wraps at midnight. A host must own dates, time zones, ambiguous clock changes and scheduling authorization. Editing this sample never moves a real booking.",
+      "still": "All four digits switch directly. Minute steps, hour steps and wrap are unchanged.",
+      "tags": {
+        "style": [
+          "mechanical",
+          "station",
+          "retro"
+        ],
+        "interaction": [
+          "press",
+          "keyboard",
+          "tap"
+        ],
+        "motion": [
+          "hinge",
+          "projection",
+          "stagger"
+        ],
+        "use": [
+          "time",
+          "stepper",
+          "schedule"
+        ],
+        "technology": [
+          "canvas",
+          "button",
+          "live-region"
+        ]
+      },
+      "pattern": "button",
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Read the pinned hardware project overview and license",
+        "scope": "The project declares Apache 2.0. No files, glyph designs, hardware plans or media are reused.",
+        "name": "Split-Flap Display",
+        "creator": "Scott Bezek and the splitflap contributors",
+        "url": "https://github.com/scottbez1/splitflap",
+        "source": "https://github.com/scottbez1/splitflap/blob/87b17c531ca57b0bf10e86754e9d6b404b11a131/README.md",
+        "terms": "https://github.com/scottbez1/splitflap/blob/87b17c531ca57b0bf10e86754e9d6b404b11a131/LICENSE.txt",
+        "relation": "Physical mechanism",
+        "note": "The project shows a modular physical character display. This time field uses four local projections and a system typeface. It has no hardware or timer dependency."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
+    },
+    {
+      "no": 15,
+      "id": "comic-tip",
+      "name": "Press Tips",
+      "kind": "Toggletip",
+      "style": "Comic print",
+      "surface": [
+        "#ffe793",
+        "#ff9c79"
+      ],
+      "ink": "#34233a",
+      "summary": "Three small print hints share one speech balloon.",
+      "action": "Open a hint, then switch directly to either side.",
+      "keys": "Tab between Bleed, Ink and Fold. Activate with Space or Enter. Press again, hit Escape while on a key or click outside the part to dismiss. A canceled press leaves the current hint alone.",
+      "motion": "A white speech balloon unfolds from its pointer. At either edge the body stops short of the border while the tail follows its trigger. Lateral velocity bends the join as one topic hands off to another.",
+      "contract": "Use 0 for closed and 1, 2 or 3 for a short help message. This is temporary UI state. Keep essential instructions in the form and use an actual dialog for interactive content.",
+      "still": "The bubble, trigger highlight and live message move to the new topic immediately. There is no hover delay.",
+      "tags": {
+        "style": [
+          "comic",
+          "halftone",
+          "print"
+        ],
+        "interaction": [
+          "tap",
+          "keyboard",
+          "dismiss"
+        ],
+        "motion": [
+          "anchor",
+          "spring",
+          "morph"
+        ],
+        "use": [
+          "help",
+          "hint",
+          "feedback"
+        ],
+        "technology": [
+          "canvas",
+          "button",
+          "live-region"
+        ]
+      },
+      "pattern": "button",
+      "labels": [
+        "Closed",
+        "Bleed",
+        "Ink",
+        "Fold"
+      ],
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Primary explanation read",
+        "scope": "No permission to republish text, code or images verified. Reference only.",
+        "name": "Tooltips & Toggletips",
+        "creator": "Heydon Pickering · Inclusive Components",
+        "url": "https://inclusive-components.design/tooltips-toggletips/",
+        "relation": "Interaction principle",
+        "note": "The article distinguishes on-demand help from hover or focus tooltips. These buttons update one polite output. The graphic uses a separate, locally drawn tail and never relies on hover."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
+    },
+    {
+      "no": 16,
+      "id": "gator-tag",
+      "name": "Gator Tag",
+      "kind": "Text entry",
+      "style": "Cartoon",
+      "surface": [
+        "#ffedb6",
+        "#f6a879"
+      ],
+      "ink": "#443123",
+      "summary": "Type a small word. A little press makes a label.",
+      "action": "Try MINT, then type your own word and print it.",
+      "keys": "Use Tab to reach the text field and Print. Type two to five ASCII letters. Press Enter in the field or activate Print. Escape in the field restores the previous label. Release away from Print to cancel.",
+      "motion": "The pupils respond to the caret. A blink, a slower jaw and an emerging paper label answer a valid print. Invalid input keeps the field in focus and repeats the visible length and alphabet rule.",
+      "contract": "The initial value is an empty string. The sample draft is MINT. Only an explicit valid submission emits two to five uppercase ASCII letters. Changes to the draft and rejected input stay local. No printer, account or network is involved.",
+      "still": "The eyes and slip reach their destinations directly. Errors still have focus, a visible rule, an invalid state and an announced message.",
+      "tags": {
+        "style": [
+          "cartoon",
+          "character",
+          "toy"
+        ],
+        "interaction": [
+          "type",
+          "press",
+          "keyboard"
+        ],
+        "motion": [
+          "tracking",
+          "spring",
+          "reveal"
+        ],
+        "use": [
+          "form",
+          "validation",
+          "feedback"
+        ],
+        "technology": [
+          "canvas",
+          "button",
+          "textbox",
+          "live-region"
+        ]
+      },
+      "pattern": "button",
+      "labels": [
+        "Draft"
+      ],
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Primary explanation read",
+        "scope": "No permission to republish text, code or images verified. Reference only.",
+        "name": "Animated login screen design",
+        "creator": "JcToon · Rive",
+        "url": "https://rive.app/blog/animated-login-screen-design",
+        "relation": "Responsive character reference",
+        "note": "The author discusses directing a character's gaze as a person types. This original reptile prints a short tag, using native text selection and drawn shapes. No rig, character art or animation files are included."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
     }
   ],
   "guidance": {

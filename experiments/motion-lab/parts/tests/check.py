@@ -34,6 +34,10 @@ CASES = {
     "lace-link": ("button", "Link margins", 17),
     "mercury-drop": ("button", "Boost", 1),
     "bauhaus-box": ("button", "Grid view", 4),
+    "gold-mend": ("button", "Mend", 2),
+    "split-time": ("button", "+ 5 min", "00:00"),
+    "comic-tip": ("button", "Ink hint", 2),
+    "gator-tag": ("button", "Print", "MINT"),
 }
 
 
@@ -357,6 +361,102 @@ def fast(page, key):
         settle(page)
         assert page.evaluate("checkedPairs>18 && overlaps===0")
         page.evaluate("window.checkCovers=null")
+    elif key == "gold-mend":
+        add=control(page,key)
+        back=page.get_by_role("button",name="Back",exact=True)
+        meter=page.get_by_role("progressbar",name="Repairs")
+        drag(page,(290,104),(200,128))
+        drag(page,(299,148),(299,148),True)
+        assert value(page)==1 and page.evaluate("changes.length")==0
+        for want in [2,3,4,4]:
+            add.press("Enter")
+            assert value(page)==want and meter.evaluate("e=>e.value")==want
+        expect(add).to_have_attribute("aria-disabled","true")
+        for want in [3,2,1,0,0]:
+            back.press("Space")
+            assert value(page)==want and meter.evaluate("e=>e.value")==want
+        expect(back).to_have_attribute("aria-disabled","true")
+        assert page.evaluate("changes.length")==7
+        for _ in range(4):
+            add.press("Enter")
+            back.press("Enter")
+        assert value(page)==0 and page.evaluate("changes.length")==15
+    elif key == "split-time":
+        add=control(page,key)
+        sub=page.get_by_role("button",name="- 5 min",exact=True)
+        drag(page,(266,147),(271,62))
+        drag(page,(111,148),(115,141),True)
+        assert value(page)=="23:55" and page.evaluate("changes.length")==0
+        for _ in range(4):
+            add.press("Space")
+            assert value(page)=="00:00"
+            sub.press("Enter")
+            assert value(page)=="23:55"
+        for k,want in [("End","23:59"),("ArrowRight","00:00"),("Shift+ArrowLeft","23:00"),
+                       ("Home","00:00"),("ArrowLeft","23:59"),("Shift+ArrowRight","00:59")]:
+            add.press(k)
+            assert value(page)==want
+        assert page.evaluate("""() => {
+          const field=PartDesk.current;
+          field.pause();
+          const fmt=n=>String(n).padStart(2,"0");
+          for(let m=0;m<1440;m++) {
+            const s=fmt(Math.floor(m/60))+":"+fmt(m%60);
+            field.set(s);
+            if(field.value!==s) return false;
+          }
+          for(const v of ["", "24:00", "12:60", "1:23", true, 0, null]) {
+            try {field.set(v);return false;} catch(e) {if(!(e instanceof TypeError))return false;}
+          }
+          field.pause(false);
+          return field.value==="23:59" && changes.length===14;
+        }""")
+    elif key == "comic-tip":
+        tips=[page.get_by_role("button",name=t+" hint",exact=True) for t in ["Bleed","Ink","Fold"]]
+        drag(page,(184,138),(180,62))
+        assert value(page)==0 and page.evaluate("changes.length")==0
+        for i in [0,2,1,0,1,2]:
+            tips[i].press("Space")
+            assert value(page)==i+1
+            for j,btn in enumerate(tips):
+                expect(btn).to_have_attribute("aria-expanded",str(j==i).lower())
+        drag(page,(291,144),(175,123),True)
+        assert value(page)==3 and page.evaluate("changes.length")==6
+        tips[2].press("Escape")
+        assert value(page)==0
+        tips[0].press("Enter")
+        page.locator("#title").click()
+        assert value(page)==0
+        tips[1].press("Enter")
+        tips[1].press("Enter")
+        assert value(page)==0 and page.evaluate("changes.length")==11
+    elif key == "gator-tag":
+        submit=control(page,key)
+        field=page.get_by_role("textbox",name="Tag text",exact=True)
+        for invalid in ["","A","2-IN","ELEVEN","B C"]:
+            field.fill(invalid)
+            submit.press("Space")
+            expect(field).to_be_focused()
+            expect(field).to_have_attribute("aria-invalid","true")
+            assert value(page)=="" and page.evaluate("changes.length")==0
+        field.press("Escape")
+        expect(field).to_have_value("MINT")
+        field.fill("bloom")
+        field.press("ArrowLeft")
+        field.press("Enter")
+        assert value(page)=="BLOOM"
+        expect(field).to_have_value("BLOOM")
+        expect(field).to_have_attribute("aria-invalid","false")
+        field.fill("GO")
+        drag(page,(271,130),(270,199))
+        drag(page,(271,130),(270,120),True)
+        assert value(page)=="BLOOM" and page.evaluate("changes.length")==1
+        field.press("Escape")
+        expect(field).to_have_value("BLOOM")
+        field.fill("GO")
+        submit.press("Enter")
+        submit.press("Enter")
+        assert value(page)=="GO" and page.evaluate("changes.length")==2
     else:
         raise AssertionError("Missing boundary checks " + key)
     assert_still(page)
@@ -537,6 +637,7 @@ def search(page, rows):
     page.click("#refine")
     page.fill("#query","Krieg style:paper")
     assert ids()==["fold-note"]
+    page.wait_for_function("location.hash==='#part/fold-note'")
     page.fill("#query","missing-reference-fx")
     assert not ids() and page.locator("#mount [data-part]").count()==0
     page.click("#clear")
@@ -544,7 +645,8 @@ def search(page, rows):
     page.click("#next")
     page.wait_for_function("location.hash==='#part/'+PartDesk.current.host.dataset.part")
     page.go_back()
-    page.wait_for_function("PartDesk.current.host.dataset.part===PartCatalog.pieces[0].id")
+    page.wait_for_function("""PartDesk.current.host.dataset.part===PartCatalog.pieces[0].id &&
+                           (!location.hash || location.hash==='#part/'+PartCatalog.pieces[0].id)""")
     page.click("#next")
     page.click("#previous")
     expect(page.locator("#mount [data-part]")).to_have_count(1)

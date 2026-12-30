@@ -20,6 +20,10 @@ Use the arrow buttons, the list or a direct link. Search by name, creator, techn
 | [Lace Link](index.html#part/lace-link) | Join or separate two print margins | 0–15 independent, 16–19 linked | Loose ends |
 | [Silver Pop](index.html#part/mercury-drop) | Cycle or drag to a reaction strength | 0–3 | Satellite size |
 | [Form Index](index.html#part/bauhaus-box) | Keep a cover selected across view changes | 0–3 list, 4–7 grid | Inset |
+| [Gold Mend](index.html#part/gold-mend) | Join or release pieces of a glazed bowl | Completed steps 0–4 | Spread |
+| [Split Time](index.html#part/split-time) | Step minutes and hours across midnight | 24-hour HH:MM | Leaf shadow |
+| [Press Tips](index.html#part/comic-tip) | Turn a help bubble on or hand it to another topic | 0 closed, 1–3 topics | Kick |
+| [Gator Tag](index.html#part/gator-tag) | Print two to five ASCII letters on a local label | Empty or uppercase text | Chomp |
 
 **Save part** exports a self-contained HTML file of just that control with the current value and settings. Under **Reuse**, **Download JS** exports the shared runtime and the selected factory together. Each file carries the MIT notice. Multiple different downloads can share one runtime. In a checkout, load the runtime once, followed by the files for the controls you need.
 

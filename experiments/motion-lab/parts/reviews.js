@@ -563,5 +563,193 @@ globalThis.PartReviews = {
       "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
       "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
     }
+  },
+  "gold-mend": {
+    "visual": {
+      "score": 9,
+      "note": "A continuous green glaze and fine gold seams make the restored bowl a reward in its own right. The final two loose shards are similar in size."
+    },
+    "motion": {
+      "score": 8,
+      "note": "The piece comes home before the gold follows the joint. On a quick reversal the thin line can disappear before its path is clear."
+    },
+    "interaction": {
+      "score": 8,
+      "note": "Visible step counts and recoverable keys support review in either direction. The fixed four-step task has no shortcut to the end."
+    },
+    "performance": {
+      "score": 7,
+      "note": "Median first draw 1.5 ms, draw P95 0.6 ms and gap P95 29.4 ms. The largest trial gap P95 was 36.4 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        1.5,
+        0.5,
+        36.4,
+        36
+      ],
+      [
+        11.4,
+        0.6,
+        29.4,
+        36
+      ],
+      [
+        0.8,
+        0.8,
+        17.2,
+        38
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on Mend · 1360 × 960 · 1×",
+    "record": "evidence/feedback.json",
+    "checks": {
+      "behavior": "The two stops, reverse order, interrupted presses and rapid repairs were checked against the numeric progress element.",
+      "accessibility": "The progress value and button availability were checked. A live output announces the count. Screen-reader behavior is unverified.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
+  },
+  "split-time": {
+    "visual": {
+      "score": 9,
+      "note": "The dark leaves, metal pins and pale numerals read as a physical instrument. The hinge cuts across some strokes."
+    },
+    "motion": {
+      "score": 9,
+      "note": "Each moving face shortens to its hinge and returns with a new digit. Several parallel carries briefly create an ambiguous time in motion."
+    },
+    "interaction": {
+      "score": 9,
+      "note": "Five-minute taps handle a common step, and minute and hour keys preserve precision across midnight. Fine input relies on the keyboard."
+    },
+    "performance": {
+      "score": 8,
+      "note": "Median first draw 4.4 ms, draw P95 0.5 ms and gap P95 20.3 ms. The largest trial gap P95 was 32.2 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        2.3,
+        0.5,
+        19.5,
+        42
+      ],
+      [
+        4.4,
+        0.5,
+        32.2,
+        40
+      ],
+      [
+        4.4,
+        0.7,
+        20.3,
+        42
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on + 5 min · 1360 × 960 · 1×",
+    "record": "evidence/feedback.json",
+    "checks": {
+      "behavior": "All 1,440 wall-clock strings passed a paused setter check. Tested malformed values, canceled presses, midnight, day ends, hour steps and rapid reversals.",
+      "accessibility": "A live output exposes the complete time immediately. Both buttons have matching visible names. No screen reader or date integration was tested.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
+  },
+  "comic-tip": {
+    "visual": {
+      "score": 8,
+      "note": "A sharp burst, halftone ground and springy balloon make help easy to find. The saturated field can dominate a quieter layout."
+    },
+    "motion": {
+      "score": 8,
+      "note": "The pointer travels further than the bubble body near the edge. The text waits for enough room to read. Switching topics mid-flight changes the words quickly."
+    },
+    "interaction": {
+      "score": 9,
+      "note": "All three topics are visible at once. A single tap hands the bubble to a new trigger. The narrow panel fits only short tips."
+    },
+    "performance": {
+      "score": 7,
+      "note": "Median first draw 5.4 ms, draw P95 0.5 ms and gap P95 30.9 ms. The largest trial gap P95 was 49.8 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        5.4,
+        0.5,
+        30.9,
+        38
+      ],
+      [
+        2.8,
+        0.3,
+        17.6,
+        41
+      ],
+      [
+        12.5,
+        1.6,
+        49.8,
+        36
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on Ink hint · 1360 × 960 · 1×",
+    "record": "evidence/feedback.json",
+    "checks": {
+      "behavior": "Tested lateral jumps, trigger state, outside dismissal, repeated activation and Escape with and without a pending press.",
+      "accessibility": "Named buttons expose the expanded topic. A polite output carries the current hint. Announcement order on assistive technology is unverified.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
+  },
+  "gator-tag": {
+    "visual": {
+      "score": 9,
+      "note": "The teeth frame real controls without obscuring the word. The small ticket physically extends the mouth. The tiny upper eye highlights are easy to miss."
+    },
+    "motion": {
+      "score": 8,
+      "note": "A blink precedes the paper and the jaw lags the eyes. The pupil travel is subtle when only a few letters change."
+    },
+    "interaction": {
+      "score": 9,
+      "note": "Validation preserves the draft, focuses errors and leaves the committed value alone. The deliberately small alphabet and length suit abbreviations only."
+    },
+    "performance": {
+      "score": 4,
+      "note": "Median first draw 12.7 ms, draw P95 1.4 ms and gap P95 53.5 ms. The largest trial gap P95 was 63.5 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        1.5,
+        2.7,
+        63.5,
+        39
+      ],
+      [
+        24.6,
+        0.3,
+        29.6,
+        43
+      ],
+      [
+        12.7,
+        1.4,
+        53.5,
+        39
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on Print · 1360 × 960 · 1×",
+    "record": "evidence/feedback.json",
+    "checks": {
+      "behavior": "Checked five invalid drafts, lower-case input, minimum and maximum lengths, duplicate submission, Escape and two canceled pointer presses.",
+      "accessibility": "The input has a label, a described rule and an observed invalid state. Print works from both the field and the button. Speech and IME operation were not tested.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
   }
 };

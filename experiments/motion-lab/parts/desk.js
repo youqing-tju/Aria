@@ -217,9 +217,26 @@
       else card.removeAttribute("aria-current");
     }
   }
+  // Replacing history on every keystroke or facet can exceed browser write limits.
+  // Show the result immediately, then record the settled filter selection once.
+  let pendingRoute;
+  function discardRoute() {
+    if(!pendingRoute) return;
+    clearTimeout(pendingRoute.timer);
+    pendingRoute=null;
+  }
+  function flushRoute() {
+    if(!pendingRoute) return;
+    const {id,previous}=pendingRoute;
+    discardRoute();
+    if(live && row.id===id && location.hash===previous && previous!=="#part/"+id) {
+      history.replaceState(null,"","#part/"+id);
+    }
+  }
   function select(id, write=false) {
     if(!records.has(id)) return;
     const chosen=records.get(id);
+    if(write) flushRoute();
     if(write && location.hash!=="#part/"+id) location.hash="part/"+id;
     if(row===chosen && live) return;
     live?.destroy();
@@ -264,6 +281,7 @@
     select(matches[(i+direction+matches.length)%matches.length].id,true);
   }
   function filter(wanted) {
+    discardRoute();
     const words=$("query").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const order=$("sort").value, axis=$("axis").value;
     $("threshold-row").hidden=!axis;
@@ -298,7 +316,7 @@
     const id=matches.find(r=>r.id===wanted)?.id??matches[0].id;
     select(id);
     if(location.hash && location.hash!=="#part/"+id && !wanted) {
-      history.replaceState(null,"","#part/"+id);
+      pendingRoute={id,previous:location.hash,timer:setTimeout(flushRoute,240)};
     }
     reflect(records.get(id));
   }
@@ -391,6 +409,7 @@
   }
   const hash=()=>location.hash.split("#part/")[1]??pieces[0].id;
   window.addEventListener("hashchange",()=>{
+    discardRoute();
     const id=hash();
     if(matches.some(r=>r.id===id)) select(id);
     else clear(id);
