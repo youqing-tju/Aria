@@ -42,6 +42,10 @@ CASES = {
     "sprig-menu": ("button", "Quick tools", 1),
     "field-stack": ("tab", "Next", 1),
     "nudge-pad": ("button", "Right", 13),
+    "frame-hop": ("button", "Next print", 1),
+    "dive-bell": ("switch", "Dive mode", True),
+    "studio-beam": ("slider", "Color temperature", 4100),
+    "ink-away": ("button", "Dismiss notice", True),
 }
 
 
@@ -101,9 +105,12 @@ def drag(page, start, end, cancel=False):
 def gesture(page, key, mode="pointer", standalone=False):
     target = control(page, key)
     if mode == "keyboard":
-        target.press("ArrowRight" if key == "iris-fader" else "Space")
+        target.press("ArrowRight" if CASES[key][0]=="slider" else "Space")
     else:
-        if key == "iris-fader":
+        if key == "studio-beam":
+            rect = target.bounding_box()
+            pos = {"x": rect["width"] * (22 + .8*312)/356, "y": rect["height"]*.48}
+        elif key == "iris-fader":
             rect = target.bounding_box()
             pos = {"x": rect["width"] * (23 + .77*160)/205, "y": rect["height"]*.6}
         else:
@@ -144,7 +151,9 @@ def gesture(page, key, mode="pointer", standalone=False):
                 last.click()
     if not standalone:
         settle(page)
-    new = 77 if key == "iris-fader" and mode != "keyboard" else CASES[key][2]
+    new = CASES[key][2]
+    if mode != "keyboard":
+        new = {"iris-fader":77, "studio-beam":6200}.get(key,new)
     events = page.evaluate("changes.map(x=>[x.id,x.value])")
     assert events == [[key, new]], (key, mode, events, new)
     if not standalone:
@@ -564,6 +573,75 @@ def fast(page, key):
         center=page.get_by_role("button",name="Center",exact=True)
         expect(center).to_have_attribute("aria-disabled","true")
         assert page.evaluate("changes.length")==25
+    elif key == "frame-hop":
+        button=control(page,key)
+        drag(page,(43,101),(305,81))
+        drag(page,(43,101),(65,109),True)
+        assert value(page)==0 and page.evaluate("changes.length")==0
+        for i in range(11):
+            button.press("Enter" if i%2 else "Space")
+            assert value(page)==(i+1)%4
+        assert page.evaluate("changes.map(c=>c.value)")==[1,2,3,0,1,2,3,0,1,2,3]
+        expect(page.locator("#mount output")).to_contain_text("Poppies")
+        settle(page)
+        fast_picture=page.evaluate(CURRENT+".snapshot()")
+        page.evaluate("PartDesk.current.set(3)")
+        assert fast_picture==page.evaluate(CURRENT+".snapshot()")
+    elif key == "dive-bell":
+        button=control(page,key)
+        drag(page,(308,69),(306,148),True)
+        drag(page,(307,69),(356,147))
+        drag(page,(311,72),(309,96))
+        assert value(page) is False and page.evaluate("changes.length")==0
+        drag(page,(308,69),(306,146))
+        expect(button).to_have_attribute("aria-checked","true")
+        drag(page,(307,145),(306,71))
+        assert value(page) is False
+        for command,new in [("ArrowUp",False),("ArrowDown",True),("Home",False),("End",True)]:
+            button.press(command)
+            assert value(page) is new
+        for _ in range(6):
+            button.press("Space")
+        expect(button).to_have_attribute("aria-checked","true")
+        assert page.evaluate("changes.length")==11
+    elif key == "studio-beam":
+        slider=control(page,key)
+        drag(page,(144,187),(310,172),True)
+        assert value(page)==4000 and page.evaluate("changes.length")==0
+        expect(slider).to_have_value("4000")
+        drag(page,(144,187),(369,182))
+        expect(slider).to_have_attribute("aria-valuetext","7200 kelvin")
+        drag(page,(341,185),(7,187))
+        assert value(page)==2200
+        for command,new in [("ArrowLeft",2200),("ArrowRight",2300),("End",7200),("Home",2200)]:
+            slider.press(command)
+            assert value(page)==new
+        assert page.evaluate("changes.length")==5
+        page.evaluate("PartDesk.current.set(3757)")
+        expect(slider).to_have_value("3800")
+        assert page.evaluate("changes.length")==5
+    elif key == "ink-away":
+        hide=control(page,key)
+        undo=page.get_by_role("button",name="Restore notice",exact=True)
+        drag(page,(253,71),(130,85),True)
+        drag(page,(230,77),(166,79))
+        drag(page,(277,85),(128,183))
+        assert value(page) is False and page.evaluate("changes.length")==0
+        drag(page,(291,77),(164,81))
+        expect(undo).to_be_visible()
+        expect(undo).to_have_text("Restore notice")
+        drag(page,(126,81),(236,82))
+        expect(hide).to_be_visible()
+        expect(hide).to_have_text("Dismiss notice")
+        hide.press("ArrowLeft")
+        expect(undo).to_be_focused()
+        undo.press("ArrowLeft")
+        undo.press("ArrowRight")
+        expect(hide).to_be_focused()
+        for _ in range(3):
+            hide.press("Enter")
+            undo.press("Space")
+        assert value(page) is False and page.evaluate("changes.length")==10
     else:
         raise AssertionError("Missing boundary checks " + key)
     assert_still(page)
@@ -652,7 +730,7 @@ def suspend(page, key):
     clear(page)
     page.select_option("#rate", "0.25")
     btn = control(page, key)
-    if key == "iris-fader":
+    if CASES[key][0]=="slider":
         btn.press("End")
     else:
         btn.press("Space")
@@ -788,6 +866,40 @@ def mobile(browser, entry, keys, issues, axe_script):
     print("PASS touch, OS motion preference, dark credits, fitted layouts from 320 to 1240 px", flush=True)
 
 
+def forced_colors(browser, entry, keys, issues):
+    expected = {
+        "frame-hop": ("output", "Print 2 of 4, Valley"),
+        "dive-bell": ("span", "On"),
+        "studio-beam": ("span", "Color temperature · 4100 K"),
+        "ink-away": ("output", "Notice hidden"),
+    }
+    selected = [key for key in keys if key in expected]
+    if not selected:
+        return
+    ctx=browser.new_context(viewport={"width":320,"height":808},
+                            forced_colors="active",reduced_motion="reduce")
+    watch(ctx,issues)
+    page=ctx.new_page()
+    page.goto(entry)
+    for key in selected:
+        select(page,key)
+        clear(page)
+        gesture(page,key,"keyboard")
+        expect(page.locator("#mount canvas")).to_have_css("visibility","hidden")
+        selector,label=expected[key]
+        caption=page.locator("#mount "+selector)
+        expect(caption).to_have_text(label)
+        expect(caption).to_be_visible()
+        assert caption.evaluate("""el=>{
+          const r=el.getBoundingClientRect();
+          const host=el.getRootNode().host.getBoundingClientRect();
+          return r.x>=host.x-1&&r.right<=host.right+1&&r.y>=host.y-1&&
+            r.bottom<=host.bottom+1&&r.height>8&&el.scrollWidth<=el.clientWidth+1;
+        }"""), key
+    ctx.close()
+    print("PASS",len(selected),"forced-color keyboard actions and visible state labels",flush=True)
+
+
 def watch(context, issues):
     context.add_init_script(INIT)
     context.set_default_timeout(6000)
@@ -826,6 +938,8 @@ def main():
         search(page, rows)
         context.close()
         mobile(browser,entry,keys,issues,args.axe)
+        if args.engine=="chromium":
+            forced_colors(browser,entry,keys,issues)
         browser.close()
     assert not issues,issues
     print("PASS no unexpected network or page errors",flush=True)

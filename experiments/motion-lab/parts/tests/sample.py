@@ -29,7 +29,7 @@ def measure(page, key):
     trials = []
     settle_times = []
     idle_draws = []
-    cmd = "End" if key == "iris-fader" else "Enter"
+    cmd = "End" if CASES[key][0]=="slider" else "Enter"
     for _ in range(3):
         clear(page)
         locator = control(page,key)

@@ -939,5 +939,193 @@ globalThis.PartReviews = {
       "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
       "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
     }
+  },
+  "frame-hop": {
+    "visual": {
+      "score": 9,
+      "note": "The lens reflections and individually composed prints suit the side-feed camera. Finer details in the fourth print recede at contact-sheet size."
+    },
+    "motion": {
+      "score": 8,
+      "note": "The shutter, lens and paper form a brisk sequence. Extremely fast repeats can layer several landscapes before one comes to rest."
+    },
+    "interaction": {
+      "score": 8,
+      "note": "The entire body is a generous target and the output names the new print. There is no previous button, so going back means cycling around."
+    },
+    "performance": {
+      "score": 8,
+      "note": "Median first draw 2.2 ms, draw P95 2.4 ms and gap P95 18.4 ms. The largest trial gap P95 was 27.5 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        2.2,
+        1.2,
+        17.8,
+        53
+      ],
+      [
+        7.5,
+        2.9,
+        27.5,
+        51
+      ],
+      [
+        1,
+        2.4,
+        18.4,
+        53
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on Next print · 1360 × 960 · 1×",
+    "record": "evidence/studio.json",
+    "checks": {
+      "behavior": "Covered canceled and off-target presses, eleven quick advances through wraparound and exact agreement with the directly restored card.",
+      "accessibility": "Checked a named button, output text and keyboard advance with a wrapped caption in forced colors. Spoken announcements remain unverified.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
+  },
+  "dive-bell": {
+    "visual": {
+      "score": 9,
+      "note": "The brass rim frames two small scenes with distinct silhouettes. The ticks beside the switch can read as a depth gauge despite the binary value."
+    },
+    "motion": {
+      "score": 9,
+      "note": "The floating boat gives way to shafts of light and a small school of fish. A fast second tap can skip much of the crossing."
+    },
+    "interaction": {
+      "score": 8,
+      "note": "The large tap target and separate directional keys are forgiving. A vertical drag on the panel competes with ordinary page scrolling."
+    },
+    "performance": {
+      "score": 7,
+      "note": "Median first draw 2.5 ms, draw P95 1.5 ms and gap P95 30.1 ms. The largest trial gap P95 was 33.1 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        1.2,
+        2.1,
+        18.3,
+        62
+      ],
+      [
+        5.5,
+        1.3,
+        30.1,
+        53
+      ],
+      [
+        2.5,
+        1.5,
+        33.1,
+        57
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on Dive mode · 1360 × 960 · 1×",
+    "record": "evidence/studio.json",
+    "checks": {
+      "behavior": "Checked full and short pulls, Escape, release outside the panel, both keyboard limits and six immediate reversals.",
+      "accessibility": "Checked switch semantics, checked state and a visible On label in forced colors. Real touch assistive technology remains untested.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
+  },
+  "studio-beam": {
+    "visual": {
+      "score": 9,
+      "note": "A bowl and fluted vase show the cast light on different surfaces. The range is deliberately stylized and the cooler blues can look stronger than neutral white."
+    },
+    "motion": {
+      "score": 8,
+      "note": "The bead takes the lead while the pendant, shadow and glaze settle together. A short step changes the number much more clearly than the light."
+    },
+    "interaction": {
+      "score": 9,
+      "note": "The immediate reading, clamped endpoints and reversible drag support fine adjustments. The compact rail leaves little room for a single 100 K step by touch."
+    },
+    "performance": {
+      "score": 7,
+      "note": "Median first draw 4.6 ms, draw P95 1.1 ms and gap P95 25.1 ms. The largest trial gap P95 was 27.1 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        5.4,
+        1.1,
+        27.1,
+        46
+      ],
+      [
+        4.6,
+        0.9,
+        25.1,
+        47
+      ],
+      [
+        0.7,
+        1.1,
+        24.7,
+        50
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · End on Color temperature · 1360 × 960 · 1×",
+    "record": "evidence/studio.json",
+    "checks": {
+      "behavior": "Verified native steps, both limits, clamped drags, canceled preview, rounded host input and a single event per changed gesture.",
+      "accessibility": "Checked the native range, kelvin value text, Home, End, arrows and forced-color reading. Hardware input and speech remain unverified.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
+  },
+  "ink-away": {
+    "visual": {
+      "score": 8,
+      "note": "Two ink values and a small red seal make the two states distinct. Rough brush tips deliberately cross the type at mid-swipe."
+    },
+    "motion": {
+      "score": 9,
+      "note": "The bristles and flecks follow distance in both directions, making a canceled sweep retrace its marks. The brush can briefly obscure the action."
+    },
+    "interaction": {
+      "score": 9,
+      "note": "A fixed threshold and a persistent restore action give room to change one's mind. The direction of a restoring swipe must be learned from the prompt."
+    },
+    "performance": {
+      "score": 8,
+      "note": "Median first draw 4.2 ms, draw P95 0.9 ms and gap P95 21.9 ms. The largest trial gap P95 was 22.5 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        4.2,
+        1,
+        21.9,
+        47
+      ],
+      [
+        0.8,
+        0.9,
+        22.5,
+        46
+      ],
+      [
+        12.8,
+        0.7,
+        20.9,
+        47
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on Dismiss notice · 1360 × 960 · 1×",
+    "record": "evidence/studio.json",
+    "checks": {
+      "behavior": "Verified short swipes, vertical exit, Escape, both directions, repeated keys and restoration with no duplicate changes.",
+      "accessibility": "Checked the visible button text against the accessible name in both states and retained keyboard focus. A speech session is still outstanding.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
   }
 };

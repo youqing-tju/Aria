@@ -1,0 +1,173 @@
+{
+  "viewport": {
+    "width": 1360,
+    "height": 960
+  },
+  "scale": 1,
+  "rate": 1,
+  "platform": "Linux x86_64",
+  "runtimeHash": "5578cb8cdb2fa126c22a0a985bd9dfb66eb745f1918d6dbc3c0474013281e975",
+  "columns": [
+    "dispatchToFirstDrawMs",
+    "drawP95Ms",
+    "drawStartGapP95Ms",
+    "drawCount"
+  ],
+  "samples": {
+    "frame-hop": {
+      "input": "Enter on Next print",
+      "trials": [
+        [
+          2.2,
+          1.2,
+          17.8,
+          53
+        ],
+        [
+          7.5,
+          2.9,
+          27.5,
+          51
+        ],
+        [
+          1.0,
+          2.4,
+          18.4,
+          53
+        ]
+      ],
+      "settledMs": [
+        863.3,
+        873.4,
+        862.7
+      ],
+      "idleDraws": [
+        0,
+        0,
+        0
+      ],
+      "pagehideDraws": 0,
+      "reducedPixels": true,
+      "pieceHash": "bb822a1ae361504a45244a60cc7c4782a0c0e515d0efe66a95c5b8f7a1287120"
+    },
+    "dive-bell": {
+      "input": "Enter on Dive mode",
+      "trials": [
+        [
+          1.2,
+          2.1,
+          18.3,
+          62
+        ],
+        [
+          5.5,
+          1.3,
+          30.1,
+          53
+        ],
+        [
+          2.5,
+          1.5,
+          33.1,
+          57
+        ]
+      ],
+      "settledMs": [
+        1030.9,
+        1038.6,
+        1052.1
+      ],
+      "idleDraws": [
+        0,
+        0,
+        0
+      ],
+      "pagehideDraws": 0,
+      "reducedPixels": true,
+      "pieceHash": "03fffbdea3917a3b6da5e0196b411ce2c57243bf37f62ce04cd3a9f8baa6c03a"
+    },
+    "studio-beam": {
+      "input": "End on Color temperature",
+      "trials": [
+        [
+          5.4,
+          1.1,
+          27.1,
+          46
+        ],
+        [
+          4.6,
+          0.9,
+          25.1,
+          47
+        ],
+        [
+          0.7,
+          1.1,
+          24.7,
+          50
+        ]
+      ],
+      "settledMs": [
+        837.1,
+        832.8,
+        847.4
+      ],
+      "idleDraws": [
+        0,
+        0,
+        0
+      ],
+      "pagehideDraws": 0,
+      "reducedPixels": true,
+      "pieceHash": "6e3f27d676714b38657c849a9dee6573dfd26fb321fb0c1a6d27147adc94e395"
+    },
+    "ink-away": {
+      "input": "Enter on Dismiss notice",
+      "trials": [
+        [
+          4.2,
+          1.0,
+          21.9,
+          47
+        ],
+        [
+          0.8,
+          0.9,
+          22.5,
+          46
+        ],
+        [
+          12.8,
+          0.7,
+          20.9,
+          47
+        ]
+      ],
+      "settledMs": [
+        767.0,
+        764.1,
+        766.7
+      ],
+      "idleDraws": [
+        0,
+        0,
+        0
+      ],
+      "pagehideDraws": 0,
+      "reducedPixels": true,
+      "pieceHash": "7f121e06146ebe4c8c1eb140b698bf5b9d02ff3369e5dae6e498848c5829cac5"
+    }
+  },
+  "engine": "Headless Chromium 152.0.7977.0",
+  "pageBefore": {
+    "TaskDuration": 0.004527,
+    "JSHeapUsedSize": 3234056,
+    "Timestamp": 22212.532764
+  },
+  "pageAfter": {
+    "TaskDuration": 5.495805,
+    "JSHeapUsedSize": 5015652,
+    "Timestamp": 22230.240335
+  }
+}

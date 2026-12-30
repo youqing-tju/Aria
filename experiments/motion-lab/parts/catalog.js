@@ -1333,6 +1333,264 @@ globalThis.PartCatalog = {
       "relationship": "original",
       "creator": "Aria Motion Lab",
       "license": "MIT"
+    },
+    {
+      "no": 21,
+      "id": "frame-hop",
+      "name": "Frame Hop",
+      "kind": "Advance button",
+      "style": "Instant film",
+      "surface": [
+        "#eee0bd",
+        "#c7b7ad"
+      ],
+      "ink": "#40302d",
+      "summary": "A shutter that feeds a new little landscape.",
+      "action": "Press the camera to slide a postcard out of its side.",
+      "keys": "Space or Enter advances one frame. Press and drag away, or press Escape before releasing, to cancel. The fourth print wraps to the beacon.",
+      "motion": "The shutter depresses, the lens contracts and a print slides over the last one as it slips away. Each new press takes over the paper feed immediately. Interrupted prints keep their pose as they settle. The stack holds up to four prior poses, without storing any image data.",
+      "contract": "A zero-based index selects Beacon, Valley, Saturn or Poppies. The pictures are procedural and local. This is a cyclic next button with a visual preview. It does not access a camera or save a photo.",
+      "still": "The print and frame indicator advance together without a lens pulse or paper travel.",
+      "tags": {
+        "style": [
+          "instant-film",
+          "retro",
+          "illustrated"
+        ],
+        "interaction": [
+          "press",
+          "tap",
+          "keyboard"
+        ],
+        "motion": [
+          "feed",
+          "rotation",
+          "spring"
+        ],
+        "use": [
+          "button",
+          "gallery",
+          "pagination"
+        ],
+        "technology": [
+          "canvas",
+          "button",
+          "live-region"
+        ]
+      },
+      "pattern": "button",
+      "labels": [
+        "Beacon",
+        "Valley",
+        "Saturn",
+        "Poppies"
+      ],
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Read the creator's tutorial and the matching project README",
+        "scope": "Unknown for reuse. No license grant for the tutorial, drawings or code was verified. The linked camera and brand remain external.",
+        "name": "How I recreated a Polaroid camera with CSS gradients only",
+        "creator": "Sarah L. Fossheim",
+        "url": "https://fossheim.io/writing/posts/css-polaroid-camera/",
+        "source": "https://github.com/sarahfossheim/polaroid-css/blob/fa51dcff8dc1e5ca02e1ae08e99e529e3bcea1c2/README.md",
+        "relation": "Surface technique",
+        "note": "Fossheim studies how light changes across a camera body. This fictional side-feed device uses original proportions and a drawn glass assembly. It rotates through four local landscapes without accessing a camera."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
+    },
+    {
+      "no": 22,
+      "id": "dive-bell",
+      "name": "Dive Bell",
+      "kind": "Switch",
+      "style": "Nautical",
+      "surface": [
+        "#d8efdd",
+        "#7abbb7"
+      ],
+      "ink": "#184452",
+      "summary": "Trade a sailboat for a school of bright fish.",
+      "action": "Pull the brass lever down to dive or tap anywhere on the panel.",
+      "keys": "Use Space or Enter to toggle. Down or End dives. Up or Home returns to the surface. Escape during a pull or release beyond the panel cancels.",
+      "motion": "A short brass slide leads the motion. Two offset wave profiles pass across a clipped observation port. Fish and light shafts arrive behind the water. The swell depends on position and stops at rest.",
+      "contract": "A Boolean selects dive mode. The four ticks describe the position of the switch. During a drag the text still reports the committed value. The host can use the flag for its own view mode.",
+      "still": "The lever, sea and fish move only with direct input. A completed tap switches the entire view immediately.",
+      "tags": {
+        "style": [
+          "nautical",
+          "brass",
+          "illustrated"
+        ],
+        "interaction": [
+          "pull",
+          "tap",
+          "keyboard"
+        ],
+        "motion": [
+          "wave",
+          "parallax",
+          "spring"
+        ],
+        "use": [
+          "switch",
+          "mode",
+          "environment"
+        ],
+        "technology": [
+          "canvas",
+          "button",
+          "clip"
+        ]
+      },
+      "pattern": "switch",
+      "labels": [
+        "Surface",
+        "Dive"
+      ],
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Read the project overview, progress documentation and full license",
+        "scope": "The SwiftUI project carries the MIT license. No project code, media or assets are bundled.",
+        "name": "Wave",
+        "creator": "richardjorne",
+        "url": "https://github.com/richardjorne/Wave",
+        "source": "https://github.com/richardjorne/Wave/blob/a8e2de24e7907087788464054edcdaf25eff214f/README.md",
+        "terms": "https://github.com/richardjorne/Wave/blob/a8e2de24e7907087788464054edcdaf25eff214f/LICENSE",
+        "relation": "Water motion reference",
+        "note": "The project illustrates stacking water surfaces to express a changing fill. Here one captured switch drives a waterline through a small observation port. The resting sea has no continuous wave loop."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
+    },
+    {
+      "no": 23,
+      "id": "studio-beam",
+      "name": "Studio Beam",
+      "kind": "Kelvin slider",
+      "style": "Studio",
+      "surface": [
+        "#d5c5b6",
+        "#a4aac6"
+      ],
+      "ink": "#363140",
+      "summary": "Light a still life from warm amber to cool blue.",
+      "action": "Drag the glass bead and watch the cast shadow and glaze.",
+      "keys": "Use the arrow keys in 100 K steps. Home and End reach the scale limits. Escape during a drag restores the committed number. Pointer positions past the rail clamp to its ends.",
+      "motion": "The bead and number read out the proposed value immediately. A slower hanging light moves the cone, reflected color and cast shadow across two ceramic forms. Beam width is a separate visual setting.",
+      "contract": "An integer in kelvin from 2200 to 7200, rounded to 100 K. An explicit release commits a drag. Native keyboard input commits each step. The six hand-chosen color stops are an illustration and must not be used for color calibration.",
+      "still": "The light tracks each proposed reading directly without swinging behind it. Releasing or canceling keeps the same numeric contract.",
+      "tags": {
+        "style": [
+          "studio",
+          "optical",
+          "glass"
+        ],
+        "interaction": [
+          "drag",
+          "tap",
+          "keyboard"
+        ],
+        "motion": [
+          "lighting",
+          "tracking",
+          "spring"
+        ],
+        "use": [
+          "slider",
+          "temperature",
+          "lighting"
+        ],
+        "technology": [
+          "canvas",
+          "range",
+          "gradient"
+        ]
+      },
+      "pattern": "slider",
+      "unit": " K",
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Checked the Kelvin slider documentation, project README, package author and full terms",
+        "scope": "The project uses MPL 2.0. This experiment does not bundle iro.js or reproduce its color conversion or widget code.",
+        "name": "iro.js · Kelvin slider",
+        "creator": "James Daniel and contributors",
+        "url": "https://iro.js.org/advanced.html",
+        "source": "https://github.com/jaames/iro.js/blob/9f0ae6c8dc22fd819885731966357f06fa0b4943/README.md",
+        "terms": "https://github.com/jaames/iro.js/blob/9f0ae6c8dc22fd819885731966357f06fa0b4943/LICENSE.txt",
+        "relation": "Temperature control",
+        "note": "The guide gives a Kelvin channel a bounded scale. The local control uses an illustrative palette and a moving pool of light. It does not compute a calibrated black-body color."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
+    },
+    {
+      "no": 24,
+      "id": "ink-away",
+      "name": "Ink Away",
+      "kind": "Undo notice",
+      "style": "Ink wash",
+      "surface": [
+        "#f5e8c9",
+        "#c2c6ad"
+      ],
+      "ink": "#254f45",
+      "summary": "Dismiss a notice with a dry brush, then paint it back.",
+      "action": "Sweep left to hide the notice or right to restore it.",
+      "keys": "Tap, Enter or Space changes the current state. Left hides and Right restores. Escape, a short swipe or a release above or below the card rolls back.",
+      "motion": "A brush traces a broken boundary cut from the drag distance. Paper fibers, flecks and wash share that boundary. Scrub backward to reveal the same marks in reverse. The restore action never expires.",
+      "contract": "True hides a fictional save notice. False restores it. A horizontal move of at least 82 logical pixels in the requested direction commits. Dismissal has no effect on any data. The host should supply an accurate message and own its persistence.",
+      "still": "A swipe still follows the fingertip. A tap or key switches directly to the destination and canceled swipes restore it at once.",
+      "tags": {
+        "style": [
+          "ink-wash",
+          "landscape",
+          "paper"
+        ],
+        "interaction": [
+          "swipe",
+          "tap",
+          "keyboard"
+        ],
+        "motion": [
+          "mask",
+          "reveal",
+          "spring"
+        ],
+        "use": [
+          "notice",
+          "undo",
+          "dismiss"
+        ],
+        "technology": [
+          "canvas",
+          "button",
+          "clip"
+        ]
+      },
+      "pattern": "button",
+      "labels": [
+        "Visible",
+        "Hidden"
+      ],
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Read the creator's swipe discussion, project README, author metadata and full terms",
+        "scope": "The Sonner project is MIT licensed. The article and demonstration media are separate. No code or artwork is bundled.",
+        "name": "Building a toast component",
+        "creator": "Emil Kowalski",
+        "url": "https://emilkowal.ski/ui/building-a-toast-component",
+        "source": "https://github.com/emilkowalski/sonner/blob/0d32cb4cdab9bba16d373bd2b73450c1ae4a321b/README.md",
+        "terms": "https://github.com/emilkowalski/sonner/blob/0d32cb4cdab9bba16d373bd2b73450c1ae4a321b/LICENSE.md",
+        "relation": "Dismissal gesture",
+        "note": "Kowalski describes a momentum-sensitive swipe. This sample has a fixed travel threshold, a brush that follows distance in either direction and a persistent way to undo."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
     }
   ],
   "guidance": {
