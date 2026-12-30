@@ -263,3 +263,13 @@ Changed the crochet viewpoint, toggled inflation and appended one chain stitch. 
 79 scenes and 80 UI sets. 130 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 155 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/54c2f576183330ee1a829fce92fdb59038f501c7) · 891016 bytes · SHA-256 `43fa585ee2a38c84642440c508bd41d1f2270f8e25874dee0e2e0aeaec9a41d5`
+
+## 165 references · Backgrounds and compact status
+
+[covered-horizon](THEMES.md#covered-horizon) · [flock-lineage](THEMES.md#flock-lineage) · [pipe-corners](THEMES.md#pipe-corners) · [order-glance](THEMES.md#order-glance) · [reserved-arrow](THEMES.md#reserved-arrow) · [shared-taskbar](THEMES.md#shared-taskbar)
+
+Rebuilt six pending entries from the same IDs on top of the verified 159 records. Checked the current Aerial extension, the Electric Sheep artwork and client terms, and the history behind pipes.sh. The UI comparisons separate a deadline from its presentation, a short Firefox notification from continuing progress, and a grouped taskbar indicator from the jobs competing for it. All six preview pages or shells and their primary evidence were checked. No installation, native playback, download event or operating system performance test is implied.
+
+82 scenes and 83 UI sets. 130 Node tests passed. On the rebuilt file each of Chromium 152.0.7977.0, Firefox 153.0 and Playwright WebKit 26.5 exercised six additions, 18 preview and inspector round trips, 157 exact tag queries and a 155-choice burst. The previous 159 records were unchanged. The Chromium axe-core 4.14.1 scan returned no violations in the sampled states. Color contrast remained incomplete in the guide, reviews and overlaid comparison.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/c13333c97325ab2e67844e3fb2cfc0640c3ef21e) · 904683 bytes · SHA-256 `947cc24c798a1bc1d8731502ebc06b417a523cab0f75ce6b11b5fe52168be8e7`

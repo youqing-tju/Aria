@@ -144,6 +144,7 @@
     "layers-dom": "DOM layers",
     "led-matrix": "LED matrix",
     "lottie": "Lottie",
+    "macos": "macOS",
     "motion-library": "Motion",
     "paths": "Paths",
     "pixel-art": "Pixel art",
@@ -166,6 +167,7 @@
     "watchos": "watchOS",
     "webassembly": "WebAssembly",
     "webgl": "WebGL",
+    "win32": "Win32 shell",
     "winui": "WinUI"
   }
 }

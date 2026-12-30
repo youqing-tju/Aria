@@ -5038,6 +5038,206 @@
     "reviewed": "2026-12-30"
   },
   {
+    "id": "covered-horizon",
+    "kind": "scene",
+    "title": "Aerial · When a window hides the horizon",
+    "creators": [
+      "Guillaume Louel and Aerial contributors · current app and extension",
+      "John Coates · original project"
+    ],
+    "preview": "https://aerialscreensaver.github.io/features/",
+    "previewCheck": "page",
+    "source": "https://github.com/AerialScreensaver/Aerial",
+    "sourceLabel": "Current Aerial repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · current application",
+      "media": "Video catalogs and photographs require their own clearance",
+      "scope": "The app notice covers the software. A link to a film in a catalog conveys no distribution right. Check each provider separately.",
+      "terms": "https://github.com/AerialScreensaver/Aerial/blob/fbc199a9f4c72806c4427b21b60210f576283803/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "ambient",
+        "cinematic",
+        "landscape"
+      ],
+      "interaction": [
+        "automatic",
+        "pick"
+      ],
+      "motion": [
+        "threshold",
+        "choreography"
+      ],
+      "use": [
+        "display",
+        "playback"
+      ],
+      "technology": [
+        "film",
+        "layers",
+        "macos"
+      ]
+    },
+    "observe": "Compare the pace of an automatic change with a deliberate skip. Cover most of one screen while another remains clear. Which horizon still needs to move?",
+    "mechanism": "A coverage monitor watches displays individually from a shared sample of visible windows. The feature guide sets the default pause point at 60% coverage. Manual skips use a shorter fade. A still from the current film is also a wallpaper option.",
+    "connection": "Passing coast travels a finite distance. Weather postcard stops its rainfall once the front settles. Sunroom desk only needs a new shadow when the time changes. Pick an explicit reason for each background to wake up.",
+    "related": [
+      "vista",
+      "weather",
+      "sunroom"
+    ],
+    "evidence": [
+      {
+        "label": "Per-display coverage monitor",
+        "url": "https://github.com/AerialScreensaver/Aerial/blob/fbc199a9f4c72806c4427b21b60210f576283803/Aerial/Model/Wallpaper/WallpaperAutoPauseCoordinator.swift"
+      },
+      {
+        "label": "Original project pointing to the current app",
+        "url": "https://github.com/JohnCoates/Aerial"
+      },
+      {
+        "label": "Application and extension notes",
+        "url": "https://github.com/AerialScreensaver/Aerial/blob/fbc199a9f4c72806c4427b21b60210f576283803/README.md"
+      }
+    ],
+    "advisory": "Feature illustrations and current source checked. The macOS extension was not installed.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "flock-lineage",
+    "kind": "scene",
+    "title": "Electric Sheep · A vote outlives a frame",
+    "creators": [
+      "Scott Draves · project originator",
+      "The Electric Sheep community · designs, computation and voting"
+    ],
+    "preview": "https://electricsheep.org/",
+    "previewCheck": "page",
+    "source": "https://github.com/scottdraves/electricsheep",
+    "sourceLabel": "Electric Sheep project",
+    "license": {
+      "status": "copyleft",
+      "code": "GPL-2.0 · client per project README",
+      "media": "Free Sheep distinguish CC BY-NC algorithmic works and CC BY human submissions. Gold Sheep have separate terms.",
+      "scope": "Read the specific archive record for the generation, designer and required attribution. The client license is separate from the artwork, the rendering library and access to the service.",
+      "terms": "https://github.com/scottdraves/electricsheep/blob/d63a51aee34b642eea3a9d5e300af84ebd0fa91f/client_generic/COPYING"
+    },
+    "tags": {
+      "style": [
+        "luminous",
+        "ambient"
+      ],
+      "interaction": [
+        "automatic",
+        "keyboard"
+      ],
+      "motion": [
+        "morph",
+        "flow"
+      ],
+      "use": [
+        "illustration",
+        "selection"
+      ],
+      "technology": [
+        "procedural"
+      ]
+    },
+    "observe": "Trace a family resemblance through two successive abstract forms. Compare a vote that affects what can appear later with a control that edits the current frame.",
+    "mechanism": "A distributed network renders evolving forms. Viewers vote, which changes the survival and reproduction of designs across generations. The gradual morph visible now and the slower selection process run on different clocks.",
+    "connection": "Glass kaleidoscope changes a motif under direct control. Cell garden propagates a rule into another generation. Contour field bends a whole family of lines. Compare which changes survive release.",
+    "related": [
+      "kaleidoscope",
+      "automaton",
+      "contours"
+    ],
+    "evidence": [
+      {
+        "label": "Free artwork and archive-specific credit",
+        "url": "https://electricsheep.org/license/"
+      },
+      {
+        "label": "Separate service terms",
+        "url": "https://electricsheep.org/termsofservice/"
+      },
+      {
+        "label": "Client license and rendering boundary",
+        "url": "https://github.com/scottdraves/electricsheep/blob/d63a51aee34b642eea3a9d5e300af84ebd0fa91f/readme.txt"
+      },
+      {
+        "label": "Artist’s project page",
+        "url": "https://scottdraves.com/sheep"
+      }
+    ],
+    "advisory": "The project and rights pages were checked. No client, account, vote or archive media was used.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "pipe-corners",
+    "kind": "scene",
+    "title": "pipes.sh · The elbow remembers two directions",
+    "creators": [
+      "Matthew Simpson · original Bash experiment",
+      "Yu-Jie Lin and Pipeseroni contributors · maintained script"
+    ],
+    "preview": "https://github.com/pipeseroni/pipes.sh",
+    "previewCheck": "page",
+    "source": "https://github.com/pipeseroni/pipes.sh/blob/581792d4e0ea51e15889ba14a85db1bc9727b83d/pipes.sh",
+    "sourceLabel": "Maintained terminal renderer",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · current pipes.sh distribution",
+      "media": "The repository screenshots and linked screencast were not separately cleared",
+      "scope": "The maintainers trace the original to an Arch Linux forum post in 2010. The author’s Gist dates to 2011. Apply the checked notice to the maintained release.",
+      "terms": "https://github.com/pipeseroni/pipes.sh/blob/581792d4e0ea51e15889ba14a85db1bc9727b83d/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "retro",
+        "geometric"
+      ],
+      "interaction": [
+        "automatic",
+        "keyboard"
+      ],
+      "motion": [
+        "drawing",
+        "sequence"
+      ],
+      "use": [
+        "display",
+        "illustration"
+      ],
+      "technology": [
+        "terminal",
+        "text",
+        "grid"
+      ]
+    },
+    "observe": "Pick a corner in the terminal examples. Infer both the direction a pipe arrived from and where it will leave. Follow a pipe across the edge when its style stays fixed.",
+    "mechanism": "The script carries a heading for each advancing tip. A biased choice keeps it straight or turns it a quarter turn. Incoming and outgoing directions address a glyph table. Cell coordinates wrap at the borders, where style can change independently.",
+    "connection": "Direction ribbon previews a bend. Pocket loom makes the border a turning point. Flip-dot status spends motion on changing cells. Compare how little drawing is needed to imply a continuous path.",
+    "related": [
+      "direction",
+      "loom",
+      "flipdot"
+    ],
+    "evidence": [
+      {
+        "label": "History and control table",
+        "url": "https://github.com/pipeseroni/pipes.sh/blob/581792d4e0ea51e15889ba14a85db1bc9727b83d/README.rst"
+      },
+      {
+        "label": "Simpson’s 2011 Gist",
+        "url": "https://gist.github.com/msimpson/1096939"
+      }
+    ],
+    "advisory": "The project gallery, Gist and drawing code were reviewed. The shell script was not executed.",
+    "reviewed": "2026-12-30"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -10436,6 +10636,193 @@
       }
     ],
     "advisory": "The GIF references, talk transcript and Swift implementation were checked. The iOS project was not built or run.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "order-glance",
+    "kind": "system",
+    "title": "Food Truck · A timer with three footprints",
+    "creators": [
+      "Apple · SwiftUI Food Truck sample"
+    ],
+    "preview": "https://developer.apple.com/documentation/swiftui/food-truck-building-a-swiftui-multiplatform-app",
+    "previewCheck": "page",
+    "source": "https://github.com/apple/sample-food-truck",
+    "sourceLabel": "Food Truck sample project",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · Apple sample software and documentation",
+      "media": "No separate grant assumed for artwork, product marks, platform UI or screenshots",
+      "scope": "This notice covers the sample. System presentations, entitlements and any substituted illustrations remain separate concerns.",
+      "terms": "https://github.com/apple/sample-food-truck/blob/3954a769e99f3cc53297d94f2b960ceb2665b3d6/LICENSE.txt"
+    },
+    "tags": {
+      "style": [
+        "playful",
+        "minimal"
+      ],
+      "interaction": [
+        "automatic",
+        "resize"
+      ],
+      "motion": [
+        "reflow",
+        "threshold"
+      ],
+      "use": [
+        "time",
+        "notification"
+      ],
+      "technology": [
+        "swiftui"
+      ]
+    },
+    "observe": "Compare the same order in expanded, compact and minimal presentations. Locate the moment when the remaining seconds stop being the most useful thing to show.",
+    "mechanism": "A start and end date drive the countdown. The expanded presentation has space for order identity and time, compact splits icon and live digits across the island, and minimal keeps only the icon. The order can keep advancing when its timer is invisible.",
+    "connection": "Sand ledger expresses time as changing volume. Carry counter shows rollover in digits. Bento resize decides when a label no longer fits. Keep the deadline independent of all three views.",
+    "related": [
+      "hourglass",
+      "carry",
+      "bento"
+    ],
+    "evidence": [
+      {
+        "label": "Three presentations and their previews",
+        "url": "https://github.com/apple/sample-food-truck/blob/3954a769e99f3cc53297d94f2b960ceb2665b3d6/Widgets/TruckActivityWidget.swift"
+      },
+      {
+        "label": "Request and timer range",
+        "url": "https://github.com/apple/sample-food-truck/blob/3954a769e99f3cc53297d94f2b960ceb2665b3d6/README.md"
+      },
+      {
+        "label": "First-party sample description",
+        "url": "https://developer.apple.com/tutorials/data/documentation/swiftui/food-truck-building-a-swiftui-multiplatform-app.md"
+      }
+    ],
+    "advisory": "Documentation shell, sample description and Swift source checked. No device or simulator activity was started.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "reserved-arrow",
+    "kind": "system",
+    "title": "Firefox Downloads · A single place for the next cue",
+    "creators": [
+      "Mozilla and Firefox contributors · desktop downloads indicator"
+    ],
+    "preview": "https://support.mozilla.org/en-US/kb/where-find-and-manage-downloaded-files-firefox",
+    "previewCheck": "page",
+    "source": "https://github.com/mozilla-firefox/firefox/blob/17b72f45ebe39e6fa7839f3abeedad01e197e6b8/browser/components/downloads/content/indicator.js",
+    "sourceLabel": "Toolbar notification controller",
+    "license": {
+      "status": "copyleft",
+      "code": "MPL-2.0 · checked source files",
+      "media": "Browser branding, illustrations and support screenshots are separate",
+      "scope": "The indicator controller and stylesheet carry file-level MPL notices. The links are implementation evidence only.",
+      "terms": "https://www.mozilla.org/en-US/MPL/2.0/"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "geometric"
+      ],
+      "interaction": [
+        "automatic"
+      ],
+      "motion": [
+        "sequence",
+        "threshold"
+      ],
+      "use": [
+        "progress",
+        "notification"
+      ],
+      "technology": [
+        "css",
+        "layers-dom"
+      ]
+    },
+    "observe": "Imagine a download finishing before its start cue has settled. Watch for an arrow that can acknowledge both events without replaying every duplicate. Then check what remains with reduced motion.",
+    "mechanism": "While one cue runs, the indicator can reserve a different event in one pending slot. Reduced motion skips that animated cue. A separate progress update and an unread state can still communicate the result after the brief signal is gone.",
+    "connection": "Packet chute turns transfers into a meter. Notice queue replaces one message with another. Hush bell suppresses a cue while keeping a legible state. Decide which events can safely coalesce.",
+    "related": [
+      "download",
+      "notices",
+      "hush"
+    ],
+    "evidence": [
+      {
+        "label": "Progress ring and event frames",
+        "url": "https://github.com/mozilla-firefox/firefox/blob/17b72f45ebe39e6fa7839f3abeedad01e197e6b8/browser/themes/shared/downloads/indicator.css"
+      },
+      {
+        "label": "Downloads panel behavior",
+        "url": "https://support.mozilla.org/en-US/kb/manage-downloads-preferences-using-downloads-menu?lang=en-US"
+      }
+    ],
+    "advisory": "Mozilla’s guide and the browser source were checked. Exercising this gallery in Firefox does not test Firefox’s own toolbar.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "shared-taskbar",
+    "kind": "system",
+    "title": "Windows taskbar · Which window owns the meter?",
+    "creators": [
+      "Microsoft · Windows Shell API and sample contributors"
+    ],
+    "preview": "https://learn.microsoft.com/en-us/windows/win32/shell/samples-taskbarperipheralstatus",
+    "previewCheck": "page",
+    "source": "https://github.com/microsoft/Windows-classic-samples/blob/434f6002bdf9cf9829406c3ff2b33387982d6168/Samples/Win7Samples/winui/shell/appshellintegration/TaskbarPeripheralStatus/PeripheralStatus.cpp",
+    "sourceLabel": "Taskbar Peripheral Status source",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · Windows classic sample",
+      "media": "Microsoft documentation and Windows interface graphics have distinct terms",
+      "scope": "The classic sample demonstrates progress changes. The ordering rule is documented in the Shell API. The sample license does not grant rights to the operating system UI.",
+      "terms": "https://github.com/microsoft/Windows-classic-samples/blob/434f6002bdf9cf9829406c3ff2b33387982d6168/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "geometric"
+      ],
+      "interaction": [
+        "automatic"
+      ],
+      "motion": [
+        "threshold",
+        "transfer"
+      ],
+      "use": [
+        "progress",
+        "grouping"
+      ],
+      "technology": [
+        "win32"
+      ]
+    },
+    "observe": "Consider two normal transfers at 30% and 70%. Pause the latter, then let a third window fail. Predict which state replaces the others before checking the priority table.",
+    "mechanism": "A grouped button has room for one meter. Error outranks paused, then normal, then indeterminate. Equal-priority determinate jobs resolve to the least advanced one. A sudden retreat can signal a new owner even though no work was lost.",
+    "connection": "Task orbit keeps several jobs visible. Finish loop collapses a single job to its result. Impulse relay makes an ownership transfer visible. Consider how a shared meter might identify a new source.",
+    "related": [
+      "orbit",
+      "finish",
+      "cradle"
+    ],
+    "evidence": [
+      {
+        "label": "Grouped priority and ties",
+        "url": "https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-itaskbarlist3-setprogressstate"
+      },
+      {
+        "label": "Pinned API rules",
+        "url": "https://github.com/MicrosoftDocs/sdk-api/blob/656e9656bfaef34dd29cd7ee9e1146aec17e924c/sdk-api-src/content/shobjidl_core/nf-shobjidl_core-itaskbarlist3-setprogressstate.md"
+      },
+      {
+        "label": "Taskbar interaction overview",
+        "url": "https://learn.microsoft.com/en-us/windows/win32/shell/taskbar-extensions"
+      }
+    ],
+    "advisory": "The sample guide, C++ code and state contract were reviewed. No Windows taskbar behavior was measured.",
     "reviewed": "2026-12-30"
   }
 ]

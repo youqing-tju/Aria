@@ -1,6 +1,6 @@
 # Theme field guide
 
-79 whole animated scenes and 80 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+82 whole animated scenes and 83 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,10 +8,10 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 80 | Playback or gesture observed | 46 |
-| Project declaration | 7 | Page or shell checked | 109 |
+| Permissive notice or public domain dedication | 84 | Playback or gesture observed | 46 |
+| Project declaration | 7 | Page or shell checked | 115 |
 | Conflicting terms | 4 | Creator link only | 4 |
-| Copyleft | 11 |  |  |
+| Copyleft | 13 |  |  |
 | Restricted or no grant | 17 |  |  |
 | Unknown | 40 |  |  |
 
@@ -98,6 +98,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [stitched-tube](#stitched-tube) | Crochet Simulator · A surface one stitch at a time | GPL-3.0 · repository license |
 | [cloth-cut](#cloth-cut) | Tearable Cloth · When a tug becomes a cut | Unknown · GitHub implementation |
 | [badge-leash](#badge-leash) | Ship 2024 · Keep the badge under the fingertip | Unknown · article demo and event implementation |
+| [covered-horizon](#covered-horizon) | Aerial · When a window hides the horizon | MIT · current application |
+| [flock-lineage](#flock-lineage) | Electric Sheep · A vote outlives a frame | GPL-2.0 · client per project README |
+| [pipe-corners](#pipe-corners) | pipes.sh · The elbow remembers two directions | MIT · current pipes.sh distribution |
 
 ## UI motion sets
 
@@ -183,6 +186,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [cloth-window](#cloth-window) | Compiz windows effect · The grab point leads | GPL-3.0-or-later · extension with separate model notice |
 | [stretch-credit](#stretch-credit) | Android EdgeEffect · Give back the stretch first | Apache-2.0 · pinned framework files |
 | [release-forecast](#release-forecast) | Fluid Interfaces · Land beyond the release point | Apache-2.0 · Gitter’s project |
+| [order-glance](#order-glance) | Food Truck · A timer with three footprints | MIT · Apple sample software and documentation |
+| [reserved-arrow](#reserved-arrow) | Firefox Downloads · A single place for the next cue | MPL-2.0 · checked source files |
+| [shared-taskbar](#shared-taskbar) | Windows taskbar · Which window owns the meter? | MIT · Windows classic sample |
 
 ## canvas-cycle
 
@@ -2987,6 +2993,114 @@ The article identifies the earlier studio animation, interactive author and phys
 - Motion · Gravity, Inertia, Follow-through
 - Use · Reward, Illustration
 - Technology · React, WebGL, Three.js
+
+## covered-horizon
+
+**Aerial · When a window hides the horizon** · Animated scenes
+
+Guillaume Louel and Aerial contributors · current app and extension / John Coates · original project
+
+[Local guide](index.html#theme/covered-horizon) · [External preview](https://aerialscreensaver.github.io/features/) · [Current Aerial repository](https://github.com/AerialScreensaver/Aerial) · [Per-display coverage monitor](https://github.com/AerialScreensaver/Aerial/blob/fbc199a9f4c72806c4427b21b60210f576283803/Aerial/Model/Wallpaper/WallpaperAutoPauseCoordinator.swift) · [Original project pointing to the current app](https://github.com/JohnCoates/Aerial) · [Application and extension notes](https://github.com/AerialScreensaver/Aerial/blob/fbc199a9f4c72806c4427b21b60210f576283803/README.md) · [License evidence](https://github.com/AerialScreensaver/Aerial/blob/fbc199a9f4c72806c4427b21b60210f576283803/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Feature illustrations and current source checked. The macOS extension was not installed.
+
+**Watch**
+
+Compare the pace of an automatic change with a deliberate skip. Cover most of one screen while another remains clear. Which horizon still needs to move?
+
+A coverage monitor watches displays individually from a shared sample of visible windows. The feature guide sets the default pause point at 60% coverage. Manual skips use a shorter fade. A still from the current film is also a wallpaper option.
+
+**Compare locally**
+
+Passing coast travels a finite distance. Weather postcard stops its rainfall once the front settles. Sunroom desk only needs a new shadow when the time changes. Pick an explicit reason for each background to wake up.
+
+[87 · Passing coast](index.html#vista) · [82 · Weather postcard](index.html#weather) · [86 · Sunroom desk](index.html#sunroom)
+
+**Rights**
+
+Code · MIT · current application / Media · Video catalogs and photographs require their own clearance
+
+The app notice covers the software. A link to a film in a catalog conveys no distribution right. Check each provider separately.
+
+- Style · Ambient, Cinematic, Landscape
+- Input · Automatic, Pick
+- Motion · Threshold, Choreography
+- Use · Display, Playback
+- Technology · Film, Layers, macOS
+
+## flock-lineage
+
+**Electric Sheep · A vote outlives a frame** · Animated scenes
+
+Scott Draves · project originator / The Electric Sheep community · designs, computation and voting
+
+[Local guide](index.html#theme/flock-lineage) · [External preview](https://electricsheep.org/) · [Electric Sheep project](https://github.com/scottdraves/electricsheep) · [Free artwork and archive-specific credit](https://electricsheep.org/license/) · [Separate service terms](https://electricsheep.org/termsofservice/) · [Client license and rendering boundary](https://github.com/scottdraves/electricsheep/blob/d63a51aee34b642eea3a9d5e300af84ebd0fa91f/readme.txt) · [Artist’s project page](https://scottdraves.com/sheep) · [License evidence](https://github.com/scottdraves/electricsheep/blob/d63a51aee34b642eea3a9d5e300af84ebd0fa91f/client_generic/COPYING)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The project and rights pages were checked. No client, account, vote or archive media was used.
+
+**Watch**
+
+Trace a family resemblance through two successive abstract forms. Compare a vote that affects what can appear later with a control that edits the current frame.
+
+A distributed network renders evolving forms. Viewers vote, which changes the survival and reproduction of designs across generations. The gradual morph visible now and the slower selection process run on different clocks.
+
+**Compare locally**
+
+Glass kaleidoscope changes a motif under direct control. Cell garden propagates a rule into another generation. Contour field bends a whole family of lines. Compare which changes survive release.
+
+[91 · Glass kaleidoscope](index.html#kaleidoscope) · [76 · Cell garden](index.html#automaton) · [89 · Contour field](index.html#contours)
+
+**Rights**
+
+Code · GPL-2.0 · client per project README / Media · Free Sheep distinguish CC BY-NC algorithmic works and CC BY human submissions. Gold Sheep have separate terms.
+
+Read the specific archive record for the generation, designer and required attribution. The client license is separate from the artwork, the rendering library and access to the service.
+
+- Style · Luminous, Ambient
+- Input · Automatic, Keyboard
+- Motion · Morph, Flow
+- Use · Illustration, Selection
+- Technology · Procedural
+
+## pipe-corners
+
+**pipes.sh · The elbow remembers two directions** · Animated scenes
+
+Matthew Simpson · original Bash experiment / Yu-Jie Lin and Pipeseroni contributors · maintained script
+
+[Local guide](index.html#theme/pipe-corners) · [External preview](https://github.com/pipeseroni/pipes.sh) · [Maintained terminal renderer](https://github.com/pipeseroni/pipes.sh/blob/581792d4e0ea51e15889ba14a85db1bc9727b83d/pipes.sh) · [History and control table](https://github.com/pipeseroni/pipes.sh/blob/581792d4e0ea51e15889ba14a85db1bc9727b83d/README.rst) · [Simpson’s 2011 Gist](https://gist.github.com/msimpson/1096939) · [License evidence](https://github.com/pipeseroni/pipes.sh/blob/581792d4e0ea51e15889ba14a85db1bc9727b83d/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The project gallery, Gist and drawing code were reviewed. The shell script was not executed.
+
+**Watch**
+
+Pick a corner in the terminal examples. Infer both the direction a pipe arrived from and where it will leave. Follow a pipe across the edge when its style stays fixed.
+
+The script carries a heading for each advancing tip. A biased choice keeps it straight or turns it a quarter turn. Incoming and outgoing directions address a glyph table. Cell coordinates wrap at the borders, where style can change independently.
+
+**Compare locally**
+
+Direction ribbon previews a bend. Pocket loom makes the border a turning point. Flip-dot status spends motion on changing cells. Compare how little drawing is needed to imply a continuous path.
+
+[44 · Direction ribbon](index.html#direction) · [77 · Pocket loom](index.html#loom) · [78 · Flip-dot status](index.html#flipdot)
+
+**Rights**
+
+Code · MIT · current pipes.sh distribution / Media · The repository screenshots and linked screencast were not separately cleared
+
+The maintainers trace the original to an Arch Linux forum post in 2010. The author’s Gist dates to 2011. Apply the checked notice to the maintained release.
+
+- Style · Retro, Geometric
+- Input · Automatic, Keyboard
+- Motion · Drawing, Sequence
+- Use · Display, Illustration
+- Technology · Terminal cells, Text, Grid
 
 ## mochi-clay
 
@@ -5813,3 +5927,111 @@ The repository identifies its own implementation and Apache 2.0 notice. It credi
 - Motion · Inertia, Snap, Elastic
 - Use · Layout, Navigation, Selection
 - Technology · UIKit, Animated GIF
+
+## order-glance
+
+**Food Truck · A timer with three footprints** · UI motion sets
+
+Apple · SwiftUI Food Truck sample
+
+[Local guide](index.html#theme/order-glance) · [External preview](https://developer.apple.com/documentation/swiftui/food-truck-building-a-swiftui-multiplatform-app) · [Food Truck sample project](https://github.com/apple/sample-food-truck) · [Three presentations and their previews](https://github.com/apple/sample-food-truck/blob/3954a769e99f3cc53297d94f2b960ceb2665b3d6/Widgets/TruckActivityWidget.swift) · [Request and timer range](https://github.com/apple/sample-food-truck/blob/3954a769e99f3cc53297d94f2b960ceb2665b3d6/README.md) · [First-party sample description](https://developer.apple.com/tutorials/data/documentation/swiftui/food-truck-building-a-swiftui-multiplatform-app.md) · [License evidence](https://github.com/apple/sample-food-truck/blob/3954a769e99f3cc53297d94f2b960ceb2665b3d6/LICENSE.txt)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Documentation shell, sample description and Swift source checked. No device or simulator activity was started.
+
+**Watch**
+
+Compare the same order in expanded, compact and minimal presentations. Locate the moment when the remaining seconds stop being the most useful thing to show.
+
+A start and end date drive the countdown. The expanded presentation has space for order identity and time, compact splits icon and live digits across the island, and minimal keeps only the icon. The order can keep advancing when its timer is invisible.
+
+**Compare locally**
+
+Sand ledger expresses time as changing volume. Carry counter shows rollover in digits. Bento resize decides when a label no longer fits. Keep the deadline independent of all three views.
+
+[96 · Sand ledger](index.html#hourglass) · [19 · Carry counter](index.html#carry) · [37 · Bento resize](index.html#bento)
+
+**Rights**
+
+Code · MIT · Apple sample software and documentation / Media · No separate grant assumed for artwork, product marks, platform UI or screenshots
+
+This notice covers the sample. System presentations, entitlements and any substituted illustrations remain separate concerns.
+
+- Style · Playful, Minimal
+- Input · Automatic, Resize
+- Motion · Reflow, Threshold
+- Use · Time, Notification
+- Technology · SwiftUI
+
+## reserved-arrow
+
+**Firefox Downloads · A single place for the next cue** · UI motion sets
+
+Mozilla and Firefox contributors · desktop downloads indicator
+
+[Local guide](index.html#theme/reserved-arrow) · [External preview](https://support.mozilla.org/en-US/kb/where-find-and-manage-downloaded-files-firefox) · [Toolbar notification controller](https://github.com/mozilla-firefox/firefox/blob/17b72f45ebe39e6fa7839f3abeedad01e197e6b8/browser/components/downloads/content/indicator.js) · [Progress ring and event frames](https://github.com/mozilla-firefox/firefox/blob/17b72f45ebe39e6fa7839f3abeedad01e197e6b8/browser/themes/shared/downloads/indicator.css) · [Downloads panel behavior](https://support.mozilla.org/en-US/kb/manage-downloads-preferences-using-downloads-menu?lang=en-US) · [License evidence](https://www.mozilla.org/en-US/MPL/2.0/)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Mozilla’s guide and the browser source were checked. Exercising this gallery in Firefox does not test Firefox’s own toolbar.
+
+**Watch**
+
+Imagine a download finishing before its start cue has settled. Watch for an arrow that can acknowledge both events without replaying every duplicate. Then check what remains with reduced motion.
+
+While one cue runs, the indicator can reserve a different event in one pending slot. Reduced motion skips that animated cue. A separate progress update and an unread state can still communicate the result after the brief signal is gone.
+
+**Compare locally**
+
+Packet chute turns transfers into a meter. Notice queue replaces one message with another. Hush bell suppresses a cue while keeping a legible state. Decide which events can safely coalesce.
+
+[60 · Packet chute](index.html#download) · [58 · Notice queue](index.html#notices) · [55 · Hush bell](index.html#hush)
+
+**Rights**
+
+Code · MPL-2.0 · checked source files / Media · Browser branding, illustrations and support screenshots are separate
+
+The indicator controller and stylesheet carry file-level MPL notices. The links are implementation evidence only.
+
+- Style · Minimal, Geometric
+- Input · Automatic
+- Motion · Sequence, Threshold
+- Use · Progress, Notification
+- Technology · CSS, DOM layers
+
+## shared-taskbar
+
+**Windows taskbar · Which window owns the meter?** · UI motion sets
+
+Microsoft · Windows Shell API and sample contributors
+
+[Local guide](index.html#theme/shared-taskbar) · [External preview](https://learn.microsoft.com/en-us/windows/win32/shell/samples-taskbarperipheralstatus) · [Taskbar Peripheral Status source](https://github.com/microsoft/Windows-classic-samples/blob/434f6002bdf9cf9829406c3ff2b33387982d6168/Samples/Win7Samples/winui/shell/appshellintegration/TaskbarPeripheralStatus/PeripheralStatus.cpp) · [Grouped priority and ties](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-itaskbarlist3-setprogressstate) · [Pinned API rules](https://github.com/MicrosoftDocs/sdk-api/blob/656e9656bfaef34dd29cd7ee9e1146aec17e924c/sdk-api-src/content/shobjidl_core/nf-shobjidl_core-itaskbarlist3-setprogressstate.md) · [Taskbar interaction overview](https://learn.microsoft.com/en-us/windows/win32/shell/taskbar-extensions) · [License evidence](https://github.com/microsoft/Windows-classic-samples/blob/434f6002bdf9cf9829406c3ff2b33387982d6168/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The sample guide, C++ code and state contract were reviewed. No Windows taskbar behavior was measured.
+
+**Watch**
+
+Consider two normal transfers at 30% and 70%. Pause the latter, then let a third window fail. Predict which state replaces the others before checking the priority table.
+
+A grouped button has room for one meter. Error outranks paused, then normal, then indeterminate. Equal-priority determinate jobs resolve to the least advanced one. A sudden retreat can signal a new owner even though no work was lost.
+
+**Compare locally**
+
+Task orbit keeps several jobs visible. Finish loop collapses a single job to its result. Impulse relay makes an ownership transfer visible. Consider how a shared meter might identify a new source.
+
+[3 · Task orbit](index.html#orbit) · [54 · Finish loop](index.html#finish) · [65 · Impulse relay](index.html#cradle)
+
+**Rights**
+
+Code · MIT · Windows classic sample / Media · Microsoft documentation and Windows interface graphics have distinct terms
+
+The classic sample demonstrates progress changes. The ordering rule is documented in the Shell API. The sample license does not grant rights to the operating system UI.
+
+- Style · Minimal, Geometric
+- Input · Automatic
+- Motion · Threshold, Transfer
+- Use · Progress, Grouping
+- Technology · Win32 shell
