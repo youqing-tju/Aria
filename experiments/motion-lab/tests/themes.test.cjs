@@ -56,3 +56,47 @@ test("rights records keep scope, conflicting evidence and stable GitHub file rev
     }
   }
 });
+
+const { themeLinks, matchesTheme } = AriaMotion.discovery;
+
+test("repository evidence distinguishes pinned files from project, site and profile links", () => {
+  function index(urls) {
+    return themeLinks({ preview: urls[0], source: urls[1], license: { terms: urls[2] },
+      evidence: urls.slice(3).map(url => ({ url })) });
+  }
+  const pages = "https://owner.github.io/demo/";
+  const profile = "https://github.com/Owner/";
+  const gist = "https://gist.github.com/owner/123";
+  const project = "https://github.com/Owner/Demo";
+  const file = project + "/blob/" + "a".repeat(40) + "/LICENSE";
+  assert.equal(index([pages, "https://github.com.example.org/owner/demo"]).type, "none");
+  assert.equal(index([profile, gist]).type, "other");
+  assert.equal(index([profile, project + "/blob/main/LICENSE"]).type, "project");
+  assert.equal(index([project, project + "/blob/aabbcc/LICENSE"]).type, "project");
+  const links = index([pages, profile, file, project]);
+  assert.equal(links.type, "pinned");
+  assert.deepEqual(links.projects, ["owner/demo"]);
+  assert(!links.hosts.includes("github.io"));
+});
+
+test("every source and evidence address is searchable without treating prose as a site", () => {
+  for (const row of themes) {
+    const links = themeLinks(row);
+    const matches = query => matchesTheme(row, "site:ghost.org repo:ghost/foo", links, normalize(query));
+    for (const href of [row.preview, row.source, row.license.terms, ...row.evidence.map(e => e.url)]) {
+      if (!href) continue;
+      assert(matches(href), row.id + " " + href);
+      assert(matches("site:" + new URL(href).hostname.toUpperCase()));
+    }
+    for (const project of links.projects) {
+      assert(matches("repo:" + project.toUpperCase() + "/"));
+      assert(matches("repo:" + project.split("/")[0]));
+      assert(!matches("repo:" + project + "/blob"));
+    }
+    assert(!matches("site:ghost.org"));
+    assert(!matches("repo:ghost/foo"));
+    assert(!matches("repo:"));
+    assert(!matches("site:"));
+    assert(!matches("site:ithub.com"));
+  }
+});

@@ -233,3 +233,13 @@ Reversed a vertical drag on the final Zdog model and checked the public Form Fri
 73 scenes and 74 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 154 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/fc9be9fd811019f215dbf9e9e7a01661dfea8025) · 859443 bytes · SHA-256 `a33d0535986f546432e8ab64315cecfcaaa949a46e6481fb761ef5a84c5fd51a`
+
+## Find references by source · 147 references
+
+The guide now groups 109 records with a pinned GitHub file, 3 with a repository link, 5 with only a profile or Gist and 30 without a direct GitHub link. A license file, supporting dependency or example can qualify. These groups make no claim about permission. Both the source entry and offline build found the Zdog project by owner and site. The browser checks exercised empty intersections, reset, group order and navigation back from an inspector. No catalog or grade data changed.
+
+Chromium’s axe scan reported no violations and left some contrast results incomplete where dialogs overlap or the list scrolls. A separate check at 1440 by 1040 opened the first reference, expanded local reviews and entered the first inspector. For unresolved text in those views, computed foreground and nearest opaque background pairs gave minimum WCAG contrast ratios of 4.71 in light mode and 6.65 in dark mode. Both fragments of the wrapped First commit link passed center hit tests. This sample does not certify all states, images or assistive technology.
+
+130 Node tests passed. Chromium 152.0.7977.0, Firefox 153.0, Playwright WebKit 26.5 each covered all 147 references, 441 preview and inspector round trips, all 100 local studies and 154 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/1a8fe71bc26d88daa3326af0845315adc1a2ecbb) · 862260 bytes · SHA-256 `f84f63e08d767ff86263682aa4155a0ccb810d7ff772421a03bdf25b27262d9a`

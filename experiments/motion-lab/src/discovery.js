@@ -24,6 +24,40 @@
     }
     return terms.includes(word);
   }
+  // Classify destinations locally. A pinned file might be a license, an example
+  // or a supporting dependency. Its presence says nothing about reuse rights.
+  function themeLinks(row) {
+    const hosts = new Set(), projects = new Set(), addresses = new Set();
+    let pinned = false, github = false;
+    for (const href of [row.preview, row.source, row.license.terms, ...row.evidence.map(e => e.url)]) {
+      if (!href) continue;
+      const { hostname, pathname } = new URL(href);
+      hosts.add(hostname);
+      addresses.add(normalize(href.replace(/\/$/, "")));
+      if (hostname === "gist.github.com") github = true;
+      if (hostname !== "github.com") continue;
+      github = true;
+      const [owner, project, route, sha, file] = pathname.slice(1).split("/");
+      if (!owner || !project) continue;
+      projects.add(normalize(owner + "/" + project));
+      if (route === "blob" && /^[0-9a-f]{40}$/.test(sha) && file) pinned = true;
+    }
+    const type = pinned ? "pinned" : projects.size ? "project" : github ? "other" : "none";
+    return { type, hosts: [...hosts], projects: [...projects], addresses };
+  }
+  function matchesTheme(row, terms, links, word) {
+    if (/^#\d+$/.test(word)) return row.related.some(id => studies[id].no === Number(word.slice(1)));
+    if (word.startsWith("site:")) {
+      const host = word.slice(5);
+      return links.hosts.some(name => name === host || name.endsWith("." + host));
+    }
+    if (word.startsWith("repo:")) {
+      const key = word.slice(5).replace(/\/$/, "");
+      return links.projects.some(name => name === key || name.split("/")[0] === key);
+    }
+    if (word.startsWith("https://")) return links.addresses.has(word.replace(/\/$/, ""));
+    return matchesWord(row, terms, word);
+  }
   function words(id) {
     const row = studies[id];
     const credits = Object.values(row.references).flat().flatMap(key => {
@@ -55,5 +89,5 @@
     return direction * (y - x);
   }
   AriaMotion.discovery = { axes, short, facets, relationships, intents, roles, score, normalize, words,
-    tagTerms, matchesWord, accepts, compare };
+    tagTerms, matchesWord, themeLinks, matchesTheme, accepts, compare };
 })();

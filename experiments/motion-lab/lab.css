@@ -539,7 +539,7 @@ article .pin { position: absolute; right: 44px; bottom: 5px; width: 34px; height
 .theme-fields label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); min-width: 0; }
 #theme-tools .theme-fields select { width: 100%; padding-block: 7px; }
 .theme-fields p { color: var(--muted); font-size: 13px; line-height: 1.4; }
-@media (min-width: 751px) and (min-height: 501px) and (max-height: 675px) {
+@media (min-width: 751px) and (min-height: 501px) and (max-height: 820px) {
   #theme-index { grid-template-rows: minmax(0, max-content) minmax(135px, 1fr); }
   #theme-tools { overflow-y: auto; gap: 6px 12px; padding: 9px 12px; border-bottom: 1px solid var(--border); }
   .theme-fields { gap: 6px; }
@@ -597,6 +597,7 @@ article .pin { position: absolute; right: 44px; bottom: 5px; width: 34px; height
 .theme-rights p:first-of-type { color: var(--ink); }
 .theme-rights p + p { margin-top: 4px; color: var(--muted); }
 .theme-rights .theme-links { margin-top: 9px; }
+.theme-destination, .theme-fields code { overflow-wrap: anywhere; }
 .theme-rights .theme-check { margin-top: 10px; font-size: 13px; }
 #theme-comparisons { padding-top: 15px; margin-top: 18px; border-top: 1px solid var(--border); }
 #theme-comparisons h4 { font-size: 14px; margin: 0 0 8px; }

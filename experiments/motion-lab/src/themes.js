@@ -3,7 +3,7 @@
   "use strict";
   const A = AriaMotion;
   const { themes, studies } = A.research;
-  const { normalize, tagTerms, matchesWord } = A.discovery;
+  const { normalize, tagTerms, themeLinks, matchesTheme } = A.discovery;
   const { element, link, metadata } = A.reviews;
   const $ = id => document.getElementById(id);
   const kinds = { scene: "Animated scenes", system: "UI motion sets" };
@@ -11,8 +11,10 @@
     declared: "Project declaration", limited: "Restricted or no grant",
     conflict: "Conflicting terms", unknown: "Unknown" };
   const checkLabels = { interaction: "Observed in use", page: "Page or shell", "author-link": "Creator link only" };
+  const linkLabels = { pinned: "Pinned file", project: "Repository link", other: "Profile or Gist", none: "No GitHub link" };
   const eachKind = (items, kind) => items.filter(t => t.kind === kind);
-  const buildTerms = row => normalize([row.id, row.title, ...row.creators, kinds[row.kind],
+  const buildTerms = (row, links) => normalize([row.id, row.title, ...row.creators, kinds[row.kind],
+    ...links.hosts, ...links.projects,
     ...tagTerms(row), row.license.code, row.license.media, row.license.scope, row.mechanism, row.observe,
     row.connection, row.checkNote, row.advisory, row.sourceLabel, ...row.evidence.map(e => e.label),
     ...row.related.flatMap(id => [
@@ -23,7 +25,8 @@
     const dialog = $("theme-guide"), search = $("theme-search"), list = $("theme-results");
     const kind = $("theme-kind"), pick = $("theme-pick"), body = $("theme-entry");
     const rights = $("theme-rights"), check = $("theme-check"), order = $("theme-order");
-    const refinements = [rights, check, order];
+    const destination = $("theme-destination");
+    const refinements = [rights, check, destination, order];
     function options(select, labels, field) {
       select.add(new Option("All", ""));
       for (const [value, label] of Object.entries(labels)) {
@@ -33,7 +36,7 @@
     }
     options(rights, rightsLabels, row => row.license.status);
     options(check, checkLabels, row => row.previewCheck);
-    let results = themes, selected = themes[0], atlas, terms;
+    let results = themes, selected = themes[0], atlas, terms, links;
     // Render every selection immediately. Keep only the newest URL in a burst
     // so typing or holding an arrow does not exhaust the browser's history budget.
     let pending = 0, written = -Infinity;
@@ -154,6 +157,13 @@
       const rights = element("div", undefined, "theme-rights");
       const scope = element("p", "Code · " + license.code + "   /   Media · " + license.media);
       rights.append(element("h4", "Rights & evidence"), scope, element("p", license.scope));
+      const destinations = links.get(row.id);
+      const label = linkLabels[destinations.type];
+      const summary = destinations.type === "none" ? label :
+        ["GitHub", label, ...destinations.projects].join(" · ");
+      const detail = element("p", summary, "theme-destination");
+      detail.dataset.sourceType = destinations.type;
+      rights.append(detail);
       const evidence = element("div", undefined, "theme-links");
       if (license.terms) evidence.append(link("License evidence", license.terms));
       for (const item of row.evidence) evidence.append(link(item.label, item.url));
@@ -202,8 +212,8 @@
       results = themes.filter(t => (!kind.value || t.kind === kind.value) &&
         (!rights.value || t.license.status === rights.value) &&
         (!check.value || t.previewCheck === check.value) &&
-        words.every(word => /^#\d+$/.test(word) ? t.related.some(id => studies[id].no === Number(word.slice(1))) :
-          matchesWord(t, terms.get(t.id), word)));
+        (!destination.value || links.get(t.id).type === destination.value) &&
+        words.every(word => matchesTheme(t, terms.get(t.id), links.get(t.id), word)));
       if (order.value) {
         const key = order.value === "title" ? row => row.title : row => row.creators[0];
         results.sort((a, b) => a.kind.localeCompare(b.kind, "en") ||
@@ -230,7 +240,11 @@
     }
     function open(id, remember = false) {
       atlas ??= A.atlas();
-      terms ??= new Map(themes.map(row => [row.id, buildTerms(row)]));
+      if (!links) {
+        links = new Map(themes.map(row => [row.id, themeLinks(row)]));
+        terms = new Map(themes.map(row => [row.id, buildTerms(row, links.get(row.id))]));
+        options(destination, linkLabels, row => links.get(row.id).type);
+      }
       if (id) {
         if (!results.some(row => row.id === id)) reset();
         selected = themes.find(row => row.id === id);

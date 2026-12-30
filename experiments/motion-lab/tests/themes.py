@@ -1,8 +1,10 @@
 """Verify the offline theme guide, links, local comparisons and reversible navigation."""
 import argparse
 import json
+import re
 from pathlib import Path
 from statistics import median
+from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 from browser import LAB, DESKTOP, check_axe, entry, no_overflow, summaries, wait_idle
@@ -20,6 +22,20 @@ WATCH = """() => {
     return encode.apply(this, args);
   };
 }"""
+
+
+def github_type(row):
+    # Count only links in structured fields. A mention in a credit cannot provide a file.
+    urls = [row["preview"], row["source"], row["license"].get("terms"), *(e["url"] for e in row["evidence"])]
+    links = [urlsplit(url) for url in urls if url]
+    paths = [link.path for link in links if link.hostname == "github.com"]
+    if any(re.match(r"^/[^/]+/[^/]+/blob/[0-9a-f]{40}/[^/]", path) for path in paths):
+        return "pinned"
+    if any(re.match(r"^/[^/]+/[^/]+", path) for path in paths):
+        return "project"
+    if paths or any(link.hostname == "gist.github.com" for link in links):
+        return "other"
+    return "none"
 
 
 def theme_ids(page):
@@ -125,10 +141,12 @@ def verify_all(page, args):
         record = page.locator("#theme-entry").evaluate("""root => ({
             links: [...root.querySelectorAll('a')].map(a => [a.href, a.target, a.rel]),
             tags: [...root.querySelectorAll('button.token')].map(el => el.dataset.tag),
+            destination: root.querySelector(".theme-destination").dataset.sourceType,
             text: root.innerText,
             comparisons: [...root.querySelectorAll('.theme-studies button')].map(el =>
                 [el.dataset.study, el.querySelector('img').src])
         })""")
+        assert record["destination"] == github_type(row), key
         assert record["comparisons"] == [[sid, images[sid]] for sid in row["related"]], key
         urls = [row["preview"], row["source"]]
         if "terms" in row["license"]:
@@ -234,13 +252,35 @@ def verify_refinement(page, args):
     details.locator("summary").press("Enter")
     expect(details).to_have_attribute("open", "")
     rights, checks, order = [page.locator("#theme-" + k) for k in ("rights", "check", "order")]
-    for field, key in ((rights, lambda t: t["license"]["status"]), (checks, lambda t: t["previewCheck"])):
+    destination = page.locator("#theme-destination")
+    for field, key in ((rights, lambda t: t["license"]["status"]), (checks, lambda t: t["previewCheck"]),
+                       (destination, github_type)):
         choices = field.locator("option").evaluate_all("els => els.map(el => el.value)")
         assert choices[0] == "" and sorted(choices[1:]) == sorted({key(t) for t in THEMES})
         for value in choices[1:]:
             field.select_option(value)
             assert theme_ids(page) == [t["id"] for t in THEMES if key(t) == value]
         field.select_option("")
+    for query, match in [
+        ("repo:METAFIZZY/ZDOG site:zzz.dog style:character", "pivot-pose"),
+        ("repo:janobarnard", "mood-cast"),
+        ("site:codepen.io site:dribbble.com", "parcel-confirmation"),
+        ("metafizzy/zdog", "pivot-pose"),
+        (INDEX["route-stack"]["source"], "route-stack"),
+    ]:
+        page.fill("#theme-search", query)
+        assert match in theme_ids(page), query
+    page.fill("#theme-search", "site:ithub.com")
+    assert not theme_ids(page)
+    page.fill("#theme-search", "repo:aaroniker")
+    assert "parcel-confirmation" not in theme_ids(page)
+    destination.select_option("other")
+    page.fill("#theme-search", "site:github.com site:dribbble.com")
+    assert "parcel-confirmation" in theme_ids(page)
+    page.fill("#theme-search", "repo:metafizzy/zdog")
+    expect(page.locator("#theme-empty")).to_be_visible()
+    page.click("#theme-clear")
+    assert destination.input_value() == "" and theme_ids(page) == list(INDEX)
     # Use a specific overlap, then verify an empty intersection is reversible.
     rights.select_option("permissive")
     checks.select_option("interaction")
@@ -287,7 +327,7 @@ def verify_refinement(page, args):
     expect(page.locator("#theme-active")).to_be_empty()
     assert theme_ids(page) == list(INDEX)
     page.click("#theme-guide .close")
-    print("PASS scoped code and playback evidence, combined tags, both group orders and reset", flush=True)
+    print("PASS code, playback and GitHub evidence, site and repository queries, combined tags, both group orders and reset", flush=True)
 
 
 def verify_burst(page):
@@ -432,6 +472,7 @@ def verify_responsive(page, args):
             page.fill("#theme-search", "UNESCO")
             expect(page.locator("#theme-search")).to_be_in_viewport(ratio=0.98)
             page.fill("#theme-search", "")
+        page.select_option("#theme-destination", github_type(INDEX["baobab-rooms"]))
         page.select_option("#theme-rights", "unknown")
         page.select_option("#theme-order", "title")
         if width <= 750:
