@@ -3484,6 +3484,202 @@
     "reviewed": "2026-12-30"
   },
   {
+    "id": "minute-assembly",
+    "kind": "scene",
+    "title": "A million Times 288 · The minute comes into focus",
+    "creators": [
+      "Humans since 1982 · studio",
+      "Per Emanuelsson and Bastian Bischoff · founders"
+    ],
+    "preview": "https://www.humanssince1982.com/products/a-million-times-288-black",
+    "previewCheck": "page",
+    "source": "https://www.humanssince1982.com/pages/faq-a-million-times",
+    "sourceLabel": "Studio’s operating guide",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · controller and choreography",
+      "media": "Unknown · sculpture, photographs and films",
+      "scope": "The studio describes the edition and its modes. No open license for the mechanism, choreography or documentation was verified."
+    },
+    "tags": {
+      "style": [
+        "mechanical",
+        "sculptural",
+        "minimal"
+      ],
+      "interaction": [
+        "automatic",
+        "pick"
+      ],
+      "motion": [
+        "rotation",
+        "choreography",
+        "wave"
+      ],
+      "use": [
+        "display",
+        "time"
+      ],
+      "technology": [
+        "kinetic",
+        "grid"
+      ]
+    },
+    "observe": "Pick one hand in the field and keep it in sight while the neighbors turn. Step back to read the digits. Compare the choreographed sequence with the studio’s description of minimal mode.",
+    "mechanism": "The same array can draw a large pattern or hold the strokes of a number. In the full program a readable time returns each minute. Minimal mode retains the time display and omits the intervening sequences. This gives a clock a deliberate interval for play.",
+    "connection": "Gear ratio couples turns mechanically. Flip-dot status coordinates many small rotations across a message. Cohort morph gives multiple objects new places. Look for the earliest moment when movement becomes readable type.",
+    "related": [
+      "gears",
+      "flipdot",
+      "cohort"
+    ],
+    "evidence": [
+      {
+        "label": "Studio history and founders",
+        "url": "https://www.humanssince1982.com/pages/studio-story"
+      },
+      {
+        "label": "Early Clock Clock project",
+        "url": "https://www.humanssince1982.com/en-us/blogs/concepts/the-clock-clock-2008-2010"
+      }
+    ],
+    "advisory": "This is a physical installation reference. Modes come from the studio’s published descriptions. No live mechanism or control software was tested.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "painted-minute",
+    "kind": "scene",
+    "title": "Schiphol Clock · A hand drawn on time",
+    "creators": [
+      "Maarten Baas · Real Time, Lounge 2 installation",
+      "Thijs Wolzak · credited photography"
+    ],
+    "preview": "https://maartenbaas.com/products/schiphol-clock",
+    "previewCheck": "page",
+    "source": "https://www.schiphol.nl/en/you-and-schiphol/blog/take-a-moment-to-enjoy-art-at-schiphol/",
+    "sourceLabel": "Airport’s account of the Lounge 2 clock",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · installation playback",
+      "media": "No reuse grant verified for film or photography",
+      "scope": "The artist and the airport document the 2016 installation. Credit for a photograph is separate from rights to the performance, film and clock design."
+    },
+    "tags": {
+      "style": [
+        "cinematic",
+        "playful",
+        "industrial"
+      ],
+      "interaction": [
+        "automatic"
+      ],
+      "motion": [
+        "drawing",
+        "sequence",
+        "reveal"
+      ],
+      "use": [
+        "display",
+        "time",
+        "storytelling"
+      ],
+      "technology": [
+        "film",
+        "layers"
+      ]
+    },
+    "observe": "Look at the airport’s account of the figure in the dial. Identify what must be wiped away, what can stay and how much time remains to paint the next mark. Use the 2016 Lounge 2 work for this comparison.",
+    "mechanism": "A twelve-hour filmed performance occupies the clock face. Each minute has a small task with a deadline. The body inside the dial makes the cost of changing one mark visible, while the circular frame keeps the time easy to locate.",
+    "connection": "Proof mark crosses out an old value before its replacement lands. Mist wiper reveals only the swept area. Ribbon plotter leaves a trace as the pen travels. Compare which part of a redraw a viewer actually needs to see.",
+    "related": [
+      "proof",
+      "wiper",
+      "plotter"
+    ],
+    "evidence": [
+      {
+        "label": "Minute-by-minute process from Schiphol",
+        "url": "https://nieuws.schiphol.nl/uren-turen-naar-het-mannetje-in-de-klok/"
+      },
+      {
+        "label": "Artist’s Real Time series",
+        "url": "https://maartenbaas.com/collections/real-time-1"
+      }
+    ],
+    "advisory": "Artist and airport pages checked. The full film and physical display were not evaluated. The later Lounge 1 commission is a separate work.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "twelve-readings",
+    "kind": "scene",
+    "title": "12 o’clocks · Give time a different body",
+    "creators": [
+      "John Maeda · original work",
+      "Daniel Shiffman and Coding Train contributors · p5.js port",
+      "Golan Levin · documentation credited by the project"
+    ],
+    "preview": "https://codingtrain.github.io/12oclocks/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/CodingTrain/12oclocks",
+    "sourceLabel": "Community port and project history",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · p5.js port",
+      "media": "Original work, font data and archival captures require separate review",
+      "scope": "The notice names Daniel Shiffman and covers the port’s software. Check the separate rights in Maeda’s composition, resources and third-party libraries before considering reuse.",
+      "terms": "https://github.com/CodingTrain/12oclocks/blob/170fb6ff31ed93fe07c82974a918eb790be24b9e/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "typographic",
+        "pixel",
+        "retro"
+      ],
+      "interaction": [
+        "automatic"
+      ],
+      "motion": [
+        "rotation",
+        "balance",
+        "growth"
+      ],
+      "use": [
+        "time",
+        "display",
+        "comparison"
+      ],
+      "technology": [
+        "canvas-2d",
+        "grid",
+        "procedural"
+      ]
+    },
+    "observe": "Compare the first clock with the sixth in the grid. Hold your gaze on one numeral through a second change. In which case does the number move through space, and where does the space around it change?",
+    "mechanism": "The first clock swings a dotted time display around a high pivot. The sixth uses clock text to feed a cellular simulation. Bright digits remain distinct from dim activity around them. The same information can anchor a scene or become its moving subject.",
+    "connection": "Pendulum bookmark lets a hanging object lag a change of page. Cell garden evolves local rules. Starlight ferry turns points into a legible silhouette. Try following one point and then the whole figure.",
+    "related": [
+      "pendulum",
+      "automaton",
+      "whale"
+    ],
+    "evidence": [
+      {
+        "label": "Original artist’s history",
+        "url": "https://github.com/johnmaeda/12oclocks/blob/08d59b2d9aae850e148c601d3dff04c335437611/README.md"
+      },
+      {
+        "label": "Clock 01 · pendulum",
+        "url": "https://github.com/CodingTrain/12oclocks/blob/170fb6ff31ed93fe07c82974a918eb790be24b9e/clocks/clock-01.js"
+      },
+      {
+        "label": "Clock 06 · cellular field",
+        "url": "https://github.com/CodingTrain/12oclocks/blob/170fb6ff31ed93fe07c82974a918eb790be24b9e/clocks/clock-06.js"
+      }
+    ],
+    "checkNote": "Observed the web port in motion. The first time display swung between frames. In the sixth the seconds advanced in yellow dots with changing gray traces around them. This check covered a sample of the grid.",
+    "reviewed": "2026-12-30"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -7227,6 +7423,201 @@
       }
     ],
     "advisory": "The timings are configuration values from source. No latency measurement was taken.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "form-minute",
+    "kind": "system",
+    "title": "FORM Watch Face · Prepare the next glyph",
+    "creators": [
+      "Roman Nurik · Android Wear application",
+      "Google UXA team · FORM typeface and animation"
+    ],
+    "preview": "https://experiments.withgoogle.com/form-watch-face",
+    "previewCheck": "page",
+    "source": "https://github.com/romannurik/FORMWatchFace",
+    "sourceLabel": "Original Android Wear project",
+    "license": {
+      "status": "permissive",
+      "code": "Apache-2.0 · repository code",
+      "media": "Separate credits · type design, animation and promotional art",
+      "scope": "Preserve applicable notices if reusing code. The project credits Google’s UXA team for the typography and animations. Verify rights to the conference artwork and identity separately.",
+      "terms": "https://github.com/romannurik/FORMWatchFace/blob/7c31f6be4c8b00182cb5178109f2f7026f03d738/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "typographic",
+        "geometric",
+        "playful"
+      ],
+      "interaction": [
+        "automatic"
+      ],
+      "motion": [
+        "morph",
+        "stagger",
+        "sequence"
+      ],
+      "use": [
+        "display",
+        "time"
+      ],
+      "technology": [
+        "android",
+        "paths"
+      ]
+    },
+    "observe": "Set a single-digit change beside an hour rollover. In the source, check which characters have a transition, where a static colon remains and which changed position begins the sequence.",
+    "mechanism": "The renderer compares this time with the next, assigning specific glyph pairs only to slots that change. It reverses the list of changing slots and budgets time for the stagger before the tick. Unchanged characters hold a reading position while neighbors move.",
+    "connection": "Carry counter propagates a carry across decimal places. Stroke grammar reshapes existing marks. Lantern hours turns on separate lights in sequence. Try following the units column without losing the larger number.",
+    "related": [
+      "carry",
+      "glyph",
+      "lantern"
+    ],
+    "evidence": [
+      {
+        "label": "Glyph matching and stagger",
+        "url": "https://github.com/romannurik/FORMWatchFace/blob/7c31f6be4c8b00182cb5178109f2f7026f03d738/common/src/main/java/net/nurik/roman/formwatchface/common/FormClockRenderer.java"
+      },
+      {
+        "label": "Drawing and update scheduling",
+        "url": "https://github.com/romannurik/FORMWatchFace/blob/7c31f6be4c8b00182cb5178109f2f7026f03d738/common/src/main/java/net/nurik/roman/formwatchface/common/FormClockView.java"
+      }
+    ],
+    "advisory": "The project is marked unmaintained. Preview page and renderer inspected. No watch or installed app was tested.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "clock-hand-handoff",
+    "kind": "system",
+    "title": "Material Time Picker · Pass the hand to minutes",
+    "creators": [
+      "Google and Material Components for Android contributors · Views implementation"
+    ],
+    "preview": "https://github.com/material-components/material-components-android/blob/5f5a738da40765b5d945d028651831f22303cc1a/docs/components/TimePicker.md",
+    "previewCheck": "page",
+    "source": "https://github.com/material-components/material-components-android/blob/5f5a738da40765b5d945d028651831f22303cc1a/lib/java/com/google/android/material/timepicker/TimePickerClockPresenter.java",
+    "sourceLabel": "Clock selection presenter",
+    "license": {
+      "status": "permissive",
+      "code": "Apache-2.0 · Android library",
+      "media": "Check documentation art and marks separately",
+      "scope": "The library’s license covers the reviewed code. Retain applicable notices. Review screenshots, fonts and product identity separately.",
+      "terms": "https://github.com/material-components/material-components-android/blob/5f5a738da40765b5d945d028651831f22303cc1a/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "geometric"
+      ],
+      "interaction": [
+        "tap",
+        "drag",
+        "type"
+      ],
+      "motion": [
+        "rotation",
+        "snap",
+        "threshold"
+      ],
+      "use": [
+        "time",
+        "selection",
+        "forms"
+      ],
+      "technology": [
+        "android",
+        "layers"
+      ]
+    },
+    "observe": "Compare a jump from eleven to one with a jump across the bottom of the dial. Then follow the hour selection into minutes. Compare a minute tap with a short drag between labeled positions.",
+    "mechanism": "The hand takes the short arc across twelve. Releasing on an hour snaps to it before moving on to minutes. The presenter suppresses automatic advancement during touch exploration. A minute tap chooses a five-minute step while dragging allows finer control.",
+    "connection": "Detent dial seats a pointer at a notch. Clock bridge advances two hands together. Direction ribbon anticipates a turn. Compare the shortest path to a selected value with the path that best explains a change of mode.",
+    "related": [
+      "detent",
+      "bridge",
+      "direction"
+    ],
+    "evidence": [
+      {
+        "label": "Angle wrapping",
+        "url": "https://github.com/material-components/material-components-android/blob/5f5a738da40765b5d945d028651831f22303cc1a/lib/java/com/google/android/material/timepicker/ClockHandView.java"
+      },
+      {
+        "label": "Android API",
+        "url": "https://developer.android.com/reference/com/google/android/material/timepicker/MaterialTimePicker"
+      },
+      {
+        "label": "Design overview",
+        "url": "https://m3.material.io/components/time-pickers/overview/"
+      }
+    ],
+    "advisory": "Behavior was checked in the Android Views source. The touch exploration branch has not been verified with an assistive device.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "midnight-span",
+    "kind": "system",
+    "title": "Sleep Circle Control · A range across midnight",
+    "creators": [
+      "Grisha Gyulnazaryan (grisha-prof) · Swift and UIKit control"
+    ],
+    "preview": "https://github.com/grisha-prof/Sleep-Circle-Control-iOS",
+    "previewCheck": "page",
+    "source": "https://github.com/grisha-prof/Sleep-Circle-Control-iOS/blob/4cf9da53d106956bfcda962ae725e9f0acc40780/CircleControl/Views/AlarmCircularSliderView.swift",
+    "sourceLabel": "Handle selection and sliding",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · no reuse license verified",
+      "media": "Unknown · simulator video, icons and screenshot",
+      "scope": "A public source tree and recording do not establish permission to distribute the control or its media. Seek a grant before reuse."
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "geometric"
+      ],
+      "interaction": [
+        "drag"
+      ],
+      "motion": [
+        "rotation",
+        "tracking"
+      ],
+      "use": [
+        "time",
+        "scheduling",
+        "settings"
+      ],
+      "technology": [
+        "uikit",
+        "layers"
+      ]
+    },
+    "observe": "In the simulator recording follow one handle, then check the two endpoint labels and the duration. Trace 23:30 to 07:00 in the model. Ask what happens when the two handles meet.",
+    "mechanism": "An angular touch is matched to one endpoint. The view updates three text layers together. The model wraps an earlier wake time through midnight and treats equal endpoints as zero. The fixed 1,440-minute day leaves daylight-saving changes to a calendar-aware host.",
+    "connection": "Twin brackets separates two bounds. Time lens expands local detail under a pointer. Task orbit shows when two markers nearly coincide. Keep the full schedule outside the drawing, restore it on cancellation and save only an explicit commit.",
+    "related": [
+      "bracket",
+      "timeline",
+      "orbit"
+    ],
+    "evidence": [
+      {
+        "label": "Midnight duration calculation",
+        "url": "https://github.com/grisha-prof/Sleep-Circle-Control-iOS/blob/4cf9da53d106956bfcda962ae725e9f0acc40780/CircleControl/Models/SleepSchedule.swift"
+      },
+      {
+        "label": "Synchronized label updates",
+        "url": "https://github.com/grisha-prof/Sleep-Circle-Control-iOS/blob/4cf9da53d106956bfcda962ae725e9f0acc40780/CircleControl/Views/SleepControlView.swift"
+      },
+      {
+        "label": "Developer profile",
+        "url": "https://github.com/grisha-prof"
+      }
+    ],
+    "advisory": "Source and simulator gallery checked. No UIKit execution or calendar integration was tested.",
     "reviewed": "2026-12-30"
   }
 ]

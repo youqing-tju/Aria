@@ -1,6 +1,6 @@
 # Theme field guide
 
-55 whole animated scenes and 56 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+58 whole animated scenes and 59 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,12 +8,12 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 60 | Playback or gesture observed | 30 |
-| Project declaration | 5 | Page or shell checked | 79 |
+| Permissive notice or public domain dedication | 63 | Playback or gesture observed | 31 |
+| Project declaration | 5 | Page or shell checked | 84 |
 | Conflicting terms | 3 | Creator link only | 2 |
 | Copyleft | 6 |  |  |
 | Restricted or no grant | 15 |  |  |
-| Unknown | 22 |  |  |
+| Unknown | 25 |  |  |
 
 ## Animated scenes
 
@@ -74,6 +74,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [silk-mirror](#silk-mirror) | Silk · One stroke around a center | Unknown · drawing engine |
 | [sand-strata](#sand-strata) | Thisissand · A drawing built from the bottom | Unknown · original and current applications |
 | [moving-handles](#moving-handles) | Paper.js · The handles behind a wave | MIT · Paper.js repository |
+| [minute-assembly](#minute-assembly) | A million Times 288 · The minute comes into focus | Unknown · controller and choreography |
+| [painted-minute](#painted-minute) | Schiphol Clock · A hand drawn on time | Unknown · installation playback |
+| [twelve-readings](#twelve-readings) | 12 o’clocks · Give time a different body | MIT · p5.js port |
 
 ## UI motion sets
 
@@ -135,6 +138,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [paint-in-hand](#paint-in-hand) | Procreate · Keep hold of the fill | No source grant identified · Procreate |
 | [stabilizer-trail](#stabilizer-trail) | Krita · The space between pen and ink | GPL-3.0 · whole app, GPL-2.0-or-later · linked helper |
 | [vanishing-annotations](#vanishing-annotations) | tldraw · Let the last stroke finish | Custom tldraw license · production use restricted |
+| [form-minute](#form-minute) | FORM Watch Face · Prepare the next glyph | Apache-2.0 · repository code |
+| [clock-hand-handoff](#clock-hand-handoff) | Material Time Picker · Pass the hand to minutes | Apache-2.0 · Android library |
+| [midnight-span](#midnight-span) | Sleep Circle Control · A range across midnight | Unknown · no reuse license verified |
 
 ## canvas-cycle
 
@@ -2087,6 +2093,112 @@ Keep the copyright and permission notice if using the example. This record links
 - Motion · Wave, Morph
 - Use · Illustration, Comparison
 - Technology · Canvas 2D, Paths, Procedural
+
+## minute-assembly
+
+**A million Times 288 · The minute comes into focus** · Animated scenes
+
+Humans since 1982 · studio / Per Emanuelsson and Bastian Bischoff · founders
+
+[Local guide](index.html#theme/minute-assembly) · [External preview](https://www.humanssince1982.com/products/a-million-times-288-black) · [Studio’s operating guide](https://www.humanssince1982.com/pages/faq-a-million-times) · [Studio history and founders](https://www.humanssince1982.com/pages/studio-story) · [Early Clock Clock project](https://www.humanssince1982.com/en-us/blogs/concepts/the-clock-clock-2008-2010)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+This is a physical installation reference. Modes come from the studio’s published descriptions. No live mechanism or control software was tested.
+
+**Watch**
+
+Pick one hand in the field and keep it in sight while the neighbors turn. Step back to read the digits. Compare the choreographed sequence with the studio’s description of minimal mode.
+
+The same array can draw a large pattern or hold the strokes of a number. In the full program a readable time returns each minute. Minimal mode retains the time display and omits the intervening sequences. This gives a clock a deliberate interval for play.
+
+**Compare locally**
+
+Gear ratio couples turns mechanically. Flip-dot status coordinates many small rotations across a message. Cohort morph gives multiple objects new places. Look for the earliest moment when movement becomes readable type.
+
+[70 · Gear ratio](index.html#gears) · [78 · Flip-dot status](index.html#flipdot) · [34 · Cohort morph](index.html#cohort)
+
+**Rights**
+
+Code · Unknown · controller and choreography / Media · Unknown · sculpture, photographs and films
+
+The studio describes the edition and its modes. No open license for the mechanism, choreography or documentation was verified.
+
+- Style · Mechanical, Sculptural, Minimal
+- Input · Automatic, Pick
+- Motion · Rotation, Choreography, Wave
+- Use · Display, Time
+- Technology · Kinetic installation, Grid
+
+## painted-minute
+
+**Schiphol Clock · A hand drawn on time** · Animated scenes
+
+Maarten Baas · Real Time, Lounge 2 installation / Thijs Wolzak · credited photography
+
+[Local guide](index.html#theme/painted-minute) · [External preview](https://maartenbaas.com/products/schiphol-clock) · [Airport’s account of the Lounge 2 clock](https://www.schiphol.nl/en/you-and-schiphol/blog/take-a-moment-to-enjoy-art-at-schiphol/) · [Minute-by-minute process from Schiphol](https://nieuws.schiphol.nl/uren-turen-naar-het-mannetje-in-de-klok/) · [Artist’s Real Time series](https://maartenbaas.com/collections/real-time-1)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Artist and airport pages checked. The full film and physical display were not evaluated. The later Lounge 1 commission is a separate work.
+
+**Watch**
+
+Look at the airport’s account of the figure in the dial. Identify what must be wiped away, what can stay and how much time remains to paint the next mark. Use the 2016 Lounge 2 work for this comparison.
+
+A twelve-hour filmed performance occupies the clock face. Each minute has a small task with a deadline. The body inside the dial makes the cost of changing one mark visible, while the circular frame keeps the time easy to locate.
+
+**Compare locally**
+
+Proof mark crosses out an old value before its replacement lands. Mist wiper reveals only the swept area. Ribbon plotter leaves a trace as the pen travels. Compare which part of a redraw a viewer actually needs to see.
+
+[61 · Proof mark](index.html#proof) · [85 · Mist wiper](index.html#wiper) · [93 · Ribbon plotter](index.html#plotter)
+
+**Rights**
+
+Code · Unknown · installation playback / Media · No reuse grant verified for film or photography
+
+The artist and the airport document the 2016 installation. Credit for a photograph is separate from rights to the performance, film and clock design.
+
+- Style · Cinematic, Playful, Industrial
+- Input · Automatic
+- Motion · Drawing, Sequence, Reveal
+- Use · Display, Time, Storytelling
+- Technology · Film, Layers
+
+## twelve-readings
+
+**12 o’clocks · Give time a different body** · Animated scenes
+
+John Maeda · original work / Daniel Shiffman and Coding Train contributors · p5.js port / Golan Levin · documentation credited by the project
+
+[Local guide](index.html#theme/twelve-readings) · [External preview](https://codingtrain.github.io/12oclocks/) · [Community port and project history](https://github.com/CodingTrain/12oclocks) · [Original artist’s history](https://github.com/johnmaeda/12oclocks/blob/08d59b2d9aae850e148c601d3dff04c335437611/README.md) · [Clock 01 · pendulum](https://github.com/CodingTrain/12oclocks/blob/170fb6ff31ed93fe07c82974a918eb790be24b9e/clocks/clock-01.js) · [Clock 06 · cellular field](https://github.com/CodingTrain/12oclocks/blob/170fb6ff31ed93fe07c82974a918eb790be24b9e/clocks/clock-06.js) · [License evidence](https://github.com/CodingTrain/12oclocks/blob/170fb6ff31ed93fe07c82974a918eb790be24b9e/LICENSE)
+
+Reviewed 2026-12-30 UTC · Observed the web port in motion. The first time display swung between frames. In the sixth the seconds advanced in yellow dots with changing gray traces around them. This check covered a sample of the grid.
+
+**Watch**
+
+Compare the first clock with the sixth in the grid. Hold your gaze on one numeral through a second change. In which case does the number move through space, and where does the space around it change?
+
+The first clock swings a dotted time display around a high pivot. The sixth uses clock text to feed a cellular simulation. Bright digits remain distinct from dim activity around them. The same information can anchor a scene or become its moving subject.
+
+**Compare locally**
+
+Pendulum bookmark lets a hanging object lag a change of page. Cell garden evolves local rules. Starlight ferry turns points into a legible silhouette. Try following one point and then the whole figure.
+
+[47 · Pendulum bookmark](index.html#pendulum) · [76 · Cell garden](index.html#automaton) · [100 · Starlight ferry](index.html#whale)
+
+**Rights**
+
+Code · MIT · p5.js port / Media · Original work, font data and archival captures require separate review
+
+The notice names Daniel Shiffman and covers the port’s software. Check the separate rights in Maeda’s composition, resources and third-party libraries before considering reuse.
+
+- Style · Typographic, Pixel, Retro
+- Input · Automatic
+- Motion · Rotation, Balance, Growth
+- Use · Time, Display, Comparison
+- Technology · Canvas 2D, Grid, Procedural
 
 ## mochi-clay
 
@@ -4047,3 +4159,111 @@ The SDK license restricts production use. Check the applicable trial or separate
 - Motion · Drawing, Sequence, Follow-through
 - Use · Communication, Focus
 - Technology · Paths, Layers
+
+## form-minute
+
+**FORM Watch Face · Prepare the next glyph** · UI motion sets
+
+Roman Nurik · Android Wear application / Google UXA team · FORM typeface and animation
+
+[Local guide](index.html#theme/form-minute) · [External preview](https://experiments.withgoogle.com/form-watch-face) · [Original Android Wear project](https://github.com/romannurik/FORMWatchFace) · [Glyph matching and stagger](https://github.com/romannurik/FORMWatchFace/blob/7c31f6be4c8b00182cb5178109f2f7026f03d738/common/src/main/java/net/nurik/roman/formwatchface/common/FormClockRenderer.java) · [Drawing and update scheduling](https://github.com/romannurik/FORMWatchFace/blob/7c31f6be4c8b00182cb5178109f2f7026f03d738/common/src/main/java/net/nurik/roman/formwatchface/common/FormClockView.java) · [License evidence](https://github.com/romannurik/FORMWatchFace/blob/7c31f6be4c8b00182cb5178109f2f7026f03d738/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The project is marked unmaintained. Preview page and renderer inspected. No watch or installed app was tested.
+
+**Watch**
+
+Set a single-digit change beside an hour rollover. In the source, check which characters have a transition, where a static colon remains and which changed position begins the sequence.
+
+The renderer compares this time with the next, assigning specific glyph pairs only to slots that change. It reverses the list of changing slots and budgets time for the stagger before the tick. Unchanged characters hold a reading position while neighbors move.
+
+**Compare locally**
+
+Carry counter propagates a carry across decimal places. Stroke grammar reshapes existing marks. Lantern hours turns on separate lights in sequence. Try following the units column without losing the larger number.
+
+[19 · Carry counter](index.html#carry) · [30 · Stroke grammar](index.html#glyph) · [83 · Lantern hours](index.html#lantern)
+
+**Rights**
+
+Code · Apache-2.0 · repository code / Media · Separate credits · type design, animation and promotional art
+
+Preserve applicable notices if reusing code. The project credits Google’s UXA team for the typography and animations. Verify rights to the conference artwork and identity separately.
+
+- Style · Typographic, Geometric, Playful
+- Input · Automatic
+- Motion · Morph, Stagger, Sequence
+- Use · Display, Time
+- Technology · Android, Paths
+
+## clock-hand-handoff
+
+**Material Time Picker · Pass the hand to minutes** · UI motion sets
+
+Google and Material Components for Android contributors · Views implementation
+
+[Local guide](index.html#theme/clock-hand-handoff) · [External preview](https://github.com/material-components/material-components-android/blob/5f5a738da40765b5d945d028651831f22303cc1a/docs/components/TimePicker.md) · [Clock selection presenter](https://github.com/material-components/material-components-android/blob/5f5a738da40765b5d945d028651831f22303cc1a/lib/java/com/google/android/material/timepicker/TimePickerClockPresenter.java) · [Angle wrapping](https://github.com/material-components/material-components-android/blob/5f5a738da40765b5d945d028651831f22303cc1a/lib/java/com/google/android/material/timepicker/ClockHandView.java) · [Android API](https://developer.android.com/reference/com/google/android/material/timepicker/MaterialTimePicker) · [Design overview](https://m3.material.io/components/time-pickers/overview/) · [License evidence](https://github.com/material-components/material-components-android/blob/5f5a738da40765b5d945d028651831f22303cc1a/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Behavior was checked in the Android Views source. The touch exploration branch has not been verified with an assistive device.
+
+**Watch**
+
+Compare a jump from eleven to one with a jump across the bottom of the dial. Then follow the hour selection into minutes. Compare a minute tap with a short drag between labeled positions.
+
+The hand takes the short arc across twelve. Releasing on an hour snaps to it before moving on to minutes. The presenter suppresses automatic advancement during touch exploration. A minute tap chooses a five-minute step while dragging allows finer control.
+
+**Compare locally**
+
+Detent dial seats a pointer at a notch. Clock bridge advances two hands together. Direction ribbon anticipates a turn. Compare the shortest path to a selected value with the path that best explains a change of mode.
+
+[16 · Detent dial](index.html#detent) · [92 · Clock bridge](index.html#bridge) · [44 · Direction ribbon](index.html#direction)
+
+**Rights**
+
+Code · Apache-2.0 · Android library / Media · Check documentation art and marks separately
+
+The library’s license covers the reviewed code. Retain applicable notices. Review screenshots, fonts and product identity separately.
+
+- Style · Minimal, Geometric
+- Input · Tap, Drag, Type
+- Motion · Rotation, Snap, Threshold
+- Use · Time, Selection, Forms
+- Technology · Android, Layers
+
+## midnight-span
+
+**Sleep Circle Control · A range across midnight** · UI motion sets
+
+Grisha Gyulnazaryan (grisha-prof) · Swift and UIKit control
+
+[Local guide](index.html#theme/midnight-span) · [External preview](https://github.com/grisha-prof/Sleep-Circle-Control-iOS) · [Handle selection and sliding](https://github.com/grisha-prof/Sleep-Circle-Control-iOS/blob/4cf9da53d106956bfcda962ae725e9f0acc40780/CircleControl/Views/AlarmCircularSliderView.swift) · [Midnight duration calculation](https://github.com/grisha-prof/Sleep-Circle-Control-iOS/blob/4cf9da53d106956bfcda962ae725e9f0acc40780/CircleControl/Models/SleepSchedule.swift) · [Synchronized label updates](https://github.com/grisha-prof/Sleep-Circle-Control-iOS/blob/4cf9da53d106956bfcda962ae725e9f0acc40780/CircleControl/Views/SleepControlView.swift) · [Developer profile](https://github.com/grisha-prof)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Source and simulator gallery checked. No UIKit execution or calendar integration was tested.
+
+**Watch**
+
+In the simulator recording follow one handle, then check the two endpoint labels and the duration. Trace 23:30 to 07:00 in the model. Ask what happens when the two handles meet.
+
+An angular touch is matched to one endpoint. The view updates three text layers together. The model wraps an earlier wake time through midnight and treats equal endpoints as zero. The fixed 1,440-minute day leaves daylight-saving changes to a calendar-aware host.
+
+**Compare locally**
+
+Twin brackets separates two bounds. Time lens expands local detail under a pointer. Task orbit shows when two markers nearly coincide. Keep the full schedule outside the drawing, restore it on cancellation and save only an explicit commit.
+
+[21 · Twin brackets](index.html#bracket) · [4 · Time lens](index.html#timeline) · [3 · Task orbit](index.html#orbit)
+
+**Rights**
+
+Code · Unknown · no reuse license verified / Media · Unknown · simulator video, icons and screenshot
+
+A public source tree and recording do not establish permission to distribute the control or its media. Seek a grant before reuse.
+
+- Style · Minimal, Geometric
+- Input · Drag
+- Motion · Rotation, Tracking
+- Use · Time, Scheduling, Settings
+- Technology · UIKit, Layers

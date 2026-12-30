@@ -163,3 +163,13 @@ Silk distinguishes the rights to shared images from the engine. Thisissand retur
 55 scenes and 56 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 145 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/72c3d4d80ae85d3156a74109f9e38b6ee158e898) · 772526 bytes · SHA-256 `fe52984a22e7ba64fa2e04dda130e547a9b191d389a103fd4b4ae0032e97a7ea`
+
+## 117 references · Reading a moving clock
+
+[minute-assembly](THEMES.md#minute-assembly) · [painted-minute](THEMES.md#painted-minute) · [twelve-readings](THEMES.md#twelve-readings) · [form-minute](THEMES.md#form-minute) · [clock-hand-handoff](THEMES.md#clock-hand-handoff) · [midnight-span](THEMES.md#midnight-span)
+
+A kinetic array, a filmed performance and a community web port put time in different places. Sampled the moving pendulum and cellular clock on the live 12 o’clocks page. The FORM renderer prepares changing digit pairs before a tick. Android Views checks touch exploration before moving from hours to minutes. The Swift example treats equal endpoints as zero, with each day fixed at 1,440 minutes. These are code observations. No installation, assistive device, smartwatch or mobile app was tested.
+
+58 scenes and 59 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 147 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/71257aa8110c605e31baf0584c355c1f3855beec) · 786378 bytes · SHA-256 `3a950018e9c70daf784d7b38450f319a607ac4d268a19bc605e82fa7afd44efe`
