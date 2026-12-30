@@ -33,3 +33,13 @@ These entries compare a simulated crease, a spiral exhibition, a traveling paper
 16 scenes and 17 UI sets. 128 Node tests passed. Browser coverage included Chromium 33, Firefox 6, Playwright WebKit 33. Each browser checked 117 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/729b42a9a853efbf489e490eea08436a787a33a5) · 602256 bytes · SHA-256 `4529fe2a367d4bb7d4feaedb176e138cb2286c91164f47e009ba3ad32b751ad5`
+
+## 39 references · Handscrolls, line boil and drawn controls
+
+[ink-horizon](THEMES.md#ink-horizon) · [geocities-collage](THEMES.md#geocities-collage) · [wiggly-studio](THEMES.md#wiggly-studio) · [margin-choreography](THEMES.md#margin-choreography) · [sketch-controls](THEMES.md#sketch-controls) · [menu-strokes](THEMES.md#menu-strokes)
+
+Shan Shui extends a drawn horizon, Cameron’s World layers independent loops, and WigglyPaint keeps three versions of each stroke. The handscroll URL comes from the author’s illustrated repository. Live playback there remains unverified. Direct checks covered the Rough Notation circle and grouping controls, the Wired toggle by pointer and Space, and the Arrow and Squeeze icons in both directions. Chromium completed all 100 study interactions on this package. Following an interruption we retained its passing logs and ran a fresh Firefox sweep of the guide and all 100 inspector reviews. Playwright WebKit matched all 1,200 RGBA poses and 400 Atlas frames against the baseline.
+
+19 scenes and 20 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 39, Playwright WebKit 6. Each browser checked 123 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/509f54d2088255e765a987a71330e0cf6e366a59) · 613651 bytes · SHA-256 `4e2976b1c66b8e7a215613b5168720fc9519200a7d80de449656d90ad9a3dc23`

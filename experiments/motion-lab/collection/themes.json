@@ -976,6 +976,188 @@
     "reviewed": "2026-12-29"
   },
   {
+    "id": "ink-horizon",
+    "kind": "scene",
+    "title": "Shan Shui · an infinite landscape",
+    "creators": [
+      "Lingdong Huang · artist and developer"
+    ],
+    "preview": "https://lingdong-.github.io/shan-shui-inf/",
+    "previewCheck": "author-link",
+    "source": "https://github.com/LingDong-/shan-shui-inf",
+    "sourceLabel": "Project and illustrated examples",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · project code",
+      "media": "Unknown · individual outputs",
+      "scope": "The project grants an MIT license. Its noise implementation cites p5.js. Review that upstream code separately before using any part of the generator.",
+      "terms": "https://github.com/LingDong-/shan-shui-inf/blob/9f754d2b2e73495db7883d4d4055a7b0903b0454/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "ink",
+        "landscape",
+        "paper"
+      ],
+      "interaction": [
+        "scroll",
+        "automatic"
+      ],
+      "motion": [
+        "flow",
+        "growth"
+      ],
+      "use": [
+        "illustration",
+        "navigation"
+      ],
+      "technology": [
+        "svg",
+        "paths",
+        "procedural"
+      ]
+    },
+    "observe": "Follow one shoreline past a cluster of trees. Compare a small step with automatic travel and look for where the next ridge starts to enter.",
+    "mechanism": "The format of a handscroll suggests a moving frame. Seeded paths build clusters of mountains, trees and water as the window moves. Differences in line density separate near and far surfaces with very little color.",
+    "connection": "Passing coast separates near and far movement. Contour field makes a surface legible with repeated lines. Ribbon plotter makes a single line accumulate. Compare the three ways of implying a world outside the frame.",
+    "related": [
+      "vista",
+      "contours",
+      "plotter"
+    ],
+    "evidence": [
+      {
+        "label": "Artist’s description",
+        "url": "https://github.com/LingDong-/shan-shui-inf/blob/9f754d2b2e73495db7883d4d4055a7b0903b0454/README.md"
+      },
+      {
+        "label": "Scene generator",
+        "url": "https://github.com/LingDong-/shan-shui-inf/blob/9f754d2b2e73495db7883d4d4055a7b0903b0454/index.html"
+      }
+    ],
+    "reviewed": "2026-12-29"
+  },
+  {
+    "id": "geocities-collage",
+    "kind": "scene",
+    "title": "Cameron’s World",
+    "creators": [
+      "Cameron Askin · artist",
+      "Anthony Hughes · JavaScript and backend",
+      "Robin Hughes · music",
+      "GeoCities authors · archived works"
+    ],
+    "preview": "https://www.cameronsworld.net/",
+    "previewCheck": "page",
+    "source": "https://art.cameronaskin.com/",
+    "sourceLabel": "Artist portfolio",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · site",
+      "media": "Unknown · many contributors",
+      "scope": "The archive points to many independent homepages. No blanket reuse permission for the collage, loops, text or soundtrack was verified. The developer profile identifies a contributor only."
+    },
+    "tags": {
+      "style": [
+        "collage",
+        "retro",
+        "playful"
+      ],
+      "interaction": [
+        "scroll",
+        "tap",
+        "automatic"
+      ],
+      "motion": [
+        "sequence",
+        "choreography"
+      ],
+      "use": [
+        "storytelling",
+        "navigation"
+      ],
+      "technology": [
+        "animated-gif",
+        "layers-dom"
+      ]
+    },
+    "observe": "Scan one neighborhood slowly, find a small repeating movement, then try an archive link. Look for the transition to the Catscape Navigator frame.",
+    "mechanism": "Unrelated loops keep their own clocks. Stacking them into neighborhoods gives the page a second, much slower rhythm as the visitor scrolls. A familiar browser frame helps separate a departure from an in-place flourish.",
+    "connection": "Cat nap steps from sleep to alert ears and a curling tail. Pixel chapter map tracks position across sections. Finish loop marks an ending. Imagine all three moving together and decide which two should yield attention.",
+    "related": [
+      "nap",
+      "chapter",
+      "finish"
+    ],
+    "evidence": [
+      {
+        "label": "Developer credited by the site",
+        "url": "https://github.com/tony2nite"
+      }
+    ],
+    "advisory": "Many animated graphics and possible sound. Use the artist’s portfolio if you prefer a quieter entry.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "id": "wiggly-studio",
+    "kind": "scene",
+    "title": "WigglyPaint",
+    "creators": [
+      "Internet Janitor · author"
+    ],
+    "preview": "https://beyondloom.com/tools/wigglypaint.html",
+    "previewCheck": "page",
+    "source": "https://beyondloom.com/blog/onwigglypaint.html",
+    "sourceLabel": "How the author made it",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · code per creator",
+      "media": "CC0-1.0 · project assets per creator",
+      "scope": "The author lists separate code and asset licenses for the official release. The linked Decker repository is the host system. User drawings and third-party copies have their own provenance.",
+      "terms": "https://internet-janitor.itch.io/wigglypaint"
+    },
+    "tags": {
+      "style": [
+        "ink",
+        "playful",
+        "pixel"
+      ],
+      "interaction": [
+        "drag",
+        "pick"
+      ],
+      "motion": [
+        "line-boil",
+        "drawing"
+      ],
+      "use": [
+        "illustration",
+        "color"
+      ],
+      "technology": [
+        "pixel-art",
+        "layers",
+        "compositing"
+      ]
+    },
+    "observe": "Draw a closed pencil shape, stop moving and run a marker across the outline. Look for a moving edge that remains visible through the fill.",
+    "mechanism": "A stroke edits three buffers with small tool-specific differences. The display cycles through them at roughly twelve frames per second while drawing input stays responsive. Markers pass under the line art, so cleanup is part of the tool design.",
+    "connection": "Pocket loom unwinds a woven row in reverse. Two-ink press changes a pattern inside a fixed image. Flip-dot status staggers cell changes. Compare what can move without changing the meaning of a mark.",
+    "related": [
+      "loom",
+      "dither",
+      "flipdot"
+    ],
+    "evidence": [
+      {
+        "label": "Decker host system",
+        "url": "https://github.com/JohnEarnest/Decker/blob/fd5548e13d56e3c1036dc784d3026e2a66e75abb/Readme.md"
+      }
+    ],
+    "advisory": "The drawing tool can produce rapid looping motion and sound. The creator’s illustrated article explains the technique.",
+    "reviewed": "2026-12-29"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -2087,5 +2269,206 @@
     ],
     "advisory": "The preview is the creator’s illustrated walkthrough. No mobile application was installed.",
     "reviewed": "2026-12-29"
+  },
+  {
+    "id": "margin-choreography",
+    "kind": "system",
+    "title": "Rough Notation",
+    "creators": [
+      "Preet Shihn · author"
+    ],
+    "preview": "https://roughnotation.com/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/rough-stuff/rough-notation",
+    "sourceLabel": "Annotation library",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · library",
+      "media": "Unknown · site examples",
+      "scope": "The library license is explicit. Any text, page designs and dependencies used with the annotations require separate review.",
+      "terms": "https://github.com/rough-stuff/rough-notation/blob/668ba82ac89c903d6f59c9351b9b85855da9882c/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "ink",
+        "editorial"
+      ],
+      "interaction": [
+        "press"
+      ],
+      "motion": [
+        "drawing",
+        "sequence"
+      ],
+      "use": [
+        "reading",
+        "focus"
+      ],
+      "technology": [
+        "svg",
+        "layers-dom",
+        "paths"
+      ]
+    },
+    "observe": "Trigger a circle and a bracket separately. Then play the grouped annotations and follow where the next mark asks you to read.",
+    "mechanism": "Each mark sits in its own SVG beside the annotated element. A group can give the reader a deliberate sequence independent of document order. Turning animation off leaves a complete, positioned annotation.",
+    "connection": "Proof mark reads as one continuous stroke. Elastic underline hands off emphasis. Twin brackets marks the limits of a range. Compare their end states with a paragraph that has several marked phrases.",
+    "related": [
+      "proof",
+      "underline",
+      "bracket"
+    ],
+    "evidence": [
+      {
+        "label": "Grouping API",
+        "url": "https://github.com/rough-stuff/rough-notation/blob/668ba82ac89c903d6f59c9351b9b85855da9882c/README.md"
+      },
+      {
+        "label": "SVG placement",
+        "url": "https://github.com/rough-stuff/rough-notation/blob/668ba82ac89c903d6f59c9351b9b85855da9882c/src/rough-notation.ts"
+      },
+      {
+        "label": "Underlying renderer",
+        "url": "https://roughjs.com/"
+      }
+    ],
+    "reviewed": "2026-12-29",
+    "checkNote": "The Circle button drew a blue double outline. The group control highlighted the annotation-group phrase in yellow."
+  },
+  {
+    "id": "sketch-controls",
+    "kind": "system",
+    "title": "Wired Elements",
+    "creators": [
+      "Preet Shihn · author",
+      "Wired Elements contributors"
+    ],
+    "preview": "https://wiredjs.com/showcase",
+    "previewCheck": "interaction",
+    "source": "https://github.com/rough-stuff/wired-elements",
+    "sourceLabel": "Component library",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · component library",
+      "media": "Unknown · site examples",
+      "scope": "The component source carries the MIT notice. Check bundled dependencies and the content of each example separately.",
+      "terms": "https://github.com/rough-stuff/wired-elements/blob/0802655b6a0220d17e95e9d1565a7a1b10a24fef/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "ink",
+        "paper",
+        "playful"
+      ],
+      "interaction": [
+        "tap",
+        "automatic",
+        "keyboard"
+      ],
+      "motion": [
+        "tracking",
+        "rotation",
+        "orbit"
+      ],
+      "use": [
+        "forms",
+        "settings",
+        "progress"
+      ],
+      "technology": [
+        "svg",
+        "css",
+        "layers-dom"
+      ]
+    },
+    "observe": "Choose wired-toggle, click the first switch and press Space. Then choose wired-spinner. Track the center of each moving piece while ignoring the irregular outline.",
+    "mechanism": "A toggle translates its knob between stops in a short eased movement. A spinner carries a turning shape along an orbit. The irregular contour gives both the same character while the paths communicate two different states.",
+    "connection": "Rocker relay settles at a discrete choice. Detent dial adds intermediate stops. Task orbit moves several targets on a shared path. Watch how the center of mass moves in each one.",
+    "related": [
+      "rocker",
+      "detent",
+      "orbit"
+    ],
+    "evidence": [
+      {
+        "label": "Library home",
+        "url": "https://wiredjs.com/"
+      },
+      {
+        "label": "Toggle",
+        "url": "https://github.com/rough-stuff/wired-elements/blob/0802655b6a0220d17e95e9d1565a7a1b10a24fef/src/wired-toggle.ts"
+      },
+      {
+        "label": "Spinner",
+        "url": "https://github.com/rough-stuff/wired-elements/blob/0802655b6a0220d17e95e9d1565a7a1b10a24fef/src/wired-spinner.ts"
+      }
+    ],
+    "reviewed": "2026-12-29",
+    "checkNote": "In wired-toggle the first checkbox changed from off to on by pointer and back by Space. The red marker changed position on the spinner track."
+  },
+  {
+    "id": "menu-strokes",
+    "kind": "system",
+    "title": "Hamburgers · menu signals",
+    "creators": [
+      "Jonathan Suh · author"
+    ],
+    "preview": "https://jonsuh.com/hamburgers/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/jonsuh/hamburgers",
+    "sourceLabel": "Menu icon family",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · library",
+      "media": "Unknown · site content",
+      "scope": "The MIT notice applies to the library. Menu behavior, accessible state and the surrounding site remain the host’s responsibility.",
+      "terms": "https://github.com/jonsuh/hamburgers/blob/b26b25f8c70d1412a73a0bf046c980710843dfca/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "geometric",
+        "minimal"
+      ],
+      "interaction": [
+        "press"
+      ],
+      "motion": [
+        "morph",
+        "rotation",
+        "sequence"
+      ],
+      "use": [
+        "navigation",
+        "feedback"
+      ],
+      "technology": [
+        "css",
+        "layers-dom"
+      ]
+    },
+    "observe": "Click the icons under Arrow and Squeeze, then toggle each back. Watch for the moment when three lines first read as a different symbol.",
+    "mechanism": "The same three bars can suggest a direction or a close action. Arrow shortens and angles the outer bars. Squeeze first collapses the gaps and then turns the strokes into a cross. Delays change order on the return.",
+    "connection": "Stroke grammar changes the meaning of a symbol. Direction ribbon communicates the path ahead. Safety hatch separates arming from action. Compare how early the destination becomes clear in each.",
+    "related": [
+      "glyph",
+      "direction",
+      "guard"
+    ],
+    "evidence": [
+      {
+        "label": "Arrow geometry",
+        "url": "https://github.com/jonsuh/hamburgers/blob/b26b25f8c70d1412a73a0bf046c980710843dfca/_sass/hamburgers/types/_arrow.scss"
+      },
+      {
+        "label": "Squeeze timing",
+        "url": "https://github.com/jonsuh/hamburgers/blob/b26b25f8c70d1412a73a0bf046c980710843dfca/_sass/hamburgers/types/_squeeze.scss"
+      },
+      {
+        "label": "Use and accessibility",
+        "url": "https://github.com/jonsuh/hamburgers/blob/b26b25f8c70d1412a73a0bf046c980710843dfca/README.md"
+      }
+    ],
+    "reviewed": "2026-12-29",
+    "checkNote": "Clicking the Squeeze and Arrow icons changed the three bars into a cross and a left arrow. Both returned to three bars on the next click."
   }
 ]

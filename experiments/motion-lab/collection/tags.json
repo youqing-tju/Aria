@@ -5,6 +5,7 @@
     "atmospheric": "Atmospheric",
     "cinematic": "Cinematic",
     "clay": "Clay",
+    "collage": "Collage",
     "diagram": "Diagram",
     "editorial": "Editorial",
     "geometric": "Geometric",
@@ -63,6 +64,7 @@
     "illumination": "Illumination",
     "impact": "Impact",
     "inertia": "Inertia",
+    "line-boil": "Line boil",
     "magnetic": "Magnetic",
     "masking": "Masking",
     "morph": "Morph",
@@ -120,6 +122,7 @@
   },
   "technology": {
     "android": "Android",
+    "animated-gif": "Animated GIF",
     "canvas-2d": "Canvas 2D",
     "clipping": "Clipping",
     "color-mixing": "Color mixing",

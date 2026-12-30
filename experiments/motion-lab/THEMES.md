@@ -1,6 +1,6 @@
 # Theme field guide
 
-16 whole animated scenes and 17 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+19 whole animated scenes and 20 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,12 +8,12 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 17 | Playback or gesture observed | 3 |
-| Project declaration | 1 | Page or shell checked | 29 |
-| Conflicting terms | 1 | Creator link only | 1 |
+| Permissive notice or public domain dedication | 22 | Playback or gesture observed | 6 |
+| Project declaration | 1 | Page or shell checked | 31 |
+| Conflicting terms | 1 | Creator link only | 2 |
 | Copyleft | 1 |  |  |
 | Restricted or no grant | 5 |  |  |
-| Unknown | 8 |  |  |
+| Unknown | 9 |  |  |
 
 ## Animated scenes
 
@@ -35,6 +35,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [paper-equilibrium](#paper-equilibrium) | Origami Simulator | MIT · simulator code |
 | [baobab-rooms](#baobab-rooms) | UNESCO Virtual Museum of Stolen Cultural Objects | Unknown |
 | [airmail-globe](#airmail-globe) | Paper Planes | Unknown |
+| [ink-horizon](#ink-horizon) | Shan Shui · an infinite landscape | MIT · project code |
+| [geocities-collage](#geocities-collage) | Cameron’s World | Unknown · site |
+| [wiggly-studio](#wiggly-studio) | WigglyPaint | MIT · code per creator |
 
 ## UI motion sets
 
@@ -57,6 +60,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [ionic-sheets](#ionic-sheets) | Ionic · sheet and overlay gestures | MIT · framework |
 | [elastic-outlines](#elastic-outlines) | Elastic SVG Elements | Custom · no redistribution as-is |
 | [screen-bounds](#screen-bounds) | Screen Transitions · gesture ownership | MIT · transition toolkit |
+| [margin-choreography](#margin-choreography) | Rough Notation | MIT · library |
+| [sketch-controls](#sketch-controls) | Wired Elements | MIT · component library |
+| [menu-strokes](#menu-strokes) | Hamburgers · menu signals | MIT · library |
 
 ## canvas-cycle
 
@@ -623,6 +629,114 @@ The publisher’s showcase identifies Active Theory and WebGL. No reusable proje
 - Motion · Fold, Transfer, Sequence
 - Use · Communication, Transfer, Illustration
 - Technology · WebGL, Projection
+
+## ink-horizon
+
+**Shan Shui · an infinite landscape** · Animated scenes
+
+Lingdong Huang · artist and developer
+
+[Local guide](index.html#theme/ink-horizon) · [External preview](https://lingdong-.github.io/shan-shui-inf/) · [Project and illustrated examples](https://github.com/LingDong-/shan-shui-inf) · [Artist’s description](https://github.com/LingDong-/shan-shui-inf/blob/9f754d2b2e73495db7883d4d4055a7b0903b0454/README.md) · [Scene generator](https://github.com/LingDong-/shan-shui-inf/blob/9f754d2b2e73495db7883d4d4055a7b0903b0454/index.html) · [License evidence](https://github.com/LingDong-/shan-shui-inf/blob/9f754d2b2e73495db7883d4d4055a7b0903b0454/LICENSE)
+
+Reviewed 2026-12-29 UTC · Creator link checked.
+
+Preview supplied by the creator. The live page was unavailable to the text reader.
+
+**Watch**
+
+Follow one shoreline past a cluster of trees. Compare a small step with automatic travel and look for where the next ridge starts to enter.
+
+The format of a handscroll suggests a moving frame. Seeded paths build clusters of mountains, trees and water as the window moves. Differences in line density separate near and far surfaces with very little color.
+
+**Compare locally**
+
+Passing coast separates near and far movement. Contour field makes a surface legible with repeated lines. Ribbon plotter makes a single line accumulate. Compare the three ways of implying a world outside the frame.
+
+[87 · Passing coast](index.html#vista) · [89 · Contour field](index.html#contours) · [93 · Ribbon plotter](index.html#plotter)
+
+**Rights**
+
+Code · MIT · project code / Media · Unknown · individual outputs
+
+The project grants an MIT license. Its noise implementation cites p5.js. Review that upstream code separately before using any part of the generator.
+
+- Style · Ink, Landscape, Paper
+- Input · Scroll, Automatic
+- Motion · Flow, Growth
+- Use · Illustration, Navigation
+- Technology · SVG, Paths, Procedural
+
+## geocities-collage
+
+**Cameron’s World** · Animated scenes
+
+Cameron Askin · artist / Anthony Hughes · JavaScript and backend / Robin Hughes · music / GeoCities authors · archived works
+
+[Local guide](index.html#theme/geocities-collage) · [External preview](https://www.cameronsworld.net/) · [Artist portfolio](https://art.cameronaskin.com/) · [Developer credited by the site](https://github.com/tony2nite)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+Many animated graphics and possible sound. Use the artist’s portfolio if you prefer a quieter entry.
+
+**Watch**
+
+Scan one neighborhood slowly, find a small repeating movement, then try an archive link. Look for the transition to the Catscape Navigator frame.
+
+Unrelated loops keep their own clocks. Stacking them into neighborhoods gives the page a second, much slower rhythm as the visitor scrolls. A familiar browser frame helps separate a departure from an in-place flourish.
+
+**Compare locally**
+
+Cat nap steps from sleep to alert ears and a curling tail. Pixel chapter map tracks position across sections. Finish loop marks an ending. Imagine all three moving together and decide which two should yield attention.
+
+[80 · Cat nap](index.html#nap) · [45 · Pixel chapter map](index.html#chapter) · [54 · Finish loop](index.html#finish)
+
+**Rights**
+
+Code · Unknown · site / Media · Unknown · many contributors
+
+The archive points to many independent homepages. No blanket reuse permission for the collage, loops, text or soundtrack was verified. The developer profile identifies a contributor only.
+
+- Style · Collage, Retro, Playful
+- Input · Scroll, Tap, Automatic
+- Motion · Sequence, Choreography
+- Use · Storytelling, Navigation
+- Technology · Animated GIF, DOM layers
+
+## wiggly-studio
+
+**WigglyPaint** · Animated scenes
+
+Internet Janitor · author
+
+[Local guide](index.html#theme/wiggly-studio) · [External preview](https://beyondloom.com/tools/wigglypaint.html) · [How the author made it](https://beyondloom.com/blog/onwigglypaint.html) · [Decker host system](https://github.com/JohnEarnest/Decker/blob/fd5548e13d56e3c1036dc784d3026e2a66e75abb/Readme.md) · [License evidence](https://internet-janitor.itch.io/wigglypaint)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+The drawing tool can produce rapid looping motion and sound. The creator’s illustrated article explains the technique.
+
+**Watch**
+
+Draw a closed pencil shape, stop moving and run a marker across the outline. Look for a moving edge that remains visible through the fill.
+
+A stroke edits three buffers with small tool-specific differences. The display cycles through them at roughly twelve frames per second while drawing input stays responsive. Markers pass under the line art, so cleanup is part of the tool design.
+
+**Compare locally**
+
+Pocket loom unwinds a woven row in reverse. Two-ink press changes a pattern inside a fixed image. Flip-dot status staggers cell changes. Compare what can move without changing the meaning of a mark.
+
+[77 · Pocket loom](index.html#loom) · [74 · Two-ink press](index.html#dither) · [78 · Flip-dot status](index.html#flipdot)
+
+**Rights**
+
+Code · MIT · code per creator / Media · CC0-1.0 · project assets per creator
+
+The author lists separate code and asset licenses for the official release. The linked Decker repository is the host system. User drawings and third-party copies have their own provenance.
+
+- Style · Ink, Playful, Pixel
+- Input · Drag, Pick
+- Motion · Line boil, Drawing
+- Use · Illustration, Color
+- Technology · Pixel art, Layers, Compositing
 
 ## mochi-clay
 
@@ -1213,3 +1327,105 @@ The author’s library is an independent toolkit. Its MIT notice does not cover 
 - Motion · Shared element, Masking, Tracking
 - Use · Navigation, Layout
 - Technology · React Native, Layers
+
+## margin-choreography
+
+**Rough Notation** · UI motion sets
+
+Preet Shihn · author
+
+[Local guide](index.html#theme/margin-choreography) · [External preview](https://roughnotation.com/) · [Annotation library](https://github.com/rough-stuff/rough-notation) · [Grouping API](https://github.com/rough-stuff/rough-notation/blob/668ba82ac89c903d6f59c9351b9b85855da9882c/README.md) · [SVG placement](https://github.com/rough-stuff/rough-notation/blob/668ba82ac89c903d6f59c9351b9b85855da9882c/src/rough-notation.ts) · [Underlying renderer](https://roughjs.com/) · [License evidence](https://github.com/rough-stuff/rough-notation/blob/668ba82ac89c903d6f59c9351b9b85855da9882c/LICENSE)
+
+Reviewed 2026-12-29 UTC · The Circle button drew a blue double outline. The group control highlighted the annotation-group phrase in yellow.
+
+**Watch**
+
+Trigger a circle and a bracket separately. Then play the grouped annotations and follow where the next mark asks you to read.
+
+Each mark sits in its own SVG beside the annotated element. A group can give the reader a deliberate sequence independent of document order. Turning animation off leaves a complete, positioned annotation.
+
+**Compare locally**
+
+Proof mark reads as one continuous stroke. Elastic underline hands off emphasis. Twin brackets marks the limits of a range. Compare their end states with a paragraph that has several marked phrases.
+
+[61 · Proof mark](index.html#proof) · [49 · Elastic underline](index.html#underline) · [21 · Twin brackets](index.html#bracket)
+
+**Rights**
+
+Code · MIT · library / Media · Unknown · site examples
+
+The library license is explicit. Any text, page designs and dependencies used with the annotations require separate review.
+
+- Style · Ink, Editorial
+- Input · Press
+- Motion · Drawing, Sequence
+- Use · Reading, Focus
+- Technology · SVG, DOM layers, Paths
+
+## sketch-controls
+
+**Wired Elements** · UI motion sets
+
+Preet Shihn · author / Wired Elements contributors
+
+[Local guide](index.html#theme/sketch-controls) · [External preview](https://wiredjs.com/showcase) · [Component library](https://github.com/rough-stuff/wired-elements) · [Library home](https://wiredjs.com/) · [Toggle](https://github.com/rough-stuff/wired-elements/blob/0802655b6a0220d17e95e9d1565a7a1b10a24fef/src/wired-toggle.ts) · [Spinner](https://github.com/rough-stuff/wired-elements/blob/0802655b6a0220d17e95e9d1565a7a1b10a24fef/src/wired-spinner.ts) · [License evidence](https://github.com/rough-stuff/wired-elements/blob/0802655b6a0220d17e95e9d1565a7a1b10a24fef/LICENSE)
+
+Reviewed 2026-12-29 UTC · In wired-toggle the first checkbox changed from off to on by pointer and back by Space. The red marker changed position on the spinner track.
+
+**Watch**
+
+Choose wired-toggle, click the first switch and press Space. Then choose wired-spinner. Track the center of each moving piece while ignoring the irregular outline.
+
+A toggle translates its knob between stops in a short eased movement. A spinner carries a turning shape along an orbit. The irregular contour gives both the same character while the paths communicate two different states.
+
+**Compare locally**
+
+Rocker relay settles at a discrete choice. Detent dial adds intermediate stops. Task orbit moves several targets on a shared path. Watch how the center of mass moves in each one.
+
+[8 · Rocker relay](index.html#rocker) · [16 · Detent dial](index.html#detent) · [3 · Task orbit](index.html#orbit)
+
+**Rights**
+
+Code · MIT · component library / Media · Unknown · site examples
+
+The component source carries the MIT notice. Check bundled dependencies and the content of each example separately.
+
+- Style · Ink, Paper, Playful
+- Input · Tap, Automatic, Keyboard
+- Motion · Tracking, Rotation, Orbit
+- Use · Forms, Settings, Progress
+- Technology · SVG, CSS, DOM layers
+
+## menu-strokes
+
+**Hamburgers · menu signals** · UI motion sets
+
+Jonathan Suh · author
+
+[Local guide](index.html#theme/menu-strokes) · [External preview](https://jonsuh.com/hamburgers/) · [Menu icon family](https://github.com/jonsuh/hamburgers) · [Arrow geometry](https://github.com/jonsuh/hamburgers/blob/b26b25f8c70d1412a73a0bf046c980710843dfca/_sass/hamburgers/types/_arrow.scss) · [Squeeze timing](https://github.com/jonsuh/hamburgers/blob/b26b25f8c70d1412a73a0bf046c980710843dfca/_sass/hamburgers/types/_squeeze.scss) · [Use and accessibility](https://github.com/jonsuh/hamburgers/blob/b26b25f8c70d1412a73a0bf046c980710843dfca/README.md) · [License evidence](https://github.com/jonsuh/hamburgers/blob/b26b25f8c70d1412a73a0bf046c980710843dfca/LICENSE)
+
+Reviewed 2026-12-29 UTC · Clicking the Squeeze and Arrow icons changed the three bars into a cross and a left arrow. Both returned to three bars on the next click.
+
+**Watch**
+
+Click the icons under Arrow and Squeeze, then toggle each back. Watch for the moment when three lines first read as a different symbol.
+
+The same three bars can suggest a direction or a close action. Arrow shortens and angles the outer bars. Squeeze first collapses the gaps and then turns the strokes into a cross. Delays change order on the return.
+
+**Compare locally**
+
+Stroke grammar changes the meaning of a symbol. Direction ribbon communicates the path ahead. Safety hatch separates arming from action. Compare how early the destination becomes clear in each.
+
+[30 · Stroke grammar](index.html#glyph) · [44 · Direction ribbon](index.html#direction) · [12 · Safety hatch](index.html#guard)
+
+**Rights**
+
+Code · MIT · library / Media · Unknown · site content
+
+The MIT notice applies to the library. Menu behavior, accessible state and the surrounding site remain the host’s responsibility.
+
+- Style · Geometric, Minimal
+- Input · Press
+- Motion · Morph, Rotation, Sequence
+- Use · Navigation, Feedback
+- Technology · CSS, DOM layers
