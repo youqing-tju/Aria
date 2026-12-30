@@ -16,6 +16,10 @@ Use the arrow buttons, the list or a direct link. Search by name, creator, techn
 | [Pencil Task](index.html#part/pencil-task) | Scrub a pencil or eraser across one task | Boolean completed flag | Line wobble |
 | [Glass Route](index.html#part/glass-route) | Move an optical lens to a stop | Destination 0–2 | Lens power |
 | [Edit Reels](index.html#part/edit-reels) | Step back or forward through a poster edit | History index 0–4 | Full rotations |
+| [Night Jelly](index.html#part/night-jelly) | Pull an update open or fold it away | Boolean expanded state | Glow |
+| [Lace Link](index.html#part/lace-link) | Join or separate two print margins | 0–15 independent, 16–19 linked | Loose ends |
+| [Silver Pop](index.html#part/mercury-drop) | Cycle or drag to a reaction strength | 0–3 | Satellite size |
+| [Form Index](index.html#part/bauhaus-box) | Keep a cover selected across view changes | 0–3 list, 4–7 grid | Inset |
 
 **Save part** exports a self-contained HTML file of just that control with the current value and settings. Under **Reuse**, **Download JS** exports the shared runtime and the selected factory together. Each file carries the MIT notice. Multiple different downloads can share one runtime. In a checkout, load the runtime once, followed by the files for the controls you need.
 

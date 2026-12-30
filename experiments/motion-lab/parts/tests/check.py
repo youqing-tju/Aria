@@ -17,6 +17,7 @@ window.frames = [];
 window.observePartDraw = (start, end, count) => {
   frames.push([start, end, count]);
   if (frames.length > 1000) frames.shift();
+  window.checkCovers?.();
 };
 document.addEventListener("partchange", e => changes.push(e.detail));
 """
@@ -29,6 +30,10 @@ CASES = {
     "pencil-task": ("checkbox", "Read 20 pages", True),
     "glass-route": ("radio", "Cove", 1),
     "edit-reels": ("button", "Redo", 3),
+    "night-jelly": ("button", "2 updates", True),
+    "lace-link": ("button", "Link margins", 17),
+    "mercury-drop": ("button", "Boost", 1),
+    "bauhaus-box": ("button", "Grid view", 4),
 }
 
 
@@ -243,6 +248,115 @@ def fast(page, key):
             forward.press("Enter")
             back.press("Enter")
         assert value(page)==0 and page.evaluate("changes.length")==12
+    elif key == "night-jelly":
+        btn=control(page,key)
+        updates=page.locator("#mount #notices")
+        expect(updates).to_be_hidden()
+        drag(page,(179,42),(179,131),True)
+        drag(page,(189,52),(170,168))
+        assert page.evaluate("changes.length")==0
+        drag(page,(179,58),(181,123))
+        expect(btn).to_have_attribute("aria-expanded","true")
+        expect(updates.locator("li")).to_have_count(2)
+        expect(updates).to_be_visible()
+        drag(page,(185,133),(191,54),True)
+        assert value(page)
+        drag(page,(170,127),(165,55))
+        assert not value(page)
+        for _ in range(4):
+            btn.press("Enter")
+            btn.press("Escape")
+        assert not value(page) and page.evaluate("changes.length")==10
+        expect(updates).to_be_hidden()
+    elif key == "lace-link":
+        link=control(page,key)
+        def side(hand,d):
+            name=("Increase " if d>0 else "Decrease ")+hand+" margin"
+            return page.get_by_role("button",name=name,exact=True)
+        drag(page,(194,177),(194,111))
+        drag(page,(113,109),(113,109),True)
+        assert value(page)==9 and page.evaluate("changes.length")==0
+        seen=set()
+        for a in range(4):
+            for b in range(4):
+                page.evaluate("v=>{PartDesk.current.set(v)}",a+b*4)
+                link.press("Space")
+                assert value(page)==16+a
+                expect(link).to_have_attribute("aria-pressed","true")
+                seen.add(value(page))
+                link.press("Space")
+                assert value(page)==5*a
+                expect(link).to_have_attribute("aria-pressed","false")
+        assert seen==set(range(16,20)) and page.evaluate("changes.length")==32
+        link.press("Space")
+        side("right",1).press("Enter")
+        assert value(page)==19 and page.evaluate("changes.length")==33
+        for want in (18,17,16,16):
+            side("right",-1).press("Enter")
+            assert value(page)==want
+        expect(side("left",-1)).to_have_attribute("aria-disabled","true")
+        side("left",1).press("Space")
+        link.press("Space")
+        side("right",1).press("Space")
+        assert value(page)==9
+    elif key == "mercury-drop":
+        btn=control(page,key)
+        drag(page,(51,88),(300,88),True)
+        drag(page,(51,88),(347,166))
+        assert value(page)==0 and page.evaluate("changes.length")==0
+        drag(page,(50,87),(294,89))
+        assert value(page)==3
+        drag(page,(300,88),(137,88))
+        assert value(page)==1
+        for k,want in [("End",3),("ArrowRight",3),("Home",0),("ArrowLeft",0)]:
+            btn.press(k)
+            assert value(page)==want
+        for i in range(12):
+            btn.press("Space")
+            assert value(page)==(i+1)%4
+        assert page.evaluate("changes.length")==16
+    elif key == "bauhaus-box":
+        toggle=control(page,key)
+        covers=[page.get_by_role("button",name=n,exact=True)
+                for n in ("Orbit","Flight","Stairs","Echo")]
+        drag(page,(269,29),(262,112))
+        assert value(page)==0 and page.evaluate("changes.length")==0
+        page.evaluate("""() => {
+          window.checkedPairs=0;
+          window.overlaps=0;
+          window.checkCovers=()=>{
+            const items=[...PartDesk.current.host.shadowRoot.querySelectorAll('button')].slice(1);
+            const boxes=items.map(b=>b.getBoundingClientRect());
+            for (let i=1;i<boxes.length;i++) for (let j=0;j<i;j++) {
+              const a=boxes[i], b=boxes[j];
+              if (a.right>b.left && b.right>a.left && a.bottom>b.top && b.bottom>a.top) overlaps++;
+              checkedPairs++;
+            }
+          };
+        }""")
+        covers[1].press("Space")
+        for _ in range(3):
+            toggle.press("Enter")
+            toggle.press("Enter")
+        assert value(page)==1
+        toggle.press("Space")
+        assert value(page)==5
+        settle(page)
+        assert covers[0].bounding_box()["width"] < toggle.bounding_box()["width"]*1.4
+        covers[1].focus()
+        for k,want in [("ArrowDown",7),("ArrowLeft",6),("ArrowUp",4),("ArrowLeft",7)]:
+            page.keyboard.press(k)
+            assert value(page)==want
+            expect(covers[want%4]).to_be_focused()
+        toggle.press("Enter")
+        settle(page)
+        expect(covers[3]).to_have_attribute("aria-pressed","true")
+        assert covers[0].bounding_box()["width"] > toggle.bounding_box()["width"]*2
+        covers[2].click()
+        assert value(page)==2 and page.evaluate("changes.length")==14
+        settle(page)
+        assert page.evaluate("checkedPairs>18 && overlaps===0")
+        page.evaluate("window.checkCovers=null")
     else:
         raise AssertionError("Missing boundary checks " + key)
     assert_still(page)

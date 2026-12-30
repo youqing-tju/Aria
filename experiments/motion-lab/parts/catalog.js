@@ -509,6 +509,288 @@ globalThis.PartCatalog = {
       "relationship": "original",
       "creator": "Aria Motion Lab",
       "license": "MIT"
+    },
+    {
+      "no": 9,
+      "id": "night-jelly",
+      "name": "Night Jelly",
+      "kind": "Disclosure",
+      "style": "Bioluminescent",
+      "surface": [
+        "#b7ddf3",
+        "#b1a5e9"
+      ],
+      "ink": "#22254d",
+      "summary": "Pull two messages out of the midnight zone.",
+      "action": "Tap the jelly or drag down. Pull up to fold away.",
+      "keys": "Enter or Space toggles the two updates. Escape during a drag reverts it. Escape when open closes the list. Release outside to cancel.",
+      "motion": "A flexible bell rises as the header clears the text. A single bright point travels around the rim. A second, slower track tugs on the tendrils. The jelly comes to rest after both tracks settle.",
+      "contract": "One Boolean controls expansion. Opening the list does not mark messages as read. Replace the sample strings in the local news array and keep the accessible list in sync. Use a scrolling disclosure for long messages.",
+      "still": "The header, bell, chevron and list resolve together on activation. A drag still follows direct input.",
+      "tags": {
+        "style": [
+          "bioluminescent",
+          "deep-sea",
+          "character"
+        ],
+        "interaction": [
+          "pull",
+          "tap",
+          "keyboard"
+        ],
+        "motion": [
+          "phase",
+          "spring",
+          "reveal"
+        ],
+        "use": [
+          "notification",
+          "disclosure",
+          "status"
+        ],
+        "technology": [
+          "canvas",
+          "button",
+          "list"
+        ]
+      },
+      "pattern": "disclosure",
+      "labels": [
+        "Folded",
+        "Expanded"
+      ],
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Primary explanation read",
+        "scope": "MBARI publishes a copyright notice. Permission for its imagery is unverified. Link only.",
+        "name": "Deep-sea crown jelly",
+        "creator": "Monterey Bay Aquarium Research Institute",
+        "url": "https://www.mbari.org/animal/deep-sea-crown-jelly/",
+        "relation": "Biological inspiration",
+        "note": "The animal account describes a rotating blue alarm signal. This imagined, softly lit messenger borrows the idea of traveling light, with its own shapes, colors and timing."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
+    },
+    {
+      "no": 10,
+      "id": "lace-link",
+      "name": "Lace Link",
+      "kind": "Linked inputs",
+      "style": "Needlework",
+      "surface": [
+        "#ffe1b9",
+        "#df9f92"
+      ],
+      "ink": "#542244",
+      "summary": "Stitch two print margins together.",
+      "action": "Link the sides, then try a plus or minus key.",
+      "keys": "Space or Enter joins the margins at the left value, then separates them without losing the shared setting. Tab moves between the link and four step buttons. Release outside or press Escape during a press to cancel.",
+      "motion": "Pairs of stranded threads reach across brass eyes on a twill ground. Staggered crossings join two number tapes. Each window shifts by a physical length, independent of the time it takes the seam to close.",
+      "contract": "Each side has four steps of 2, 4, 6 and 8 mm. For independent zero-based indices use left + 4 × right. Linked values use 16 + the shared index. Linking copies the left margin to the right. Save both dimensions atomically. The cloth never changes a document itself.",
+      "still": "The seam, numbers, pressed state and available steps change together.",
+      "tags": {
+        "style": [
+          "textile",
+          "needlework",
+          "tactile"
+        ],
+        "interaction": [
+          "tap",
+          "press",
+          "keyboard"
+        ],
+        "motion": [
+          "stitch",
+          "coupling",
+          "stagger"
+        ],
+        "use": [
+          "layout",
+          "stepper",
+          "link"
+        ],
+        "technology": [
+          "canvas",
+          "button",
+          "live-region"
+        ]
+      },
+      "pattern": "button",
+      "labels": [
+        "2 / 2 mm",
+        "4 / 2 mm",
+        "6 / 2 mm",
+        "8 / 2 mm",
+        "2 / 4 mm",
+        "4 / 4 mm",
+        "6 / 4 mm",
+        "8 / 4 mm",
+        "2 / 6 mm",
+        "4 / 6 mm",
+        "6 / 6 mm",
+        "8 / 6 mm",
+        "2 / 8 mm",
+        "4 / 8 mm",
+        "6 / 8 mm",
+        "8 / 8 mm",
+        "Both 2 mm",
+        "Both 4 mm",
+        "Both 6 mm",
+        "Both 8 mm"
+      ],
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Primary explanation read",
+        "scope": "The school restricts reproduction. No part of the site, instructions or diagrams is bundled.",
+        "name": "Laced herringbone stitch",
+        "creator": "Royal School of Needlework · RSN Stitch Bank",
+        "url": "https://rsnstitchbank.org/stitch/laced-herringbone-stitch",
+        "relation": "Textile reference",
+        "terms": "https://rsnstitchbank.org/terms/",
+        "note": "A second thread accenting crossings suggested a visual link. The moving cords, three knots and margin drums are original UI symbols. This is not a sewing guide."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
+    },
+    {
+      "no": 11,
+      "id": "mercury-drop",
+      "name": "Silver Pop",
+      "kind": "Reaction",
+      "style": "Liquid metal",
+      "surface": [
+        "#c9d5ff",
+        "#f0c2fa"
+      ],
+      "ink": "#302254",
+      "summary": "Break a chrome drop into two, then let it heal.",
+      "action": "Tap to cycle through boosts or drag to a notch.",
+      "keys": "Space or Enter cycles from off through three and back. Left and Right move one level. Home and End reach the limits. Press Escape during a drag or release outside the frame to discard a preview.",
+      "motion": "Two weighted centers move at different speeds. Along each vertical slice the combined field decreases with height. Bisection finds the silver edge. Separate bands of reflected light bend around the lobes as they part and meet.",
+      "contract": "An integer from 0 through 3 is a reaction level. Use 0 to withdraw it. The callback fires only after release or a command, so a host can change a local preference without transmitting intermediate boosts.",
+      "still": "Both drops arrive together and the text and notches report the same level. Direct dragging stays available.",
+      "tags": {
+        "style": [
+          "chrome",
+          "liquid",
+          "iridescent"
+        ],
+        "interaction": [
+          "tap",
+          "drag",
+          "keyboard"
+        ],
+        "motion": [
+          "metaball",
+          "reflection",
+          "spring"
+        ],
+        "use": [
+          "reaction",
+          "feedback",
+          "intensity"
+        ],
+        "technology": [
+          "canvas",
+          "button",
+          "live-region"
+        ]
+      },
+      "pattern": "button",
+      "labels": [
+        "Off",
+        "One",
+        "Two",
+        "Three"
+      ],
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Read the article and the pinned companion README",
+        "scope": "The author's companion repository grants MIT terms for its software. Article and illustration rights are separate. No upstream code or assets included.",
+        "name": "Metaballs and Marching Squares",
+        "creator": "Jamie Wong",
+        "url": "https://jamie-wong.com/2014/08/19/metaballs-and-marching-squares/",
+        "source": "https://github.com/jlfwong/metaballs/blob/2caead5e5d9363ebba518529dd80dbc25b07d3da/README.md",
+        "terms": "https://github.com/jlfwong/metaballs/blob/2caead5e5d9363ebba518529dd80dbc25b07d3da/README.md",
+        "relation": "Field geometry",
+        "note": "Wong explains a general contouring method. The centers here share an axis, so the original implementation can solve a single height per column without a grid of cases."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
+    },
+    {
+      "no": 12,
+      "id": "bauhaus-box",
+      "name": "Form Index",
+      "kind": "View toggle",
+      "style": "Geometric print",
+      "surface": [
+        "#efd888",
+        "#e4b385"
+      ],
+      "ink": "#342018",
+      "summary": "One collection in two layouts. Keep your place.",
+      "action": "Select a print, then switch between list and grid.",
+      "keys": "Tab to Grid view and toggle with Space or Enter. Tab to a cover and activate it, or follow the arrow keys through the artwork. Up and Down jump a row in the current layout. A canceled press keeps the selection.",
+      "motion": "The same four covers change bounds between an index and a contact sheet. Each pair separates horizontally before using the full row height. The two rows move at slightly different rates and retain momentum through a reversal. Each real button tracks its cover.",
+      "contract": "Value 0–3 selects an item in the list. Add 4 for grid mode. Changing the layout preserves the low two bits. Replace the sample ordering with stable document IDs before storing a selection.",
+      "still": "The layout and hit targets change together without an intermediate arrangement. The selected cover keeps its check.",
+      "tags": {
+        "style": [
+          "geometric",
+          "print",
+          "bauhaus"
+        ],
+        "interaction": [
+          "tap",
+          "press",
+          "keyboard"
+        ],
+        "motion": [
+          "layout",
+          "shared-element",
+          "stagger"
+        ],
+        "use": [
+          "layout",
+          "selection",
+          "view"
+        ],
+        "technology": [
+          "canvas",
+          "button",
+          "live-region"
+        ]
+      },
+      "pattern": "button",
+      "labels": [
+        "List · Orbit",
+        "List · Flight",
+        "List · Stairs",
+        "List · Echo",
+        "Grid · Orbit",
+        "Grid · Flight",
+        "Grid · Stairs",
+        "Grid · Echo"
+      ],
+      "reference": {
+        "checked": "2026-12-30",
+        "verification": "Read the article and its license footer",
+        "scope": "The article footer lists CC BY 3.0 for content and Apache 2.0 for code examples, subject to its exceptions. Only the concept is referenced here.",
+        "name": "FLIP Your Animations",
+        "creator": "Paul Lewis · Aerotwist",
+        "url": "https://aerotwist.com/blog/flip-your-animations/",
+        "terms": "https://aerotwist.com/blog/flip-your-animations/",
+        "relation": "Layout technique",
+        "note": "Lewis describes working from first and last boxes. This control calculates both from its own small grid, draws original posters and moves the semantic hit targets without measuring the page."
+      },
+      "relationship": "original",
+      "creator": "Aria Motion Lab",
+      "license": "MIT"
     }
   ],
   "guidance": {
@@ -546,6 +828,11 @@ globalThis.PartCatalog = {
         "title": "Radio Group Pattern",
         "url": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/",
         "source": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/radio/radio-group-pattern.html"
+      },
+      "disclosure": {
+        "title": "Disclosure Pattern",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
+        "source": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/disclosure/disclosure-pattern.html"
       }
     }
   }

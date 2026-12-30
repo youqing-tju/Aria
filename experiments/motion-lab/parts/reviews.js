@@ -375,5 +375,193 @@ globalThis.PartReviews = {
       "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
       "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
     }
+  },
+  "night-jelly": {
+    "visual": {
+      "score": 9,
+      "note": "A luminous rim and short strands give the messenger a character of its own. Some small lights merge at thumbnail size."
+    },
+    "motion": {
+      "score": 9,
+      "note": "The lifted bell leads the last sway of the strands while the second message follows the first. The rim pulse is easiest to see at half speed."
+    },
+    "interaction": {
+      "score": 8,
+      "note": "Pulling, tapping and pressing Escape all have clear endpoints. Two short updates fit well, while longer lines would need a different panel."
+    },
+    "performance": {
+      "score": 8,
+      "note": "Median first draw 1 ms, draw P95 0.8 ms and gap P95 23.6 ms. The largest trial gap P95 was 26.9 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        2.2,
+        1,
+        23.6,
+        52
+      ],
+      [
+        1,
+        0.8,
+        20,
+        55
+      ],
+      [
+        0.7,
+        0.4,
+        26.9,
+        53
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on 2 updates · 1360 × 960 · 1×",
+    "record": "evidence/signals.json",
+    "checks": {
+      "behavior": "Checked drag in both directions, canceled pulls from both states, off-panel release and four open and Escape cycles.",
+      "accessibility": "A named button reports expansion and controls a two-item list. Its state and list visibility were tested. Screen-reader delivery is unverified.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
+  },
+  "lace-link": {
+    "visual": {
+      "score": 9,
+      "note": "The fabric, crossed fibers and brass eyes make the link visible at either end of the control. The small millimeter labels need a full-size view."
+    },
+    "motion": {
+      "score": 8,
+      "note": "The tape rolls while the three knots arrive in sequence. A one-step adjustment leaves the stitch path still, making that action less prominent."
+    },
+    "interaction": {
+      "score": 9,
+      "note": "Either side can lead once the link is closed. Limits retain focus. Joining different values always copies the left one, a choice worth explaining to users."
+    },
+    "performance": {
+      "score": 9,
+      "note": "Median first draw 0.8 ms, draw P95 0.7 ms and gap P95 17.6 ms. The largest trial gap P95 was 21.9 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        1.2,
+        0.3,
+        16.9,
+        42
+      ],
+      [
+        0.8,
+        0.7,
+        21.9,
+        42
+      ],
+      [
+        0.6,
+        0.8,
+        17.6,
+        42
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on Link margins · 1360 × 960 · 1×",
+    "record": "evidence/signals.json",
+    "checks": {
+      "behavior": "All sixteen loose settings joined and separated consistently. Both linked limits, canceled presses and independent stepping were checked.",
+      "accessibility": "A pressed state identifies the link. Four named step buttons expose their limits and a live output describes both sizes. No speech test was performed.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
+  },
+  "mercury-drop": {
+    "visual": {
+      "score": 9,
+      "note": "Bands of light bend through a silver neck and continue onto the satellite. The polished body can distract from the smaller notch indicators."
+    },
+    "motion": {
+      "score": 9,
+      "note": "Even a single step stretches, splits and reunites the drop. A fast run through several levels can outrun the smaller lobe."
+    },
+    "interaction": {
+      "score": 8,
+      "note": "Taps cycle while dragging, arrows and end keys offer precision. A tap on a distant notch still advances one step, which can surprise first-time users."
+    },
+    "performance": {
+      "score": 9,
+      "note": "Median first draw 1.9 ms, draw P95 0.5 ms and gap P95 19.6 ms. The largest trial gap P95 was 19.8 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        1.9,
+        0.5,
+        19.6,
+        70
+      ],
+      [
+        1.8,
+        0.5,
+        19.8,
+        68
+      ],
+      [
+        16.4,
+        0.5,
+        18.7,
+        69
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on Boost · 1360 × 960 · 1×",
+    "record": "evidence/signals.json",
+    "checks": {
+      "behavior": "Checked the endpoints and their blocked steps, both drag directions, two cancellation paths and twelve rapid activations.",
+      "accessibility": "A button announces the current boost via a live output. Direct dragging has keyboard and single-tap equivalents. Speech output remains unverified.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
+  },
+  "bauhaus-box": {
+    "visual": {
+      "score": 8,
+      "note": "Four distinct marks survive the change from a numbered index to a color-blocked grid. Numbers disappear in the tighter format."
+    },
+    "motion": {
+      "score": 9,
+      "note": "The rows contract sideways before expanding vertically. Staggering makes the identity transfer legible, with a brief open space between the covers."
+    },
+    "interaction": {
+      "score": 9,
+      "note": "The chosen cover and keyboard navigation survive a layout change. Four small hit targets stay distinct throughout. This geometry is specific to four covers."
+    },
+    "performance": {
+      "score": 8,
+      "note": "Median first draw 1.9 ms, draw P95 1 ms and gap P95 22.1 ms. The largest trial gap P95 was 33.4 ms. No additional draws in the 250 ms idle or simulated pagehide windows."
+    },
+    "trials": [
+      [
+        1,
+        1,
+        22.1,
+        42
+      ],
+      [
+        12.2,
+        3.7,
+        33.4,
+        39
+      ],
+      [
+        1.9,
+        0.9,
+        17.8,
+        41
+      ]
+    ],
+    "engine": "Headless Chromium 152.0.7977.0",
+    "protocol": "Three trials · Enter on Grid view · 1360 × 960 · 1×",
+    "record": "evidence/signals.json",
+    "checks": {
+      "behavior": "Tested selection, six immediate toggles, grid arrow jumps and a return to list view. The moving button rectangles were compared at every observed frame for overlap.",
+      "accessibility": "Toggle state, individual pressed states and arrow focus are exposed independently of the art. Assistive-technology behavior has not been verified.",
+      "integration": "Verified a single-file export and two mounted copies with disposal in a test host. Native integration remains unverified.",
+      "rights": "Original MIT implementation. The design references are linked separately. No external code, images, sound or fonts are bundled."
+    }
   }
 };

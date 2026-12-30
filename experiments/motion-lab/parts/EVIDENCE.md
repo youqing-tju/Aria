@@ -56,3 +56,18 @@ Chromium axe-core 4.14.1 reported no violations in the four review states, open 
 A strict keyboard lookup found two controls named Undo. Filter buttons now announce their purpose and the browser test requires both names. WebKit produced 12 differing color channels along a stroked tape edge. A narrow filled band now follows the common tangent between the reels. Four alternating normal and reduced trials matched exactly. Six poses per new command were inspected at half speed, with a fresh sequence for the corrected tape.
 
 The reviewed 135,871-byte HTML had SHA-256 `df581d6bb68fd0ea6733495b7335d1fe8ca651934fbbf9112ff9582eb38653ef`. Chromium 152.0.7977.0, Firefox 153.0 and Playwright WebKit 26.5 each passed pointer, keyboard, touch, identical normal and reduced PNG endpoints, idle and synthetic pagehide checks for all four additions. Each engine tested the four HTML exports, eight coexisting instances from the JS downloads, disposal and layouts from 320 to 1240 CSS pixels. The tag, sort, threshold, empty-state and history checks spanned eight parts. Chromium also exercised each addition through the source index and matched the full packed catalog and reviews. No unexpected requests or page errors were observed. Chromium axe-core 4.14.1 reported no violations in these four review states and dark touch credits. Color contrast was inconclusive. Assistive technology and native performance remain unverified.
+
+## Parts 9–12 · Luminous notices, linked margins, liquid reactions and changing grids
+
+[Raw samples](evidence/signals.json) · [Parent revision](https://github.com/youqing-tju/Aria/commit/020221c5fdc51c562f0e477c8e001fb38b4cd06f)
+
+| ID | Command | First draw median | Draw P95 median | Gap P95 median | Boundary observed |
+| --- | --- | ---: | ---: | ---: | --- |
+| night-jelly | Enter on 2 updates | 1.0 ms | 0.8 ms | 23.6 ms | Two-way pulls, Escape while dragging and repeated dismissal |
+| lace-link | Enter on Link margins | 0.8 ms | 0.7 ms | 17.6 ms | Sixteen input pairs, four linked values, disabled steps and cancellation |
+| mercury-drop | Enter on Boost | 1.9 ms | 0.5 ms | 19.6 ms | Two-way drag, cancel, keyboard limits and twelve taps on Space |
+| bauhaus-box | Enter on Grid view | 1.9 ms | 1.0 ms | 22.1 ms | Reversals, selection, arrow focus and per-frame button intersections |
+
+The first six-pose contact sheet showed cover labels passing under neighboring cards and a drop that hardly separated on a one-step command. The final geometry contracts each pair horizontally before expanding it vertically. A frame callback checks every pair of cover hit rectangles during selection and layout changes. The second liquid center now trails far enough for a visible split on a single step. Six new poses of each changed part were inspected at half speed.
+
+The reviewed 175,715-byte HTML had SHA-256 `c5532251570922eeecd7c3a17bdade2c9149f841a3416e1647f3106730c77d0e`. Chromium 152.0.7977.0, Firefox 153.0 and Playwright WebKit 26.5 exercised the four new controls by pointer, keyboard and touch, compared exact normal and reduced endpoints, checked idle and simulated suspension, and opened every new HTML download. Each engine mounted and disposed eight instances from four exported scripts. The twelve-part search, tag filters, independent rating sorts and thresholds, history, empty result and widths from 320 to 1240 CSS pixels passed. Chromium also checked all four new keyboard actions through the source index and matched all twelve records and reviews. The runs observed no unexpected requests or page errors. Chromium axe-core 4.14.1 found no violations in the four new review states and dark touch credits. Color contrast was inconclusive. No screen reader or native host was tested.
