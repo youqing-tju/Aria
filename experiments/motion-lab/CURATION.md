@@ -213,3 +213,13 @@ Scrubbed the original MBTA chart from 6:00 am to 10:10 am and back. Chose two pr
 67 scenes and 68 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 151 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/7a8d5a24b45fcdb3895baaa8609bd69bb3fdefa2) · 831200 bytes · SHA-256 `efae0be700541022d63dccfa46ac36d18678e7841ef9b95d4b0e5383155ad787`
+
+## 141 references · Where a fold becomes a control
+
+[paper-village](THEMES.md#paper-village) · [cover-page](THEMES.md#cover-page) · [resize-walk](THEMES.md#resize-walk) · [sidebar-pleats](THEMES.md#sidebar-pleats) · [receipt-fold](THEMES.md#receipt-fold) · [pleat-vocabulary](THEMES.md#pleat-vocabulary)
+
+Dragged the paper village open and shut and checked how it settled after a short tug. Reversed a drag on the HELLO panel of the author-linked OriDomi demo. The guide points to its current destination. The book archive distinguishes a rigid cover from a soft leaf and identifies its page script as GPL-2.0-or-later. The ZURB width intervals were checked in Sass. The original book, window resize demo and two iOS components were not run.
+
+70 scenes and 71 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 152 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/c092e379c5df448e6be0891caf1edafd8ee62436) · 845372 bytes · SHA-256 `046e41a97396c55c955f54679c627f55ae191b4cc4efc5b0ab2c7f0ebaa19167`

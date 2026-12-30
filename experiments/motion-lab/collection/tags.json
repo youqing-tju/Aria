@@ -38,6 +38,7 @@
     "pick": "Pick",
     "press": "Press",
     "pull": "Pull",
+    "resize": "Resize",
     "rotate": "Rotate",
     "scroll": "Scroll",
     "scrub": "Scrub",

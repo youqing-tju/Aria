@@ -1,6 +1,6 @@
 # Theme field guide
 
-67 whole animated scenes and 68 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+70 whole animated scenes and 71 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,12 +8,12 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 69 | Playback or gesture observed | 36 |
-| Project declaration | 5 | Page or shell checked | 97 |
+| Permissive notice or public domain dedication | 72 | Playback or gesture observed | 38 |
+| Project declaration | 5 | Page or shell checked | 101 |
 | Conflicting terms | 3 | Creator link only | 2 |
-| Copyleft | 8 |  |  |
+| Copyleft | 9 |  |  |
 | Restricted or no grant | 17 |  |  |
-| Unknown | 33 |  |  |
+| Unknown | 35 |  |  |
 
 ## Animated scenes
 
@@ -86,6 +86,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [train-slice](#train-slice) | Visualizing MBTA Data · Draw a morning from a line | MIT · JavaScript and Less files only |
 | [author-archipelago](#author-archipelago) | An Ocean of Books · Find a book by its neighbors | Unknown · application implementation |
 | [projection-graticule](#projection-graticule) | Map Projection Transitions · Bend a familiar coast | Unknown · Davies’s implementation |
+| [paper-village](#paper-village) | Pop-up card · Raise a village with one cover | Unknown · page and example code |
+| [cover-page](#cover-page) | 20 Things I Learned · Two weights of paper | GPL-2.0-or-later · inspected 2011 page-turn script |
+| [resize-walk](#resize-walk) | CSS Flipbook · Walk by resizing a window | Unknown · Sass and generated CSS |
 
 ## UI motion sets
 
@@ -159,6 +162,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [two-track-flight](#two-track-flight) | OpenLayers · Change distance without losing the destination | BSD-2-Clause · OpenLayers |
 | [taxi-traces](#taxi-traces) | TripsLayer · Give a route a short memory | MIT · reviewed deck.gl code |
 | [sunburst-return](#sunburst-return) | Zoomable sunburst · A center that takes you back | ISC · Notebook Kit source tree |
+| [sidebar-pleats](#sidebar-pleats) | PaperFold · A drawer becomes a live panel | MIT · PaperFold source |
+| [receipt-fold](#receipt-fold) | FoldingCell · Unpack a row in stages | MIT · iOS library |
+| [pleat-vocabulary](#pleat-vocabulary) | OriDomi · One surface, several fold patterns | MIT · OriDomi library |
 
 ## canvas-cycle
 
@@ -2539,6 +2545,112 @@ Davies credits an earlier Bostock example. Its published gist names GPL-3.0. Tha
 - Motion · Projection, Morph, Distortion
 - Use · Comparison, Data
 - Technology · Canvas 2D
+
+## paper-village
+
+**Pop-up card · Raise a village with one cover** · Animated scenes
+
+Carmen Ansio · interactive card, illustration and process notes
+
+[Local guide](index.html#theme/paper-village) · [External preview](https://www.carmenansio.com/lab/popup-card/) · [Designer’s interactive lab](https://www.carmenansio.com/lab/) · [Creator’s site](https://www.carmenansio.com/) · [Creator profile without a project grant](https://github.com/CarmenAnsio)
+
+Reviewed 2026-12-30 UTC · Dragged the cover open, moved sideways across the illustrated layers and dragged back to close. The control changed from Open to Close and back. A short tug left it closed.
+
+**Watch**
+
+Lift the green cover, move sideways and compare the tree with the hill behind it. Drag down to close. Repeat with a tiny upward tug. Look for how quickly a doubtful gesture returns to the cover.
+
+The cover supplies a shared opening fraction. Crops of a single SVG stand at different depths, with later starts for some hinges. Release velocity helps choose which end a spring will reach. Once open, the gaps between planes turn a slight pointer move into parallax.
+
+**Compare locally**
+
+Scissor lift raises a surface without changing bar length. Origami heart separates the arrival of two wings. Sunroom desk uses shadows to describe depth. Compare how much of the effect survives with the background still.
+
+[71 · Scissor lift](index.html#lift) · [15 · Origami heart](index.html#heart) · [86 · Sunroom desk](index.html#sunroom)
+
+**Rights**
+
+Code · Unknown · page and example code / Media · Unknown · card design, illustrations and writing
+
+The designer explains the drawing and the spring in a public article. No independent reuse grant was verified for the code or the village. The linked GitHub profile identifies the creator only.
+
+- Style · Paper, Playful, Landscape
+- Input · Drag, Flick, Hover
+- Motion · Fold, Elastic, Parallax
+- Use · Illustration, Storytelling
+- Technology · CSS, SVG, Layers
+
+## cover-page
+
+**20 Things I Learned · Two weights of paper** · Animated scenes
+
+Google Chrome team · writing / Fi · development with Google / Christoph Niemann · illustration / Hakim El Hattab · technical case study
+
+[Local guide](index.html#theme/cover-page) · [External preview](https://experiments.withgoogle.com/20-things-i-learned) · [Google’s release account](https://developers.googleblog.com/now-open-source-20-things-i-learned-about-browsers-and-the-web/) · [Original writing and illustration credits](https://developers.googleblog.com/html5-browsers-and-books-twenty-years-later/) · [Original project archive](https://code.google.com/archive/p/20thingsilearned/source) · [Page mechanics by Hakim El Hattab](https://web.dev/case-studies/20things-pageflip) · [Archived GPL text](https://github.com/Celestinedec/20thingsilearned/blob/eedb139a30cf5906aeb6d566aeda09c4add45879/gpl-2.0.txt) · [License evidence](https://github.com/Celestinedec/20thingsilearned/blob/eedb139a30cf5906aeb6d566aeda09c4add45879/war/js/twentythings.pageflip.js)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Historical reference. The preview is Google’s experiment record. The archived implementation and case study were reviewed without launching the legacy application.
+
+**Watch**
+
+Compare the illustrated cover with an interior leaf in the technical account. Find the part that bends and the part of the paragraph that can stay real, selectable text. Consider what a reader sees after abandoning a turn midway.
+
+The book draws a rigid cover from a texture and uses a procedural curl for an inside sheet. The document retains the readable page beneath a temporary canvas. Changing the apparent stiffness tells a reader when they are crossing the boundary of the book.
+
+**Compare locally**
+
+Layer peel follows a flexible edge. Hinge tile turns a rigid face. Pendulum bookmark leaves a small moving reminder of the previous page. Compare a change of material with a change of location.
+
+[29 · Layer peel](index.html#peel) · [25 · Hinge tile](index.html#hinge) · [47 · Pendulum bookmark](index.html#pendulum)
+
+**Rights**
+
+Code · GPL-2.0-or-later · inspected 2011 page-turn script / Media · No equivalent grant assumed for book text or drawings
+
+Google announced the code release. The archived script names GPL version 2 or later in its own header. The GitHub copy is an export of the old Google Code project. The web.dev tutorial and illustrations require separate checks.
+
+- Style · Paper, Editorial
+- Input · Drag, Pick
+- Motion · Fold, Drawing, Masking
+- Use · Reading, Storytelling
+- Technology · Canvas 2D, DOM layers
+
+## resize-walk
+
+**CSS Flipbook · Walk by resizing a window** · Animated scenes
+
+ZURB · design and engineering team / Danny Codella · launch article
+
+[Local guide](index.html#theme/resize-walk) · [External preview](https://zurb.com/blog/make-a-flipbook-with-pure-css) · [ZURB walking example](https://github.com/zurb/css-flip-book) · [Width thresholds and final blank frame](https://github.com/zurb/css-flip-book/blob/bef6836d863f91c105105b6691c0a7a0d569c875/scss/_flip.scss) · [Repeating scenery](https://github.com/zurb/css-flip-book/blob/bef6836d863f91c105105b6691c0a7a0d569c875/scss/_custom.scss) · [Resize instructions](https://github.com/zurb/css-flip-book/blob/bef6836d863f91c105105b6691c0a7a0d569c875/README.md)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Historical example. The studio article and Sass were checked. The older Playground demonstration was not verified in motion. Five pixels is a spacing interval, not a frame rate.
+
+**Watch**
+
+Read the launch example as a flipbook driven by the window edge. Consider widening by several steps, holding still and narrowing again. Compare the last planted foot on the way out with the first one on the way back.
+
+Sass generates increasing width thresholds. Every five CSS pixels selects another image from a 48-frame walk. The figure stays at the bottom right while a repeating background supplies a ground line. A finite range of repeated steps ends with an empty frame.
+
+**Compare locally**
+
+Wind-up walker keeps a foot planted. Isometric week changes several shapes under a fixed camera. Alphabet rail maps continuous movement to discrete sections. Compare which variable should advance a frame and which should stay still.
+
+[98 · Wind-up walker](index.html#walker) · [79 · Isometric week](index.html#voxel) · [48 · Alphabet rail](index.html#alphabet)
+
+**Rights**
+
+Code · Unknown · Sass and generated CSS / Media · No reuse grant verified for the walk cycle, backdrop or type
+
+The studio published its example and build instructions. Public downloads and a link to the source do not establish redistribution terms for the code or the artwork.
+
+- Style · Playful, Retro
+- Input · Resize, Scrub
+- Motion · Sequence, Displacement
+- Use · Illustration, Playback
+- Technology · CSS
 
 ## mochi-clay
 
@@ -4929,3 +5041,111 @@ The pinned example sits in Observable’s ISC-licensed repository. D3 hierarchy 
 - Motion · Zoom, Reflow, Rotation
 - Use · Navigation, Grouping
 - Technology · SVG, D3
+
+## sidebar-pleats
+
+**PaperFold · A drawer becomes a live panel** · UI motion sets
+
+Muh Hon Cheng · PaperFold for iOS
+
+[Local guide](index.html#theme/sidebar-pleats) · [External preview](https://github.com/honcheng/PaperFold-for-iOS) · [Gesture and panel state handling](https://github.com/honcheng/PaperFold-for-iOS/blob/e0d9b11fea910f6a05919806b3338af334b74ec5/PaperFold/PaperFold/PaperFold/PaperFoldView.m) · [Snapshot and content visibility](https://github.com/honcheng/PaperFold-for-iOS/blob/e0d9b11fea910f6a05919806b3338af334b74ec5/PaperFold/PaperFold/PaperFold/FoldView.m) · [Multiple folds and pull factor](https://github.com/honcheng/PaperFold-for-iOS/blob/e0d9b11fea910f6a05919806b3338af334b74ec5/PaperFold/PaperFold/PaperFold/MultiFoldView.m) · [Author and package terms](https://github.com/honcheng/PaperFold-for-iOS/blob/e0d9b11fea910f6a05919806b3338af334b74ec5/PaperFold.podspec) · [License evidence](https://github.com/honcheng/PaperFold-for-iOS/blob/e0d9b11fea910f6a05919806b3338af334b74ec5/LICENSE.md)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Read the iOS code and example page. The device and gesture handoff were not tested. Avoid capturing private panel contents for a decorative transition.
+
+**Watch**
+
+Compare the left and right drawers in the animated examples. Follow one row of the hidden view across a crease. Look for the instant the surface would have to accept its own scroll gesture again.
+
+The control takes an image of the side view for the transition. Slices rotate into folds as the central content moves. At the open endpoint the temporary surfaces can disappear and the original panel becomes visible. The switch matters when the panel has live content.
+
+**Compare locally**
+
+Edge pocket turns a narrow grip into rows. Privacy zip opens one tooth at a time. Archive slot waits until the page clears the rim to update its count. Compare the visible endpoint with the moment an action can take effect.
+
+[6 · Edge pocket](index.html#pocket) · [9 · Privacy zip](index.html#zip) · [41 · Archive slot](index.html#archive)
+
+**Rights**
+
+Code · MIT · PaperFold source / Media · Demo screenshots, maps and embedded data need separate review
+
+The software carries an MIT notice. Keep the notice if reusing it. Map imagery and details captured inside a folded view may have different rights.
+
+- Style · Paper, Mechanical
+- Input · Drag, Pull
+- Motion · Fold, Tracking, Reveal
+- Use · Navigation, Layout
+- Technology · UIKit, Layers
+
+## receipt-fold
+
+**FoldingCell · Unpack a row in stages** · UI motion sets
+
+Ramotion · iOS component / Juri Vasylenko · credited package author
+
+[Local guide](index.html#theme/receipt-fold) · [External preview](https://github.com/Ramotion/folding-cell) · [Swift implementation](https://github.com/Ramotion/folding-cell/blob/620eda3030ff2f50a97288498482c7d577ab9594/FoldingCell/FoldingCell/FoldingCell.swift) · [Package author](https://github.com/Ramotion/folding-cell/blob/620eda3030ff2f50a97288498482c7d577ab9594/FoldingCell.podspec) · [Timing guidance and credit request](https://github.com/Ramotion/folding-cell/blob/620eda3030ff2f50a97288498482c7d577ab9594/README.md) · [Companion Android component](https://github.com/Ramotion/folding-cell-android) · [License evidence](https://github.com/Ramotion/folding-cell/blob/620eda3030ff2f50a97288498482c7d577ab9594/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The iOS source and examples were inspected. No native app was built. Check row reuse and interrupted updates before exposing live controls inside a folding list.
+
+**Watch**
+
+Follow the bottom edge as a compact row opens. Look at the top summary and the row below it in turn. On the way back, watch which piece must disappear first to avoid a visible jump.
+
+A tall detail view is sampled in horizontal bands. The first pair follows the summary height. Following pieces rotate with their own delays. Closing uses reversed pieces and durations. The surrounding list still has to allocate the correct height throughout.
+
+**Compare locally**
+
+Reflow receipt introduces lines before the final total. Tear ticket changes the edge while keeping a readable part in place. Bento resize adjusts how much detail can fit. Compare a row’s layout height with the area the user can actually read.
+
+[38 · Reflow receipt](index.html#receipt) · [13 · Tear ticket](index.html#ticket) · [37 · Bento resize](index.html#bento)
+
+**Rights**
+
+Code · MIT · iOS library / Media · Demo artwork and product branding have separate rights
+
+The MIT license requires its notice. The README also asks adopters for credit and a backlink. The Android sibling is a separate project.
+
+- Style · Paper, Geometric
+- Input · Tap
+- Motion · Fold, Sequence, Reflow
+- Use · Layout, Grouping
+- Technology · UIKit, Layers
+
+## pleat-vocabulary
+
+**OriDomi · One surface, several fold patterns** · UI motion sets
+
+Dan Motzenbecker · OriDomi
+
+[Local guide](index.html#theme/pleat-vocabulary) · [External preview](https://oridomi.dmotz.net/) · [Author’s library on GitHub](https://github.com/dmotz/oriDomi) · [Annotated source](https://oridomi.dmotz.net/docs/oridomi.html) · [Panel construction and transforms](https://github.com/dmotz/oriDomi/blob/3825fb530ae04a183902766d63b89095a73cfda3/oridomi.js) · [Author’s current demo route](https://github.com/dmotz/oriDomi/blob/3825fb530ae04a183902766d63b89095a73cfda3/README.md) · [License evidence](https://github.com/dmotz/oriDomi/blob/3825fb530ae04a183902766d63b89095a73cfda3/LICENSE)
+
+Reviewed 2026-12-30 UTC · On the author-linked demo, dragged the HELLO panel until the lettering compressed into narrow shaded pleats, then reversed the drag to spread the lettering back out.
+
+Use one accessible reading and focus order when designing with visual copies of content. No screen reader check was made on the external demo.
+
+**Watch**
+
+Drag the first HELLO panel inward and pull it back out. Track a single letter over a crease. Compare Accordion with Reveal and Curl. Which shape still lets a reader guess where the other end of the panel went?
+
+The library presents clipped copies of a surface on hinged DOM panels. Different angle patterns, anchors and delays let one composition fold in alternating directions, curve or open in a wave. A letter crossing a seam makes registration errors easy to notice.
+
+**Compare locally**
+
+Concertina map carries a route across folds. Swatch fan exposes panels one by one. Shutter change trades information in strips. Compare how the eye follows a continuous mark versus separate slices.
+
+[33 · Concertina map](index.html#concertina) · [31 · Swatch fan](index.html#fan) · [28 · Shutter change](index.html#shutter)
+
+**Rights**
+
+Code · MIT · OriDomi library / Media · No blanket permission assumed for photographs, type or example text
+
+The license identifies the library. Demo imagery and the content of an element passed to the library each need their own permission.
+
+- Style · Paper, Typographic
+- Input · Drag, Pick
+- Motion · Fold, Distortion, Wave
+- Use · Display, Illustration
+- Technology · CSS, Clipping, DOM layers

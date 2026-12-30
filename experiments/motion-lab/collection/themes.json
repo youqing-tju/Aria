@@ -4226,6 +4226,207 @@
     "reviewed": "2026-12-30"
   },
   {
+    "id": "paper-village",
+    "kind": "scene",
+    "title": "Pop-up card · Raise a village with one cover",
+    "creators": [
+      "Carmen Ansio · interactive card, illustration and process notes"
+    ],
+    "preview": "https://www.carmenansio.com/lab/popup-card/",
+    "previewCheck": "interaction",
+    "source": "https://www.carmenansio.com/lab/",
+    "sourceLabel": "Designer’s interactive lab",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · page and example code",
+      "media": "Unknown · card design, illustrations and writing",
+      "scope": "The designer explains the drawing and the spring in a public article. No independent reuse grant was verified for the code or the village. The linked GitHub profile identifies the creator only."
+    },
+    "tags": {
+      "style": [
+        "paper",
+        "playful",
+        "landscape"
+      ],
+      "interaction": [
+        "drag",
+        "flick",
+        "hover"
+      ],
+      "motion": [
+        "fold",
+        "elastic",
+        "parallax"
+      ],
+      "use": [
+        "illustration",
+        "storytelling"
+      ],
+      "technology": [
+        "css",
+        "svg",
+        "layers"
+      ]
+    },
+    "observe": "Lift the green cover, move sideways and compare the tree with the hill behind it. Drag down to close. Repeat with a tiny upward tug. Look for how quickly a doubtful gesture returns to the cover.",
+    "mechanism": "The cover supplies a shared opening fraction. Crops of a single SVG stand at different depths, with later starts for some hinges. Release velocity helps choose which end a spring will reach. Once open, the gaps between planes turn a slight pointer move into parallax.",
+    "connection": "Scissor lift raises a surface without changing bar length. Origami heart separates the arrival of two wings. Sunroom desk uses shadows to describe depth. Compare how much of the effect survives with the background still.",
+    "related": [
+      "lift",
+      "heart",
+      "sunroom"
+    ],
+    "evidence": [
+      {
+        "label": "Creator’s site",
+        "url": "https://www.carmenansio.com/"
+      },
+      {
+        "label": "Creator profile without a project grant",
+        "url": "https://github.com/CarmenAnsio"
+      }
+    ],
+    "checkNote": "Dragged the cover open, moved sideways across the illustrated layers and dragged back to close. The control changed from Open to Close and back. A short tug left it closed.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "cover-page",
+    "kind": "scene",
+    "title": "20 Things I Learned · Two weights of paper",
+    "creators": [
+      "Google Chrome team · writing",
+      "Fi · development with Google",
+      "Christoph Niemann · illustration",
+      "Hakim El Hattab · technical case study"
+    ],
+    "preview": "https://experiments.withgoogle.com/20-things-i-learned",
+    "previewCheck": "page",
+    "source": "https://developers.googleblog.com/now-open-source-20-things-i-learned-about-browsers-and-the-web/",
+    "sourceLabel": "Google’s release account",
+    "license": {
+      "status": "copyleft",
+      "code": "GPL-2.0-or-later · inspected 2011 page-turn script",
+      "media": "No equivalent grant assumed for book text or drawings",
+      "scope": "Google announced the code release. The archived script names GPL version 2 or later in its own header. The GitHub copy is an export of the old Google Code project. The web.dev tutorial and illustrations require separate checks.",
+      "terms": "https://github.com/Celestinedec/20thingsilearned/blob/eedb139a30cf5906aeb6d566aeda09c4add45879/war/js/twentythings.pageflip.js"
+    },
+    "tags": {
+      "style": [
+        "paper",
+        "editorial"
+      ],
+      "interaction": [
+        "drag",
+        "pick"
+      ],
+      "motion": [
+        "fold",
+        "drawing",
+        "masking"
+      ],
+      "use": [
+        "reading",
+        "storytelling"
+      ],
+      "technology": [
+        "canvas-2d",
+        "layers-dom"
+      ]
+    },
+    "observe": "Compare the illustrated cover with an interior leaf in the technical account. Find the part that bends and the part of the paragraph that can stay real, selectable text. Consider what a reader sees after abandoning a turn midway.",
+    "mechanism": "The book draws a rigid cover from a texture and uses a procedural curl for an inside sheet. The document retains the readable page beneath a temporary canvas. Changing the apparent stiffness tells a reader when they are crossing the boundary of the book.",
+    "connection": "Layer peel follows a flexible edge. Hinge tile turns a rigid face. Pendulum bookmark leaves a small moving reminder of the previous page. Compare a change of material with a change of location.",
+    "related": [
+      "peel",
+      "hinge",
+      "pendulum"
+    ],
+    "evidence": [
+      {
+        "label": "Original writing and illustration credits",
+        "url": "https://developers.googleblog.com/html5-browsers-and-books-twenty-years-later/"
+      },
+      {
+        "label": "Original project archive",
+        "url": "https://code.google.com/archive/p/20thingsilearned/source"
+      },
+      {
+        "label": "Page mechanics by Hakim El Hattab",
+        "url": "https://web.dev/case-studies/20things-pageflip"
+      },
+      {
+        "label": "Archived GPL text",
+        "url": "https://github.com/Celestinedec/20thingsilearned/blob/eedb139a30cf5906aeb6d566aeda09c4add45879/gpl-2.0.txt"
+      }
+    ],
+    "advisory": "Historical reference. The preview is Google’s experiment record. The archived implementation and case study were reviewed without launching the legacy application.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "resize-walk",
+    "kind": "scene",
+    "title": "CSS Flipbook · Walk by resizing a window",
+    "creators": [
+      "ZURB · design and engineering team",
+      "Danny Codella · launch article"
+    ],
+    "preview": "https://zurb.com/blog/make-a-flipbook-with-pure-css",
+    "previewCheck": "page",
+    "source": "https://github.com/zurb/css-flip-book",
+    "sourceLabel": "ZURB walking example",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · Sass and generated CSS",
+      "media": "No reuse grant verified for the walk cycle, backdrop or type",
+      "scope": "The studio published its example and build instructions. Public downloads and a link to the source do not establish redistribution terms for the code or the artwork."
+    },
+    "tags": {
+      "style": [
+        "playful",
+        "retro"
+      ],
+      "interaction": [
+        "resize",
+        "scrub"
+      ],
+      "motion": [
+        "sequence",
+        "displacement"
+      ],
+      "use": [
+        "illustration",
+        "playback"
+      ],
+      "technology": [
+        "css"
+      ]
+    },
+    "observe": "Read the launch example as a flipbook driven by the window edge. Consider widening by several steps, holding still and narrowing again. Compare the last planted foot on the way out with the first one on the way back.",
+    "mechanism": "Sass generates increasing width thresholds. Every five CSS pixels selects another image from a 48-frame walk. The figure stays at the bottom right while a repeating background supplies a ground line. A finite range of repeated steps ends with an empty frame.",
+    "connection": "Wind-up walker keeps a foot planted. Isometric week changes several shapes under a fixed camera. Alphabet rail maps continuous movement to discrete sections. Compare which variable should advance a frame and which should stay still.",
+    "related": [
+      "walker",
+      "voxel",
+      "alphabet"
+    ],
+    "evidence": [
+      {
+        "label": "Width thresholds and final blank frame",
+        "url": "https://github.com/zurb/css-flip-book/blob/bef6836d863f91c105105b6691c0a7a0d569c875/scss/_flip.scss"
+      },
+      {
+        "label": "Repeating scenery",
+        "url": "https://github.com/zurb/css-flip-book/blob/bef6836d863f91c105105b6691c0a7a0d569c875/scss/_custom.scss"
+      },
+      {
+        "label": "Resize instructions",
+        "url": "https://github.com/zurb/css-flip-book/blob/bef6836d863f91c105105b6691c0a7a0d569c875/README.md"
+      }
+    ],
+    "advisory": "Historical example. The studio article and Sass were checked. The older Playground demonstration was not verified in motion. Five pixels is a spacing interval, not a frame rate.",
+    "reviewed": "2026-12-30"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -8785,6 +8986,206 @@
       }
     ],
     "checkNote": "Selected vis on the inner ring of the live Notebook Kit example. The operator label moved inward and layout appeared on the outside. Clicking the center restored the original vis sector.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "sidebar-pleats",
+    "kind": "system",
+    "title": "PaperFold · A drawer becomes a live panel",
+    "creators": [
+      "Muh Hon Cheng · PaperFold for iOS"
+    ],
+    "preview": "https://github.com/honcheng/PaperFold-for-iOS",
+    "previewCheck": "page",
+    "source": "https://github.com/honcheng/PaperFold-for-iOS/blob/e0d9b11fea910f6a05919806b3338af334b74ec5/PaperFold/PaperFold/PaperFold/PaperFoldView.m",
+    "sourceLabel": "Gesture and panel state handling",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · PaperFold source",
+      "media": "Demo screenshots, maps and embedded data need separate review",
+      "scope": "The software carries an MIT notice. Keep the notice if reusing it. Map imagery and details captured inside a folded view may have different rights.",
+      "terms": "https://github.com/honcheng/PaperFold-for-iOS/blob/e0d9b11fea910f6a05919806b3338af334b74ec5/LICENSE.md"
+    },
+    "tags": {
+      "style": [
+        "paper",
+        "mechanical"
+      ],
+      "interaction": [
+        "drag",
+        "pull"
+      ],
+      "motion": [
+        "fold",
+        "tracking",
+        "reveal"
+      ],
+      "use": [
+        "navigation",
+        "layout"
+      ],
+      "technology": [
+        "uikit",
+        "layers"
+      ]
+    },
+    "observe": "Compare the left and right drawers in the animated examples. Follow one row of the hidden view across a crease. Look for the instant the surface would have to accept its own scroll gesture again.",
+    "mechanism": "The control takes an image of the side view for the transition. Slices rotate into folds as the central content moves. At the open endpoint the temporary surfaces can disappear and the original panel becomes visible. The switch matters when the panel has live content.",
+    "connection": "Edge pocket turns a narrow grip into rows. Privacy zip opens one tooth at a time. Archive slot waits until the page clears the rim to update its count. Compare the visible endpoint with the moment an action can take effect.",
+    "related": [
+      "pocket",
+      "zip",
+      "archive"
+    ],
+    "evidence": [
+      {
+        "label": "Snapshot and content visibility",
+        "url": "https://github.com/honcheng/PaperFold-for-iOS/blob/e0d9b11fea910f6a05919806b3338af334b74ec5/PaperFold/PaperFold/PaperFold/FoldView.m"
+      },
+      {
+        "label": "Multiple folds and pull factor",
+        "url": "https://github.com/honcheng/PaperFold-for-iOS/blob/e0d9b11fea910f6a05919806b3338af334b74ec5/PaperFold/PaperFold/PaperFold/MultiFoldView.m"
+      },
+      {
+        "label": "Author and package terms",
+        "url": "https://github.com/honcheng/PaperFold-for-iOS/blob/e0d9b11fea910f6a05919806b3338af334b74ec5/PaperFold.podspec"
+      }
+    ],
+    "advisory": "Read the iOS code and example page. The device and gesture handoff were not tested. Avoid capturing private panel contents for a decorative transition.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "receipt-fold",
+    "kind": "system",
+    "title": "FoldingCell · Unpack a row in stages",
+    "creators": [
+      "Ramotion · iOS component",
+      "Juri Vasylenko · credited package author"
+    ],
+    "preview": "https://github.com/Ramotion/folding-cell",
+    "previewCheck": "page",
+    "source": "https://github.com/Ramotion/folding-cell/blob/620eda3030ff2f50a97288498482c7d577ab9594/FoldingCell/FoldingCell/FoldingCell.swift",
+    "sourceLabel": "Swift implementation",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · iOS library",
+      "media": "Demo artwork and product branding have separate rights",
+      "scope": "The MIT license requires its notice. The README also asks adopters for credit and a backlink. The Android sibling is a separate project.",
+      "terms": "https://github.com/Ramotion/folding-cell/blob/620eda3030ff2f50a97288498482c7d577ab9594/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "paper",
+        "geometric"
+      ],
+      "interaction": [
+        "tap"
+      ],
+      "motion": [
+        "fold",
+        "sequence",
+        "reflow"
+      ],
+      "use": [
+        "layout",
+        "grouping"
+      ],
+      "technology": [
+        "uikit",
+        "layers"
+      ]
+    },
+    "observe": "Follow the bottom edge as a compact row opens. Look at the top summary and the row below it in turn. On the way back, watch which piece must disappear first to avoid a visible jump.",
+    "mechanism": "A tall detail view is sampled in horizontal bands. The first pair follows the summary height. Following pieces rotate with their own delays. Closing uses reversed pieces and durations. The surrounding list still has to allocate the correct height throughout.",
+    "connection": "Reflow receipt introduces lines before the final total. Tear ticket changes the edge while keeping a readable part in place. Bento resize adjusts how much detail can fit. Compare a row’s layout height with the area the user can actually read.",
+    "related": [
+      "receipt",
+      "ticket",
+      "bento"
+    ],
+    "evidence": [
+      {
+        "label": "Package author",
+        "url": "https://github.com/Ramotion/folding-cell/blob/620eda3030ff2f50a97288498482c7d577ab9594/FoldingCell.podspec"
+      },
+      {
+        "label": "Timing guidance and credit request",
+        "url": "https://github.com/Ramotion/folding-cell/blob/620eda3030ff2f50a97288498482c7d577ab9594/README.md"
+      },
+      {
+        "label": "Companion Android component",
+        "url": "https://github.com/Ramotion/folding-cell-android"
+      }
+    ],
+    "advisory": "The iOS source and examples were inspected. No native app was built. Check row reuse and interrupted updates before exposing live controls inside a folding list.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "pleat-vocabulary",
+    "kind": "system",
+    "title": "OriDomi · One surface, several fold patterns",
+    "creators": [
+      "Dan Motzenbecker · OriDomi"
+    ],
+    "preview": "https://oridomi.dmotz.net/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/dmotz/oriDomi",
+    "sourceLabel": "Author’s library on GitHub",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · OriDomi library",
+      "media": "No blanket permission assumed for photographs, type or example text",
+      "scope": "The license identifies the library. Demo imagery and the content of an element passed to the library each need their own permission.",
+      "terms": "https://github.com/dmotz/oriDomi/blob/3825fb530ae04a183902766d63b89095a73cfda3/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "paper",
+        "typographic"
+      ],
+      "interaction": [
+        "drag",
+        "pick"
+      ],
+      "motion": [
+        "fold",
+        "distortion",
+        "wave"
+      ],
+      "use": [
+        "display",
+        "illustration"
+      ],
+      "technology": [
+        "css",
+        "clipping",
+        "layers-dom"
+      ]
+    },
+    "observe": "Drag the first HELLO panel inward and pull it back out. Track a single letter over a crease. Compare Accordion with Reveal and Curl. Which shape still lets a reader guess where the other end of the panel went?",
+    "mechanism": "The library presents clipped copies of a surface on hinged DOM panels. Different angle patterns, anchors and delays let one composition fold in alternating directions, curve or open in a wave. A letter crossing a seam makes registration errors easy to notice.",
+    "connection": "Concertina map carries a route across folds. Swatch fan exposes panels one by one. Shutter change trades information in strips. Compare how the eye follows a continuous mark versus separate slices.",
+    "related": [
+      "concertina",
+      "fan",
+      "shutter"
+    ],
+    "evidence": [
+      {
+        "label": "Annotated source",
+        "url": "https://oridomi.dmotz.net/docs/oridomi.html"
+      },
+      {
+        "label": "Panel construction and transforms",
+        "url": "https://github.com/dmotz/oriDomi/blob/3825fb530ae04a183902766d63b89095a73cfda3/oridomi.js"
+      },
+      {
+        "label": "Author’s current demo route",
+        "url": "https://github.com/dmotz/oriDomi/blob/3825fb530ae04a183902766d63b89095a73cfda3/README.md"
+      }
+    ],
+    "checkNote": "On the author-linked demo, dragged the HELLO panel until the lettering compressed into narrow shaded pleats, then reversed the drag to spread the lettering back out.",
+    "advisory": "Use one accessible reading and focus order when designing with visual copies of content. No screen reader check was made on the external demo.",
     "reviewed": "2026-12-30"
   }
 ]
