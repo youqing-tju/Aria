@@ -84,7 +84,8 @@
     "threshold": "Threshold",
     "tracking": "Tracking",
     "transfer": "Transfer",
-    "wave": "Wave"
+    "wave": "Wave",
+    "zoom": "Zoom"
   },
   "use": {
     "availability": "Availability",
@@ -148,6 +149,7 @@
     "terminal": "Terminal cells",
     "text": "Text",
     "three-js": "Three.js",
+    "tiles": "Image tiles",
     "variable-font": "Variable font",
     "webgl": "WebGL"
   }

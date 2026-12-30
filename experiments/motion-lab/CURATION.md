@@ -73,3 +73,13 @@ A drag disturbed the five-body row in the Matter.js example while the seven-body
 28 scenes and 29 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 131 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/7c6fb727188bf6cdab93090e598a40577031ca33) · 651457 bytes · SHA-256 `5ed6b0b069f79f1c5ed947bb1ed2e47d7a7e59a8021906e285398ac132214e93`
+
+## 63 references · Scale, continuity and selective detail
+
+[flower-descent](THEMES.md#flower-descent) · [orders-of-size](THEMES.md#orders-of-size) · [elastic-history](THEMES.md#elastic-history) · [persistent-viewport](THEMES.md#persistent-viewport) · [thumbnail-return](THEMES.md#thumbnail-return) · [semantic-zoom](THEMES.md#semantic-zoom)
+
+Infinite Flowers reversed with a negative speed and held at zero. React Flow reduced three text blocks to bars and restored the text with Fit View. The empty Histography repository and an earlier HTML5 adaptation of Scale of the Universe are identified independently of their current pages. Chromium followed every reference through all 189 local comparisons. Firefox and Playwright WebKit exercised the six additions.
+
+31 scenes and 32 UI sets. 128 Node tests passed. Browser coverage included Chromium 63, Firefox 6, Playwright WebKit 6. Each browser checked 133 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/6e0da9a3218b87f9ce9776482ce651de09eb7623) · 663876 bytes · SHA-256 `3e76f8c3a27ac68bd933d7e90391b86a33b6b505b84eec7f77a67873e4613484`

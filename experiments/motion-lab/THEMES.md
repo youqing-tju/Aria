@@ -1,6 +1,6 @@
 # Theme field guide
 
-28 whole animated scenes and 29 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+31 whole animated scenes and 32 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,12 +8,12 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 33 | Playback or gesture observed | 15 |
-| Project declaration | 1 | Page or shell checked | 40 |
+| Permissive notice or public domain dedication | 36 | Playback or gesture observed | 17 |
+| Project declaration | 1 | Page or shell checked | 44 |
 | Conflicting terms | 1 | Creator link only | 2 |
 | Copyleft | 2 |  |  |
 | Restricted or no grant | 7 |  |  |
-| Unknown | 13 |  |  |
+| Unknown | 16 |  |  |
 
 ## Animated scenes
 
@@ -47,6 +47,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [cradle-pairs](#cradle-pairs) | Matter.js · paired Newton’s cradles | MIT · Matter.js |
 | [period-lab](#period-lab) | Pendulum Lab · two ways to tell time | Current implementation unavailable · commercial license required for commercial simulation use |
 | [signed-loops](#signed-loops) | LOOPY · a signal returns | CC0-1.0 · LOOPY |
+| [flower-descent](#flower-descent) | Infinite Flowers · a reversible zoom | Unknown · viewer |
+| [orders-of-size](#orders-of-size) | Scale of the Universe · keeping a ruler | Unknown · current web remaster |
+| [elastic-history](#elastic-history) | Histography · unequal time | Unknown · application |
 
 ## UI motion sets
 
@@ -81,6 +84,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [elastic-boundaries](#elastic-boundaries) | Anime.js · the edge under pressure | MIT · Anime.js |
 | [spring-dependencies](#spring-dependencies) | React Spring · followers and handovers | MIT · React Spring |
 | [drag-obstacles](#drag-obstacles) | Draggable · a boundary you can feel | MIT · Draggable |
+| [persistent-viewport](#persistent-viewport) | OpenSeadragon · turn a page without losing your place | BSD-3-Clause · viewer |
+| [thumbnail-return](#thumbnail-return) | PhotoSwipe · the return to a crop | MIT · PhotoSwipe |
+| [semantic-zoom](#semantic-zoom) | React Flow · detail at reading size | MIT · xyflow repository |
 
 ## canvas-cycle
 
@@ -1069,6 +1075,114 @@ The author dedicates the project to the public domain. Review the separately cre
 - Motion · Transfer, Sequence, Flow
 - Use · Simulation, Feedback, Data
 - Technology · Canvas 2D, Paths
+
+## flower-descent
+
+**Infinite Flowers · a reversible zoom** · Animated scenes
+
+Nikolaus Baumgarten · painting and experience
+
+[Local guide](index.html#theme/flower-descent) · [External preview](https://infiniteflowers.net/) · [Creator’s collection of zoom paintings](https://nikkki.net/) · [Artist’s video and licensing options](https://zoomquilt4k.gumroad.com/)
+
+Reviewed 2026-12-30 UTC · The painted thistles moved outwards. Dragging Zoom speed from 9 to about −16.6 reversed the journey. At 0 the same river bend and summit stayed in view.
+
+Continuous full-frame motion starts on entry. Click the picture to reveal the speed control. Its midpoint stops the zoom.
+
+**Watch**
+
+Choose a flower near the edge and follow it out of the frame. Click the painting, drag Zoom speed through the midpoint and stop on a landscape that was previously a tiny detail.
+
+The most recent detail at the center becomes the next environment. The edge covers more distance than the center, so the eye can rest in the middle even when the frame feels fast. Signed speed lets the visitor find a missed detail again.
+
+**Compare locally**
+
+Folder tunnel turns a child into a viewport. Glass kaleidoscope holds a relatively quiet center. Pixel bloom returns individual petals to remembered positions. Compare what survives a reversal in each.
+
+[51 · Folder tunnel](index.html#tunnel) · [91 · Glass kaleidoscope](index.html#kaleidoscope) · [5 · Pixel bloom](index.html#bloom)
+
+**Rights**
+
+Code · Unknown · viewer / Media · No verified redistribution grant · painting or video
+
+The artwork links to a separate store for video loops and licensing. Viewing the painting provides no evidence of a grant to embed frames, wallpaper or the viewer.
+
+- Style · Landscape, Atmospheric, Natural
+- Input · Automatic, Scrub
+- Motion · Zoom, Depth
+- Use · Illustration, Theme
+- Technology · Projection
+
+## orders-of-size
+
+**Scale of the Universe · keeping a ruler** · Animated scenes
+
+Cary Huang · original creator / Chloe Caruso, Ben Plate and team · web remaster
+
+[Local guide](index.html#theme/orders-of-size) · [External preview](https://scaleofuniverse.com/) · [Credits for the current edition](https://scaleofuniverse.com/about) · [Size record for the universe](https://scaleofuniverse.com/universe/universe) · [Earlier HTML5 build by matttt](https://github.com/matttt/scale_of_the_universe/blob/4e2c141315492cc5e23a155313959c9657ffcb51/README.md) · [Earlier package declaration](https://github.com/matttt/scale_of_the_universe/blob/4e2c141315492cc5e23a155313959c9657ffcb51/package.json)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The landing page, credits and size article were checked. The landing page recommends audio. This guide imports none.
+
+**Watch**
+
+Use Start Exploring and move the scale slowly past an everyday object. Open its description. Continue toward a much larger object and look for the last moment at which both will fit.
+
+A sweep through orders of magnitude needs successive landmarks. A familiar object first supplies a sense of scale and then becomes the thing that is too small to see. A label provides a reference long after the outline loses detail.
+
+**Compare locally**
+
+Gear ratio relates objects moving at different rates. Detent dial gives the range discrete stops. Rack focus hands attention from one plane to another. Compare the visual cues that tell you where you are on a long scale.
+
+[70 · Gear ratio](index.html#gears) · [16 · Detent dial](index.html#detent) · [95 · Rack focus](index.html#focus)
+
+**Rights**
+
+Code · Unknown · current web remaster / Media · All rights reserved · current site
+
+An earlier HTML5 project by matttt with Cary Huang has an ISC package field. It describes a different build. No code or image license was verified for the currently credited web edition.
+
+- Style · Diagram, Cinematic
+- Input · Scrub, Pick
+- Motion · Zoom, Reveal
+- Use · Data, Comparison
+- Technology · Projection, Text
+
+## elastic-history
+
+**Histography · unequal time** · Animated scenes
+
+Matan Stauber · design and development
+
+[Local guide](index.html#theme/elastic-history) · [External preview](https://histography.io/) · [Interview with the creator](https://blog.adobe.com/en/publish/2015/12/03/data-meets-design) · [Creator’s empty repository at review](https://github.com/matanstau/histography)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The welcome instructions and the creator’s account establish the intended behavior. The external site offers sound and draws on Wikipedia. Event accuracy and live playback were not tested.
+
+**Watch**
+
+Resize the range along the bottom. Compare how many years a small adjustment covers near the present and far into the past. Switch to the selected stories and follow a single event.
+
+The designer describes changing the time increment with the density of recorded events. A tiny interval near the present can occupy enough room to pick a dot. A much longer sparse era stays reachable with the same control.
+
+**Compare locally**
+
+Time lens enlarges the interval near the pointer. Twin brackets moves the two range edges. Pixel chapter map separates the current chapter from distance read. Watch for the cue that tells you the scale has changed.
+
+[4 · Time lens](index.html#timeline) · [21 · Twin brackets](index.html#bracket) · [45 · Pixel chapter map](index.html#chapter)
+
+**Rights**
+
+Code · Unknown · application / Media · Mixed · Wikipedia and other linked materials
+
+The creator’s public repository was empty at review. The event sources have their own terms. No grant for this interface, media or sound was verified.
+
+- Style · Editorial, Diagram
+- Input · Drag, Scroll, Pick
+- Motion · Zoom, Reflow, Threshold
+- Use · Time, Storytelling, Data
+- Technology · Projection, Text
 
 ## mochi-clay
 
@@ -2077,3 +2191,105 @@ Shopify holds the library notice. The repository describes a change in maintenan
 - Motion · Collision, Tracking, Reflow
 - Use · Grouping, Transfer, Layout
 - Technology · DOM layers, CSS
+
+## persistent-viewport
+
+**OpenSeadragon · turn a page without losing your place** · UI motion sets
+
+OpenSeadragon contributors / CodePlex Foundation · earlier notice
+
+[Local guide](index.html#theme/persistent-viewport) · [External preview](https://openseadragon.github.io/examples/tilesource-sequence/) · [Image viewer repository](https://github.com/openseadragon/openseadragon) · [Reference strip examples](https://openseadragon.github.io/examples/ui-reference-strip/) · [Navigator implementation](https://github.com/openseadragon/openseadragon/blob/07f5034a6d6846bf6d1847e9850c9410aafee98d/src/navigator.js) · [Strip implementation](https://github.com/openseadragon/openseadragon/blob/07f5034a6d6846bf6d1847e9850c9410aafee98d/src/referencestrip.js) · [License evidence](https://github.com/openseadragon/openseadragon/blob/07f5034a6d6846bf6d1847e9850c9410aafee98d/LICENSE.txt)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+**Watch**
+
+In Sequence Mode, zoom into one corner and turn the page. Repeat under Preserving the Viewport. Compare these two behaviors with selecting an image from the reference strip.
+
+Page index and viewport are independent. Retaining the pan and zoom can keep two aligned scans registered. Starting each page at a preset scale works better when the frames have different subjects. A thumbnail strip handles discontinuous jumps.
+
+**Compare locally**
+
+Document minimap keeps two scales synchronized. Swatch fan opens a choice of destinations. Scroll tide reports position after a jump. Compare how each reveals the part of the document outside the viewport.
+
+[50 · Document minimap](index.html#minimap) · [31 · Swatch fan](index.html#fan) · [46 · Scroll tide](index.html#tide)
+
+**Rights**
+
+Code · BSD-3-Clause · viewer / Media · Unknown · sample imagery
+
+Redistribution of covered code carries notice, disclaimer and non-endorsement conditions. Tiles, scans and images have separate providers.
+
+- Style · Minimal, Editorial
+- Input · Drag, Pick, Scroll
+- Motion · Zoom, Tracking, Sequence
+- Use · Navigation, Reading, Comparison
+- Technology · Image tiles, Layers
+
+## thumbnail-return
+
+**PhotoSwipe · the return to a crop** · UI motion sets
+
+Dmitry Semenov and PhotoSwipe contributors
+
+[Local guide](index.html#theme/thumbnail-return) · [External preview](https://photoswipe.com/opening-or-closing-transition/) · [PhotoSwipe repository](https://github.com/dimsemenov/PhotoSwipe) · [Zoom levels](https://photoswipe.com/adjusting-zoom-level/) · [Opener and crop handling](https://github.com/dimsemenov/PhotoSwipe/blob/cd41cb587a460634e4cae53134f3d01d06e284a6/src/js/opener.js) · [Zoom gesture](https://github.com/dimsemenov/PhotoSwipe/blob/cd41cb587a460634e4cae53134f3d01d06e284a6/src/js/gestures/zoom-handler.js) · [License evidence](https://github.com/dimsemenov/PhotoSwipe/blob/cd41cb587a460634e4cae53134f3d01d06e284a6/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+**Watch**
+
+Open an image with the zoom transition, change magnification and close. Compare the return path with the fade and no-transition settings. Pay attention to what remains visible at the thumbnail edge.
+
+The opener uses thumbnail bounds and handles a cropped origin separately. The zoom controls distinguish an initial view, a secondary view for a deliberate step and a maximum for a continuous gesture. This separates opening a photo from inspecting it.
+
+**Compare locally**
+
+Shared horizon follows a thumbnail into a wider layout. Origin portal traces a boundary back to its source. Hinge tile swaps its face at a narrow edge. Watch how long the identity of the original tile remains visible.
+
+[26 · Shared horizon](index.html#hero) · [27 · Origin portal](index.html#portal) · [25 · Hinge tile](index.html#hinge)
+
+**Rights**
+
+Code · MIT · PhotoSwipe / Media · Unknown · example photographs
+
+The library license concerns viewer code. Check photo and type rights independently, even if thumbnails appear in an example.
+
+- Style · Minimal, Cinematic
+- Input · Tap, Swipe, Drag
+- Motion · Shared element, Zoom, Masking
+- Use · Navigation, Display
+- Technology · CSS, DOM layers, Clipping
+
+## semantic-zoom
+
+**React Flow · detail at reading size** · UI motion sets
+
+xyflow team · React Flow / webkid GmbH · repository notice
+
+[Local guide](index.html#theme/semantic-zoom) · [External preview](https://reactflow.dev/examples/interaction/contextual-zoom) · [xyflow repository](https://github.com/xyflow/xyflow) · [Viewport controls](https://reactflow.dev/api-reference/components/controls) · [MiniMap](https://reactflow.dev/api-reference/components/minimap) · [MiniMap implementation](https://github.com/xyflow/xyflow/blob/762270c4788104322c3f77c6ef6e0203f9cc8eb6/packages/react/src/additional-components/MiniMap/MiniMap.tsx) · [Control implementation](https://github.com/xyflow/xyflow/blob/762270c4788104322c3f77c6ef6e0203f9cc8eb6/packages/react/src/additional-components/Controls/Controls.tsx) · [License evidence](https://github.com/xyflow/xyflow/blob/762270c4788104322c3f77c6ef6e0203f9cc8eb6/LICENSE)
+
+Reviewed 2026-12-30 UTC · Zoom Out replaced all three text blocks with pale horizontal bars while their links stayed visible. Fit View restored the original text in place.
+
+**Watch**
+
+Zoom out until the text becomes a few gray bars. Fit the view again. In the controls and minimap documentation, compare changing the view with showing the location of that view.
+
+Nodes consult the current zoom condition to choose their content. A placeholder keeps the silhouette and links in view when the type would become illegible. Restoring scale reveals the text without asking the reader to locate the node again.
+
+**Compare locally**
+
+Bento resize suppresses detail below a width threshold. Koi decoder refines the region under the pointer. Constellation search preserves matching labels. Compare what each view leaves behind when there is too little room.
+
+[37 · Bento resize](index.html#bento) · [81 · Koi decoder](index.html#mosaic) · [24 · Constellation search](index.html#constellation)
+
+**Rights**
+
+Code · MIT · xyflow repository / Media · Separate · website design and premium examples
+
+The code notice applies to the public repository. This comparison uses a public example. It does not extend that license to Pro examples, site artwork or branding.
+
+- Style · Diagram, Minimal
+- Input · Press, Scroll, Drag
+- Motion · Threshold, Zoom, Reflow
+- Use · Layout, Reading, Navigation
+- Technology · React, Text, DOM layers
