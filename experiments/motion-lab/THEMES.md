@@ -1,6 +1,6 @@
 # Theme field guide
 
-64 whole animated scenes and 65 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+67 whole animated scenes and 68 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,12 +8,12 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 65 | Playback or gesture observed | 32 |
-| Project declaration | 5 | Page or shell checked | 95 |
+| Permissive notice or public domain dedication | 69 | Playback or gesture observed | 36 |
+| Project declaration | 5 | Page or shell checked | 97 |
 | Conflicting terms | 3 | Creator link only | 2 |
 | Copyleft | 8 |  |  |
 | Restricted or no grant | 17 |  |  |
-| Unknown | 31 |  |  |
+| Unknown | 33 |  |  |
 
 ## Animated scenes
 
@@ -83,6 +83,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [wooden-pixels](#wooden-pixels) | Wooden Mirror · A portrait in reflected light | Unknown · camera and motor control |
 | [rain-shelter](#rain-shelter) | Rain Room · Move a dry patch through a shower | Unknown · tracking and valve software |
 | [pulse-queue](#pulse-queue) | Pulse Room · A rhythm takes a place in line | Unknown · original installation software |
+| [train-slice](#train-slice) | Visualizing MBTA Data · Draw a morning from a line | MIT · JavaScript and Less files only |
+| [author-archipelago](#author-archipelago) | An Ocean of Books · Find a book by its neighbors | Unknown · application implementation |
+| [projection-graticule](#projection-graticule) | Map Projection Transitions · Bend a familiar coast | Unknown · Davies’s implementation |
 
 ## UI motion sets
 
@@ -153,6 +156,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [reveal-light](#reveal-light) | Reveal Highlight · Light the seam between controls | MIT · reviewed WinUI source files |
 | [gaze-disclosure](#gaze-disclosure) | visionOS · Let a glance pass | Platform implementation · no open source grant verified |
 | [key-light-memory](#key-light-memory) | QMK RGB Matrix · A keystroke cools down | Primarily GPL v2 · other licenses in the tree |
+| [two-track-flight](#two-track-flight) | OpenLayers · Change distance without losing the destination | BSD-2-Clause · OpenLayers |
+| [taxi-traces](#taxi-traces) | TripsLayer · Give a route a short memory | MIT · reviewed deck.gl code |
+| [sunburst-return](#sunburst-return) | Zoomable sunburst · A center that takes you back | ISC · Notebook Kit source tree |
 
 ## canvas-cycle
 
@@ -2425,6 +2431,114 @@ The project page credits the artist and programmer. A public technical manual do
 - Motion · Illumination, Transfer, Sequence
 - Use · Display, Feedback
 - Technology · Kinetic installation, Grid
+
+## train-slice
+
+**Visualizing MBTA Data · Draw a morning from a line** · Animated scenes
+
+Michael (Mike) Barry and Brian Card · 2014 interactive essay
+
+[Local guide](index.html#theme/train-slice) · [External preview](https://mbtaviz.github.io/) · [Project and source files](https://github.com/mbtaviz/mbtaviz.github.io) · [Trip interpolation and selection](https://github.com/mbtaviz/mbtaviz.github.io/blob/2c56b556aa361b31966ecc1e47604537c16948e5/scripts/the-trains.js) · [Station and ridership links](https://github.com/mbtaviz/mbtaviz.github.io/blob/2c56b556aa361b31966ecc1e47604537c16948e5/scripts/the-people.js) · [License evidence](https://github.com/mbtaviz/mbtaviz.github.io/blob/2c56b556aa361b31966ecc1e47604537c16948e5/README.md)
+
+Reviewed 2026-12-30 UTC · Moved down the original space–time chart from 6:00 am to 10:10 am and back. Both the clock and the visible train dots returned to the earlier arrangement.
+
+The demonstration uses historic stop data and interpolated positions. It is not a live tracking service.
+
+**Watch**
+
+In The Trains, trace a horizontal slice across the tall chart. Move down to a different hour, then back to the first one. Watch how the map handles a train between stops. Click a trip to isolate its trace.
+
+The chart keeps a whole day of journeys on screen. The pointer’s height selects one instant. Neighboring stop records place each train along a segment on the small network map. A dense set of lines becomes a moving scene without losing its time scale.
+
+**Compare locally**
+
+Time lens expands a neighborhood of time. Document minimap keeps a second scale in view. Elastic scrub separates fine corrections from large moves. Compare a temporary preview with the explicit gesture that commits a change.
+
+[4 · Time lens](index.html#timeline) · [50 · Document minimap](index.html#minimap) · [18 · Elastic scrub](index.html#elastic)
+
+**Rights**
+
+Code · MIT · JavaScript and Less files only / Media · Other files carry no equivalent grant in the README
+
+The authors limit their MIT statement to JavaScript and Less. Check the main page, diagrams, transit data and third-party libraries separately.
+
+- Style · Diagram, Editorial
+- Input · Hover, Scrub, Pick
+- Motion · Tracking, Projection
+- Use · Time, Data
+- Technology · SVG, D3
+
+## author-archipelago
+
+**An Ocean of Books · Find a book by its neighbors** · Animated scenes
+
+Gael Hugo · artist in residence at Google Arts & Culture Lab / Satellite Studio · collaboration
+
+[Local guide](index.html#theme/author-archipelago) · [External preview](https://artsexperiments.withgoogle.com/ocean-of-books) · [Creators, method and technology](https://experiments.withgoogle.com/ocean-of-books) · [Google Arts & Culture project description](https://artsandculture.google.com/experiment/an-ocean-of-books/IQE0_7gK_1dCww) · [License evidence](https://policies.google.com/terms)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Official credits, description and the application shell were checked. The WebGL map and its gestures were not verified in this browser. Proximity is an interpretation of relationships on the web.
+
+**Watch**
+
+Navigate from a cluster of islands to a town and back out. Keep an eye on a nearby island. Can you still find the next author without opening a search box? Look for a surprising neighbor before leaving the region.
+
+The designers turn relationships between authors into positions with UMAP. Islands stand for authors and towns for books. Panning connects related names and zoom changes the unit of exploration. The map gives a browsing path a shape a reader can remember.
+
+**Compare locally**
+
+Constellation search moves matching names together. Pixel chapter map gives each chapter a location. Shared horizon keeps a picture visible through a detail transition. Compare which landmarks help a reader retrace a choice.
+
+[24 · Constellation search](index.html#constellation) · [45 · Pixel chapter map](index.html#chapter) · [26 · Shared horizon](index.html#hero)
+
+**Rights**
+
+Code · Unknown · application implementation / Media · No grant verified for the map, books, illustrations or branding
+
+The experiment page identifies its mapping tools. Their licenses do not establish permission to use the application, artwork or book content. Review the relevant Google and rights-holder terms.
+
+- Style · Landscape, Editorial, Playful
+- Input · Drag, Scroll, Pick
+- Motion · Zoom, Projection
+- Use · Navigation, Search, Reading
+- Technology · WebGL, React
+
+## projection-graticule
+
+**Map Projection Transitions · Bend a familiar coast** · Animated scenes
+
+Jason Davies · interactive projection gallery / Mike Bostock · earlier example credited by Davies
+
+[Local guide](index.html#theme/projection-graticule) · [External preview](https://www.jasondavies.com/maps/transition/) · [Davies’s map collection](https://www.jasondavies.com/maps/) · [Bostock’s current comparison](https://observablehq.com/%40d3/projection-transitions) · [Separate D3 projection library terms](https://github.com/d3/d3-geo-projection/blob/141b70c27f3bae63d37bad264be83a46d4357240/LICENSE) · [License evidence](https://gist.github.com/mbostock/3711652)
+
+Reviewed 2026-12-30 UTC · Selected Equirectangular and Bonne on the original canvas. The upper-left coastline and grid changed shape and the outer boundary moved into the same region.
+
+The visual comparison does not establish which interpolation formula the live page uses.
+
+**Watch**
+
+Pick Equirectangular and then Bonne. Follow a high-latitude coastline and one intersection of the grid near the edge. Compare how far each must travel with the much smaller movement near the middle.
+
+A changing projection moves both coastlines and their coordinate grid. The grid supplies a reference even where very little land is visible. A changing outline and identifiable landmarks let the eye separate deformation of the whole map from motion of an individual place.
+
+**Compare locally**
+
+Concertina map keeps a route connected as the page folds. Paper gyroscope carries an outline through a turn. Ripple compare holds a stationary dividing edge. Decide which landmarks need to stay fixed for a fair comparison.
+
+[33 · Concertina map](index.html#concertina) · [63 · Paper gyroscope](index.html#gyro) · [32 · Ripple compare](index.html#compare)
+
+**Rights**
+
+Code · Unknown · Davies’s implementation / Media · Author copyright · no map image grant verified
+
+Davies credits an earlier Bostock example. Its published gist names GPL-3.0. That record and the ISC terms for a projection library describe separate code. The gallery’s own terms remain unverified.
+
+- Style · Diagram, Minimal
+- Input · Automatic, Pick
+- Motion · Projection, Morph, Distortion
+- Use · Comparison, Data
+- Technology · Canvas 2D
 
 ## mochi-clay
 
@@ -4709,3 +4823,109 @@ The project describes a mixed tree. Check each component and board before distri
 - Motion · Illumination, Wave, Sequence
 - Use · Feedback, Data
 - Technology · LED matrix, Grid
+
+## two-track-flight
+
+**OpenLayers · Change distance without losing the destination** · UI motion sets
+
+OpenLayers contributors · View Animation example / Dmitry Baranovskiy · Raphaël easing credited by the example
+
+[Local guide](index.html#theme/two-track-flight) · [External preview](https://openlayers.org/en/latest/examples/animation.html) · [View controller and tour](https://github.com/openlayers/openlayers/blob/0dabe71ab5ae5c135b4f3f6df7e8e74311087796/examples/animation.js) · [Animation and cancellation semantics](https://openlayers.org/en/latest/apidoc/module-ol_View-View.html) · [View implementation](https://github.com/openlayers/openlayers/blob/0dabe71ab5ae5c135b4f3f6df7e8e74311087796/src/ol/View.js) · [Raphaël license](https://github.com/DmitryBaranovskiy/raphael/blob/b5fdbdc9850827eb49622cd0bc81b26025f8128a/license.txt) · [OpenStreetMap terms](https://www.openstreetmap.org/copyright) · [License evidence](https://github.com/openlayers/openlayers/blob/0dabe71ab5ae5c135b4f3f6df7e8e74311087796/LICENSE.md)
+
+Reviewed 2026-12-30 UTC · Used Pan to London, then Fly to Bern on the live map. The second move briefly widened the view across the Channel before settling over Bern.
+
+Cancellation logic was inspected in source. The live check covered two complete moves.
+
+**Watch**
+
+Use Pan to London, then Fly to Bern. Watch the distance between two town labels at the midpoint. Try interrupting the tour with a drag. Check that a cancelled leg does not quietly start the next one.
+
+One animation moves the center while a second sequence backs the view out by one zoom level and returns it to the original scale. The tour advances only after successful completion. A destination and its framing can therefore have different timing but one completion signal.
+
+**Compare locally**
+
+Passing coast uses relative movement to show distance. Direction ribbon anticipates a change of heading. Origin portal expands from a chosen point. Compare which part of a trip needs a stable visual anchor.
+
+[87 · Passing coast](index.html#vista) · [44 · Direction ribbon](index.html#direction) · [27 · Origin portal](index.html#portal)
+
+**Rights**
+
+Code · BSD-2-Clause · OpenLayers / Media · Map data, tiles and credited easing have separate terms
+
+Check the OpenLayers notice, Raphaël’s MIT notice for the credited easing and OpenStreetMap attribution requirements independently. Tile services have their own usage policies.
+
+- Style · Diagram, Landscape
+- Input · Pick, Drag
+- Motion · Zoom, Choreography, Rotation
+- Use · Navigation, Focus
+- Technology · Image tiles, Layers
+
+## taxi-traces
+
+**TripsLayer · Give a route a short memory** · UI motion sets
+
+vis.gl contributors · deck.gl / NYC Taxi & Limousine Commission · trip records / OpenStreetMap contributors · building data via Mapzen
+
+[Local guide](index.html#theme/taxi-traces) · [External preview](https://deck.gl/examples/trips-layer) · [Manhattan example on the 10.0 release line](https://github.com/visgl/deck.gl/blob/50cda9598ab157336b9e3dc8c30e78d3ac5ef291/examples/website/trips/app.tsx) · [Timestamp interpolation and clipping](https://github.com/visgl/deck.gl/blob/50cda9598ab157336b9e3dc8c30e78d3ac5ef291/modules/geo-layers/src/trips-layer/trips-layer.ts) · [API and timestamp precision](https://deck.gl/docs/api-reference/geo-layers/trips-layer) · [Building data attribution](https://www.openstreetmap.org/copyright) · [License evidence](https://github.com/visgl/deck.gl/blob/50cda9598ab157336b9e3dc8c30e78d3ac5ef291/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The cloud browser displayed the Trail slider but reported a WebGL context failure. No moving trips or rendering rates were verified. Use small relative times to avoid float32 precision loss.
+
+**Watch**
+
+On a compatible browser change Trail while watching one turn. Look at how much road two cabs of different speeds cover within the same time window. A longer trail makes the network easier to see but can hide the lead vehicle.
+
+The shader interpolates timestamps within a path segment. A playhead removes the future and a trailing window dims the recent past. With fading enabled, old fragments disappear past the limit. The length of a line on screen depends on speed as well as time.
+
+**Compare locally**
+
+Pixel courier keeps a vehicle visible across a moving scene. Echo undo leaves a short directional cue. Ribbon plotter preserves a complete drawing. Compare the minimum history that makes a turn readable.
+
+[73 · Pixel courier](index.html#courier) · [53 · Echo undo](index.html#echo) · [93 · Ribbon plotter](index.html#plotter)
+
+**Rights**
+
+Code · MIT · reviewed deck.gl code / Media · Trip data, buildings and map assets carry separate terms
+
+The MIT notice covers the reviewed software. The example names sources for trip records and building geometry. Those materials and basemap tiles require separate review.
+
+- Style · Luminous, Architectural
+- Input · Automatic, Drag
+- Motion · Tracking, Flow
+- Use · Data, Playback
+- Technology · WebGL, Paths, React
+
+## sunburst-return
+
+**Zoomable sunburst · A center that takes you back** · UI motion sets
+
+Mike Bostock · D3 notebook / Observable · Notebook Kit example
+
+[Local guide](index.html#theme/sunburst-return) · [External preview](https://observablehq.github.io/notebook-kit/ex/d3/zoomable-sunburst) · [Source of the Notebook Kit example](https://github.com/observablehq/notebook-kit/blob/f2812f91a9cb22f3336eb205070409a8b983de5e/docs/ex/d3/zoomable-sunburst.html) · [Bostock’s notebook](https://observablehq.com/%40d3/zoomable-sunburst) · [D3 partition geometry](https://d3js.org/d3-hierarchy/partition) · [Hierarchy implementation](https://github.com/d3/d3-hierarchy/blob/41f11f82647566c90150272210c50188dec4071b/src/partition.js) · [D3 hierarchy license](https://github.com/d3/d3-hierarchy/blob/41f11f82647566c90150272210c50188dec4071b/LICENSE) · [License evidence](https://github.com/observablehq/notebook-kit/blob/f2812f91a9cb22f3336eb205070409a8b983de5e/LICENSE)
+
+Reviewed 2026-12-30 UTC · Selected vis on the inner ring of the live Notebook Kit example. The operator label moved inward and layout appeared on the outside. Clicking the center restored the original vis sector.
+
+**Watch**
+
+Select the vis sector on the inside ring. Watch a child become an inner sector and check which labels have enough room to return. Click the empty center. Try going back before the first move finishes.
+
+The selected branch claims the full circle while the center keeps the parent available. Invisible arcs continue to update their coordinates for interruption. Visibility, hit testing and label space are handled separately, which keeps narrow sectors from filling with unreadable text.
+
+**Compare locally**
+
+Folder tunnel makes the chosen child a viewport. Marking menu preserves direction across the circular seam. Swatch fan opens unequal angles in sequence. Compare which spatial hints still identify the parent after a zoom.
+
+[51 · Folder tunnel](index.html#tunnel) · [94 · Marking menu](index.html#marking) · [31 · Swatch fan](index.html#fan)
+
+**Rights**
+
+Code · ISC · Notebook Kit source tree / Media · Separate terms for the hosted notebook and supplied dataset unverified
+
+The pinned example sits in Observable’s ISC-licensed repository. D3 hierarchy has its own ISC notice. Check the underlying Flare data and any separately hosted material independently.
+
+- Style · Geometric, Diagram
+- Input · Pick
+- Motion · Zoom, Reflow, Rotation
+- Use · Navigation, Grouping
+- Technology · SVG, D3

@@ -203,3 +203,13 @@ One grid turns wood toward a light, another advances recorded rhythms, and a rai
 64 scenes and 65 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 151 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/bd900e55607b629ff0db25ea077bac4d1ee68bd2) · 816695 bytes · SHA-256 `df3425e58141c781c9d9e6b6d48b14aaee1841d9457d488656e7f15baccb5ca7`
+
+## 135 references · Time slices, landmarks and return paths
+
+[train-slice](THEMES.md#train-slice) · [author-archipelago](THEMES.md#author-archipelago) · [projection-graticule](THEMES.md#projection-graticule) · [two-track-flight](THEMES.md#two-track-flight) · [taxi-traces](THEMES.md#taxi-traces) · [sunburst-return](THEMES.md#sunburst-return)
+
+Scrubbed the original MBTA chart from 6:00 am to 10:10 am and back. Chose two projections on Davies’s canvas, compared the London pan with the Bern flight and navigated down and up the Notebook Kit sunburst. The books map was checked through its creators’ notes and application shell. The taxi demo showed its Trail control but failed to create a WebGL context. Its clipping behavior comes from the 10.0 release source. No external frame times were inferred.
+
+67 scenes and 68 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 151 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/7a8d5a24b45fcdb3895baaa8609bd69bb3fdefa2) · 831200 bytes · SHA-256 `efae0be700541022d63dccfa46ac36d18678e7841ef9b95d4b0e5383155ad787`

@@ -4039,6 +4039,193 @@
     "reviewed": "2026-12-30"
   },
   {
+    "id": "train-slice",
+    "kind": "scene",
+    "title": "Visualizing MBTA Data · Draw a morning from a line",
+    "creators": [
+      "Michael (Mike) Barry and Brian Card · 2014 interactive essay"
+    ],
+    "preview": "https://mbtaviz.github.io/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/mbtaviz/mbtaviz.github.io",
+    "sourceLabel": "Project and source files",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · JavaScript and Less files only",
+      "media": "Other files carry no equivalent grant in the README",
+      "scope": "The authors limit their MIT statement to JavaScript and Less. Check the main page, diagrams, transit data and third-party libraries separately.",
+      "terms": "https://github.com/mbtaviz/mbtaviz.github.io/blob/2c56b556aa361b31966ecc1e47604537c16948e5/README.md"
+    },
+    "tags": {
+      "style": [
+        "diagram",
+        "editorial"
+      ],
+      "interaction": [
+        "hover",
+        "scrub",
+        "pick"
+      ],
+      "motion": [
+        "tracking",
+        "projection"
+      ],
+      "use": [
+        "time",
+        "data"
+      ],
+      "technology": [
+        "svg",
+        "d3"
+      ]
+    },
+    "observe": "In The Trains, trace a horizontal slice across the tall chart. Move down to a different hour, then back to the first one. Watch how the map handles a train between stops. Click a trip to isolate its trace.",
+    "mechanism": "The chart keeps a whole day of journeys on screen. The pointer’s height selects one instant. Neighboring stop records place each train along a segment on the small network map. A dense set of lines becomes a moving scene without losing its time scale.",
+    "connection": "Time lens expands a neighborhood of time. Document minimap keeps a second scale in view. Elastic scrub separates fine corrections from large moves. Compare a temporary preview with the explicit gesture that commits a change.",
+    "related": [
+      "timeline",
+      "minimap",
+      "elastic"
+    ],
+    "evidence": [
+      {
+        "label": "Trip interpolation and selection",
+        "url": "https://github.com/mbtaviz/mbtaviz.github.io/blob/2c56b556aa361b31966ecc1e47604537c16948e5/scripts/the-trains.js"
+      },
+      {
+        "label": "Station and ridership links",
+        "url": "https://github.com/mbtaviz/mbtaviz.github.io/blob/2c56b556aa361b31966ecc1e47604537c16948e5/scripts/the-people.js"
+      }
+    ],
+    "checkNote": "Moved down the original space–time chart from 6:00 am to 10:10 am and back. Both the clock and the visible train dots returned to the earlier arrangement.",
+    "advisory": "The demonstration uses historic stop data and interpolated positions. It is not a live tracking service.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "author-archipelago",
+    "kind": "scene",
+    "title": "An Ocean of Books · Find a book by its neighbors",
+    "creators": [
+      "Gael Hugo · artist in residence at Google Arts & Culture Lab",
+      "Satellite Studio · collaboration"
+    ],
+    "preview": "https://artsexperiments.withgoogle.com/ocean-of-books",
+    "previewCheck": "page",
+    "source": "https://experiments.withgoogle.com/ocean-of-books",
+    "sourceLabel": "Creators, method and technology",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · application implementation",
+      "media": "No grant verified for the map, books, illustrations or branding",
+      "scope": "The experiment page identifies its mapping tools. Their licenses do not establish permission to use the application, artwork or book content. Review the relevant Google and rights-holder terms.",
+      "terms": "https://policies.google.com/terms"
+    },
+    "tags": {
+      "style": [
+        "landscape",
+        "editorial",
+        "playful"
+      ],
+      "interaction": [
+        "drag",
+        "scroll",
+        "pick"
+      ],
+      "motion": [
+        "zoom",
+        "projection"
+      ],
+      "use": [
+        "navigation",
+        "search",
+        "reading"
+      ],
+      "technology": [
+        "webgl",
+        "react"
+      ]
+    },
+    "observe": "Navigate from a cluster of islands to a town and back out. Keep an eye on a nearby island. Can you still find the next author without opening a search box? Look for a surprising neighbor before leaving the region.",
+    "mechanism": "The designers turn relationships between authors into positions with UMAP. Islands stand for authors and towns for books. Panning connects related names and zoom changes the unit of exploration. The map gives a browsing path a shape a reader can remember.",
+    "connection": "Constellation search moves matching names together. Pixel chapter map gives each chapter a location. Shared horizon keeps a picture visible through a detail transition. Compare which landmarks help a reader retrace a choice.",
+    "related": [
+      "constellation",
+      "chapter",
+      "hero"
+    ],
+    "evidence": [
+      {
+        "label": "Google Arts & Culture project description",
+        "url": "https://artsandculture.google.com/experiment/an-ocean-of-books/IQE0_7gK_1dCww"
+      }
+    ],
+    "advisory": "Official credits, description and the application shell were checked. The WebGL map and its gestures were not verified in this browser. Proximity is an interpretation of relationships on the web.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "projection-graticule",
+    "kind": "scene",
+    "title": "Map Projection Transitions · Bend a familiar coast",
+    "creators": [
+      "Jason Davies · interactive projection gallery",
+      "Mike Bostock · earlier example credited by Davies"
+    ],
+    "preview": "https://www.jasondavies.com/maps/transition/",
+    "previewCheck": "interaction",
+    "source": "https://www.jasondavies.com/maps/",
+    "sourceLabel": "Davies’s map collection",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · Davies’s implementation",
+      "media": "Author copyright · no map image grant verified",
+      "scope": "Davies credits an earlier Bostock example. Its published gist names GPL-3.0. That record and the ISC terms for a projection library describe separate code. The gallery’s own terms remain unverified.",
+      "terms": "https://gist.github.com/mbostock/3711652"
+    },
+    "tags": {
+      "style": [
+        "diagram",
+        "minimal"
+      ],
+      "interaction": [
+        "automatic",
+        "pick"
+      ],
+      "motion": [
+        "projection",
+        "morph",
+        "distortion"
+      ],
+      "use": [
+        "comparison",
+        "data"
+      ],
+      "technology": [
+        "canvas-2d"
+      ]
+    },
+    "observe": "Pick Equirectangular and then Bonne. Follow a high-latitude coastline and one intersection of the grid near the edge. Compare how far each must travel with the much smaller movement near the middle.",
+    "mechanism": "A changing projection moves both coastlines and their coordinate grid. The grid supplies a reference even where very little land is visible. A changing outline and identifiable landmarks let the eye separate deformation of the whole map from motion of an individual place.",
+    "connection": "Concertina map keeps a route connected as the page folds. Paper gyroscope carries an outline through a turn. Ripple compare holds a stationary dividing edge. Decide which landmarks need to stay fixed for a fair comparison.",
+    "related": [
+      "concertina",
+      "gyro",
+      "compare"
+    ],
+    "evidence": [
+      {
+        "label": "Bostock’s current comparison",
+        "url": "https://observablehq.com/%40d3/projection-transitions"
+      },
+      {
+        "label": "Separate D3 projection library terms",
+        "url": "https://github.com/d3/d3-geo-projection/blob/141b70c27f3bae63d37bad264be83a46d4357240/LICENSE"
+      }
+    ],
+    "checkNote": "Selected Equirectangular and Bonne on the original canvas. The upper-left coastline and grid changed shape and the outer boundary moved into the same region.",
+    "advisory": "The visual comparison does not establish which interpolation formula the live page uses.",
+    "reviewed": "2026-12-30"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -8388,6 +8575,216 @@
       }
     ],
     "advisory": "Preview links to effect documentation. Source behavior was reviewed without flashing firmware or running the simulator. LED placement and enabled features vary by board.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "two-track-flight",
+    "kind": "system",
+    "title": "OpenLayers · Change distance without losing the destination",
+    "creators": [
+      "OpenLayers contributors · View Animation example",
+      "Dmitry Baranovskiy · Raphaël easing credited by the example"
+    ],
+    "preview": "https://openlayers.org/en/latest/examples/animation.html",
+    "previewCheck": "interaction",
+    "source": "https://github.com/openlayers/openlayers/blob/0dabe71ab5ae5c135b4f3f6df7e8e74311087796/examples/animation.js",
+    "sourceLabel": "View controller and tour",
+    "license": {
+      "status": "permissive",
+      "code": "BSD-2-Clause · OpenLayers",
+      "media": "Map data, tiles and credited easing have separate terms",
+      "scope": "Check the OpenLayers notice, Raphaël’s MIT notice for the credited easing and OpenStreetMap attribution requirements independently. Tile services have their own usage policies.",
+      "terms": "https://github.com/openlayers/openlayers/blob/0dabe71ab5ae5c135b4f3f6df7e8e74311087796/LICENSE.md"
+    },
+    "tags": {
+      "style": [
+        "diagram",
+        "landscape"
+      ],
+      "interaction": [
+        "pick",
+        "drag"
+      ],
+      "motion": [
+        "zoom",
+        "choreography",
+        "rotation"
+      ],
+      "use": [
+        "navigation",
+        "focus"
+      ],
+      "technology": [
+        "tiles",
+        "layers"
+      ]
+    },
+    "observe": "Use Pan to London, then Fly to Bern. Watch the distance between two town labels at the midpoint. Try interrupting the tour with a drag. Check that a cancelled leg does not quietly start the next one.",
+    "mechanism": "One animation moves the center while a second sequence backs the view out by one zoom level and returns it to the original scale. The tour advances only after successful completion. A destination and its framing can therefore have different timing but one completion signal.",
+    "connection": "Passing coast uses relative movement to show distance. Direction ribbon anticipates a change of heading. Origin portal expands from a chosen point. Compare which part of a trip needs a stable visual anchor.",
+    "related": [
+      "vista",
+      "direction",
+      "portal"
+    ],
+    "evidence": [
+      {
+        "label": "Animation and cancellation semantics",
+        "url": "https://openlayers.org/en/latest/apidoc/module-ol_View-View.html"
+      },
+      {
+        "label": "View implementation",
+        "url": "https://github.com/openlayers/openlayers/blob/0dabe71ab5ae5c135b4f3f6df7e8e74311087796/src/ol/View.js"
+      },
+      {
+        "label": "Raphaël license",
+        "url": "https://github.com/DmitryBaranovskiy/raphael/blob/b5fdbdc9850827eb49622cd0bc81b26025f8128a/license.txt"
+      },
+      {
+        "label": "OpenStreetMap terms",
+        "url": "https://www.openstreetmap.org/copyright"
+      }
+    ],
+    "checkNote": "Used Pan to London, then Fly to Bern on the live map. The second move briefly widened the view across the Channel before settling over Bern.",
+    "advisory": "Cancellation logic was inspected in source. The live check covered two complete moves.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "taxi-traces",
+    "kind": "system",
+    "title": "TripsLayer · Give a route a short memory",
+    "creators": [
+      "vis.gl contributors · deck.gl",
+      "NYC Taxi & Limousine Commission · trip records",
+      "OpenStreetMap contributors · building data via Mapzen"
+    ],
+    "preview": "https://deck.gl/examples/trips-layer",
+    "previewCheck": "page",
+    "source": "https://github.com/visgl/deck.gl/blob/50cda9598ab157336b9e3dc8c30e78d3ac5ef291/examples/website/trips/app.tsx",
+    "sourceLabel": "Manhattan example on the 10.0 release line",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · reviewed deck.gl code",
+      "media": "Trip data, buildings and map assets carry separate terms",
+      "scope": "The MIT notice covers the reviewed software. The example names sources for trip records and building geometry. Those materials and basemap tiles require separate review.",
+      "terms": "https://github.com/visgl/deck.gl/blob/50cda9598ab157336b9e3dc8c30e78d3ac5ef291/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "luminous",
+        "architectural"
+      ],
+      "interaction": [
+        "automatic",
+        "drag"
+      ],
+      "motion": [
+        "tracking",
+        "flow"
+      ],
+      "use": [
+        "data",
+        "playback"
+      ],
+      "technology": [
+        "webgl",
+        "paths",
+        "react"
+      ]
+    },
+    "observe": "On a compatible browser change Trail while watching one turn. Look at how much road two cabs of different speeds cover within the same time window. A longer trail makes the network easier to see but can hide the lead vehicle.",
+    "mechanism": "The shader interpolates timestamps within a path segment. A playhead removes the future and a trailing window dims the recent past. With fading enabled, old fragments disappear past the limit. The length of a line on screen depends on speed as well as time.",
+    "connection": "Pixel courier keeps a vehicle visible across a moving scene. Echo undo leaves a short directional cue. Ribbon plotter preserves a complete drawing. Compare the minimum history that makes a turn readable.",
+    "related": [
+      "courier",
+      "echo",
+      "plotter"
+    ],
+    "evidence": [
+      {
+        "label": "Timestamp interpolation and clipping",
+        "url": "https://github.com/visgl/deck.gl/blob/50cda9598ab157336b9e3dc8c30e78d3ac5ef291/modules/geo-layers/src/trips-layer/trips-layer.ts"
+      },
+      {
+        "label": "API and timestamp precision",
+        "url": "https://deck.gl/docs/api-reference/geo-layers/trips-layer"
+      },
+      {
+        "label": "Building data attribution",
+        "url": "https://www.openstreetmap.org/copyright"
+      }
+    ],
+    "advisory": "The cloud browser displayed the Trail slider but reported a WebGL context failure. No moving trips or rendering rates were verified. Use small relative times to avoid float32 precision loss.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "sunburst-return",
+    "kind": "system",
+    "title": "Zoomable sunburst · A center that takes you back",
+    "creators": [
+      "Mike Bostock · D3 notebook",
+      "Observable · Notebook Kit example"
+    ],
+    "preview": "https://observablehq.github.io/notebook-kit/ex/d3/zoomable-sunburst",
+    "previewCheck": "interaction",
+    "source": "https://github.com/observablehq/notebook-kit/blob/f2812f91a9cb22f3336eb205070409a8b983de5e/docs/ex/d3/zoomable-sunburst.html",
+    "sourceLabel": "Source of the Notebook Kit example",
+    "license": {
+      "status": "permissive",
+      "code": "ISC · Notebook Kit source tree",
+      "media": "Separate terms for the hosted notebook and supplied dataset unverified",
+      "scope": "The pinned example sits in Observable’s ISC-licensed repository. D3 hierarchy has its own ISC notice. Check the underlying Flare data and any separately hosted material independently.",
+      "terms": "https://github.com/observablehq/notebook-kit/blob/f2812f91a9cb22f3336eb205070409a8b983de5e/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "geometric",
+        "diagram"
+      ],
+      "interaction": [
+        "pick"
+      ],
+      "motion": [
+        "zoom",
+        "reflow",
+        "rotation"
+      ],
+      "use": [
+        "navigation",
+        "grouping"
+      ],
+      "technology": [
+        "svg",
+        "d3"
+      ]
+    },
+    "observe": "Select the vis sector on the inside ring. Watch a child become an inner sector and check which labels have enough room to return. Click the empty center. Try going back before the first move finishes.",
+    "mechanism": "The selected branch claims the full circle while the center keeps the parent available. Invisible arcs continue to update their coordinates for interruption. Visibility, hit testing and label space are handled separately, which keeps narrow sectors from filling with unreadable text.",
+    "connection": "Folder tunnel makes the chosen child a viewport. Marking menu preserves direction across the circular seam. Swatch fan opens unequal angles in sequence. Compare which spatial hints still identify the parent after a zoom.",
+    "related": [
+      "tunnel",
+      "marking",
+      "fan"
+    ],
+    "evidence": [
+      {
+        "label": "Bostock’s notebook",
+        "url": "https://observablehq.com/%40d3/zoomable-sunburst"
+      },
+      {
+        "label": "D3 partition geometry",
+        "url": "https://d3js.org/d3-hierarchy/partition"
+      },
+      {
+        "label": "Hierarchy implementation",
+        "url": "https://github.com/d3/d3-hierarchy/blob/41f11f82647566c90150272210c50188dec4071b/src/partition.js"
+      },
+      {
+        "label": "D3 hierarchy license",
+        "url": "https://github.com/d3/d3-hierarchy/blob/41f11f82647566c90150272210c50188dec4071b/LICENSE"
+      }
+    ],
+    "checkNote": "Selected vis on the inner ring of the live Notebook Kit example. The operator label moved inward and layout appeared on the outside. Clicking the center restored the original vis sector.",
     "reviewed": "2026-12-30"
   }
 ]
