@@ -1,6 +1,6 @@
 # Theme field guide
 
-70 whole animated scenes and 71 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+73 whole animated scenes and 74 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,12 +8,12 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 72 | Playback or gesture observed | 38 |
-| Project declaration | 5 | Page or shell checked | 101 |
-| Conflicting terms | 3 | Creator link only | 2 |
+| Permissive notice or public domain dedication | 74 | Playback or gesture observed | 40 |
+| Project declaration | 7 | Page or shell checked | 104 |
+| Conflicting terms | 4 | Creator link only | 3 |
 | Copyleft | 9 |  |  |
 | Restricted or no grant | 17 |  |  |
-| Unknown | 35 |  |  |
+| Unknown | 36 |  |  |
 
 ## Animated scenes
 
@@ -89,6 +89,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [paper-village](#paper-village) | Pop-up card · Raise a village with one cover | Unknown · page and example code |
 | [cover-page](#cover-page) | 20 Things I Learned · Two weights of paper | GPL-2.0-or-later · inspected 2011 page-turn script |
 | [resize-walk](#resize-walk) | CSS Flipbook · Walk by resizing a window | Unknown · Sass and generated CSS |
+| [pivot-pose](#pivot-pose) | Zdog · A smile on the far side | MIT · engine declaration |
+| [route-stack](#route-stack) | snk · A calendar turns into a strip | Unknown · solver and renderer |
+| [fan-breath](#fan-breath) | Chill the Lion · A breeze with a tail | Conflict · educational terms and platform default |
 
 ## UI motion sets
 
@@ -165,6 +168,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [sidebar-pleats](#sidebar-pleats) | PaperFold · A drawer becomes a live panel | MIT · PaperFold source |
 | [receipt-fold](#receipt-fold) | FoldingCell · Unpack a row in stages | MIT · iOS library |
 | [pleat-vocabulary](#pleat-vocabulary) | OriDomi · One surface, several fold patterns | MIT · OriDomi library |
+| [mood-cast](#mood-cast) | Form Friends · Four witnesses, one secret | MIT · repository |
+| [soft-identity](#soft-identity) | Squishmoji · A quick glance inside a slow shape | MIT · Squishmoji repository |
+| [parcel-confirmation](#parcel-confirmation) | Complete order · One button becomes a street | MIT default · public Pen code only |
 
 ## canvas-cycle
 
@@ -2651,6 +2657,112 @@ The studio published its example and build instructions. Public downloads and a 
 - Motion · Sequence, Displacement
 - Use · Illustration, Playback
 - Technology · CSS
+
+## pivot-pose
+
+**Zdog · A smile on the far side** · Animated scenes
+
+David DeSandro · model and tutorial / Metafizzy · Zdog
+
+[Local guide](index.html#theme/pivot-pose) · [External preview](https://zzz.dog/modeling#modeling-tutorial-rotating-arms) · [Zdog engine](https://github.com/metafizzy/zdog) · [Final model by DeSandro](https://codepen.io/desandro/pen/xNPaoP) · [Parent and child transforms](https://github.com/metafizzy/zdog/blob/dde8684be686bc6d3cbedb6be49875c0a03a14c0/js/anchor.js) · [Drag rotation](https://github.com/metafizzy/zdog/blob/dde8684be686bc6d3cbedb6be49875c0a03a14c0/js/illustration.js) · [Engine declaration and author](https://github.com/metafizzy/zdog/blob/dde8684be686bc6d3cbedb6be49875c0a03a14c0/package.json) · [License evidence](https://github.com/metafizzy/zdog/blob/dde8684be686bc6d3cbedb6be49875c0a03a14c0/README.md)
+
+Reviewed 2026-12-30 UTC · Dragged the last canvas upward until the shoes crossed above the head and the face disappeared. Reversing the drag restored the smile and raised hand.
+
+**Watch**
+
+Go to Rotating arms at the end of the tutorial. Drag up across the figure until its shoes are over its head, then retrace the drag. Look for the point where the smile disappears.
+
+The hips anchor a hierarchy. An arm turns at a shoulder while its sleeve and hand travel together. Turning the whole illustration changes the overlap of the same flat strokes, so a missing face can simply mean the viewer has moved behind it.
+
+**Compare locally**
+
+Wind-up walker keeps a foot planted. Paper gyroscope passes an arc behind its center. Hinge tile commits a face change edge-on. Compare what each leaves visible in profile.
+
+[98 · Wind-up walker](index.html#walker) · [63 · Paper gyroscope](index.html#gyro) · [25 · Hinge tile](index.html#hinge)
+
+**Rights**
+
+Code · MIT · engine declaration / Media · No separate grant verified for the character, tutorial or illustrations
+
+The project README and package metadata declare MIT for the engine. Check the separate model example and artwork before adapting either.
+
+- Style · Character, Sculptural, Playful
+- Input · Drag, Rotate, Two axes
+- Motion · Rotation, Depth, Projection
+- Use · Illustration, Simulation
+- Technology · Canvas 2D, Procedural
+
+## route-stack
+
+**snk · A calendar turns into a strip** · Animated scenes
+
+Platane and contributors · route solver and renderer
+
+[Local guide](index.html#theme/route-stack) · [External preview](https://github.com/Platane/snk) · [Author’s route notes](https://github.com/Platane/snk/blob/a041d6c27ba561a39f5be9c26a784812765e434b/packages/solver/README.md) · [Renderer and cell times](https://github.com/Platane/snk/blob/a041d6c27ba561a39f5be9c26a784812765e434b/packages/svg-creator/index.ts) · [Strip grouping](https://github.com/Platane/snk/blob/a041d6c27ba561a39f5be9c26a784812765e434b/packages/svg-creator/stack.ts) · [Root package metadata](https://github.com/Platane/snk/blob/a041d6c27ba561a39f5be9c26a784812765e434b/package.json) · [Optional generator](https://platane.github.io/snk/)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The separate generator asks for a GitHub username. The public README and pinned solver were reviewed without submitting a name or running a workflow.
+
+**Watch**
+
+In the repository animation, choose a cluster with a pale center and dark rim. Compare the order in which cells clear with the order in which colors reach the lower strip.
+
+The route solver looks for passages into and out of each group. Reaching a harder color can reopen a path to an earlier shade. The SVG renderer records the first visit to a filled cell and joins consecutive colors into growing runs below the calendar.
+
+**Compare locally**
+
+Route finder separates searching from tracing. Isometric week preserves a calendar address. Packet chute trades separate parcels for a meter. Watch where each loses the original position.
+
+[75 · Route finder](index.html#pathfinder) · [79 · Isometric week](index.html#voxel) · [60 · Packet chute](index.html#download)
+
+**Rights**
+
+Code · Unknown · solver and renderer / Media · No blanket grant verified for example exports, profile data or GitHub graphics
+
+The project documents how to run its action. No reuse license was established from the checked root and package files. The README contains a public example that needs no account input.
+
+- Style · Character, Pixel, Diagram
+- Input · Automatic
+- Motion · Sequence, Transfer, Growth
+- Use · Data, Progress
+- Technology · Grid, SVG, Animated GIF
+
+## fan-breath
+
+**Chill the Lion · A breeze with a tail** · Animated scenes
+
+Karim Maaloul (Yakudoo) · artist and developer / EPIC Agency · Moments of Happiness
+
+[Local guide](index.html#theme/fan-breath) · [External preview](https://codepen.io/Yakudoo/full/YXxmYR/) · [Author’s Three.js Pen](https://codepen.io/Yakudoo/pen/YXxmYR) · [Public Pen terms](https://blog.codepen.io/docs/pens/licensing/) · [Artist’s GitHub profile](https://github.com/yakudoo/) · [Artist’s account of character work](https://tympanus.net/codrops/2025/10/31/the-art-of-play-karim-maalouls-world-of-interactive-wonder/) · [License evidence](https://moments.epic.net/)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The author’s page and published controls were checked. Live WebGL playback was not verified.
+
+**Watch**
+
+Place the fan near the cheek. Press, move it to the far side and release without moving the pointer again. Watch what keeps moving after the gesture ends.
+
+The fan glides toward the pointer while facing the lion. A separate speed term ramps the blades under pressure and decays on release. That gives the scene a place for the wind and a distinct sense of how strong it is.
+
+**Compare locally**
+
+Cat nap moves the ears before the tail. Reed breeze varies the delay from stem to tip. Gear ratio mechanically links two speeds. Compare where a delay suggests softness and where exact coupling matters.
+
+[80 · Cat nap](index.html#nap) · [88 · Reed breeze](index.html#breeze) · [70 · Gear ratio](index.html#gears)
+
+**Rights**
+
+Code · Conflict · educational terms and platform default / Media · No reuse grant established for the character, environment or recordings
+
+EPIC describes its collection’s CodePen sources as educational only. CodePen gives public Pens an MIT default. The applicable permission for this work remains unresolved. Seek clarification before reuse.
+
+- Style · Character, Playful, Sculptural
+- Input · Hold, Two axes
+- Motion · Tracking, Rotation, Inertia, Follow-through
+- Use · Illustration, Simulation
+- Technology · WebGL, Three.js
 
 ## mochi-clay
 
@@ -5149,3 +5261,113 @@ The license identifies the library. Demo imagery and the content of an element p
 - Motion · Fold, Distortion, Wave
 - Use · Display, Illustration
 - Technology · CSS, Clipping, DOM layers
+
+## mood-cast
+
+**Form Friends · Four witnesses, one secret** · UI motion sets
+
+Jano Barnard · illustration and implementation
+
+[Local guide](index.html#theme/mood-cast) · [External preview](https://janobarnard.github.io/form-friends/) · [Form Friends repository](https://github.com/janobarnard/form-friends) · [Event and gaze policy](https://github.com/janobarnard/form-friends/blob/447c23e83e525c93dedba6d9cc1c6fd8adae908d/src/useFormFriends.ts) · [Character geometry](https://github.com/janobarnard/form-friends/blob/447c23e83e525c93dedba6d9cc1c6fd8adae908d/src/FormFriends.tsx) · [Pose and reduced motion rules](https://github.com/janobarnard/form-friends/blob/447c23e83e525c93dedba6d9cc1c6fd8adae908d/src/form-friends.css) · [Demo controls](https://github.com/janobarnard/form-friends/blob/447c23e83e525c93dedba6d9cc1c6fd8adae908d/demo/Demo.tsx) · [License evidence](https://github.com/janobarnard/form-friends/blob/447c23e83e525c93dedba6d9cc1c6fd8adae908d/LICENSE)
+
+Reviewed 2026-12-30 UTC · Used only the public mood buttons. Pinned shy, peek, success, error, sleep and idle. The four faces changed together, with downturned mouths on error and shut eyes at rest. No form data entered.
+
+The expressions are feedback. Keep errors in accessible text and treat password masking as a separate control.
+
+**Watch**
+
+Use Pin a mood to move from shy to peek and from error to success. Watch the small mint circle while the larger shapes still look away. Pin sleep to see how stillness differs from a successful smile.
+
+Pointer direction is shared through CSS variables but the shapes clip each moving face independently. Form events can override that gaze. A single character stealing a glance gives the group personality without changing the form’s meaning.
+
+**Compare locally**
+
+Privacy zip makes concealment visible. Tag validation marks corrections as they happen. Hush bell uses a small secondary part to signal a state. Compare which clues survive without the surrounding text.
+
+[9 · Privacy zip](index.html#zip) · [57 · Tag validation](index.html#validation) · [55 · Hush bell](index.html#hush)
+
+**Rights**
+
+Code · MIT · repository / Media · SVG geometry lives in source. External marks and showcase assets need their own review.
+
+The pinned notice credits Jano Barnard. The project separates pose CSS, geometry and event handling. Keep the notice with reused code.
+
+- Style · Character, Playful, Geometric
+- Input · Hover, Type, Pick
+- Motion · Tracking, Choreography, Follow-through
+- Use · Forms, Feedback
+- Technology · SVG, React, CSS
+
+## soft-identity
+
+**Squishmoji · A quick glance inside a slow shape** · UI motion sets
+
+Space UI · design and implementation
+
+[Local guide](index.html#theme/soft-identity) · [External preview](https://www.spaceui.one/tools/avatars?type=squishmoji) · [Space UI repository](https://github.com/usespaceui/squishmoji) · [Independent pose clocks](https://github.com/usespaceui/squishmoji/blob/23b55e6d1a0cca8041b43be49162b29d8e34b1d8/src/engine/animation.ts) · [Layout and seed](https://github.com/usespaceui/squishmoji/blob/23b55e6d1a0cca8041b43be49162b29d8e34b1d8/src/engine/layout.ts) · [Controls and examples](https://github.com/usespaceui/squishmoji/blob/23b55e6d1a0cca8041b43be49162b29d8e34b1d8/README.md) · [License evidence](https://github.com/usespaceui/squishmoji/blob/23b55e6d1a0cca8041b43be49162b29d8e34b1d8/LICENSE)
+
+Reviewed 2026-12-30 UTC · Creator link checked.
+
+Preview supplied by the creator. The live page was unavailable to the text reader.
+
+The preview comes from the project README. Its live controls were not verified. Durations are source defaults, with no playback measurements.
+
+**Watch**
+
+Keep the seed fixed. Compare a change of expression with a change of silhouette, then interrupt each partway. The engine source also lets you trace both transitions without the playground.
+
+The engine samples the current pose before retargeting. It blends expression and body on separate clocks, with defaults of 0.28 and 0.45 seconds respectively. The eyes can finish registering surprise while the outline is still settling.
+
+**Compare locally**
+
+Stroke grammar reuses a few marks. Soft radio lets a membrane trail the moving disc. Prism picker hands off emphasis before its sample stops. Compare the instant each new identity becomes legible.
+
+[30 · Stroke grammar](index.html#glyph) · [10 · Soft radio](index.html#membrane) · [20 · Prism picker](index.html#prism)
+
+**Rights**
+
+Code · MIT · Squishmoji repository / Media · No clearance inferred for site graphics, logos or unrelated avatar families
+
+The repository contains the MIT notice and the procedural renderer. Check rights for each input independently and retain the software notice.
+
+- Style · Character, Playful, Minimal
+- Input · Hover, Press
+- Motion · Morph, Compression
+- Use · Communication, Feedback
+- Technology · SVG, React, Procedural
+
+## parcel-confirmation
+
+**Complete order · One button becomes a street** · UI motion sets
+
+Aaron Iker · interactive version and earlier rebound / Mauricio Bucardo for Y Media Labs · referenced confirmation / Daniel Rasmussen · earlier purchase concept
+
+[Local guide](index.html#theme/parcel-confirmation) · [External preview](https://dribbble.com/shots/9552163-Complete-order-button) · [Iker’s linked Pen](https://codepen.io/aaroniker/pen/oNgPOwo) · [Iker’s earlier rebound](https://dribbble.com/shots/7112021-Order-confirm-animation) · [Bucardo’s credited version](https://dribbble.com/shots/7105033-Order-Placed-Confirmation) · [Rasmussen’s earlier concept](https://dribbble.com/shots/7094387-Purchase-Confirmation) · [Iker’s GitHub profile](https://github.com/aaroniker) · [GSAP license](https://gsap.com/standard-license/) · [License evidence](https://blog.codepen.io/docs/pens/licensing/)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+Design lineage and published Pen markup were checked. No order was placed. In a product, gate confirmation on the service response and announce it in text.
+
+**Watch**
+
+Follow the parcel in the design preview and compare each credited predecessor. Look for the moment the eye can leave the truck and read the final label.
+
+The label and its check share a button with a parcel, truck and strip of road. The script guards an in-progress state while it stages the box. The explicit Order Placed message makes the last frame understandable even if the journey is skipped.
+
+**Compare locally**
+
+Ink seal leaves a lasting impression. Pixel courier divides travel and arrival. Finish loop replaces progress with a check. Compare the first frame that can carry a confirmation on its own.
+
+[7 · Ink seal](index.html#seal) · [73 · Pixel courier](index.html#courier) · [54 · Finish loop](index.html#finish)
+
+**Rights**
+
+Code · MIT default · public Pen code only / Media · No rights inferred for the original designs, recordings or embedded marks
+
+The public Pen links to Iker’s shot. CodePen states a default for public code. Verify the Pen’s current terms and GSAP separately. The rebound chain establishes creative credit without transferring rights.
+
+- Style · Playful, Mechanical
+- Input · Press
+- Motion · Choreography, Transfer, Sequence
+- Use · Confirmation, Completion
+- Technology · GSAP, CSS, SVG

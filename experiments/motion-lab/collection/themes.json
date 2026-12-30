@@ -4427,6 +4427,218 @@
     "reviewed": "2026-12-30"
   },
   {
+    "id": "pivot-pose",
+    "kind": "scene",
+    "title": "Zdog · A smile on the far side",
+    "creators": [
+      "David DeSandro · model and tutorial",
+      "Metafizzy · Zdog"
+    ],
+    "preview": "https://zzz.dog/modeling#modeling-tutorial-rotating-arms",
+    "previewCheck": "interaction",
+    "source": "https://github.com/metafizzy/zdog",
+    "sourceLabel": "Zdog engine",
+    "license": {
+      "status": "declared",
+      "code": "MIT · engine declaration",
+      "media": "No separate grant verified for the character, tutorial or illustrations",
+      "scope": "The project README and package metadata declare MIT for the engine. Check the separate model example and artwork before adapting either.",
+      "terms": "https://github.com/metafizzy/zdog/blob/dde8684be686bc6d3cbedb6be49875c0a03a14c0/README.md"
+    },
+    "tags": {
+      "style": [
+        "character",
+        "sculptural",
+        "playful"
+      ],
+      "interaction": [
+        "drag",
+        "rotate",
+        "two-axis"
+      ],
+      "motion": [
+        "rotation",
+        "depth",
+        "projection"
+      ],
+      "use": [
+        "illustration",
+        "simulation"
+      ],
+      "technology": [
+        "canvas-2d",
+        "procedural"
+      ]
+    },
+    "observe": "Go to Rotating arms at the end of the tutorial. Drag up across the figure until its shoes are over its head, then retrace the drag. Look for the point where the smile disappears.",
+    "mechanism": "The hips anchor a hierarchy. An arm turns at a shoulder while its sleeve and hand travel together. Turning the whole illustration changes the overlap of the same flat strokes, so a missing face can simply mean the viewer has moved behind it.",
+    "connection": "Wind-up walker keeps a foot planted. Paper gyroscope passes an arc behind its center. Hinge tile commits a face change edge-on. Compare what each leaves visible in profile.",
+    "related": [
+      "walker",
+      "gyro",
+      "hinge"
+    ],
+    "evidence": [
+      {
+        "label": "Final model by DeSandro",
+        "url": "https://codepen.io/desandro/pen/xNPaoP"
+      },
+      {
+        "label": "Parent and child transforms",
+        "url": "https://github.com/metafizzy/zdog/blob/dde8684be686bc6d3cbedb6be49875c0a03a14c0/js/anchor.js"
+      },
+      {
+        "label": "Drag rotation",
+        "url": "https://github.com/metafizzy/zdog/blob/dde8684be686bc6d3cbedb6be49875c0a03a14c0/js/illustration.js"
+      },
+      {
+        "label": "Engine declaration and author",
+        "url": "https://github.com/metafizzy/zdog/blob/dde8684be686bc6d3cbedb6be49875c0a03a14c0/package.json"
+      }
+    ],
+    "checkNote": "Dragged the last canvas upward until the shoes crossed above the head and the face disappeared. Reversing the drag restored the smile and raised hand.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "route-stack",
+    "kind": "scene",
+    "title": "snk · A calendar turns into a strip",
+    "creators": [
+      "Platane and contributors · route solver and renderer"
+    ],
+    "preview": "https://github.com/Platane/snk",
+    "previewCheck": "page",
+    "source": "https://github.com/Platane/snk/blob/a041d6c27ba561a39f5be9c26a784812765e434b/packages/solver/README.md",
+    "sourceLabel": "Author’s route notes",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · solver and renderer",
+      "media": "No blanket grant verified for example exports, profile data or GitHub graphics",
+      "scope": "The project documents how to run its action. No reuse license was established from the checked root and package files. The README contains a public example that needs no account input."
+    },
+    "tags": {
+      "style": [
+        "character",
+        "pixel",
+        "diagram"
+      ],
+      "interaction": [
+        "automatic"
+      ],
+      "motion": [
+        "sequence",
+        "transfer",
+        "growth"
+      ],
+      "use": [
+        "data",
+        "progress"
+      ],
+      "technology": [
+        "grid",
+        "svg",
+        "animated-gif"
+      ]
+    },
+    "observe": "In the repository animation, choose a cluster with a pale center and dark rim. Compare the order in which cells clear with the order in which colors reach the lower strip.",
+    "mechanism": "The route solver looks for passages into and out of each group. Reaching a harder color can reopen a path to an earlier shade. The SVG renderer records the first visit to a filled cell and joins consecutive colors into growing runs below the calendar.",
+    "connection": "Route finder separates searching from tracing. Isometric week preserves a calendar address. Packet chute trades separate parcels for a meter. Watch where each loses the original position.",
+    "related": [
+      "pathfinder",
+      "voxel",
+      "download"
+    ],
+    "evidence": [
+      {
+        "label": "Renderer and cell times",
+        "url": "https://github.com/Platane/snk/blob/a041d6c27ba561a39f5be9c26a784812765e434b/packages/svg-creator/index.ts"
+      },
+      {
+        "label": "Strip grouping",
+        "url": "https://github.com/Platane/snk/blob/a041d6c27ba561a39f5be9c26a784812765e434b/packages/svg-creator/stack.ts"
+      },
+      {
+        "label": "Root package metadata",
+        "url": "https://github.com/Platane/snk/blob/a041d6c27ba561a39f5be9c26a784812765e434b/package.json"
+      },
+      {
+        "label": "Optional generator",
+        "url": "https://platane.github.io/snk/"
+      }
+    ],
+    "advisory": "The separate generator asks for a GitHub username. The public README and pinned solver were reviewed without submitting a name or running a workflow.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "fan-breath",
+    "kind": "scene",
+    "title": "Chill the Lion · A breeze with a tail",
+    "creators": [
+      "Karim Maaloul (Yakudoo) · artist and developer",
+      "EPIC Agency · Moments of Happiness"
+    ],
+    "preview": "https://codepen.io/Yakudoo/full/YXxmYR/",
+    "previewCheck": "page",
+    "source": "https://codepen.io/Yakudoo/pen/YXxmYR",
+    "sourceLabel": "Author’s Three.js Pen",
+    "license": {
+      "status": "conflict",
+      "code": "Conflict · educational terms and platform default",
+      "media": "No reuse grant established for the character, environment or recordings",
+      "scope": "EPIC describes its collection’s CodePen sources as educational only. CodePen gives public Pens an MIT default. The applicable permission for this work remains unresolved. Seek clarification before reuse.",
+      "terms": "https://moments.epic.net/"
+    },
+    "tags": {
+      "style": [
+        "character",
+        "playful",
+        "sculptural"
+      ],
+      "interaction": [
+        "hold",
+        "two-axis"
+      ],
+      "motion": [
+        "tracking",
+        "rotation",
+        "inertia",
+        "follow-through"
+      ],
+      "use": [
+        "illustration",
+        "simulation"
+      ],
+      "technology": [
+        "webgl",
+        "three-js"
+      ]
+    },
+    "observe": "Place the fan near the cheek. Press, move it to the far side and release without moving the pointer again. Watch what keeps moving after the gesture ends.",
+    "mechanism": "The fan glides toward the pointer while facing the lion. A separate speed term ramps the blades under pressure and decays on release. That gives the scene a place for the wind and a distinct sense of how strong it is.",
+    "connection": "Cat nap moves the ears before the tail. Reed breeze varies the delay from stem to tip. Gear ratio mechanically links two speeds. Compare where a delay suggests softness and where exact coupling matters.",
+    "related": [
+      "nap",
+      "breeze",
+      "gears"
+    ],
+    "evidence": [
+      {
+        "label": "Public Pen terms",
+        "url": "https://blog.codepen.io/docs/pens/licensing/"
+      },
+      {
+        "label": "Artist’s GitHub profile",
+        "url": "https://github.com/yakudoo/"
+      },
+      {
+        "label": "Artist’s account of character work",
+        "url": "https://tympanus.net/codrops/2025/10/31/the-art-of-play-karim-maalouls-world-of-interactive-wonder/"
+      }
+    ],
+    "advisory": "The author’s page and published controls were checked. Live WebGL playback was not verified.",
+    "reviewed": "2026-12-30"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -9186,6 +9398,223 @@
     ],
     "checkNote": "On the author-linked demo, dragged the HELLO panel until the lettering compressed into narrow shaded pleats, then reversed the drag to spread the lettering back out.",
     "advisory": "Use one accessible reading and focus order when designing with visual copies of content. No screen reader check was made on the external demo.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "mood-cast",
+    "kind": "system",
+    "title": "Form Friends · Four witnesses, one secret",
+    "creators": [
+      "Jano Barnard · illustration and implementation"
+    ],
+    "preview": "https://janobarnard.github.io/form-friends/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/janobarnard/form-friends",
+    "sourceLabel": "Form Friends repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · repository",
+      "media": "SVG geometry lives in source. External marks and showcase assets need their own review.",
+      "scope": "The pinned notice credits Jano Barnard. The project separates pose CSS, geometry and event handling. Keep the notice with reused code.",
+      "terms": "https://github.com/janobarnard/form-friends/blob/447c23e83e525c93dedba6d9cc1c6fd8adae908d/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "character",
+        "playful",
+        "geometric"
+      ],
+      "interaction": [
+        "hover",
+        "type",
+        "pick"
+      ],
+      "motion": [
+        "tracking",
+        "choreography",
+        "follow-through"
+      ],
+      "use": [
+        "forms",
+        "feedback"
+      ],
+      "technology": [
+        "svg",
+        "react",
+        "css"
+      ]
+    },
+    "observe": "Use Pin a mood to move from shy to peek and from error to success. Watch the small mint circle while the larger shapes still look away. Pin sleep to see how stillness differs from a successful smile.",
+    "mechanism": "Pointer direction is shared through CSS variables but the shapes clip each moving face independently. Form events can override that gaze. A single character stealing a glance gives the group personality without changing the form’s meaning.",
+    "connection": "Privacy zip makes concealment visible. Tag validation marks corrections as they happen. Hush bell uses a small secondary part to signal a state. Compare which clues survive without the surrounding text.",
+    "related": [
+      "zip",
+      "validation",
+      "hush"
+    ],
+    "evidence": [
+      {
+        "label": "Event and gaze policy",
+        "url": "https://github.com/janobarnard/form-friends/blob/447c23e83e525c93dedba6d9cc1c6fd8adae908d/src/useFormFriends.ts"
+      },
+      {
+        "label": "Character geometry",
+        "url": "https://github.com/janobarnard/form-friends/blob/447c23e83e525c93dedba6d9cc1c6fd8adae908d/src/FormFriends.tsx"
+      },
+      {
+        "label": "Pose and reduced motion rules",
+        "url": "https://github.com/janobarnard/form-friends/blob/447c23e83e525c93dedba6d9cc1c6fd8adae908d/src/form-friends.css"
+      },
+      {
+        "label": "Demo controls",
+        "url": "https://github.com/janobarnard/form-friends/blob/447c23e83e525c93dedba6d9cc1c6fd8adae908d/demo/Demo.tsx"
+      }
+    ],
+    "checkNote": "Used only the public mood buttons. Pinned shy, peek, success, error, sleep and idle. The four faces changed together, with downturned mouths on error and shut eyes at rest. No form data entered.",
+    "advisory": "The expressions are feedback. Keep errors in accessible text and treat password masking as a separate control.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "soft-identity",
+    "kind": "system",
+    "title": "Squishmoji · A quick glance inside a slow shape",
+    "creators": [
+      "Space UI · design and implementation"
+    ],
+    "preview": "https://www.spaceui.one/tools/avatars?type=squishmoji",
+    "previewCheck": "author-link",
+    "source": "https://github.com/usespaceui/squishmoji",
+    "sourceLabel": "Space UI repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · Squishmoji repository",
+      "media": "No clearance inferred for site graphics, logos or unrelated avatar families",
+      "scope": "The repository contains the MIT notice and the procedural renderer. Check rights for each input independently and retain the software notice.",
+      "terms": "https://github.com/usespaceui/squishmoji/blob/23b55e6d1a0cca8041b43be49162b29d8e34b1d8/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "character",
+        "playful",
+        "minimal"
+      ],
+      "interaction": [
+        "hover",
+        "press"
+      ],
+      "motion": [
+        "morph",
+        "compression"
+      ],
+      "use": [
+        "communication",
+        "feedback"
+      ],
+      "technology": [
+        "svg",
+        "react",
+        "procedural"
+      ]
+    },
+    "observe": "Keep the seed fixed. Compare a change of expression with a change of silhouette, then interrupt each partway. The engine source also lets you trace both transitions without the playground.",
+    "mechanism": "The engine samples the current pose before retargeting. It blends expression and body on separate clocks, with defaults of 0.28 and 0.45 seconds respectively. The eyes can finish registering surprise while the outline is still settling.",
+    "connection": "Stroke grammar reuses a few marks. Soft radio lets a membrane trail the moving disc. Prism picker hands off emphasis before its sample stops. Compare the instant each new identity becomes legible.",
+    "related": [
+      "glyph",
+      "membrane",
+      "prism"
+    ],
+    "evidence": [
+      {
+        "label": "Independent pose clocks",
+        "url": "https://github.com/usespaceui/squishmoji/blob/23b55e6d1a0cca8041b43be49162b29d8e34b1d8/src/engine/animation.ts"
+      },
+      {
+        "label": "Layout and seed",
+        "url": "https://github.com/usespaceui/squishmoji/blob/23b55e6d1a0cca8041b43be49162b29d8e34b1d8/src/engine/layout.ts"
+      },
+      {
+        "label": "Controls and examples",
+        "url": "https://github.com/usespaceui/squishmoji/blob/23b55e6d1a0cca8041b43be49162b29d8e34b1d8/README.md"
+      }
+    ],
+    "advisory": "The preview comes from the project README. Its live controls were not verified. Durations are source defaults, with no playback measurements.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "parcel-confirmation",
+    "kind": "system",
+    "title": "Complete order · One button becomes a street",
+    "creators": [
+      "Aaron Iker · interactive version and earlier rebound",
+      "Mauricio Bucardo for Y Media Labs · referenced confirmation",
+      "Daniel Rasmussen · earlier purchase concept"
+    ],
+    "preview": "https://dribbble.com/shots/9552163-Complete-order-button",
+    "previewCheck": "page",
+    "source": "https://codepen.io/aaroniker/pen/oNgPOwo",
+    "sourceLabel": "Iker’s linked Pen",
+    "license": {
+      "status": "declared",
+      "code": "MIT default · public Pen code only",
+      "media": "No rights inferred for the original designs, recordings or embedded marks",
+      "scope": "The public Pen links to Iker’s shot. CodePen states a default for public code. Verify the Pen’s current terms and GSAP separately. The rebound chain establishes creative credit without transferring rights.",
+      "terms": "https://blog.codepen.io/docs/pens/licensing/"
+    },
+    "tags": {
+      "style": [
+        "playful",
+        "mechanical"
+      ],
+      "interaction": [
+        "press"
+      ],
+      "motion": [
+        "choreography",
+        "transfer",
+        "sequence"
+      ],
+      "use": [
+        "confirmation",
+        "completion"
+      ],
+      "technology": [
+        "gsap",
+        "css",
+        "svg"
+      ]
+    },
+    "observe": "Follow the parcel in the design preview and compare each credited predecessor. Look for the moment the eye can leave the truck and read the final label.",
+    "mechanism": "The label and its check share a button with a parcel, truck and strip of road. The script guards an in-progress state while it stages the box. The explicit Order Placed message makes the last frame understandable even if the journey is skipped.",
+    "connection": "Ink seal leaves a lasting impression. Pixel courier divides travel and arrival. Finish loop replaces progress with a check. Compare the first frame that can carry a confirmation on its own.",
+    "related": [
+      "seal",
+      "courier",
+      "finish"
+    ],
+    "evidence": [
+      {
+        "label": "Iker’s earlier rebound",
+        "url": "https://dribbble.com/shots/7112021-Order-confirm-animation"
+      },
+      {
+        "label": "Bucardo’s credited version",
+        "url": "https://dribbble.com/shots/7105033-Order-Placed-Confirmation"
+      },
+      {
+        "label": "Rasmussen’s earlier concept",
+        "url": "https://dribbble.com/shots/7094387-Purchase-Confirmation"
+      },
+      {
+        "label": "Iker’s GitHub profile",
+        "url": "https://github.com/aaroniker"
+      },
+      {
+        "label": "GSAP license",
+        "url": "https://gsap.com/standard-license/"
+      }
+    ],
+    "advisory": "Design lineage and published Pen markup were checked. No order was placed. In a product, gate confirmation on the service response and announce it in text.",
     "reviewed": "2026-12-30"
   }
 ]
