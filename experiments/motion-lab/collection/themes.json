@@ -1158,6 +1158,191 @@
     "reviewed": "2026-12-29"
   },
   {
+    "id": "reflected-horizon",
+    "kind": "scene",
+    "title": "WebGL Ocean · shared sunlight",
+    "creators": [
+      "Three.js authors and contributors · ocean example and water shader"
+    ],
+    "preview": "https://threejs.org/examples/webgl_shaders_ocean.html",
+    "previewCheck": "page",
+    "source": "https://github.com/mrdoob/three.js/blob/32775c9d16b08dcf2ddd52b867bd20caa800dbc2/examples/webgl_shaders_ocean.html",
+    "sourceLabel": "Ocean scene source",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · Three.js project",
+      "media": "Unknown · texture provenance",
+      "scope": "The repository includes an MIT notice. Inspect the water shader’s prior work and verify the separate normal map before considering any reuse.",
+      "terms": "https://github.com/mrdoob/three.js/blob/32775c9d16b08dcf2ddd52b867bd20caa800dbc2/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "atmospheric",
+        "landscape",
+        "luminous"
+      ],
+      "interaction": [
+        "drag",
+        "automatic"
+      ],
+      "motion": [
+        "illumination",
+        "flow",
+        "distortion"
+      ],
+      "use": [
+        "simulation",
+        "illustration"
+      ],
+      "technology": [
+        "three-js",
+        "webgl",
+        "shading"
+      ]
+    },
+    "observe": "Adjust sky elevation, then change water distortion without moving the viewpoint. Look for the cue that joins the brightest patch of water to the sky.",
+    "mechanism": "A single sun vector controls both sky position and water lighting. The water surface animates independently. A bobbing, rotating box provides a nearby scale reference for reading the distant horizon.",
+    "connection": "Linked vessels tilts two surfaces around one conserved quantity. Aurora curtain gives the sky a secondary wave. Spirit level keeps a reference line visible while a bubble catches up. Ask which constraint makes each illusion convincing.",
+    "related": [
+      "vessels",
+      "aurora",
+      "level"
+    ],
+    "evidence": [
+      {
+        "label": "Water renderer",
+        "url": "https://github.com/mrdoob/three.js/blob/32775c9d16b08dcf2ddd52b867bd20caa800dbc2/examples/jsm/objects/Water.js"
+      },
+      {
+        "label": "Sky renderer",
+        "url": "https://github.com/mrdoob/three.js/blob/32775c9d16b08dcf2ddd52b867bd20caa800dbc2/examples/jsm/objects/Sky.js"
+      },
+      {
+        "label": "Renderer documentation",
+        "url": "https://threejs.org/docs/pages/Water.html"
+      }
+    ],
+    "advisory": "The page title loaded but the scene remained black during the browser check. The controls and lighting description come from the pinned example. WebGL is required.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "id": "mission-relative",
+    "kind": "scene",
+    "title": "Eyes on the Solar System",
+    "creators": [
+      "NASA Jet Propulsion Laboratory · visualization team",
+      "Jason Craig · producer credited by JPL"
+    ],
+    "preview": "https://eyes.nasa.gov/apps/solar-system/",
+    "previewCheck": "page",
+    "source": "https://www.jpl.nasa.gov/news/explore-the-solar-system-with-nasas-new-and-improved-3d-eyes/",
+    "sourceLabel": "JPL’s illustrated introduction",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · web application",
+      "media": "Mixed · check each credit",
+      "scope": "JPL provides a policy for images on its public JPL sites, with exceptions. It does not establish rights in this app’s models, software, insignia or third-party mission content."
+    },
+    "tags": {
+      "style": [
+        "cinematic",
+        "diagram"
+      ],
+      "interaction": [
+        "rotate",
+        "scroll",
+        "pick"
+      ],
+      "motion": [
+        "orbit",
+        "depth",
+        "projection"
+      ],
+      "use": [
+        "simulation",
+        "comparison",
+        "storytelling"
+      ],
+      "technology": [
+        "projection",
+        "shading"
+      ]
+    },
+    "observe": "Follow a spacecraft past a planet, switch the object of attention and compare the two bodies side by side. Look at the same encounter from two distances.",
+    "mechanism": "A target gives camera motion a frame of reference. Following a mission holds one moving body in view while the background supplies most of the motion. A side-by-side comparison exchanges that sense of speed for a readable scale.",
+    "connection": "Constellation search keeps selected objects prominent. Glass kaleidoscope turns around a stable center. Rack focus changes which plane holds attention. Follow a single point through each change of reference.",
+    "related": [
+      "constellation",
+      "kaleidoscope",
+      "focus"
+    ],
+    "evidence": [
+      {
+        "label": "NASA Eyes program",
+        "url": "https://science.nasa.gov/eyes/"
+      },
+      {
+        "label": "JPL image policy and exceptions",
+        "url": "https://www.jpl.nasa.gov/jpl-image-use-policy/"
+      }
+    ],
+    "advisory": "The external link opens a browser-based 3D viewer. The page shell and JPL walkthrough were reviewed. Interactive flight was not verified.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "id": "shadow-clock",
+    "kind": "scene",
+    "title": "SunCalc.org · the path of a shadow",
+    "creators": [
+      "Torsten Hoffmann · SunCalc.org"
+    ],
+    "preview": "https://www.suncalc.org/",
+    "previewCheck": "interaction",
+    "source": "https://www.torsten-hoffmann.de/web.html",
+    "sourceLabel": "Developer’s project index",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · application",
+      "media": "Unknown · map layers",
+      "scope": "The site credits Torsten Hoffmann. No site source license was verified. Map providers may have separate attribution and usage conditions. A similarly named library would not establish rights to this site."
+    },
+    "tags": {
+      "style": [
+        "diagram",
+        "natural"
+      ],
+      "interaction": [
+        "scrub",
+        "drag"
+      ],
+      "motion": [
+        "tracking",
+        "illumination",
+        "projection"
+      ],
+      "use": [
+        "time",
+        "data",
+        "simulation"
+      ],
+      "technology": [
+        "layers",
+        "projection"
+      ]
+    },
+    "observe": "Keep the day, point on the map and object height fixed. Drag the time marker from noon toward sunset and back. Watch the projected shadow length change much faster near the horizon.",
+    "mechanism": "A horizontal clock drives a radial map and a numeric shadow readout together. The pale band shows the range of seasonal paths. The thin daily curve gives the moving point a place within that range.",
+    "connection": "Sunroom desk converts time into moving bands of shade. Clock bridge shows a threshold across two clocks. Time lens spreads ticks around a precise instant. Compare the measurements you can recover after reversing the gesture.",
+    "related": [
+      "sunroom",
+      "bridge",
+      "timeline"
+    ],
+    "evidence": [],
+    "checkNote": "With the example height held at 1 m, a noon-to-afternoon drag changed the shadow from 1.24 to 3.40 m. Dragging back restored 1.24 m. Values depend on location and date.",
+    "reviewed": "2026-12-29"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -2470,5 +2655,205 @@
     ],
     "reviewed": "2026-12-29",
     "checkNote": "Clicking the Squeeze and Arrow icons changed the three bars into a cross and a left arrow. Both returned to three bars on the next click."
+  },
+  {
+    "id": "weather-alphabet",
+    "kind": "system",
+    "title": "Meteocons · a weather vocabulary",
+    "creators": [
+      "Bas Milius · designer and developer"
+    ],
+    "preview": "https://meteocons.com/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/basmilius/meteocons",
+    "sourceLabel": "Icon repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · animated SVG package",
+      "media": "MIT · icons per designer",
+      "scope": "The creator explicitly licenses the icons, and the animated SVG package includes its own MIT notice. Retain the notice when required. The gallery embeds no icons or player.",
+      "terms": "https://github.com/basmilius/meteocons/blob/70dfb1d6e30dc9e791cfb0e4c5b5e5e60e972aa0/packages/svg/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "playful",
+        "atmospheric"
+      ],
+      "interaction": [
+        "automatic"
+      ],
+      "motion": [
+        "rotation",
+        "stagger",
+        "particles"
+      ],
+      "use": [
+        "display",
+        "illustration"
+      ],
+      "technology": [
+        "svg",
+        "smil",
+        "lottie"
+      ]
+    },
+    "observe": "Compare clear day, rain and partly cloudy rain. Follow the ends of the rays and then one raindrop while the small weather symbols stay recognizable.",
+    "mechanism": "A reusable cloud layer can carry several conditions. The sun rays rotate over six seconds, while three drops use one-second cycles with offsets of zero, four and eight tenths of a second. The static SVG package offers a useful comparison.",
+    "connection": "Weather postcard limits rain to a transition. Snow globe lets a whole field of flakes settle. Reed breeze delays each stem slightly. Compare which parts of the weather remain readable once motion ends.",
+    "related": [
+      "weather",
+      "globe",
+      "breeze"
+    ],
+    "evidence": [
+      {
+        "label": "Designer’s notes",
+        "url": "https://bas.dev/work/meteocons"
+      },
+      {
+        "label": "Rain composition",
+        "url": "https://github.com/basmilius/meteocons/blob/70dfb1d6e30dc9e791cfb0e4c5b5e5e60e972aa0/animations/configs/rain.json"
+      },
+      {
+        "label": "Drop timing",
+        "url": "https://github.com/basmilius/meteocons/blob/70dfb1d6e30dc9e791cfb0e4c5b5e5e60e972aa0/animations/partials/rain.json"
+      },
+      {
+        "label": "Solar rotation",
+        "url": "https://github.com/basmilius/meteocons/blob/70dfb1d6e30dc9e791cfb0e4c5b5e5e60e972aa0/animations/partials/sun.json"
+      }
+    ],
+    "checkNote": "In two views of the moving icon strip, the clear-day rays rotated and the visible raindrops changed within the cloud symbol. Durations come from the configuration files.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "id": "glass-hierarchy",
+    "kind": "system",
+    "title": "Liquid Glass · contextual controls",
+    "creators": [
+      "Apple Human Interface design team",
+      "Chan, Shubham and Bruno · WWDC25 presenters"
+    ],
+    "preview": "https://developer.apple.com/videos/play/wwdc2025/219/",
+    "previewCheck": "page",
+    "source": "https://developer.apple.com/documentation/swiftui/applying-liquid-glass-to-custom-views",
+    "sourceLabel": "SwiftUI design and implementation guide",
+    "license": {
+      "status": "limited",
+      "code": "Platform terms · no open implementation verified",
+      "media": "Apple site terms · no redistribution assumed",
+      "scope": "Website terms cover the presentation. Platform implementation and sample code can have different agreements. The talk supplies design observations only.",
+      "terms": "https://www.apple.com/legal/internet-services/terms/site.html"
+    },
+    "tags": {
+      "style": [
+        "glass",
+        "luminous"
+      ],
+      "interaction": [
+        "press",
+        "scroll",
+        "tap"
+      ],
+      "motion": [
+        "morph",
+        "illumination",
+        "distortion"
+      ],
+      "use": [
+        "navigation",
+        "feedback",
+        "layout"
+      ],
+      "technology": [
+        "layers",
+        "compositing",
+        "swiftui"
+      ]
+    },
+    "observe": "In the presentation, follow a button expanding into a menu. At the Adaptivity chapter compare the same floating layer over text and a clear background.",
+    "mechanism": "Lensing gives a boundary to a surface that still shows nearby content. A menu grows around the tap point. Moving text below the control draws out its shadow and changes its tint, keeping the foreground readable.",
+    "connection": "Origin portal begins at a point. Prism picker makes a changing light path legible. Mist wiper ties visibility to an edge. Compare where stronger contrast is necessary even when the material is transparent.",
+    "related": [
+      "portal",
+      "prism",
+      "wiper"
+    ],
+    "evidence": [
+      {
+        "label": "Apple’s technology overview",
+        "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass"
+      }
+    ],
+    "advisory": "The preview is an Apple session with a transcript. The design review used that transcript. Platform behavior was not tested on Apple hardware.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "id": "displacement-pairs",
+    "kind": "system",
+    "title": "WebGL Distortion Hover Effects",
+    "creators": [
+      "Robin Delaporte · library and article",
+      "Codrops · demonstration design",
+      "Aarni Koskela · co-holder of the library copyright"
+    ],
+    "preview": "https://tympanus.net/Development/DistortionHoverEffect/",
+    "previewCheck": "page",
+    "source": "https://github.com/robin-dela/hover-effect",
+    "sourceLabel": "Effect library",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · effect library",
+      "media": "Separate · photographs and displacement images",
+      "scope": "The author credits Unsplash photography, Three.js and TweenMax. Each image, dependency and demo layout needs its own review. The MIT notice here covers the effect library.",
+      "terms": "https://github.com/robin-dela/hover-effect/blob/1938cbff22a0379c5c5f17355550961374e7754c/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "cinematic",
+        "editorial"
+      ],
+      "interaction": [
+        "hover"
+      ],
+      "motion": [
+        "displacement",
+        "distortion",
+        "reveal"
+      ],
+      "use": [
+        "comparison",
+        "navigation"
+      ],
+      "technology": [
+        "webgl",
+        "three-js",
+        "shading"
+      ]
+    },
+    "observe": "Move into and out of two image pairs. Find a patch that travels much farther than a neighboring one and see whether it settles on a recognizable edge.",
+    "mechanism": "A displacement texture supplies a local offset. The incoming and outgoing images sample different positions, with complementary amounts of displacement. Angle and intensity can change independently for each image.",
+    "connection": "Ripple compare holds an explicit comparison boundary. Shutter change trades two times in strips. Two-ink press replaces tones in a fixed lattice. Compare local displacements with these more predictable paths.",
+    "related": [
+      "compare",
+      "shutter",
+      "dither"
+    ],
+    "evidence": [
+      {
+        "label": "Author’s walkthrough",
+        "url": "https://tympanus.net/codrops/2018/04/10/webgl-distortion-hover-effects/"
+      },
+      {
+        "label": "Sampling logic",
+        "url": "https://github.com/robin-dela/hover-effect/blob/1938cbff22a0379c5c5f17355550961374e7754c/src/hover-effect.js"
+      },
+      {
+        "label": "Project credits",
+        "url": "https://github.com/robin-dela/hover-effect/blob/1938cbff22a0379c5c5f17355550961374e7754c/readme.md"
+      }
+    ],
+    "advisory": "Pointer hover and WebGL are central to this demonstration. Provide an explicit alternative for touch and keyboard exploration.",
+    "reviewed": "2026-12-29"
   }
 ]

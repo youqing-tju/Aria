@@ -43,3 +43,13 @@ Shan Shui extends a drawn horizon, Cameron’s World layers independent loops, a
 19 scenes and 20 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 39, Playwright WebKit 6. Each browser checked 123 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/509f54d2088255e765a987a71330e0cf6e366a59) · 613651 bytes · SHA-256 `4e2976b1c66b8e7a215613b5168720fc9519200a7d80de449656d90ad9a3dc23`
+
+## 45 references · Changing light and optical feedback
+
+[reflected-horizon](THEMES.md#reflected-horizon) · [mission-relative](THEMES.md#mission-relative) · [shadow-clock](THEMES.md#shadow-clock) · [weather-alphabet](THEMES.md#weather-alphabet) · [glass-hierarchy](THEMES.md#glass-hierarchy) · [displacement-pairs](THEMES.md#displacement-pairs)
+
+At a fixed object height of 1 m the SunCalc.org shadow changed from 1.24 to 3.40 m and back. Meteocons showed independent motion inside a moving strip of symbols. The WebGL Ocean page shell appeared, but its scene remained black. The linked Three.js sources describe the illumination model. The NASA encounter view, Apple session and displacement gallery have primary documentation. None is a local reimplementation.
+
+22 scenes and 23 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 126 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/ca8705dc593da411675da9fd749b6f5da4209fc2) · 626108 bytes · SHA-256 `b2a7efc29e53aae855c33f40448edda11a16b509b73bfbce40c2591850389ddc`

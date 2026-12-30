@@ -1,6 +1,6 @@
 # Theme field guide
 
-19 whole animated scenes and 20 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+22 whole animated scenes and 23 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,12 +8,12 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 22 | Playback or gesture observed | 6 |
-| Project declaration | 1 | Page or shell checked | 31 |
+| Permissive notice or public domain dedication | 25 | Playback or gesture observed | 8 |
+| Project declaration | 1 | Page or shell checked | 35 |
 | Conflicting terms | 1 | Creator link only | 2 |
 | Copyleft | 1 |  |  |
-| Restricted or no grant | 5 |  |  |
-| Unknown | 9 |  |  |
+| Restricted or no grant | 6 |  |  |
+| Unknown | 11 |  |  |
 
 ## Animated scenes
 
@@ -38,6 +38,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [ink-horizon](#ink-horizon) | Shan Shui · an infinite landscape | MIT · project code |
 | [geocities-collage](#geocities-collage) | Cameron’s World | Unknown · site |
 | [wiggly-studio](#wiggly-studio) | WigglyPaint | MIT · code per creator |
+| [reflected-horizon](#reflected-horizon) | WebGL Ocean · shared sunlight | MIT · Three.js project |
+| [mission-relative](#mission-relative) | Eyes on the Solar System | Unknown · web application |
+| [shadow-clock](#shadow-clock) | SunCalc.org · the path of a shadow | Unknown · application |
 
 ## UI motion sets
 
@@ -63,6 +66,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [margin-choreography](#margin-choreography) | Rough Notation | MIT · library |
 | [sketch-controls](#sketch-controls) | Wired Elements | MIT · component library |
 | [menu-strokes](#menu-strokes) | Hamburgers · menu signals | MIT · library |
+| [weather-alphabet](#weather-alphabet) | Meteocons · a weather vocabulary | MIT · animated SVG package |
+| [glass-hierarchy](#glass-hierarchy) | Liquid Glass · contextual controls | Platform terms · no open implementation verified |
+| [displacement-pairs](#displacement-pairs) | WebGL Distortion Hover Effects | MIT · effect library |
 
 ## canvas-cycle
 
@@ -737,6 +743,112 @@ The author lists separate code and asset licenses for the official release. The 
 - Motion · Line boil, Drawing
 - Use · Illustration, Color
 - Technology · Pixel art, Layers, Compositing
+
+## reflected-horizon
+
+**WebGL Ocean · shared sunlight** · Animated scenes
+
+Three.js authors and contributors · ocean example and water shader
+
+[Local guide](index.html#theme/reflected-horizon) · [External preview](https://threejs.org/examples/webgl_shaders_ocean.html) · [Ocean scene source](https://github.com/mrdoob/three.js/blob/32775c9d16b08dcf2ddd52b867bd20caa800dbc2/examples/webgl_shaders_ocean.html) · [Water renderer](https://github.com/mrdoob/three.js/blob/32775c9d16b08dcf2ddd52b867bd20caa800dbc2/examples/jsm/objects/Water.js) · [Sky renderer](https://github.com/mrdoob/three.js/blob/32775c9d16b08dcf2ddd52b867bd20caa800dbc2/examples/jsm/objects/Sky.js) · [Renderer documentation](https://threejs.org/docs/pages/Water.html) · [License evidence](https://github.com/mrdoob/three.js/blob/32775c9d16b08dcf2ddd52b867bd20caa800dbc2/LICENSE)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+The page title loaded but the scene remained black during the browser check. The controls and lighting description come from the pinned example. WebGL is required.
+
+**Watch**
+
+Adjust sky elevation, then change water distortion without moving the viewpoint. Look for the cue that joins the brightest patch of water to the sky.
+
+A single sun vector controls both sky position and water lighting. The water surface animates independently. A bobbing, rotating box provides a nearby scale reference for reading the distant horizon.
+
+**Compare locally**
+
+Linked vessels tilts two surfaces around one conserved quantity. Aurora curtain gives the sky a secondary wave. Spirit level keeps a reference line visible while a bubble catches up. Ask which constraint makes each illusion convincing.
+
+[68 · Linked vessels](index.html#vessels) · [84 · Aurora curtain](index.html#aurora) · [97 · Spirit level](index.html#level)
+
+**Rights**
+
+Code · MIT · Three.js project / Media · Unknown · texture provenance
+
+The repository includes an MIT notice. Inspect the water shader’s prior work and verify the separate normal map before considering any reuse.
+
+- Style · Atmospheric, Landscape, Luminous
+- Input · Drag, Automatic
+- Motion · Illumination, Flow, Distortion
+- Use · Simulation, Illustration
+- Technology · Three.js, WebGL, Shading
+
+## mission-relative
+
+**Eyes on the Solar System** · Animated scenes
+
+NASA Jet Propulsion Laboratory · visualization team / Jason Craig · producer credited by JPL
+
+[Local guide](index.html#theme/mission-relative) · [External preview](https://eyes.nasa.gov/apps/solar-system/) · [JPL’s illustrated introduction](https://www.jpl.nasa.gov/news/explore-the-solar-system-with-nasas-new-and-improved-3d-eyes/) · [NASA Eyes program](https://science.nasa.gov/eyes/) · [JPL image policy and exceptions](https://www.jpl.nasa.gov/jpl-image-use-policy/)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+The external link opens a browser-based 3D viewer. The page shell and JPL walkthrough were reviewed. Interactive flight was not verified.
+
+**Watch**
+
+Follow a spacecraft past a planet, switch the object of attention and compare the two bodies side by side. Look at the same encounter from two distances.
+
+A target gives camera motion a frame of reference. Following a mission holds one moving body in view while the background supplies most of the motion. A side-by-side comparison exchanges that sense of speed for a readable scale.
+
+**Compare locally**
+
+Constellation search keeps selected objects prominent. Glass kaleidoscope turns around a stable center. Rack focus changes which plane holds attention. Follow a single point through each change of reference.
+
+[24 · Constellation search](index.html#constellation) · [91 · Glass kaleidoscope](index.html#kaleidoscope) · [95 · Rack focus](index.html#focus)
+
+**Rights**
+
+Code · Unknown · web application / Media · Mixed · check each credit
+
+JPL provides a policy for images on its public JPL sites, with exceptions. It does not establish rights in this app’s models, software, insignia or third-party mission content.
+
+- Style · Cinematic, Diagram
+- Input · Rotate, Scroll, Pick
+- Motion · Orbit, Depth, Projection
+- Use · Simulation, Comparison, Storytelling
+- Technology · Projection, Shading
+
+## shadow-clock
+
+**SunCalc.org · the path of a shadow** · Animated scenes
+
+Torsten Hoffmann · SunCalc.org
+
+[Local guide](index.html#theme/shadow-clock) · [External preview](https://www.suncalc.org/) · [Developer’s project index](https://www.torsten-hoffmann.de/web.html)
+
+Reviewed 2026-12-29 UTC · With the example height held at 1 m, a noon-to-afternoon drag changed the shadow from 1.24 to 3.40 m. Dragging back restored 1.24 m. Values depend on location and date.
+
+**Watch**
+
+Keep the day, point on the map and object height fixed. Drag the time marker from noon toward sunset and back. Watch the projected shadow length change much faster near the horizon.
+
+A horizontal clock drives a radial map and a numeric shadow readout together. The pale band shows the range of seasonal paths. The thin daily curve gives the moving point a place within that range.
+
+**Compare locally**
+
+Sunroom desk converts time into moving bands of shade. Clock bridge shows a threshold across two clocks. Time lens spreads ticks around a precise instant. Compare the measurements you can recover after reversing the gesture.
+
+[86 · Sunroom desk](index.html#sunroom) · [92 · Clock bridge](index.html#bridge) · [4 · Time lens](index.html#timeline)
+
+**Rights**
+
+Code · Unknown · application / Media · Unknown · map layers
+
+The site credits Torsten Hoffmann. No site source license was verified. Map providers may have separate attribution and usage conditions. A similarly named library would not establish rights to this site.
+
+- Style · Diagram, Natural
+- Input · Scrub, Drag
+- Motion · Tracking, Illumination, Projection
+- Use · Time, Data, Simulation
+- Technology · Layers, Projection
 
 ## mochi-clay
 
@@ -1429,3 +1541,109 @@ The MIT notice applies to the library. Menu behavior, accessible state and the s
 - Motion · Morph, Rotation, Sequence
 - Use · Navigation, Feedback
 - Technology · CSS, DOM layers
+
+## weather-alphabet
+
+**Meteocons · a weather vocabulary** · UI motion sets
+
+Bas Milius · designer and developer
+
+[Local guide](index.html#theme/weather-alphabet) · [External preview](https://meteocons.com/) · [Icon repository](https://github.com/basmilius/meteocons) · [Designer’s notes](https://bas.dev/work/meteocons) · [Rain composition](https://github.com/basmilius/meteocons/blob/70dfb1d6e30dc9e791cfb0e4c5b5e5e60e972aa0/animations/configs/rain.json) · [Drop timing](https://github.com/basmilius/meteocons/blob/70dfb1d6e30dc9e791cfb0e4c5b5e5e60e972aa0/animations/partials/rain.json) · [Solar rotation](https://github.com/basmilius/meteocons/blob/70dfb1d6e30dc9e791cfb0e4c5b5e5e60e972aa0/animations/partials/sun.json) · [License evidence](https://github.com/basmilius/meteocons/blob/70dfb1d6e30dc9e791cfb0e4c5b5e5e60e972aa0/packages/svg/LICENSE)
+
+Reviewed 2026-12-29 UTC · In two views of the moving icon strip, the clear-day rays rotated and the visible raindrops changed within the cloud symbol. Durations come from the configuration files.
+
+**Watch**
+
+Compare clear day, rain and partly cloudy rain. Follow the ends of the rays and then one raindrop while the small weather symbols stay recognizable.
+
+A reusable cloud layer can carry several conditions. The sun rays rotate over six seconds, while three drops use one-second cycles with offsets of zero, four and eight tenths of a second. The static SVG package offers a useful comparison.
+
+**Compare locally**
+
+Weather postcard limits rain to a transition. Snow globe lets a whole field of flakes settle. Reed breeze delays each stem slightly. Compare which parts of the weather remain readable once motion ends.
+
+[82 · Weather postcard](index.html#weather) · [64 · Snow globe](index.html#globe) · [88 · Reed breeze](index.html#breeze)
+
+**Rights**
+
+Code · MIT · animated SVG package / Media · MIT · icons per designer
+
+The creator explicitly licenses the icons, and the animated SVG package includes its own MIT notice. Retain the notice when required. The gallery embeds no icons or player.
+
+- Style · Playful, Atmospheric
+- Input · Automatic
+- Motion · Rotation, Stagger, Particles
+- Use · Display, Illustration
+- Technology · SVG, SMIL, Lottie
+
+## glass-hierarchy
+
+**Liquid Glass · contextual controls** · UI motion sets
+
+Apple Human Interface design team / Chan, Shubham and Bruno · WWDC25 presenters
+
+[Local guide](index.html#theme/glass-hierarchy) · [External preview](https://developer.apple.com/videos/play/wwdc2025/219/) · [SwiftUI design and implementation guide](https://developer.apple.com/documentation/swiftui/applying-liquid-glass-to-custom-views) · [Apple’s technology overview](https://developer.apple.com/documentation/technologyoverviews/liquid-glass) · [License evidence](https://www.apple.com/legal/internet-services/terms/site.html)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+The preview is an Apple session with a transcript. The design review used that transcript. Platform behavior was not tested on Apple hardware.
+
+**Watch**
+
+In the presentation, follow a button expanding into a menu. At the Adaptivity chapter compare the same floating layer over text and a clear background.
+
+Lensing gives a boundary to a surface that still shows nearby content. A menu grows around the tap point. Moving text below the control draws out its shadow and changes its tint, keeping the foreground readable.
+
+**Compare locally**
+
+Origin portal begins at a point. Prism picker makes a changing light path legible. Mist wiper ties visibility to an edge. Compare where stronger contrast is necessary even when the material is transparent.
+
+[27 · Origin portal](index.html#portal) · [20 · Prism picker](index.html#prism) · [85 · Mist wiper](index.html#wiper)
+
+**Rights**
+
+Code · Platform terms · no open implementation verified / Media · Apple site terms · no redistribution assumed
+
+Website terms cover the presentation. Platform implementation and sample code can have different agreements. The talk supplies design observations only.
+
+- Style · Glass, Luminous
+- Input · Press, Scroll, Tap
+- Motion · Morph, Illumination, Distortion
+- Use · Navigation, Feedback, Layout
+- Technology · Layers, Compositing, SwiftUI
+
+## displacement-pairs
+
+**WebGL Distortion Hover Effects** · UI motion sets
+
+Robin Delaporte · library and article / Codrops · demonstration design / Aarni Koskela · co-holder of the library copyright
+
+[Local guide](index.html#theme/displacement-pairs) · [External preview](https://tympanus.net/Development/DistortionHoverEffect/) · [Effect library](https://github.com/robin-dela/hover-effect) · [Author’s walkthrough](https://tympanus.net/codrops/2018/04/10/webgl-distortion-hover-effects/) · [Sampling logic](https://github.com/robin-dela/hover-effect/blob/1938cbff22a0379c5c5f17355550961374e7754c/src/hover-effect.js) · [Project credits](https://github.com/robin-dela/hover-effect/blob/1938cbff22a0379c5c5f17355550961374e7754c/readme.md) · [License evidence](https://github.com/robin-dela/hover-effect/blob/1938cbff22a0379c5c5f17355550961374e7754c/LICENSE)
+
+Reviewed 2026-12-29 UTC · Preview page or application shell checked.
+
+Pointer hover and WebGL are central to this demonstration. Provide an explicit alternative for touch and keyboard exploration.
+
+**Watch**
+
+Move into and out of two image pairs. Find a patch that travels much farther than a neighboring one and see whether it settles on a recognizable edge.
+
+A displacement texture supplies a local offset. The incoming and outgoing images sample different positions, with complementary amounts of displacement. Angle and intensity can change independently for each image.
+
+**Compare locally**
+
+Ripple compare holds an explicit comparison boundary. Shutter change trades two times in strips. Two-ink press replaces tones in a fixed lattice. Compare local displacements with these more predictable paths.
+
+[32 · Ripple compare](index.html#compare) · [28 · Shutter change](index.html#shutter) · [74 · Two-ink press](index.html#dither)
+
+**Rights**
+
+Code · MIT · effect library / Media · Separate · photographs and displacement images
+
+The author credits Unsplash photography, Three.js and TweenMax. Each image, dependency and demo layout needs its own review. The MIT notice here covers the effect library.
+
+- Style · Cinematic, Editorial
+- Input · Hover
+- Motion · Displacement, Distortion, Reveal
+- Use · Comparison, Navigation
+- Technology · WebGL, Three.js, Shading
