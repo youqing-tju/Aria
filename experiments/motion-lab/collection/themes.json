@@ -2687,6 +2687,202 @@
     "reviewed": "2026-12-30"
   },
   {
+    "id": "seasonal-garden",
+    "kind": "scene",
+    "title": "Pollinator Pathmaker · Eden Project Edition",
+    "creators": [
+      "Alexandra Daisy Ginsberg · artist",
+      "Iman Datoo · design and research",
+      "Dr Przemek Witaszczyk · algorithm",
+      "The Workers · website",
+      "Google Arts and Culture Lab and Clare Brooks · experiment credits"
+    ],
+    "preview": "https://www.daisyginsberg.com/work/pollinator-pathmaker",
+    "previewCheck": "page",
+    "source": "https://experiments.withgoogle.com/pollinator-pathmaker",
+    "sourceLabel": "Google experiment and credits",
+    "license": {
+      "status": "limited",
+      "code": "No open code grant verified",
+      "media": "Protected digital paintings and website content",
+      "scope": "On the project home page, see Legal, then Website Terms of Use and Intellectual Property Rights. The operator reserves rights in the work and its licensors’ material. This reference stays on the artist and partner pages and uses only the project home link.",
+      "terms": "https://pollinator.art/"
+    },
+    "tags": {
+      "style": [
+        "natural",
+        "landscape",
+        "editorial"
+      ],
+      "interaction": [
+        "automatic"
+      ],
+      "motion": [
+        "growth",
+        "sequence"
+      ],
+      "use": [
+        "time",
+        "illustration",
+        "storytelling"
+      ],
+      "technology": [
+        "layers"
+      ]
+    },
+    "observe": "In the artist’s credits, choose Eden Project Edition. Find the animation of the garden blooming through the seasons. Follow one patch through a change of color. Then compare the same garden seen as a plan and a low view.",
+    "mechanism": "A recognizable planting layout gives the eye a map across time. Color and density can change all over the frame while the path through it remains familiar. In a different view, a visitor can imagine how a pollinator experiences the same planting.",
+    "connection": "Weather postcard changes the light over familiar roofs. Lantern hours brings fixed points of light into sequence. Cell garden lets one row preserve the history of another. Compare the landmark that makes each change legible.",
+    "related": [
+      "weather",
+      "lantern",
+      "automaton"
+    ],
+    "evidence": [],
+    "advisory": "The project restricts deep links and embedding. Follow the Eden Project entry on the artist’s page. The seasonal animation is identified by its caption. Live playback was not verified.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "blade-phases",
+    "kind": "scene",
+    "title": "Instancing · A moving grassland",
+    "creators": [
+      "al-ro · grass scene",
+      "Eddie Lee · grass rendering reference credited by the author"
+    ],
+    "preview": "https://al-ro.github.io/projects/grass/",
+    "previewCheck": "page",
+    "source": "https://github.com/al-ro/al-ro.github.io",
+    "sourceLabel": "Author’s project collection",
+    "license": {
+      "status": "unknown",
+      "code": "Unknown · scene and shader code",
+      "media": "Unknown · grass textures and masks",
+      "scope": "The scene explains its references and uses Three.js. No reuse grant for this scene or its textures was established. The library license alone cannot settle those rights."
+    },
+    "tags": {
+      "style": [
+        "landscape",
+        "natural",
+        "atmospheric"
+      ],
+      "interaction": [
+        "drag",
+        "scroll",
+        "keyboard"
+      ],
+      "motion": [
+        "wave",
+        "rotation",
+        "parallax"
+      ],
+      "use": [
+        "simulation",
+        "theme"
+      ],
+      "technology": [
+        "three-js",
+        "webgl",
+        "shading"
+      ]
+    },
+    "observe": "Drag toward the horizon, zoom in, then move sideways with the arrow keys. Compare the bends of neighboring blades with a ripple several meters away. Look for the boundary between camera motion and wind.",
+    "mechanism": "A small blade mesh is repeated with different heights and orientations. Two oscillations use ground position as well as elapsed time. A patch can bend together without the entire horizon moving in unison. Rotating the normals with the geometry carries the light along.",
+    "connection": "Reed breeze varies the delay along a row of stems. Aurora curtain offsets its two bands. Passing coast makes near and distant landmarks slip past at different rates. Change the viewpoint before comparing the waves.",
+    "related": [
+      "breeze",
+      "aurora",
+      "vista"
+    ],
+    "evidence": [
+      {
+        "label": "Scene description and controls",
+        "url": "https://github.com/al-ro/al-ro.github.io/blob/8ccd05f02a8555acc2ec82cb9c85c807093935b3/projects/grass/index.html"
+      },
+      {
+        "label": "Blade orientation and lighting",
+        "url": "https://github.com/al-ro/al-ro.github.io/blob/8ccd05f02a8555acc2ec82cb9c85c807093935b3/projects/grass/grass.js"
+      },
+      {
+        "label": "Creator’s gallery",
+        "url": "https://al-ro.github.io/"
+      }
+    ],
+    "advisory": "A continuously animated WebGL scene. The author’s instance count describes this example. It gives no frame rate or power estimate for a host application.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "flower-lifetimes",
+    "kind": "scene",
+    "title": "Three.js · Flowers on a knot",
+    "creators": [
+      "Three.js contributors · instancing example",
+      "Kenney · original flower",
+      "Don McCurdy · model edits"
+    ],
+    "preview": "https://threejs.org/examples/webgl_instancing_scatter.html",
+    "previewCheck": "page",
+    "source": "https://github.com/mrdoob/three.js/blob/33f7dedd58bd75e16e468e7c84cd7fa6a70ee888/examples/webgl_instancing_scatter.html",
+    "sourceLabel": "Pinned example source",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · Three.js project code",
+      "media": "CC0 1.0 · original flower per model notes",
+      "scope": "The model notes credit Kenney, then record Don McCurdy’s separation of the stem and bloom and color edits. The code also credits an external easing example. Check those modifications and dependencies separately before reuse.",
+      "terms": "https://github.com/mrdoob/three.js/blob/33f7dedd58bd75e16e468e7c84cd7fa6a70ee888/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "sculptural",
+        "natural",
+        "playful"
+      ],
+      "interaction": [
+        "pick",
+        "drag",
+        "automatic"
+      ],
+      "motion": [
+        "growth",
+        "rotation",
+        "stagger"
+      ],
+      "use": [
+        "illustration",
+        "simulation"
+      ],
+      "technology": [
+        "three-js",
+        "webgl",
+        "procedural"
+      ]
+    },
+    "observe": "Lower count until individual blooms can be followed. Compare random and weighted distribution, then choose resample. Watch a single blossom shrink to almost nothing and look for the next opening elsewhere.",
+    "mechanism": "Each flower begins at a different point in its lifetime. A mirrored cubic profile keeps most blossoms near full size. An instance moves to its next point when it shrinks away. That concealed relocation lets the knot keep turning without a visible jump across it.",
+    "connection": "Pixel bloom returns petals to known cells. Task orbit makes an object travel around the back of a group. Snow globe hides a change of scene in a burst of movement. Compare which technique preserves the identity of a single item.",
+    "related": [
+      "bloom",
+      "orbit",
+      "globe"
+    ],
+    "evidence": [
+      {
+        "label": "Flower provenance and edits",
+        "url": "https://github.com/mrdoob/three.js/blob/33f7dedd58bd75e16e468e7c84cd7fa6a70ee888/examples/models/gltf/Flower/README.md"
+      },
+      {
+        "label": "Surface weighting",
+        "url": "https://threejs.org/docs/pages/MeshSurfaceSampler.html"
+      },
+      {
+        "label": "Easing source credited in the example",
+        "url": "https://gist.github.com/gre/1650294"
+      }
+    ],
+    "advisory": "The example page and animation code were checked. The implementation increments age per frame, so wall-clock timing can vary by display. Live GPU output was not verified.",
+    "reviewed": "2026-12-30"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -5641,6 +5837,214 @@
       }
     ],
     "advisory": "This is a reference to the author’s published interaction instructions. Live state changes in this artwork were not independently verified. Use the controls inside the artwork only.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "droplet-controls",
+    "kind": "system",
+    "title": "Creative Gooey Effects · Menu and pagination",
+    "creators": [
+      "Lucas Bebber · interface examples for Codrops",
+      "Sergey Valiukh · menu concept credit in the demo, now listed under tubik UX",
+      "Kreativa Studio · pagination concept credited in the demo"
+    ],
+    "preview": "https://tympanus.net/Development/CreativeGooeyEffects/menu.html",
+    "previewCheck": "interaction",
+    "source": "https://github.com/codrops/CreativeGooeyEffects",
+    "sourceLabel": "Author’s examples on Codrops",
+    "license": {
+      "status": "limited",
+      "code": "Project notice permits integration and restricts redistribution as supplied",
+      "media": "Unknown · photos, icons and original design shots",
+      "scope": "Codrops gives downloadable demos an MIT default with exceptions. This repository explicitly limits republication and sale of the examples as supplied. Consult the project notice and review separate designs, images and libraries.",
+      "terms": "https://github.com/codrops/CreativeGooeyEffects/blob/1ecf43af90c725d150e0986364475edd4487b5e7/README.md"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "playful"
+      ],
+      "interaction": [
+        "press",
+        "pick"
+      ],
+      "motion": [
+        "stretch",
+        "morph",
+        "stagger"
+      ],
+      "use": [
+        "navigation",
+        "selection"
+      ],
+      "technology": [
+        "svg",
+        "css",
+        "gsap"
+      ]
+    },
+    "observe": "Open the plus and follow one circle until it separates. Close the menu, choose Pagination, then go from 1 to 4 and back to 2. Track where the number appears inside the advancing shape.",
+    "mechanism": "A blur followed by a steep change in alpha joins nearby circles. Menu controls leave the origin in small steps. In the pager, a single selected shape passes over fixed choices. One shared edge treatment can describe both separating actions and a moving selection.",
+    "connection": "Soft radio stretches a neck between choices. Elastic underline lets one edge catch the other. Magnetic dock transfers emphasis across neighbors. Trace the point where each control finally belongs to its new target.",
+    "related": [
+      "membrane",
+      "underline",
+      "dock"
+    ],
+    "evidence": [
+      {
+        "label": "Creator’s filter explanation",
+        "url": "https://tympanus.net/codrops/2015/03/10/creative-gooey-effects/"
+      },
+      {
+        "label": "Menu design credit",
+        "url": "https://dribbble.com/shots/1936758-GIF-of-the-Tap-Bar-Concept"
+      },
+      {
+        "label": "Menu sequence",
+        "url": "https://github.com/codrops/CreativeGooeyEffects/blob/1ecf43af90c725d150e0986364475edd4487b5e7/js/menu.js"
+      },
+      {
+        "label": "Pagination and original design credit",
+        "url": "https://tympanus.net/Development/CreativeGooeyEffects/pagination.html"
+      },
+      {
+        "label": "Pagination logic",
+        "url": "https://github.com/codrops/CreativeGooeyEffects/blob/1ecf43af90c725d150e0986364475edd4487b5e7/js/pagination.js"
+      },
+      {
+        "label": "General demo terms",
+        "url": "https://tympanus.net/codrops/licensing/"
+      }
+    ],
+    "checkNote": "The plus opened three circular actions and folded back into one. Pagination settled on 4, stretched across the intervening gap on reversal, then settled on 2.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "breath-cadence",
+    "kind": "system",
+    "title": "Apple Watch · Breathe and Reflect",
+    "creators": [
+      "Apple · Mindfulness on watchOS"
+    ],
+    "preview": "https://www.apple.com/newsroom/2021/06/watchos-8-brings-new-access-connectivity-and-mindfulness-features-to-apple-watch/",
+    "previewCheck": "page",
+    "source": "https://support.apple.com/guide/watch/start-a-reflect-or-breathe-session-apd371dfe3d7/watchos",
+    "sourceLabel": "Apple Watch session and control guide",
+    "license": {
+      "status": "limited",
+      "code": "No open implementation grant verified",
+      "media": "Apple site content and product imagery are protected",
+      "scope": "The terms cover Apple’s website materials. The user guide documents behavior without granting rights to the application, branding, visuals or haptic patterns.",
+      "terms": "https://www.apple.com/legal/internet-services/terms/site.html"
+    },
+    "tags": {
+      "style": [
+        "ambient",
+        "natural"
+      ],
+      "interaction": [
+        "tap",
+        "automatic",
+        "swipe"
+      ],
+      "motion": [
+        "growth",
+        "compression",
+        "choreography"
+      ],
+      "use": [
+        "focus",
+        "time",
+        "settings"
+      ],
+      "technology": [
+        "watchos"
+      ]
+    },
+    "observe": "Find the Mindfulness section in the watchOS 8 announcement. Compare the opening prompt in Reflect with the rising and falling cue in Breathe. On a watch, compare the session duration, breath rate and haptic settings one at a time.",
+    "mechanism": "In Breathe, growing and shrinking divide each cycle into two readable phases. A distinct setting controls how long the session lasts. Reflect introduces a thought before motion takes over. Separating pace, length and tactile intensity gives each change one job.",
+    "connection": "Tea infusion uses a finite period of gradual change. Hush bell expresses a tactile event visually. Eclipse switch synchronizes several cues at one turning point. Compare which cues would still make sense with vibration off.",
+    "related": [
+      "steep",
+      "hush",
+      "eclipse"
+    ],
+    "evidence": [],
+    "advisory": "The public announcement and user guide document the interactions. No physical Apple Watch or haptic response was tested.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "menu-trajectories",
+    "kind": "system",
+    "title": "BoomMenu · From pieces to actions",
+    "creators": [
+      "Weiping Huang (Nightonke) · Android library"
+    ],
+    "preview": "https://github.com/Nightonke/BoomMenu",
+    "previewCheck": "page",
+    "source": "https://github.com/Nightonke/BoomMenu/wiki/Ease-Animations-for-Buttons",
+    "sourceLabel": "Author’s motion guide",
+    "license": {
+      "status": "declared",
+      "code": "Apache-2.0 · declared by the Android module",
+      "media": "Unknown · sample icons and recordings",
+      "scope": "The current build file names the author and license. The older English guide carries an Apache notice for that edition. Check the exact distribution and sample artwork before using them.",
+      "terms": "https://github.com/Nightonke/BoomMenu/blob/e20b5ea52d67679968c6950b40fb7430f574cb71/boommenu/build.gradle"
+    },
+    "tags": {
+      "style": [
+        "geometric",
+        "playful"
+      ],
+      "interaction": [
+        "tap"
+      ],
+      "motion": [
+        "stagger",
+        "rotation",
+        "growth"
+      ],
+      "use": [
+        "navigation",
+        "grouping"
+      ],
+      "technology": [
+        "android",
+        "paths"
+      ]
+    },
+    "observe": "Compare the circular and labeled button recordings. Pick one small piece in the closed button and predict which open action it belongs to. Follow its exit from the group and the path back.",
+    "mechanism": "The initial arrangement previews a second, much larger layout. Translation, scale and rotation each have distinct easing controls for opening and closing. Curved paths separate simultaneous departures while the delay between items sets the reading order.",
+    "connection": "Marking menu encodes actions by direction. Swatch fan uses unequal arcs to reveal an ordered set. Anchor grid snaps to a destination without stopping at the intervening cells. Watch which starting position predicts the landing.",
+    "related": [
+      "marking",
+      "fan",
+      "anchor"
+    ],
+    "evidence": [
+      {
+        "label": "Motion paths",
+        "url": "https://github.com/Nightonke/BoomMenu/blob/e20b5ea52d67679968c6950b40fb7430f574cb71/boommenu/src/main/java/com/nightonke/boommenu/Animation/BoomEnum.java"
+      },
+      {
+        "label": "Path and order calculations",
+        "url": "https://github.com/Nightonke/BoomMenu/blob/e20b5ea52d67679968c6950b40fb7430f574cb71/boommenu/src/main/java/com/nightonke/boommenu/Animation/AnimationManager.java"
+      },
+      {
+        "label": "Separate show and hide settings",
+        "url": "https://github.com/Nightonke/BoomMenu/blob/e20b5ea52d67679968c6950b40fb7430f574cb71/boommenu/src/main/java/com/nightonke/boommenu/BoomMenuButton.java"
+      },
+      {
+        "label": "Earlier English guide and notice",
+        "url": "https://github.com/Nightonke/BoomMenu/blob/e20b5ea52d67679968c6950b40fb7430f574cb71/README-EN.md"
+      },
+      {
+        "label": "Apache license text",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ],
+    "advisory": "The original gallery contains animated examples. The source and guide were inspected without installing an APK.",
     "reviewed": "2026-12-30"
   }
 ]

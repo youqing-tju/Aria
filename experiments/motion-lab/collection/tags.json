@@ -154,6 +154,7 @@
     "three-js": "Three.js",
     "tiles": "Image tiles",
     "variable-font": "Variable font",
+    "watchos": "watchOS",
     "webassembly": "WebAssembly",
     "webgl": "WebGL"
   }

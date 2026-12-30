@@ -123,3 +123,13 @@ A five-cell wall survived Clear Path in the original PathFinding.js demo. A pair
 43 scenes and 44 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 140 exact tag queries.
 
 [Previous commit](https://github.com/youqing-tju/Aria/commit/b8e1e61b1ad11740f258eb1149dbcf8c4b0391c9) · 717018 bytes · SHA-256 `62a311400b121f442c6211a3d21ddf0108ad8654c58edba802b5d55b3e5e8115`
+
+## 93 references · Growth, separation and return
+
+[seasonal-garden](THEMES.md#seasonal-garden) · [blade-phases](THEMES.md#blade-phases) · [flower-lifetimes](THEMES.md#flower-lifetimes) · [droplet-controls](THEMES.md#droplet-controls) · [breath-cadence](THEMES.md#breath-cadence) · [menu-trajectories](THEMES.md#menu-trajectories)
+
+The original menu expanded to three actions and closed. Its companion pager returned from 4 to 2 with a visible bridge between positions. The project-specific Codrops notice qualifies its general demo terms. Navigation to the seasonal garden starts at the artist’s page to respect the project’s linking terms. The Three.js flower has a separate model credit. The six records were recovered from the prior work session after the local checkout and logs were unavailable. Fresh checks of the recovered offline file ran on Chromium 152.0.7977.0, Firefox 153.0 and Playwright WebKit 26.5 (WPE). Chromium axe-core checks returned no violations and left some contrast checks for manual review.
+
+46 scenes and 47 UI sets. 128 Node tests passed. Browser coverage included Chromium 6, Firefox 6, Playwright WebKit 6. Each browser checked 141 exact tag queries.
+
+[Previous commit](https://github.com/youqing-tju/Aria/commit/91f9170e422fc3985c169d0bd71cb0af1a8082e6) · 731468 bytes · SHA-256 `b172bea950f0b84732219adffc3ee7d0eb8b96d1f66a6388c58b3df368be52ed`
