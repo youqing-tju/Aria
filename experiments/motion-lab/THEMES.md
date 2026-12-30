@@ -1,6 +1,6 @@
 # Theme field guide
 
-37 whole animated scenes and 38 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
+40 whole animated scenes and 41 coordinated sets of UI motion. These are separately curated references. They add no demos to the 100 local studies. The connections below are comparisons made after the studies were built. They are not claims of inspiration.
 
 Use **Themes** in the [offline gallery](index.html) to search the [structured records](collection/themes.json). All local pictures show related lab work. Visiting the external originals may require JavaScript, a GPU, audio controls or network access. We inspected primary sources and preview pages where accessible. That verifies provenance and links, without certifying live playback. An author-linked preview is identified explicitly when we could verify its source but could not read the live page. GitHub file links retain the reviewed revisions.
 
@@ -8,10 +8,10 @@ All references are link-only. No external artwork, software, audio or video is d
 
 | Code evidence | Count | Preview evidence | Count |
 | --- | ---: | --- | ---: |
-| Permissive notice or public domain dedication | 44 | Playback or gesture observed | 22 |
-| Project declaration | 2 | Page or shell checked | 51 |
+| Permissive notice or public domain dedication | 48 | Playback or gesture observed | 25 |
+| Project declaration | 2 | Page or shell checked | 54 |
 | Conflicting terms | 2 | Creator link only | 2 |
-| Copyleft | 2 |  |  |
+| Copyleft | 4 |  |  |
 | Restricted or no grant | 8 |  |  |
 | Unknown | 17 |  |  |
 
@@ -56,6 +56,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [street-almanac](#street-almanac) | Dynamic City Wallpaper · weather at pavement level | MIT · generator repository |
 | [rail-cutaway](#rail-cutaway) | Mini Tokyo 3D · following the train | MIT · Mini Tokyo 3D code |
 | [time-use-dots](#time-use-dots) | A Day in the Life of Americans | Unknown · simulation code |
+| [orbital-table](#orbital-table) | Three.js · a table in four formations | MIT · Three.js example |
+| [room-hitboxes](#room-hitboxes) | Soo-ah’s Room Folio | MIT · project code |
+| [projection-steps](#projection-steps) | How to Use t-SNE Effectively | Apache-2.0 · code per project README |
 
 ## UI motion sets
 
@@ -99,6 +102,9 @@ All references are link-only. No external artwork, software, audio or video is d
 | [room-for-map](#room-for-map) | MapLibre GL JS · a sidebar moves the horizon | BSD-3-Clause · MapLibre GL JS |
 | [radial-markers](#radial-markers) | Leaflet.markercluster · an address for every pin | MIT · Leaflet.markercluster |
 | [split-flap-clock](#split-flap-clock) | Flip · slow cards and fast digits | MIT · Flip plugin |
+| [strip-workspaces](#strip-workspaces) | niri · a desk longer than the screen | GPL-3.0-or-later · project manifest |
+| [swap-on-arrival](#swap-on-arrival) | Swapy · the path or the destination | GPL-3.0 · open-source option |
+| [toast-pause](#toast-pause) | Sonner · time to read a stack | MIT · Sonner |
 
 ## canvas-cycle
 
@@ -1411,6 +1417,114 @@ The survey is credited independently. Access to the underlying statistics does n
 - Motion · Transfer, Particles, Reflow
 - Use · Data, Time, Scheduling
 - Technology · SVG
+
+## orbital-table
+
+**Three.js · a table in four formations** · Animated scenes
+
+Three.js authors and example contributors
+
+[Local guide](index.html#theme/orbital-table) · [External preview](https://threejs.org/examples/css3d_periodictable.html) · [Example source](https://github.com/mrdoob/three.js/blob/33f7dedd58bd75e16e468e7c84cd7fa6a70ee888/examples/css3d_periodictable.html) · [Three.js repository](https://github.com/mrdoob/three.js) · [CSS 3D renderer](https://github.com/mrdoob/three.js/blob/33f7dedd58bd75e16e468e7c84cd7fa6a70ee888/examples/jsm/renderers/CSS3DRenderer.js) · [License evidence](https://github.com/mrdoob/three.js/blob/33f7dedd58bd75e16e468e7c84cd7fa6a70ee888/LICENSE)
+
+Reviewed 2026-12-30 UTC · Oxygen moved from the table onto the sphere. A quick Helix to Grid change finished as a grid. Table restored the label to the same screen coordinates in the test viewport.
+
+The back faces and overlapping labels can be difficult to read. Use the table when exact lookup matters.
+
+**Watch**
+
+Locate Oxygen in Table. Choose Sphere, then choose Grid before Helix has finished arranging the elements. Return to Table and find the label again.
+
+Each DOM tile has a destination and orientation in four formations. A new request removes the prior tweens. Position and rotation start from the current pose and use independently varied durations, so the arrival is spread out even on a rigid grid.
+
+**Compare locally**
+
+Cohort morph separates the paths of many items. Paper gyroscope tests what should pass behind a central form. Anchor grid moves directly between destinations. Compare the risk of occlusion as a group turns.
+
+[34 · Cohort morph](index.html#cohort) · [63 · Paper gyroscope](index.html#gyro) · [23 · Anchor grid](index.html#anchor)
+
+**Rights**
+
+Code · MIT · Three.js example / Media · Separate · example dependencies
+
+The Three.js notice applies to the project’s code. The example imports a tweening library and controls. Review dependency notices separately.
+
+- Style · Typographic, Geometric
+- Input · Press, Rotate, Drag
+- Motion · Rotation, Depth, Reflow
+- Use · Layout, Data, Comparison
+- Technology · Three.js, CSS, DOM layers
+
+## room-hitboxes
+
+**Soo-ah’s Room Folio** · Animated scenes
+
+Andrew Woan · design and development
+
+[Local guide](index.html#theme/room-hitboxes) · [External preview](https://www.sooahs-room-folio.com/) · [Creator’s project repository](https://github.com/andrewwoan/sooahs-room-folio) · [Targeting notes and individual credits](https://github.com/andrewwoan/sooahs-room-folio/blob/2a17ff26c980f6e33edfaea9300381198365a49a/README.md) · [Picking and overlays](https://github.com/andrewwoan/sooahs-room-folio/blob/2a17ff26c980f6e33edfaea9300381198365a49a/src/main.js) · [Three.js Journey selection](https://threejs-journey.com/selection/soo-ah-room-folio) · [Creator credit](https://www.cssdesignawards.com/sites/sooahs-room-folio/47040/) · [License evidence](https://github.com/andrewwoan/sooahs-room-folio/blob/2a17ff26c980f6e33edfaea9300381198365a49a/LICENSE.md)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The external scene can play sound. Navigation text, creator notes and code were checked. Live ray picking was not verified. The README discusses overlapping targets at some camera angles.
+
+**Watch**
+
+Orbit the small room and move onto a portfolio object at a shallow angle. Watch the physical object respond before opening its panel. Check whether a nearby object can still receive the pointer.
+
+An object that grows or moves on hover can leave its own hit target and start an unwanted loop. The author describes mixing fixed invisible targets with direct object tests. For some animated entrances, the target is created only once the object has landed.
+
+**Compare locally**
+
+Find beacon separates a location cue from a moving label. Focus key compresses beneath an input. Safety hatch withholds a control until the cover clears. Compare when the thing you see becomes actionable.
+
+[56 · Find beacon](index.html#beacon) · [2 · Focus key](index.html#keycap) · [12 · Safety hatch](index.html#guard)
+
+**Rights**
+
+Code · MIT · project code / Media · Mixed · externally credited materials and media
+
+The README lists third-party textures, wallpaper, fonts and sounds. The author’s access to those assets gives no assurance of transferable rights. Treat the visual and audio assets as reference only.
+
+- Style · Playful, Architectural, Sculptural
+- Input · Hover, Rotate, Tap
+- Motion · Depth, Reveal, Projection
+- Use · Navigation, Illustration
+- Technology · Three.js, WebGL, GSAP
+
+## projection-steps
+
+**How to Use t-SNE Effectively** · Animated scenes
+
+Martin Wattenberg, Fernanda Viégas and Ian Johnson · Distill
+
+[Local guide](index.html#theme/projection-steps) · [External preview](https://distill.pub/2016/misread-tsne/) · [Article repository](https://github.com/distillpub/post--misread-tsne) · [Article license text](https://github.com/distillpub/post--misread-tsne/blob/f2492b469bec8aaa7aa83cc828081e14a295414d/LICENSE) · [Interactive article and library credits](https://github.com/distillpub/post--misread-tsne/blob/f2492b469bec8aaa7aa83cc828081e14a295414d/public/index.html) · [License evidence](https://github.com/distillpub/post--misread-tsne/blob/f2492b469bec8aaa7aa83cc828081e14a295414d/README.md)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The article explains why distances and group sizes in these views can be misleading. The reference concerns the teaching interface. No inference about a data set is made here.
+
+**Watch**
+
+Play the point layout, stop early and take note of the apparent groups. Restart with the same setting. Compare the early arrangements with the article’s later snapshots before interpreting the clusters.
+
+The step counter makes an evolving calculation visible. At an early stop a pattern can look coherent even while it is changing substantially. Multiple runs and fixed-step stills give the reader a way to test that first impression.
+
+**Compare locally**
+
+Breathing room shows local displacement. Cell garden exposes individual generations. Lasso bundle turns a group into an explicit count. Contrast a transient formation with a group the user has deliberately selected.
+
+[72 · Breathing room](index.html#packing) · [76 · Cell garden](index.html#automaton) · [40 · Lasso bundle](index.html#lasso)
+
+**Rights**
+
+Code · Apache-2.0 · code per project README / Media · CC BY 4.0 · article content
+
+The project explicitly separates code and content. The root license text covers the article. Separately credited software, including tsnejs, has its own notice.
+
+- Style · Diagram, Editorial
+- Input · Pick, Press, Scrub
+- Motion · Reflow, Particles, Sequence
+- Use · Comparison, Data, Playback
+- Technology · Canvas 2D, Procedural
 
 ## mochi-clay
 
@@ -2731,3 +2845,107 @@ Check the companion Tick engine and any third-party fonts or bundled dependencie
 - Motion · Rotation, Masking, Sequence
 - Use · Time, Data, Playback
 - Technology · CSS, DOM layers, Text
+
+## strip-workspaces
+
+**niri · a desk longer than the screen** · UI motion sets
+
+Ivan Molodetskikh and niri contributors
+
+[Local guide](index.html#theme/strip-workspaces) · [External preview](https://github.com/niri-wm/niri#video-demo) · [Animation settings and defaults](https://niri-wm.github.io/niri/Configuration%3A-Animations.html) · [License declaration](https://github.com/niri-wm/niri/blob/916ab0abcf2f5cb1021fd9c8e10689c01908aa54/Cargo.toml) · [Scrolling layout](https://github.com/niri-wm/niri/blob/916ab0abcf2f5cb1021fd9c8e10689c01908aa54/src/layout/scrolling.rs) · [Spring model](https://github.com/niri-wm/niri/blob/916ab0abcf2f5cb1021fd9c8e10689c01908aa54/src/animation/spring.rs) · [Project credits and PaperWM influence](https://github.com/niri-wm/niri/blob/916ab0abcf2f5cb1021fd9c8e10689c01908aa54/README.md) · [License evidence](https://github.com/niri-wm/niri/blob/916ab0abcf2f5cb1021fd9c8e10689c01908aa54/LICENSE)
+
+Reviewed 2026-12-30 UTC · Preview page or application shell checked.
+
+The preview links to the project’s video section. The layout, configuration and source were reviewed. No compositor was installed or benchmarked.
+
+**Watch**
+
+In the project video, track an existing window as a neighbor opens. Compare a horizontal change of focus with moving to another workspace. Watch which windows keep their width.
+
+Windows occupy columns on an extending strip. The viewport can move without resizing the older windows. Workspaces use a separate vertical direction. View movement, window movement and resizing each have their own animation setting.
+
+**Compare locally**
+
+Folder tunnel exchanges a parent and a child view. Window handoff moves one object across a boundary. Bento resize redistributes the space inside an item. Follow the frame edge to tell those actions apart.
+
+[51 · Folder tunnel](index.html#tunnel) · [36 · Window handoff](index.html#handoff) · [37 · Bento resize](index.html#bento)
+
+**Rights**
+
+Code · GPL-3.0-or-later · project manifest / Media · Unknown · demonstration footage and desktop contents
+
+The manifest states the license version and later-version option. The repository contains the GPL text. Desktop footage may include unrelated applications, backgrounds and marks.
+
+- Style · Minimal, Architectural
+- Input · Keyboard, Swipe, Drag
+- Motion · Tracking, Reflow, Snap
+- Use · Navigation, Layout
+- Technology · Compositing, Spring tokens
+
+## swap-on-arrival
+
+**Swapy · the path or the destination** · UI motion sets
+
+Taha Shashtari · Swapy
+
+[Local guide](index.html#theme/swap-on-arrival) · [External preview](https://swapy.tahazsh.com/docs/swap-mode/) · [Library repository](https://github.com/TahaSh/swapy) · [Licensing choices](https://swapy.tahazsh.com/license) · [Animation modes](https://swapy.tahazsh.com/docs/animation/) · [Slot maps and swap events](https://github.com/TahaSh/swapy/blob/4b3eba649e19226fb5a5b71e7ab890617a788259/src/index.ts) · [Bounds animation](https://github.com/TahaSh/swapy/blob/4b3eba649e19226fb5a5b71e7ab890617a788259/src/animators.ts) · [License evidence](https://github.com/TahaSh/swapy/blob/4b3eba649e19226fb5a5b71e7ab890617a788259/LICENSE)
+
+Reviewed 2026-12-30 UTC · The same vertical A-to-D path produced C B D A in Hover and D B C A in Drop. Dragging A back along its route restored A B C D in both grids.
+
+**Watch**
+
+Drag A straight down across C into D in both examples. Read the results from top to bottom, left to right. Return A along the same route. Try a different path through the first grid.
+
+Slot identity is independent of item identity. Hover can commit several intermediate exchanges on the way to a destination. Drop can commit only the final pair. The same motion can therefore produce two different histories even when the dragged tile lands in the same place.
+
+**Compare locally**
+
+Ribbon reorder reacts to intermediate crossings. Rocker relay exchanges two states. Echo undo returns one item to a known slot. Compare how much history must be saved to reverse a complete gesture.
+
+[35 · Ribbon reorder](index.html#ribbon) · [8 · Rocker relay](index.html#rocker) · [53 · Echo undo](index.html#echo)
+
+**Rights**
+
+Code · GPL-3.0 · open-source option / Media · Unknown · documentation assets
+
+The creator also offers commercial licensing for proprietary projects. Verify the intended distribution and compatibility before incorporating any library code.
+
+- Style · Geometric, Playful
+- Input · Drag, Hold
+- Motion · Reflow, Transfer, Snap
+- Use · Layout, Grouping
+- Technology · DOM layers, CSS
+
+## toast-pause
+
+**Sonner · time to read a stack** · UI motion sets
+
+Emil Kowalski · Sonner
+
+[Local guide](index.html#theme/toast-pause) · [External preview](https://sonner.emilkowal.ski/) · [Toast component repository](https://github.com/emilkowalski/sonner) · [Author’s design notes](https://emilkowal.ski/ui/building-a-toast-component) · [Expansion, limits and key binding](https://sonner.emilkowal.ski/toaster) · [Timing and focus handling](https://github.com/emilkowalski/sonner/blob/0d32cb4cdab9bba16d373bd2b73450c1ae4a321b/src/index.tsx) · [Stack styles](https://github.com/emilkowalski/sonner/blob/0d32cb4cdab9bba16d373bd2b73450c1ae4a321b/src/styles.css) · [License evidence](https://github.com/emilkowalski/sonner/blob/0d32cb4cdab9bba16d373bd2b73450c1ae4a321b/LICENSE.md)
+
+Reviewed 2026-12-30 UTC · Three overlapping toasts spread into separate full-width messages on hover. Alt+T focused the list. After Escape and the emptying of the list, focus was back on Render a toast.
+
+**Watch**
+
+Render three toasts quickly and move onto the pile. Compare the exposed edges with the expanded messages. With a message present, press Alt+T and then Escape. Check focus once the list empties.
+
+Collapsed toasts share the front item’s height. Their exposed edges suggest quantity without demanding room for every line. Expansion restores readable spacing. The close timer can pause while the group is expanded, while the reader interacts or while the document is hidden.
+
+**Compare locally**
+
+Notice queue promotes a waiting card. Hush bell reduces the visible signal. Carbon copy uses an offset shadow to indicate a second sheet. Compare how much of the stack has to remain visible to feel discoverable.
+
+[58 · Notice queue](index.html#notices) · [55 · Hush bell](index.html#hush) · [59 · Carbon copy](index.html#carbon)
+
+**Rights**
+
+Code · MIT · Sonner / Media · Unknown · site illustrations and videos
+
+The repository notice covers the component. The author’s post, demonstration footage and site presentation have separate rights.
+
+- Style · Minimal, Paper
+- Input · Hover, Keyboard, Swipe
+- Motion · Depth, Reflow, Follow-through
+- Use · Notification, Feedback
+- Technology · React, CSS, DOM layers

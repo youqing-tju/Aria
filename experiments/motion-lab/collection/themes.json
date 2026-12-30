@@ -2291,6 +2291,209 @@
     "reviewed": "2026-12-30"
   },
   {
+    "id": "orbital-table",
+    "kind": "scene",
+    "title": "Three.js · a table in four formations",
+    "creators": [
+      "Three.js authors and example contributors"
+    ],
+    "preview": "https://threejs.org/examples/css3d_periodictable.html",
+    "previewCheck": "interaction",
+    "source": "https://github.com/mrdoob/three.js/blob/33f7dedd58bd75e16e468e7c84cd7fa6a70ee888/examples/css3d_periodictable.html",
+    "sourceLabel": "Example source",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · Three.js example",
+      "media": "Separate · example dependencies",
+      "scope": "The Three.js notice applies to the project’s code. The example imports a tweening library and controls. Review dependency notices separately.",
+      "terms": "https://github.com/mrdoob/three.js/blob/33f7dedd58bd75e16e468e7c84cd7fa6a70ee888/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "typographic",
+        "geometric"
+      ],
+      "interaction": [
+        "press",
+        "rotate",
+        "drag"
+      ],
+      "motion": [
+        "rotation",
+        "depth",
+        "reflow"
+      ],
+      "use": [
+        "layout",
+        "data",
+        "comparison"
+      ],
+      "technology": [
+        "three-js",
+        "css",
+        "layers-dom"
+      ]
+    },
+    "observe": "Locate Oxygen in Table. Choose Sphere, then choose Grid before Helix has finished arranging the elements. Return to Table and find the label again.",
+    "mechanism": "Each DOM tile has a destination and orientation in four formations. A new request removes the prior tweens. Position and rotation start from the current pose and use independently varied durations, so the arrival is spread out even on a rigid grid.",
+    "connection": "Cohort morph separates the paths of many items. Paper gyroscope tests what should pass behind a central form. Anchor grid moves directly between destinations. Compare the risk of occlusion as a group turns.",
+    "related": [
+      "cohort",
+      "gyro",
+      "anchor"
+    ],
+    "evidence": [
+      {
+        "label": "Three.js repository",
+        "url": "https://github.com/mrdoob/three.js"
+      },
+      {
+        "label": "CSS 3D renderer",
+        "url": "https://github.com/mrdoob/three.js/blob/33f7dedd58bd75e16e468e7c84cd7fa6a70ee888/examples/jsm/renderers/CSS3DRenderer.js"
+      }
+    ],
+    "checkNote": "Oxygen moved from the table onto the sphere. A quick Helix to Grid change finished as a grid. Table restored the label to the same screen coordinates in the test viewport.",
+    "advisory": "The back faces and overlapping labels can be difficult to read. Use the table when exact lookup matters.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "room-hitboxes",
+    "kind": "scene",
+    "title": "Soo-ah’s Room Folio",
+    "creators": [
+      "Andrew Woan · design and development"
+    ],
+    "preview": "https://www.sooahs-room-folio.com/",
+    "previewCheck": "page",
+    "source": "https://github.com/andrewwoan/sooahs-room-folio",
+    "sourceLabel": "Creator’s project repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · project code",
+      "media": "Mixed · externally credited materials and media",
+      "scope": "The README lists third-party textures, wallpaper, fonts and sounds. The author’s access to those assets gives no assurance of transferable rights. Treat the visual and audio assets as reference only.",
+      "terms": "https://github.com/andrewwoan/sooahs-room-folio/blob/2a17ff26c980f6e33edfaea9300381198365a49a/LICENSE.md"
+    },
+    "tags": {
+      "style": [
+        "playful",
+        "architectural",
+        "sculptural"
+      ],
+      "interaction": [
+        "hover",
+        "rotate",
+        "tap"
+      ],
+      "motion": [
+        "depth",
+        "reveal",
+        "projection"
+      ],
+      "use": [
+        "navigation",
+        "illustration"
+      ],
+      "technology": [
+        "three-js",
+        "webgl",
+        "gsap"
+      ]
+    },
+    "observe": "Orbit the small room and move onto a portfolio object at a shallow angle. Watch the physical object respond before opening its panel. Check whether a nearby object can still receive the pointer.",
+    "mechanism": "An object that grows or moves on hover can leave its own hit target and start an unwanted loop. The author describes mixing fixed invisible targets with direct object tests. For some animated entrances, the target is created only once the object has landed.",
+    "connection": "Find beacon separates a location cue from a moving label. Focus key compresses beneath an input. Safety hatch withholds a control until the cover clears. Compare when the thing you see becomes actionable.",
+    "related": [
+      "beacon",
+      "keycap",
+      "guard"
+    ],
+    "evidence": [
+      {
+        "label": "Targeting notes and individual credits",
+        "url": "https://github.com/andrewwoan/sooahs-room-folio/blob/2a17ff26c980f6e33edfaea9300381198365a49a/README.md"
+      },
+      {
+        "label": "Picking and overlays",
+        "url": "https://github.com/andrewwoan/sooahs-room-folio/blob/2a17ff26c980f6e33edfaea9300381198365a49a/src/main.js"
+      },
+      {
+        "label": "Three.js Journey selection",
+        "url": "https://threejs-journey.com/selection/soo-ah-room-folio"
+      },
+      {
+        "label": "Creator credit",
+        "url": "https://www.cssdesignawards.com/sites/sooahs-room-folio/47040/"
+      }
+    ],
+    "advisory": "The external scene can play sound. Navigation text, creator notes and code were checked. Live ray picking was not verified. The README discusses overlapping targets at some camera angles.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "projection-steps",
+    "kind": "scene",
+    "title": "How to Use t-SNE Effectively",
+    "creators": [
+      "Martin Wattenberg, Fernanda Viégas and Ian Johnson · Distill"
+    ],
+    "preview": "https://distill.pub/2016/misread-tsne/",
+    "previewCheck": "page",
+    "source": "https://github.com/distillpub/post--misread-tsne",
+    "sourceLabel": "Article repository",
+    "license": {
+      "status": "permissive",
+      "code": "Apache-2.0 · code per project README",
+      "media": "CC BY 4.0 · article content",
+      "scope": "The project explicitly separates code and content. The root license text covers the article. Separately credited software, including tsnejs, has its own notice.",
+      "terms": "https://github.com/distillpub/post--misread-tsne/blob/f2492b469bec8aaa7aa83cc828081e14a295414d/README.md"
+    },
+    "tags": {
+      "style": [
+        "diagram",
+        "editorial"
+      ],
+      "interaction": [
+        "pick",
+        "press",
+        "scrub"
+      ],
+      "motion": [
+        "reflow",
+        "particles",
+        "sequence"
+      ],
+      "use": [
+        "comparison",
+        "data",
+        "playback"
+      ],
+      "technology": [
+        "canvas-2d",
+        "procedural"
+      ]
+    },
+    "observe": "Play the point layout, stop early and take note of the apparent groups. Restart with the same setting. Compare the early arrangements with the article’s later snapshots before interpreting the clusters.",
+    "mechanism": "The step counter makes an evolving calculation visible. At an early stop a pattern can look coherent even while it is changing substantially. Multiple runs and fixed-step stills give the reader a way to test that first impression.",
+    "connection": "Breathing room shows local displacement. Cell garden exposes individual generations. Lasso bundle turns a group into an explicit count. Contrast a transient formation with a group the user has deliberately selected.",
+    "related": [
+      "packing",
+      "automaton",
+      "lasso"
+    ],
+    "evidence": [
+      {
+        "label": "Article license text",
+        "url": "https://github.com/distillpub/post--misread-tsne/blob/f2492b469bec8aaa7aa83cc828081e14a295414d/LICENSE"
+      },
+      {
+        "label": "Interactive article and library credits",
+        "url": "https://github.com/distillpub/post--misread-tsne/blob/f2492b469bec8aaa7aa83cc828081e14a295414d/public/index.html"
+      }
+    ],
+    "advisory": "The article explains why distances and group sizes in these views can be misleading. The reference concerns the teaching interface. No inference about a data set is made here.",
+    "reviewed": "2026-12-30"
+  },
+  {
     "id": "mochi-clay",
     "kind": "system",
     "title": "Mochi UI",
@@ -4814,6 +5017,219 @@
       }
     ],
     "checkNote": "Start and Stop held a four-second reading. Reset returned the seconds to zero and restarted counting. The fractional digits changed while the previous whole-second card was still turning.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "strip-workspaces",
+    "kind": "system",
+    "title": "niri · a desk longer than the screen",
+    "creators": [
+      "Ivan Molodetskikh and niri contributors"
+    ],
+    "preview": "https://github.com/niri-wm/niri#video-demo",
+    "previewCheck": "page",
+    "source": "https://niri-wm.github.io/niri/Configuration%3A-Animations.html",
+    "sourceLabel": "Animation settings and defaults",
+    "license": {
+      "status": "copyleft",
+      "code": "GPL-3.0-or-later · project manifest",
+      "media": "Unknown · demonstration footage and desktop contents",
+      "scope": "The manifest states the license version and later-version option. The repository contains the GPL text. Desktop footage may include unrelated applications, backgrounds and marks.",
+      "terms": "https://github.com/niri-wm/niri/blob/916ab0abcf2f5cb1021fd9c8e10689c01908aa54/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "architectural"
+      ],
+      "interaction": [
+        "keyboard",
+        "swipe",
+        "drag"
+      ],
+      "motion": [
+        "tracking",
+        "reflow",
+        "snap"
+      ],
+      "use": [
+        "navigation",
+        "layout"
+      ],
+      "technology": [
+        "compositing",
+        "spring-tokens"
+      ]
+    },
+    "observe": "In the project video, track an existing window as a neighbor opens. Compare a horizontal change of focus with moving to another workspace. Watch which windows keep their width.",
+    "mechanism": "Windows occupy columns on an extending strip. The viewport can move without resizing the older windows. Workspaces use a separate vertical direction. View movement, window movement and resizing each have their own animation setting.",
+    "connection": "Folder tunnel exchanges a parent and a child view. Window handoff moves one object across a boundary. Bento resize redistributes the space inside an item. Follow the frame edge to tell those actions apart.",
+    "related": [
+      "tunnel",
+      "handoff",
+      "bento"
+    ],
+    "evidence": [
+      {
+        "label": "License declaration",
+        "url": "https://github.com/niri-wm/niri/blob/916ab0abcf2f5cb1021fd9c8e10689c01908aa54/Cargo.toml"
+      },
+      {
+        "label": "Scrolling layout",
+        "url": "https://github.com/niri-wm/niri/blob/916ab0abcf2f5cb1021fd9c8e10689c01908aa54/src/layout/scrolling.rs"
+      },
+      {
+        "label": "Spring model",
+        "url": "https://github.com/niri-wm/niri/blob/916ab0abcf2f5cb1021fd9c8e10689c01908aa54/src/animation/spring.rs"
+      },
+      {
+        "label": "Project credits and PaperWM influence",
+        "url": "https://github.com/niri-wm/niri/blob/916ab0abcf2f5cb1021fd9c8e10689c01908aa54/README.md"
+      }
+    ],
+    "advisory": "The preview links to the project’s video section. The layout, configuration and source were reviewed. No compositor was installed or benchmarked.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "swap-on-arrival",
+    "kind": "system",
+    "title": "Swapy · the path or the destination",
+    "creators": [
+      "Taha Shashtari · Swapy"
+    ],
+    "preview": "https://swapy.tahazsh.com/docs/swap-mode/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/TahaSh/swapy",
+    "sourceLabel": "Library repository",
+    "license": {
+      "status": "copyleft",
+      "code": "GPL-3.0 · open-source option",
+      "media": "Unknown · documentation assets",
+      "scope": "The creator also offers commercial licensing for proprietary projects. Verify the intended distribution and compatibility before incorporating any library code.",
+      "terms": "https://github.com/TahaSh/swapy/blob/4b3eba649e19226fb5a5b71e7ab890617a788259/LICENSE"
+    },
+    "tags": {
+      "style": [
+        "geometric",
+        "playful"
+      ],
+      "interaction": [
+        "drag",
+        "hold"
+      ],
+      "motion": [
+        "reflow",
+        "transfer",
+        "snap"
+      ],
+      "use": [
+        "layout",
+        "grouping"
+      ],
+      "technology": [
+        "layers-dom",
+        "css"
+      ]
+    },
+    "observe": "Drag A straight down across C into D in both examples. Read the results from top to bottom, left to right. Return A along the same route. Try a different path through the first grid.",
+    "mechanism": "Slot identity is independent of item identity. Hover can commit several intermediate exchanges on the way to a destination. Drop can commit only the final pair. The same motion can therefore produce two different histories even when the dragged tile lands in the same place.",
+    "connection": "Ribbon reorder reacts to intermediate crossings. Rocker relay exchanges two states. Echo undo returns one item to a known slot. Compare how much history must be saved to reverse a complete gesture.",
+    "related": [
+      "ribbon",
+      "rocker",
+      "echo"
+    ],
+    "evidence": [
+      {
+        "label": "Licensing choices",
+        "url": "https://swapy.tahazsh.com/license"
+      },
+      {
+        "label": "Animation modes",
+        "url": "https://swapy.tahazsh.com/docs/animation/"
+      },
+      {
+        "label": "Slot maps and swap events",
+        "url": "https://github.com/TahaSh/swapy/blob/4b3eba649e19226fb5a5b71e7ab890617a788259/src/index.ts"
+      },
+      {
+        "label": "Bounds animation",
+        "url": "https://github.com/TahaSh/swapy/blob/4b3eba649e19226fb5a5b71e7ab890617a788259/src/animators.ts"
+      }
+    ],
+    "checkNote": "The same vertical A-to-D path produced C B D A in Hover and D B C A in Drop. Dragging A back along its route restored A B C D in both grids.",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "id": "toast-pause",
+    "kind": "system",
+    "title": "Sonner · time to read a stack",
+    "creators": [
+      "Emil Kowalski · Sonner"
+    ],
+    "preview": "https://sonner.emilkowal.ski/",
+    "previewCheck": "interaction",
+    "source": "https://github.com/emilkowalski/sonner",
+    "sourceLabel": "Toast component repository",
+    "license": {
+      "status": "permissive",
+      "code": "MIT · Sonner",
+      "media": "Unknown · site illustrations and videos",
+      "scope": "The repository notice covers the component. The author’s post, demonstration footage and site presentation have separate rights.",
+      "terms": "https://github.com/emilkowalski/sonner/blob/0d32cb4cdab9bba16d373bd2b73450c1ae4a321b/LICENSE.md"
+    },
+    "tags": {
+      "style": [
+        "minimal",
+        "paper"
+      ],
+      "interaction": [
+        "hover",
+        "keyboard",
+        "swipe"
+      ],
+      "motion": [
+        "depth",
+        "reflow",
+        "follow-through"
+      ],
+      "use": [
+        "notification",
+        "feedback"
+      ],
+      "technology": [
+        "react",
+        "css",
+        "layers-dom"
+      ]
+    },
+    "observe": "Render three toasts quickly and move onto the pile. Compare the exposed edges with the expanded messages. With a message present, press Alt+T and then Escape. Check focus once the list empties.",
+    "mechanism": "Collapsed toasts share the front item’s height. Their exposed edges suggest quantity without demanding room for every line. Expansion restores readable spacing. The close timer can pause while the group is expanded, while the reader interacts or while the document is hidden.",
+    "connection": "Notice queue promotes a waiting card. Hush bell reduces the visible signal. Carbon copy uses an offset shadow to indicate a second sheet. Compare how much of the stack has to remain visible to feel discoverable.",
+    "related": [
+      "notices",
+      "hush",
+      "carbon"
+    ],
+    "evidence": [
+      {
+        "label": "Author’s design notes",
+        "url": "https://emilkowal.ski/ui/building-a-toast-component"
+      },
+      {
+        "label": "Expansion, limits and key binding",
+        "url": "https://sonner.emilkowal.ski/toaster"
+      },
+      {
+        "label": "Timing and focus handling",
+        "url": "https://github.com/emilkowalski/sonner/blob/0d32cb4cdab9bba16d373bd2b73450c1ae4a321b/src/index.tsx"
+      },
+      {
+        "label": "Stack styles",
+        "url": "https://github.com/emilkowalski/sonner/blob/0d32cb4cdab9bba16d373bd2b73450c1ae4a321b/src/styles.css"
+      }
+    ],
+    "checkNote": "Three overlapping toasts spread into separate full-width messages on hover. Alt+T focused the list. After Escape and the emptying of the list, focus was back on Render a toast.",
     "reviewed": "2026-12-30"
   }
 ]
