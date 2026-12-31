@@ -23,7 +23,7 @@ a:hover, summary:hover { color: var(--accent) }
 #inventory,#result,.intro,footer,details p { color: var(--dim); font-size: .9rem }
 #result { font: 500 .8rem var(--mono); letter-spacing: 0; text-transform: none }
 #controls { border-block: 1px solid var(--line); padding: 16px 0 13px; margin: 20px 0 }
-.filters { display: grid; align-items: end; grid-template-columns: 1.9fr 1fr 1fr 1.25fr auto; gap: 12px }
+.filters { display: grid; align-items: end; grid-template-columns: 1.7fr 1fr 1fr 1.14fr 1.25fr auto; gap: 12px }
 .advanced { grid-template-columns: 1fr .9fr 1.15fr .9fr 1.08fr; margin: 14px 0 8px }
 label { display: block; min-width: 0; color: var(--dim) }
 button,input,select {
@@ -73,7 +73,13 @@ article section { margin: 28px 0 0 }
 .links { gap: 12px 20px; padding:14px 0; border-block: 1px solid var(--line); font-size:.91rem }
 .return { margin-top: 20px }
 footer { padding: 24px 0 32px; margin-top: 32px; border-top: 1px solid var(--line) }
-@media(max-width:960px) {
+.original { margin: 12px 0 20px; padding: 12px 0; border-block: 1px solid var(--line) }
+.original details { margin:0 }
+.original .note { margin: 7px 0 }
+.original pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.83rem }
+.notice { font-size:.88rem }
+.frame img { display:block; margin:15px 0; width:72px; height:72px }
+@media(max-width:1060px) {
   .filters { grid-template-columns: repeat(3,minmax(0,1fr)) }
   .search { grid-column: span 2 }
   .scores > div,.makers > div { grid-template-columns:1fr; gap: 6px }
@@ -93,7 +99,7 @@ footer { padding: 24px 0 32px; margin-top: 32px; border-top: 1px solid var(--lin
 }
 @media(max-width:390px) {
   .filters { gap:10px 8px }
-  .filters label:has(#rights), #clear, .advanced label { grid-column:span 2 }
+  .filters label:has(#rights), .filters label:has(#availability), #clear, .advanced label { grid-column:span 2 }
   .mast { gap:10px; flex-wrap:wrap }
   .mast span + span { text-align:left }
 }

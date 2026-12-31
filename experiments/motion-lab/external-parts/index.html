@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <title>External parts · Aria Motion Lab</title>
   <link rel="stylesheet" href="index.css">
 </head>
@@ -15,7 +15,7 @@
       <h1>External parts</h1>
       <p id="inventory"></p>
     </div>
-    <p class="intro">Field notes on small interactions. Read offline. Open the original on the creator’s site to try it. No third-party code or media included.</p>
+    <p class="intro">Field notes on small interactions. Read offline. Open the original on the creator’s site to try it. Offline originals are marked and carry their license.</p>
   </header>
   <main>
     <noscript>Enable local JavaScript to browse the index. No network access is required.</noscript>
@@ -24,6 +24,7 @@
         <label class="search">Find a work<input type="search" id="query" placeholder="Designer, gesture, material…" autocomplete="off"></label>
         <label>Category<select id="category"></select></label>
         <label>Tag<select id="tag"></select></label>
+        <label>Access<select id="availability"></select></label>
         <label>Code license<select id="rights"></select></label>
         <button id="clear" type="button">Reset</button>
       </div>
@@ -53,8 +54,9 @@
     </div>
     <footer>The linked works belong to their respective creators. Notes and provisional assessments are by Aria Motion Lab. No third-party endorsement implied.</footer>
   </main>
-  <script>const works = [];</script>
+  <script>const works = []; const embedded = {};</script>
   <script src="data/001-gestures.js"></script>
+  <script src="data/002-boundaries.js"></script>
   <script src="index.js"></script>
 </body>
 </html>

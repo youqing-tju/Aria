@@ -10,6 +10,8 @@ python3 pack.py ../External-Parts.html
 
 Search terms combine across titles, authors, credits, tags and notes. Try `Kukov metal`, `xjw`, or `hit-testing`. Select a work to give it a stable fragment such as `#torph-range`. Enter opens the first search result. The link at the top of the detail opens the upstream demonstration in a new tab. Reading and filtering the local notes require no connection. Original sites require network access and may change.
 
+Use **Access** to distinguish links from offline originals. **Play original SVG** loads an unmodified upstream asset on request. Close it to stop. Leaving the entry or hiding the page removes the image. Samples begin closed even with motion reduction enabled. The license link in the checkout opens the upstream notice file. The portable version includes the full notice beneath the same credit.
+
 ## Editorial scope
 
 The index has its own IDs, count and evidence. The [100 studies](../), [165 theme references](../THEMES.md) and [32 local controls](../parts/) have separate histories. An upstream credit in those collections does not make a local implementation the original work.
@@ -29,5 +31,7 @@ Keep performance and stability **Unknown** unless there is reproducible isolated
 ## Adding evidence
 
 Each batch in [data](data/) wraps a JSON array in a single `works.push(...[...]);` statement so a browser can read it from disk. Load files in filename order before `index.js`. Preserve IDs and publication order. Keep source URLs, observed behavior and editorial assessments separate. Use lowercase tags for material, gesture, technique, technology and context. Recheck the license at the pinned revision before including any code, dependencies or media.
+
+The [assets directory](assets/) preserves original paths below each repository name. Include only files with permission for redistribution, a complete notice and a dependency review. Record the upstream file and license URLs at one commit and both Git blob IDs. The packer checks these against the exact bytes and admits only inspected declarative SVG elements. A link is sufficient whenever rights or provenance remain uncertain.
 
 Run `python3 pack.py` to validate records and compute the portable digest without writing a file. [Checks](CHECKS.md) describes the browser suite, the exact observations and its limits.

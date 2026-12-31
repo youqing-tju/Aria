@@ -1,5 +1,6 @@
 """Exercise the public local entry points. Never follow outgoing links."""
 import argparse
+from base64 import b64decode
 import re
 from pathlib import Path
 import sys
@@ -28,7 +29,7 @@ def fits(page):
 def check_work(page, work):
     expect(page.locator("h2")).to_have_text(work["title"])
     expect(page.locator("#list [aria-current]")).to_have_attribute("href", "#" + work["id"])
-    links = page.locator("#entry a").evaluate_all("""anchors => anchors.map(a =>
+    links = page.locator("#entry a:not(.notice)").evaluate_all("""anchors => anchors.map(a =>
         [a.getAttribute('href'), a.target, a.rel])""")
     assert links == [[url, "_blank", "noopener noreferrer"]
                      for url in [work["demo"]] + [p[1] for p in work["sources"]]]
@@ -41,6 +42,47 @@ def check_work(page, work):
         "Unknown" if score is None else f"{score} / 10" for score, _ in work["review"].values()]
     assert page.locator(".scores dd").all_text_contents() == [v[1] for v in work["review"].values()]
     fits(page)
+
+
+def check_preview(page, work):
+    """A named image appears by request, changes pose and leaves no idle surface."""
+    sample = page.locator(".sample")
+    assert sample.count() == int("asset" in work)
+    assert page.locator("#entry img").count() == 0
+    if "asset" not in work:
+        return
+    meta = work["asset"]
+    notice = page.locator(".notice")
+    if notice.locator("pre").count():
+        assert notice.locator("pre").text_content() == (ROOT / meta["license"]).read_text()
+    else:
+        assert notice.get_attribute("href") == meta["license"]
+    summary = sample.locator("summary")
+    summary.press("Enter")
+    img = sample.locator("img")
+    expect(img).to_be_visible()
+    expect(img).to_have_js_property("complete", True)
+    assert img.evaluate("i => i.naturalWidth") > 0
+    source = img.get_attribute("src")
+    if source.startswith("data:"):
+        assert b64decode(source.split(",", 1)[1]) == (ROOT / meta["file"]).read_bytes()
+    else:
+        assert source == meta["file"]
+    frames = set()
+    for delay in (0, 51, 83, 106):
+        page.wait_for_timeout(delay)
+        frames.add(img.screenshot(animations="allow"))
+        if len(frames) >= 2:
+            break
+    assert len(frames) > 1, work["id"]
+    summary.press("Space")
+    expect(img).to_have_count(0)
+    expect(summary).to_have_text("Play original SVG")
+    summary.click()
+    expect(img).to_be_visible()
+    page.evaluate("window.dispatchEvent(new Event('pagehide'))")
+    expect(img).to_have_count(0)
+    expect(summary).to_have_text("Play original SVG")
 
 
 def axe(page, source):
@@ -71,6 +113,11 @@ def filters(page):
             assert ids(page) == expected(subset), (field, value)
             count += 1
         select.select_option("")
+    for option, include in (("Offline original", True), ("Links only", False)):
+        page.locator("#availability").select_option(option)
+        assert ids(page) == expected(w for w in DATA if ("asset" in w) == include)
+        count += 1
+    page.locator("#availability").select_option("")
     page.locator("#order").select_option("rating")
     for key in DATA[0]["review"]:
         page.locator("#dimension").select_option(key)
@@ -126,6 +173,7 @@ def run(browser, file, args):
     for work in DATA:
         page.locator('#list a[href="#' + work["id"] + '"]').click()
         check_work(page, work)
+        check_preview(page, work)
         assert page.url.endswith("#" + work["id"])
     page.go_back()
     check_work(page, DATA[-2])
@@ -145,6 +193,7 @@ def run(browser, file, args):
         check_work(page, work)
         expect(page.locator("#entry")).to_be_focused()
         expect(page.locator("#entry h2")).to_be_in_viewport()
+        check_preview(page, work)
         page.locator(".return").click()
         expect(page.locator("#list a[aria-current]")).to_be_focused()
     assert not errors and not network, (errors, network)

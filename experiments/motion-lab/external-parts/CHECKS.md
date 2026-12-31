@@ -34,3 +34,20 @@ Both entry points passed on all three engines, including all five records and 42
 The unchanged lab passed `node tools/metadata.cjs --check`, `node tools/themes.cjs --check` and `node parts/tools/verify.cjs` from the parent directory. The checks identified 100 studies, 165 themes and 32 original controls.
 
 Portable file size 35,078 bytes. SHA-256 `4b9faa331f19b00a51c16efe3c7126c6f583a4563f4624a5ea2f895043f353ed`.
+
+## 2026-12-31 · 06–09 · Boundaries and states
+
+| Work | Scope of direct observation |
+| --- | --- |
+| Horizon | Large Toggles.dev sample. Pointer, Space and two Enter presses. The exposed name stayed the same and aria-pressed was absent. |
+| Elastic Slider | Original iframe linked by Build UI. Drag beyond both ends. End gave 100, Left 99, Home 0 and Right stayed at 0. |
+| Hold to Delete | First tutorial sample with early pointer release and interrupted Space holds only. The external post was linked by the author. |
+| Wind Toy | Viewed the original MIT file in a local browser. The SVG has no gesture. Its interaction and performance ratings remain Unknown. |
+
+Nine works in all, eight operated and one viewed. Seven pinned sources. Four permissive code scopes, one project-specific restriction and four unknown grants. The only offline original is Utkarsh Verma’s SVG. Its file and full license match upstream blobs `0300b73acdc2c5e82676b07ac3f97f4a056fcf4f` and `36abd508ef49414ba8be247357fad412d03d438f` at revision `abfa05c49acf005b8b1e0ef8eb25a67a7057eb20`. The [notice](assets/n3r4zzurr0/svg-spinners/LICENSE) travels with the asset and the portable file. No other upstream code or artwork was included.
+
+Both local entry points passed on all three engines for all nine records and 62 facet values per run. The SVG was absent by default, rendered different frames on demand and was removed on stop and on a synthetic pagehide event. The portable file’s embedded bytes and license matched the source files. Initial Chromium test code used a string predicate rejected by the page security policy. The corrected check reads native image properties without relaxing that policy. Chromium axe-core scans of the index returned no violations at the two sample widths.
+
+In a separate reduced-motion run, navigating away with one image playing and returning left zero images in all three engines. WebKit also reported zero images during the trusted hide and visibility events. Two headless Chromium tabs did not produce a visibility change by switching focus. No background CPU or device performance is inferred from these checks.
+
+Portable file size 52,857 bytes. SHA-256 `a4f3791f7150b9672aca5af55c0a0050c44fcd173d529729d2f1585a97f852b6`.

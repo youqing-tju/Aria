@@ -17,6 +17,7 @@ const dimensions = {
 const filters = {
   category: "All categories",
   tag: "All tags",
+  availability: "All access",
   rights: "All licenses",
   sourceType: "All sources",
   test: "All tests",
@@ -32,8 +33,9 @@ const words = new Map(works.map(work => [work.id, fold([
   work.demo, ...work.sources.flat(), work.fit, work.access,
 ].join(" "))]));
 
+const facet = (work, key) => key === "availability" ? availability(work) : work[key];
 for (const [key, label] of Object.entries(filters)) {
-  const values = works.flatMap(work => key === "tag" ? work.tags : [work[key]]);
+  const values = works.flatMap(work => key === "tag" ? work.tags : [facet(work, key)]);
   $(key).add(new Option(label, ""));
   for (const value of [...new Set(values)].sort((a, b) => a.localeCompare(b, "en"))) {
     $(key).add(new Option(value, value));
@@ -68,6 +70,49 @@ function section(label, ...children) {
   return group;
 }
 
+function availability(work) {
+  return work.asset ? "Offline original" : "Links only";
+}
+
+function stopAsset() {
+  for (const sample of entry.querySelectorAll(".sample")) {
+    sample.open = false;
+    sample.querySelector(".frame").replaceChildren();
+  }
+}
+
+function original(work) {
+  const {file, license, author} = work.asset;
+  const info = element("div", undefined, "original");
+  const sample = element("details", undefined, "sample");
+  const summary = element("summary", "Play original SVG");
+  const frame = element("div", undefined, "frame");
+  sample.append(summary, frame);
+  sample.addEventListener("toggle", () => {
+    frame.replaceChildren();
+    summary.textContent = sample.open ? "Stop original SVG" : "Play original SVG";
+    if (!sample.open || document.hidden) return;
+    const image = element("img");
+    image.alt = work.title + " by " + author;
+    image.src = embedded[file] || file;
+    frame.append(image);
+  });
+  info.append(sample, element("p", "Unmodified SVG · " + author + " · MIT · Repeats until stopped.", "note"));
+  if (embedded[license]) {
+    const notice = element("details", undefined, "notice");
+    notice.append(element("summary", "Full MIT license"), element("pre", embedded[license]));
+    info.append(notice);
+  } else {
+    info.append(external("Full MIT license", license, "notice"));
+  }
+  return info;
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopAsset();
+});
+window.addEventListener("pagehide", stopAsset);
+
 function describe(work) {
   const lead = element("div", undefined, "lead");
   const marks = element("div", undefined, "markers");
@@ -89,6 +134,7 @@ function describe(work) {
   }
   lead.append(marks, element("h2", work.title), element("p", work.by[0][0], "by"),
     element("p", work.clue, "clue"), primary,
+    ...(work.asset ? [original(work)] : []),
     facts([["Where to look", work.tryIt], ["What we saw", work.saw]]), tags);
 
   const reviews = facts(Object.keys(dimensions).map(key => [dimensions[key], work.review[key][1]]), "scores");
@@ -109,7 +155,7 @@ function describe(work) {
     section("Scope of the check", facts([["Access & limits", work.access], ["Integration context", work.fit]])),
     section("Credits & evidence", facts(work.by, "makers"),
       facts([[work.sourceType + " · " + work.rights, work.terms]]), sources,
-      element("p", "Links only. Upstream pages can change. A pinned file identifies the code reviewed. The deployed version may differ.", "read")),
+      element("p", availability(work) + ". Upstream pages can change. A pinned file identifies the code reviewed. The deployed version may differ.", "read")),
     back);
 }
 
@@ -121,7 +167,7 @@ function matches() {
     if (!terms.every(term => words.get(work.id).includes(term))) return false;
     for (const key of Object.keys(filters)) {
       const value = $(key).value;
-      if (value && !(key === "tag" ? work.tags.includes(value) : work[key] === value)) return false;
+      if (value && !(key === "tag" ? work.tags.includes(value) : facet(work, key) === value)) return false;
     }
     if (limit === "unknown") return score(work) === null;
     return !limit || (score(work) !== null && score(work) >= Number(limit));
@@ -165,7 +211,7 @@ function refresh(id = selected(), fromHistory = false) {
     const a = element("a");
     a.href = "#" + work.id;
     if (work === active) a.setAttribute("aria-current", "true");
-    const label = work.by[0][0] + " · " + work.category;
+    const label = work.by[0][0] + " · " + work.category + (work.asset ? " · Offline original" : "");
     a.append(element("span", number(work), "number"), element("span", work.title, "name"),
       element("span", label, "credit"));
     if ($("order").value === "rating") {
@@ -191,7 +237,8 @@ function refresh(id = selected(), fromHistory = false) {
 }
 
 $("inventory").textContent = works.length + " works · " + works.filter(w => w.test === "Operated").length +
-  " tried live · " + works.filter(w => w.sourceType === "Pinned source").length + " with pinned source";
+  " tried live · " + works.filter(w => w.sourceType === "Pinned source").length + " with pinned source · " +
+  works.filter(w => w.asset).length + " available offline";
 $("query").addEventListener("input", () => refresh());
 $("query").addEventListener("keydown", event => {
   if (event.key === "Enter") list.querySelector("a")?.click();

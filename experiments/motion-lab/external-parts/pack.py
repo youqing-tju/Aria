@@ -2,7 +2,9 @@
 import argparse
 from collections import Counter
 from datetime import date
-from hashlib import sha256
+from base64 import b64encode
+from hashlib import sha1, sha256
+from xml.etree import ElementTree
 import json
 from pathlib import Path
 import re
@@ -36,6 +38,62 @@ def link(text):
     return parts.scheme == "https" and parts.hostname and not parts.username and not re.search(r"\s", text)
 
 
+def git_blob(raw):
+    return sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+
+
+def check_asset(work):
+    asset = work["asset"]
+    require(set(asset) == {"file", "blob", "license", "licenseBlob", "author"}, work["id"])
+    require(work["rights"] == "Permissive source" and work["test"] != "Untried", work["id"])
+    require(asset["author"] in [name for name, _ in work["by"]], work["id"])
+    urls = [work["demo"]] + [url for _, url in work["sources"]]
+    pins = []
+    for field, git_key in (("file", "blob"), ("license", "licenseBlob")):
+        name = Path(asset[field])
+        require(name.parts[0] == "assets" and len(name.parts) >= 4 and ".." not in name.parts, name)
+        raw = (ROOT / name).read_bytes()
+        require(git_blob(raw) == asset[git_key], name)
+        repo, path = "/".join(name.parts[1:3]), "/".join(name.parts[3:])
+        hits = [u for u in urls if PIN.fullmatch(u)
+                and u.startswith(f"https://github.com/{repo}/blob/") and u.split("/", 7)[-1] == path]
+        require(len(hits) == 1, name)
+        pins.append(hits[0].split("/", 7)[:7])
+    require(pins[0] == pins[1], "Asset and notice must use one revision")
+    license_text = read(asset["license"])
+    require(asset["author"] in license_text and "Permission is hereby granted" in license_text
+            and "THE SOFTWARE IS PROVIDED" in license_text, asset["license"])
+    # A narrow allowlist for the inspected declarative SVGs. Review each new file manually too.
+    source = read(asset["file"])
+    require(asset["file"].endswith(".svg") and not re.search(
+        r"(?:<!|<\?|url\s*\(|@import|javascript:|data:)", source, re.I), work["id"])
+    svg = ElementTree.fromstring(source)
+    ns = "{http://www.w3.org/2000/svg}"
+    allowed = {"svg", "path", "animateTransform"}
+    require(svg.tag == ns + "svg", work["id"])
+    for node in svg.iter():
+        require(node.tag in {ns + tag for tag in allowed}, node.tag)
+        require(set(node.attrib) <= {"width", "height", "viewBox", "d", "attributeName", "type",
+                                     "dur", "values", "repeatCount"}, node.tag)
+        if node.tag == ns + "animateTransform":
+            require(node.get("attributeName") == "transform", work["id"])
+
+
+def media(data):
+    bundle = {}
+    for work in data:
+        if "asset" not in work:
+            continue
+        asset = work["asset"]
+        raw = (ROOT / asset["file"]).read_bytes()
+        bundle[asset["file"]] = "data:image/svg+xml;base64," + b64encode(raw).decode("ascii")
+        bundle[asset["license"]] = read(asset["license"])
+    present = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*") if p.is_file()}
+    require(set(bundle) == present, "Check for unreferenced files and notices")
+    script = json.dumps(bundle, ensure_ascii=True, separators=(",", ":"))
+    return script.replace("<", r"\u003c")
+
+
 def records():
     works = []
     for path in sorted((ROOT / "data").glob("*.js")):
@@ -51,13 +109,15 @@ def records():
         require(len(set(values)) == len(values), "Duplicate " + key)
     for work in works:
         key = work["id"]
-        require(set(work) == FIELDS and SLUG.fullmatch(key), key)
+        require(set(work) - {"asset"} == FIELDS and SLUG.fullmatch(key), key)
+        if "asset" in work:
+            check_asset(work)
         for field in FIELDS - {"by", "tags", "review", "sources"}:
             require(phrase(work[field]), (key, field))
         date.fromisoformat(work["checked"])
         require(work["sourceType"] in ("Pinned source", "Creator account"), key)
         require(work["rights"] in ("Permissive source", "Project terms", "Unknown"), key)
-        require(work["medium"] in ("Live demo", "Creator recording", "Case study"), key)
+        require(work["medium"] in ("Live demo", "Creator recording", "Case study", "Source preview"), key)
         require(work["test"] in ("Operated", "Viewed", "Untried"), key)
         require(work["test"] != "Operated" or work["medium"] == "Live demo", key)
         for field in ("by", "sources"):
@@ -83,8 +143,10 @@ def records():
 
 
 def build():
-    records()
+    data = records()
     html = read("index.html")
+    require(html.count("const embedded = {};") == 1, "Asset slot")
+    html = html.replace("const embedded = {};", "const embedded = " + media(data) + ";")
     sources = re.findall(r'<script src="([^"]+)"></script>', html)
     expected = [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "data").glob("*.js"))]
     require(sources == expected + ["index.js"], "Check script list and order")
@@ -109,6 +171,7 @@ if __name__ == "__main__":
     print(len(data), "works,", len({t for w in data for t in w["tags"]}), "tags")
     for field in ("test", "sourceType", "rights"):
         print(dict(Counter(w[field] for w in data)))
+    print(sum("asset" in work for work in data), "offline originals")
     print(len(payload), "bytes", sha256(payload).hexdigest())
     if target:
         with target.open("xb") as handle:
