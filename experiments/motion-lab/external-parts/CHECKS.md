@@ -112,3 +112,18 @@ All four are links. The Cuberto inspiration was checked against the original Dri
 All 22 records and 121 facet values passed at both widths in the portable file in Chromium, Firefox and Playwright WebKit. The checkout passed in Chromium. The sampled Chromium axe checks found no violations in the local index.
 
 Portable file size 115,286 bytes. SHA-256 `c862c5f9a27862c9a7825900c68035b15fa52eda43ebf1993e6e758172304dfb`.
+
+## 2026-12-31 · 23–26 · Reading motion
+
+| Work | Replay and limits |
+| --- | --- |
+| Radial Color Picker | The Basic example wrapped from 359 to 0. Enter closed on blue and a click reopened it near 215°. A drag and Page Up yielded approximately 90 and 100. The credited AngularJS project has a separate author and MIT notice. |
+| Trefoil | Viewed mark 20 in LDRS. Size 50 to 150 and Stroke Length 0.15 to 0.25 changed the preview. Escape returned focus to Trefoil. The loader itself is passive, so its interaction score is unknown. |
+| Swipeable List | With full swipe off, a short pull receded. Pulling past halfway parked two actions. Opposite trays on adjacent rows stayed open independently. No action or real data mutation was requested. |
+| Download Button | Space started the simulated transfer. At 45% and 68% the three readings agreed. A click after 100% reset the simulation. The visible Downloaded and accessible Download labels diverged. |
+
+Checked the four original sites in Chrome and pinned the relevant implementation files and MIT notices. These records are links only. No external package, portrait, font or design file is included. There are no performance measurements for these works.
+
+The portable file passed in Chromium, Firefox and Playwright WebKit for all 26 records and 133 facet values at both widths. The checkout also passed in Chromium. Chromium axe scans found no violations in the sampled local views.
+
+Portable file size 129,207 bytes. SHA-256 `6d286b709fcc33bbc8a4f8972d7d3a13e350c1ec92e83a599223e61e106e0a35`.
