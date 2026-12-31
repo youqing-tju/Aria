@@ -51,3 +51,17 @@ Both local entry points passed on all three engines for all nine records and 62 
 In a separate reduced-motion run, navigating away with one image playing and returning left zero images in all three engines. WebKit also reported zero images during the trusted hide and visibility events. Two headless Chromium tabs did not produce a visibility change by switching focus. No background CPU or device performance is inferred from these checks.
 
 Portable file size 52,857 bytes. SHA-256 `a4f3791f7150b9672aca5af55c0a0050c44fcd173d529729d2f1585a97f852b6`.
+
+## 2026-12-31 · 10–12 · Continuity
+
+| Work | Replay and limits |
+| --- | --- |
+| Plucked underline | Fresh pointer entry and the creator’s inspector. Compare early curves to the 480 ms region. Direct jumps did not reliably reveal a line. Right advanced the inspector and Home reset it. |
+| RollDate | Range tab, December 30 through January 2. The selected run survived wheel reversal and remained intact when the next-month button brought it to the top. |
+| Animated List | In Build UI’s sample, archive rows 2, 3 and 5 at 0.1×. Seven remained in order. Space selected a surviving row at 1×. |
+
+All three are links. Two have MIT code grants and one has no verified redistribution grant. The deployed builds were not matched to commits. No performance measurements were taken.
+
+All 12 works and 76 facet values passed at both widths in the portable file on all three engines and the checkout on Chromium. The Chromium axe scans found no violations in the sampled views.
+
+Portable file size 62,057 bytes. SHA-256 `310339d59b71d244e6a95c5888f577ceae2f5e032f433e94671232cdfabb1a58`.
