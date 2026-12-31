@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>External parts · Aria Motion Lab</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header>
+    <div class="mast"><span>Aria &nbsp; / &nbsp; Motion Lab</span><span>Independent designers &amp; projects</span></div>
+    <div class="title">
+      <h1>External parts</h1>
+      <p id="inventory"></p>
+    </div>
+    <p class="intro">Field notes on small interactions. Read offline. Open the original on the creator’s site to try it. No third-party code or media included.</p>
+  </header>
+  <main>
+    <noscript>Enable local JavaScript to browse the index. No network access is required.</noscript>
+    <section id="controls" aria-label="Find a work">
+      <div class="filters">
+        <label class="search">Find a work<input type="search" id="query" placeholder="Designer, gesture, material…" autocomplete="off"></label>
+        <label>Category<select id="category"></select></label>
+        <label>Tag<select id="tag"></select></label>
+        <label>Code license<select id="rights"></select></label>
+        <button id="clear" type="button">Reset</button>
+      </div>
+      <details id="more">
+        <summary>Source, test status &amp; individual reviews</summary>
+        <div class="filters advanced">
+          <label>Evidence<select id="sourceType"></select></label>
+          <label>Test status<select id="test"></select></label>
+          <label>Review dimension<select id="dimension"></select></label>
+          <label>Show<select id="threshold"></select></label>
+          <label>Order<select id="order">
+            <option value="curated">Collection order</option>
+            <option value="recent">Latest additions</option>
+            <option value="name">Title A–Z</option>
+            <option value="rating">Selected dimension ↓</option>
+          </select></label>
+        </div>
+        <p>Each 0–10 judgment is provisional and independent. No total. Unknown sorts last and never counts as zero. Code licenses apply only to the scopes recorded below.</p>
+      </details>
+    </section>
+    <div class="spread">
+      <nav aria-label="External works">
+        <div class="list-title"><strong>Index</strong><span role="status" id="result"></span></div>
+        <ol id="list"></ol>
+      </nav>
+      <article id="entry" tabindex="-1" aria-label="Selected work"></article>
+    </div>
+    <footer>The linked works belong to their respective creators. Notes and provisional assessments are by Aria Motion Lab. No third-party endorsement implied.</footer>
+  </main>
+  <script>const works = [];</script>
+  <script src="data/001-gestures.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>

@@ -4,6 +4,10 @@
 
 [![Numbered contact sheet of the one hundred studies, from an eclipse over a lake to a whale outlined in stars](preview/atlas.jpg)](preview/atlas.jpg)
 
+## Explore work by other designers
+
+Browse the [external parts index](external-parts/index.html) in a local checkout. Each field note links to the creator’s demonstration and records what was tried, how the work is credited and which permissions could be verified. See [the field guide](external-parts/) for offline packaging and review methods. These selections are counted separately from the studies, themes and locally authored controls.
+
 ## Try individual controls
 
 [Open the Parts workbench](parts/index.html) for separately counted controls with downloadable HTML and JS, independent reviews, primary references and explicit value contracts. The [host guide](parts/README.md) explains how to compose them offline. See [the test record](parts/EVIDENCE.md) for browser coverage and limitations.
