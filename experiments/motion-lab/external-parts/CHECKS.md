@@ -97,3 +97,18 @@ All three engines passed normal and reduced-motion tests of the portable file at
 Both local entry points passed in all three engines for 18 works, both suite widths and 108 facet values. Chromium axe scans of the selected index views reported no violations. This is not an accessibility audit of the embedded work. The portable file includes one intact SVG and one licensed excerpt. The other 16 items are links.
 
 Portable file size 103,395 bytes. SHA-256 `cccd08ba158060b1090975dd71881e6f687c2f171b6fc14f333232a32527820c`.
+
+## 2026-12-31 · 19–22 · Gesture details
+
+| Work | Observation in the creator’s demo |
+| --- | --- |
+| Graph Slider | Scrubbed the first chart from 8:35 AM to 7:35 and back. Some interior samples returned to 8:05. The author credits Family and Siddhartha separately. No asset rights inferred. |
+| Tuggable Light Bulb | A long pull from the bead lit the room, a short pull kept it lit and a diagonal pull turned it off. No audio assessment. |
+| Particle Effects for Buttons | The original Bookmark dispersed from its bottom edge. Space on rewind restored it but left focus on a transparent control. Pixel bloom already cites the project as inspiration. The project terms restrict redistribution as supplied. |
+| Animated Search Interaction | Orbit survived loss of focus. Clearing the field and moving focus away restored the lens. No query submitted. |
+
+All four are links. The Cuberto inspiration was checked against the original Dribbble page. The two public Pens have platform terms and mutable source. No production or performance claims follow from these trials.
+
+All 22 records and 121 facet values passed at both widths in the portable file in Chromium, Firefox and Playwright WebKit. The checkout passed in Chromium. The sampled Chromium axe checks found no violations in the local index.
+
+Portable file size 115,286 bytes. SHA-256 `c862c5f9a27862c9a7825900c68035b15fa52eda43ebf1993e6e758172304dfb`.
