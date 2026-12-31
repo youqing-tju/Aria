@@ -182,6 +182,11 @@ function selected() {
   return location.hash.slice(1);
 }
 
+function clearFragment() {
+  // Only explicit visits own a fragment. Previews must not rewrite history on every keystroke.
+  if (selected()) history.replaceState(null, "", location.href.split("#", 1)[0]);
+}
+
 function reset() {
   for (const select of document.querySelectorAll("select")) select.selectedIndex = 0;
   $("query").value = "";
@@ -200,6 +205,7 @@ function refresh(id = selected(), fromHistory = false) {
     found = matches();
   }
   const active = found.find(work => work.id === id) || found[0];
+  if (selected() && selected() !== active?.id) clearFragment();
   $("result").textContent = found.length + " of " + works.length;
   list.replaceChildren();
   if (!active) {
@@ -229,7 +235,6 @@ function refresh(id = selected(), fromHistory = false) {
     list.append(li);
   }
   describe(active);
-  if (selected() && selected() !== active.id) history.replaceState(null, "", "#" + active.id);
   const current = list.querySelector("[aria-current]");
   const item = current.getBoundingClientRect();
   const panel = list.getBoundingClientRect();
@@ -241,12 +246,15 @@ $("inventory").textContent = works.length + " works · " + works.filter(w => w.t
   works.filter(w => w.asset).length + " available offline";
 $("query").addEventListener("input", () => refresh());
 $("query").addEventListener("keydown", event => {
-  if (event.key === "Enter") list.querySelector("a")?.click();
+  if (event.key === "Enter" && !event.isComposing) {
+    event.preventDefault();
+    list.querySelector("a")?.click();
+  }
 });
 for (const select of document.querySelectorAll("select")) select.addEventListener("change", () => refresh());
 $("clear").addEventListener("click", () => {
   reset();
-  history.replaceState(null, "", "#" + works[0].id);
+  clearFragment();
   refresh();
   $("query").focus();
 });

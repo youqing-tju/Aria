@@ -8,7 +8,7 @@ Open [index.html](index.html) in a browser from a local checkout. For a single f
 python3 pack.py ../External-Parts.html
 ```
 
-Search terms combine across titles, authors, credits, tags and notes. Try `Kukov metal`, `xjw`, or `hit-testing`. Select a work to give it a stable fragment such as `#torph-range`. Enter opens the first search result. The link at the top of the detail opens the upstream demonstration in a new tab. Reading and filtering the local notes require no connection. Original sites require network access and may change.
+Search terms combine across titles, authors, credits, tags and notes. Try `Kukov metal`, `xjw`, or `hit-testing`. Select a work to give it a stable fragment such as `#torph-range`. When filtering hides that choice, the fragment clears. Previews do not write a new fragment on each change. Enter opens the first search result. The link at the top of the detail opens the upstream demonstration in a new tab. Reading and filtering the local notes require no connection. Original sites require network access and may change.
 
 Use **Access** to distinguish links from offline originals. **Play original SVG** loads an unmodified upstream asset on request. Close it to stop. Leaving the entry or hiding the page removes the image. Samples begin closed even with motion reduction enabled. The license link in the checkout opens the upstream notice file. The portable version includes the full notice beneath the same credit.
 
@@ -18,8 +18,8 @@ The index has its own IDs, count and evidence. The [100 studies](../), [165 them
 
 - Record the original project, specific creator roles, link to the demonstration, a dated observation and instructions for locating the interaction. Use a secondary mention only to locate the primary evidence.
 - **Operated** requires a real input and an observed result on the original demo. **Viewed** covers observation without direct operation, such as a creator recording. **Untried** carries no numerical judgment. Test status is scoped to the gesture and variant in the note. A live page today cannot guarantee future availability.
-- **Pinned source** identifies immutable files examined in the upstream repository. The site may deploy a different revision. **Creator account** records a first-party description when the implementation is unavailable. Never infer reuse permission from public visibility.
-- **Permissive source** means a permissive code grant was found at the stated scope. Check credits, dependencies and media separately. **Project terms** calls out additional conditions. **Unknown** means no suitable grant was verified. Missing proof leaves the work as a link. The Aria license applies to the local index code and original notes only.
+- **Pinned source** identifies immutable files examined in the upstream repository. The site may deploy a different revision. **Creator Pen** points to an author’s editable CodePen example and its first-party context. It has no immutable revision here. **Creator account** records a first-party description when the implementation is unavailable. Never infer reuse permission from public visibility.
+- **Permissive source** means a permissive code grant was found at the stated scope. Check credits, dependencies and media separately. **Project terms** calls out additional conditions. **Platform terms** links the host’s policy for public examples. Verify the individual work, its current notice, design credits and external dependencies before reuse. Those records remain links. **Unknown** means no suitable grant was verified. Missing proof leaves the work as a link. The Aria license applies to the local index code and original notes only.
 - A keyboard observation, a project’s stated approach to motion reduction or a source inspection covers only that check. Integration context, accessibility, functionality and legal scope remain separate from aesthetic judgment.
 
 ## Independent review

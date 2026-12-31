@@ -65,3 +65,21 @@ All three are links. Two have MIT code grants and one has no verified redistribu
 All 12 works and 76 facet values passed at both widths in the portable file on all three engines and the checkout on Chromium. The Chromium axe scans found no violations in the sampled views.
 
 Portable file size 62,057 bytes. SHA-256 `310339d59b71d244e6a95c5888f577ceae2f5e032f433e94671232cdfabb1a58`.
+
+## 2026-12-31 · 13–17 · Material and action
+
+| Work | Replay and limits |
+| --- | --- |
+| Boarding pass | Right reached 10%, then a drag held 54%. Continued tearing, release and Reattach gave distinct statuses. Placeholder and font terms are separate. |
+| Checkboxland Pulse | The project gallery showed thumbnails only in this run. On the author’s standalone page, clicking between words, clicking a corner and pressing Space took the checked count through 78, 582, 78 and 582 across 660 cells. |
+| Radial menu | Kravets’ focus demo opened five actions. Tab went to the heart. Escape left the fan open. Clicking the blank preview collapsed it. |
+| Slide to Confirm | Alarm simulation only. An early release returned to zero. Right gave 10, Home gave 0 and the full slide gave 100 and Stopped before resetting. Optical refraction was not verified. |
+| Realistic Red Switch | Traced a secondary Pen to Kadosh’s own tutorial, which cites Apostol’s design. Repeated the lower and upper presses and Tab in Kadosh’s original Pen. Tab left the preview. |
+
+Five more links. Three have pinned MIT sources. Two creator Pens have mutable code and platform-level terms. Do not transfer the platform’s policy to upstream designs or separate assets.
+
+The first WebKit run lost focus after browsing the list and exercising the filters. Isolated Enter tests passed 25 times. Instrumenting the complete route exposed 115 attempted history writes, seven errors and a browser limit of 100 writes in ten seconds. Filtering now clears an excluded selection once. Only an explicit visit sets a record fragment. Replaying the complete route produced 20 writes with zero errors. The regression suite checks the selected fragment as filters change and after Enter and Reset.
+
+Both local entries passed on all three engines with all 17 works, both widths and 102 facet values. Chromium’s sampled axe scans reported no violations. No performance grades were inferred from the browser tests.
+
+Portable file size 77,607 bytes. SHA-256 `e4845ca309c1aa0f33e0c614e77b9de33fbff5098a7aff07a7b7b8436e54f6ec`.

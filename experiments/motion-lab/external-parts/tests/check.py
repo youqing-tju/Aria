@@ -102,6 +102,9 @@ def axe(page, source):
 def filters(page):
     page.locator("#more summary").click()
     count = 0
+    # Previewing a result must not exhaust a browser's history API write limit.
+    initial = page.url.split("#", 1)
+    chosen = next((w for w in DATA if len(initial) > 1 and w["id"] == initial[1]), None)
     for field in ("category", "tag", "rights", "sourceType", "test"):
         select = page.locator("#" + field)
         options = select.locator("option").evaluate_all("os=>os.map(o=>o.value).slice(1)")
@@ -111,6 +114,9 @@ def filters(page):
             select.select_option(value)
             subset = [w for w in DATA if (value in w["tags"] if field == "tag" else value == w[field])]
             assert ids(page) == expected(subset), (field, value)
+            if chosen not in subset:
+                chosen = None
+            assert page.url == initial[0] + ("#" + chosen["id"] if chosen else ""), (field, value, page.url)
             count += 1
         select.select_option("")
     for option, include in (("Offline original", True), ("Links only", False)):
@@ -145,10 +151,13 @@ def filters(page):
     assert page.locator("#entry a").count() == 0
     page.locator("#clear").click()
     page.locator("#query").fill("xjw")
+    assert "#" not in page.url
     page.locator("#query").press("Enter")
     expect(page.locator("#entry")).to_be_focused()
+    assert page.url.endswith("#" + DATA[0]["id"])
     check_work(page, DATA[0])
     page.locator("#clear").click()
+    assert "#" not in page.url
     expect(page.locator("#query")).to_be_focused()
     page.locator(".tags button").first.click()
     assert page.locator("#tag").input_value() == DATA[0]["tags"][0]

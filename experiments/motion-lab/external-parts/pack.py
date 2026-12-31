@@ -115,8 +115,8 @@ def records():
         for field in FIELDS - {"by", "tags", "review", "sources"}:
             require(phrase(work[field]), (key, field))
         date.fromisoformat(work["checked"])
-        require(work["sourceType"] in ("Pinned source", "Creator account"), key)
-        require(work["rights"] in ("Permissive source", "Project terms", "Unknown"), key)
+        require(work["sourceType"] in ("Pinned source", "Creator account", "Creator Pen"), key)
+        require(work["rights"] in ("Permissive source", "Project terms", "Platform terms", "Unknown"), key)
         require(work["medium"] in ("Live demo", "Creator recording", "Case study", "Source preview"), key)
         require(work["test"] in ("Operated", "Viewed", "Untried"), key)
         require(work["test"] != "Operated" or work["medium"] == "Live demo", key)
@@ -129,6 +129,12 @@ def records():
         pinned = any(PIN.fullmatch(url) for url in urls)
         require(pinned == (work["sourceType"] == "Pinned source"), (key, "pin"))
         require(work["rights"] != "Permissive source" or pinned, (key, "license"))
+        if work["sourceType"] == "Creator Pen":
+            require(re.fullmatch(r"https://codepen\.io/[\w-]+/pen/[a-zA-Z0-9]+", work["demo"]), key)
+            require(work["rights"] in {"Platform terms", "Unknown"} and "asset" not in work, key)
+        if work["rights"] == "Platform terms":
+            require(work["sourceType"] == "Creator Pen", key)
+            require("https://blog.codepen.io/documentation/licensing/" in urls, key)
         tags = work["tags"]
         require(len(tags) == len(set(tags)) >= 3 and all(SLUG.fullmatch(t) for t in tags), (key, "tags"))
         require(tuple(work["review"]) == DIMENSIONS, (key, "review"))
