@@ -83,3 +83,17 @@ The first WebKit run lost focus after browsing the list and exercising the filte
 Both local entries passed on all three engines with all 17 works, both widths and 102 facet values. Chromium’s sampled axe scans reported no violations. No performance grades were inferred from the browser tests.
 
 Portable file size 77,607 bytes. SHA-256 `e4845ca309c1aa0f33e0c614e77b9de33fbff5098a7aff07a7b7b8436e54f6ec`.
+
+## 2026-12-31 · 18 · Moving eclipse
+
+Operated [Hamzeh Ghoreyshi’s switch](https://interactive-day-night-toggle.vercel.app/) in Chrome. A click exposed the sun from under the moon. Reversing with Space and Enter before the clouds finished still restored daylight. Another Space settled at night. The publisher’s GitHub link, MIT notice, inline drawings, stylesheet and event paths were checked. The [reproduction notes](README.md#reproduce-the-moving-eclipse) distinguish this work from other day and night studies. The remote deployment was not byte-matched to the repository.
+
+The extraction tool reproduced the licensed excerpt from four verified inputs. Its SHA-256 is `61db91d64e26fca6c341a3c7480ac04ff2b01204d72a0e8d6ae26d31868d7a6d`. The full MIT notice matches upstream blob `4354bcc0a9f3bd855b872f5a57e962ecc9296c35`. The preview is an isolated document with only its reviewed script enabled. It has no network dependencies.
+
+A direct visit at 980 × 780 initially put the new frame below the viewport. Chromium could not click the control there and WebKit left the page in preload. Opening a sample now scrolls it into view by the nearest edge. The revised checks assert at least 98% frame visibility at the sampled sizes. Run `python3 tests/day_night.py ../External-Parts.html --engine chromium` and substitute `firefox` or `webkit` to compare outcomes.
+
+All three engines passed normal and reduced-motion tests of the portable file at 980 × 780. After a reversal and another press, the checked state, sun and sky opacities, disk side and all three cloud positions agreed for night, day and night. No running scene animations were observed at the reduced endpoints. Changing entries removed the frame. An additional 320 px check in each engine observed the child frame detach when filtering to Kukov. The open original animates at rest in normal mode. No resource or frame-rate estimate follows from these checks.
+
+Both local entry points passed in all three engines for 18 works, both suite widths and 108 facet values. Chromium axe scans of the selected index views reported no violations. This is not an accessibility audit of the embedded work. The portable file includes one intact SVG and one licensed excerpt. The other 16 items are links.
+
+Portable file size 103,395 bytes. SHA-256 `cccd08ba158060b1090975dd71881e6f687c2f171b6fc14f333232a32527820c`.

@@ -42,12 +42,42 @@ def git_blob(raw):
     return sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
 
 
+# Active excerpts require an independent review of the entire document and its inputs.
+# Do not let new records opt arbitrary HTML into the interactive preview.
+EXCERPTS = {
+    "assets/HamzehGhoreyshi/interactive-day-night-toggle/excerpt.html": (
+        "c47d84e47a08cbfb1e7eca49cc71015df24762eb",
+        "61db91d64e26fca6c341a3c7480ac04ff2b01204d72a0e8d6ae26d31868d7a6d",
+        "Hamzeh Ghoreyshi", "Copyright (c) 2026 Hamzeh",
+        ("index.html", "style.css", "script.js"),
+    ),
+}
+
+
+def check_excerpt(asset, urls):
+    name = asset["file"]
+    require(name in EXCERPTS, "Unreviewed document")
+    revision, digest, author, credit, originals = EXCERPTS[name]
+    directory = Path(name).parent
+    upstream = "/".join(directory.parts[1:])
+    require(asset["author"] == author and asset["license"] == (directory / "LICENSE").as_posix(), name)
+    for item in (*originals, "LICENSE"):
+        require(f"https://github.com/{upstream}/blob/{revision}/{item}" in urls, (name, item))
+    raw = (ROOT / name).read_bytes()
+    notice = (ROOT / asset["license"]).read_bytes()
+    require(sha256(raw).hexdigest() == digest and git_blob(raw) == asset["blob"], name)
+    require(git_blob(notice) == asset["licenseBlob"] and credit.encode() in notice and notice in raw, name)
+
+
 def check_asset(work):
     asset = work["asset"]
     require(set(asset) == {"file", "blob", "license", "licenseBlob", "author"}, work["id"])
     require(work["rights"] == "Permissive source" and work["test"] != "Untried", work["id"])
     require(asset["author"] in [name for name, _ in work["by"]], work["id"])
     urls = [work["demo"]] + [url for _, url in work["sources"]]
+    if asset["file"].endswith(".html"):
+        check_excerpt(asset, urls)
+        return
     pins = []
     for field, git_key in (("file", "blob"), ("license", "licenseBlob")):
         name = Path(asset[field])
@@ -86,7 +116,10 @@ def media(data):
             continue
         asset = work["asset"]
         raw = (ROOT / asset["file"]).read_bytes()
-        bundle[asset["file"]] = "data:image/svg+xml;base64," + b64encode(raw).decode("ascii")
+        if asset["file"] in EXCERPTS:
+            bundle[asset["file"]] = raw.decode("utf-8")
+        else:
+            bundle[asset["file"]] = "data:image/svg+xml;base64," + b64encode(raw).decode("ascii")
         bundle[asset["license"]] = read(asset["license"])
     present = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*") if p.is_file()}
     require(set(bundle) == present, "Check for unreferenced files and notices")
@@ -177,7 +210,9 @@ if __name__ == "__main__":
     print(len(data), "works,", len({t for w in data for t in w["tags"]}), "tags")
     for field in ("test", "sourceType", "rights"):
         print(dict(Counter(w[field] for w in data)))
-    print(sum("asset" in work for work in data), "offline originals")
+    assets = [work["asset"]["file"] for work in data if "asset" in work]
+    print(sum(p.endswith(".svg") for p in assets), "intact SVGs,",
+          sum(p in EXCERPTS for p in assets), "licensed excerpts")
     print(len(payload), "bytes", sha256(payload).hexdigest())
     if target:
         with target.open("xb") as handle:

@@ -44,11 +44,46 @@ def check_work(page, work):
     fits(page)
 
 
+def check_excerpt(page, work):
+    meta = work["asset"]
+    frame = page.locator(".frame iframe")
+    summary = page.locator(".sample summary")
+    summary.press("Enter")
+    expect(frame).to_be_in_viewport(ratio=0.98)
+    expect(frame).to_be_visible()
+    expect(frame).to_have_attribute("sandbox", "allow-scripts")
+    expect(frame).to_have_attribute("title", work["title"] + " by " + meta["author"])
+    if frame.get_attribute("srcdoc"):
+        assert frame.get_attribute("srcdoc").encode() == (ROOT / meta["file"]).read_bytes()
+    else:
+        assert frame.get_attribute("src") == meta["file"]
+    switch = page.frame_locator(".frame iframe").get_by_role("switch")
+    expect(switch).to_have_accessible_name("Night mode")
+    expect(switch).to_have_attribute("aria-checked", "true")
+    expect(switch).to_be_visible()
+    assert switch.evaluate("s => s.getBoundingClientRect().width <= s.ownerDocument.documentElement.clientWidth")
+    switch.click()
+    expect(switch).to_have_accessible_name("Day mode")
+    expect(switch).to_have_attribute("aria-checked", "false")
+    switch.press("Space")
+    expect(switch).to_have_attribute("aria-checked", "true")
+    switch.press("Enter")
+    expect(switch).to_have_attribute("aria-checked", "false")
+    summary.press("Space")
+    expect(frame).to_have_count(0)
+    expect(summary).to_have_text("Try licensed excerpt")
+    summary.click()
+    expect(switch).to_have_attribute("aria-checked", "true")
+    page.evaluate("window.dispatchEvent(new Event('pagehide'))")
+    expect(frame).to_have_count(0)
+    expect(summary).to_have_text("Try licensed excerpt")
+
+
 def check_preview(page, work):
     """A named image appears by request, changes pose and leaves no idle surface."""
     sample = page.locator(".sample")
     assert sample.count() == int("asset" in work)
-    assert page.locator("#entry img").count() == 0
+    assert page.locator("#entry img, #entry iframe").count() == 0
     if "asset" not in work:
         return
     meta = work["asset"]
@@ -57,6 +92,9 @@ def check_preview(page, work):
         assert notice.locator("pre").text_content() == (ROOT / meta["license"]).read_text()
     else:
         assert notice.get_attribute("href") == meta["license"]
+    if meta["file"].endswith(".html"):
+        check_excerpt(page, work)
+        return
     summary = sample.locator("summary")
     summary.press("Enter")
     img = sample.locator("img")
@@ -119,9 +157,11 @@ def filters(page):
             assert page.url == initial[0] + ("#" + chosen["id"] if chosen else ""), (field, value, page.url)
             count += 1
         select.select_option("")
-    for option, include in (("Offline original", True), ("Links only", False)):
+    for option, suffix in (("Offline original", ".svg"), ("Licensed excerpt", ".html"), ("Links only", None)):
         page.locator("#availability").select_option(option)
-        assert ids(page) == expected(w for w in DATA if ("asset" in w) == include)
+        subset = (w for w in DATA if ("asset" not in w if not suffix else
+                  w.get("asset", {}).get("file", "").endswith(suffix)))
+        assert ids(page) == expected(subset)
         count += 1
     page.locator("#availability").select_option("")
     page.locator("#order").select_option("rating")

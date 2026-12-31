@@ -71,7 +71,8 @@ function section(label, ...children) {
 }
 
 function availability(work) {
-  return work.asset ? "Offline original" : "Links only";
+  if (!work.asset) return "Links only";
+  return work.asset.file.endsWith(".html") ? "Licensed excerpt" : "Offline original";
 }
 
 function stopAsset() {
@@ -85,19 +86,36 @@ function original(work) {
   const {file, license, author} = work.asset;
   const info = element("div", undefined, "original");
   const sample = element("details", undefined, "sample");
-  const summary = element("summary", "Play original SVG");
+  const interactive = file.endsWith(".html");
+  const start = interactive ? "Try licensed excerpt" : "Play original SVG";
+  const stop = interactive ? "Close excerpt" : "Stop original SVG";
+  const summary = element("summary", start);
   const frame = element("div", undefined, "frame");
   sample.append(summary, frame);
   sample.addEventListener("toggle", () => {
     frame.replaceChildren();
-    summary.textContent = sample.open ? "Stop original SVG" : "Play original SVG";
+    summary.textContent = sample.open ? stop : start;
     if (!sample.open || document.hidden) return;
+    if (interactive) {
+      const doc = element("iframe");
+      doc.title = work.title + " by " + author;
+      doc.setAttribute("sandbox", "allow-scripts");
+      doc.referrerPolicy = "no-referrer";
+      if (embedded[file]) doc.srcdoc = embedded[file];
+      else doc.src = file;
+      frame.append(doc);
+      sample.scrollIntoView({block: "nearest"});
+      return;
+    }
     const image = element("img");
     image.alt = work.title + " by " + author;
     image.src = embedded[file] || file;
     frame.append(image);
+    sample.scrollIntoView({block: "nearest"});
   });
-  info.append(sample, element("p", "Unmodified SVG · " + author + " · MIT · Repeats until stopped.", "note"));
+  const note = interactive ? "Licensed excerpt · " + author + " · MIT · Ambient motion continues while open."
+    : "Unmodified SVG · " + author + " · MIT · Repeats until stopped.";
+  info.append(sample, element("p", note, "note"));
   if (embedded[license]) {
     const notice = element("details", undefined, "notice");
     notice.append(element("summary", "Full MIT license"), element("pre", embedded[license]));
@@ -217,7 +235,7 @@ function refresh(id = selected(), fromHistory = false) {
     const a = element("a");
     a.href = "#" + work.id;
     if (work === active) a.setAttribute("aria-current", "true");
-    const label = work.by[0][0] + " · " + work.category + (work.asset ? " · Offline original" : "");
+    const label = work.by[0][0] + " · " + work.category + (work.asset ? " · " + availability(work) : "");
     a.append(element("span", number(work), "number"), element("span", work.title, "name"),
       element("span", label, "credit"));
     if ($("order").value === "rating") {
@@ -243,7 +261,7 @@ function refresh(id = selected(), fromHistory = false) {
 
 $("inventory").textContent = works.length + " works · " + works.filter(w => w.test === "Operated").length +
   " tried live · " + works.filter(w => w.sourceType === "Pinned source").length + " with pinned source · " +
-  works.filter(w => w.asset).length + " available offline";
+  works.filter(w => w.asset).length + " offline previews";
 $("query").addEventListener("input", () => refresh());
 $("query").addEventListener("keydown", event => {
   if (event.key === "Enter" && !event.isComposing) {

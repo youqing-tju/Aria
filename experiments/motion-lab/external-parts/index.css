@@ -74,11 +74,12 @@ article section { margin: 28px 0 0 }
 .return { margin-top: 20px }
 footer { padding: 24px 0 32px; margin-top: 32px; border-top: 1px solid var(--line) }
 .original { margin: 12px 0 20px; padding: 12px 0; border-block: 1px solid var(--line) }
-.original details { margin:0 }
+.original details { margin:0; scroll-margin-block:12px }
 .original .note { margin: 7px 0 }
 .original pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.83rem }
 .notice { font-size:.88rem }
 .frame img { display:block; margin:15px 0; width:72px; height:72px }
+.frame iframe { display:block; margin:15px 0; border:0; width:100%; aspect-ratio:2 / 1; min-height:155px; max-height:340px }
 @media(max-width:1060px) {
   .filters { grid-template-columns: repeat(3,minmax(0,1fr)) }
   .search { grid-column: span 2 }

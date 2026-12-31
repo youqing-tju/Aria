@@ -10,7 +10,7 @@ python3 pack.py ../External-Parts.html
 
 Search terms combine across titles, authors, credits, tags and notes. Try `Kukov metal`, `xjw`, or `hit-testing`. Select a work to give it a stable fragment such as `#torph-range`. When filtering hides that choice, the fragment clears. Previews do not write a new fragment on each change. Enter opens the first search result. The link at the top of the detail opens the upstream demonstration in a new tab. Reading and filtering the local notes require no connection. Original sites require network access and may change.
 
-Use **Access** to distinguish links from offline originals. **Play original SVG** loads an unmodified upstream asset on request. Close it to stop. Leaving the entry or hiding the page removes the image. Samples begin closed even with motion reduction enabled. The license link in the checkout opens the upstream notice file. The portable version includes the full notice beneath the same credit.
+Use **Access** to distinguish links, offline originals and licensed excerpts. **Play original SVG** loads an unmodified upstream asset. **Try licensed excerpt** opens a reviewed component from its author’s code. Both start closed. Close the preview, change works or hide the page to unload it. The license link in the checkout opens the notice file. The portable version carries the full notice beneath the same credit.
 
 ## Editorial scope
 
@@ -32,6 +32,20 @@ Keep performance and stability **Unknown** unless there is reproducible isolated
 
 Each batch in [data](data/) wraps a JSON array in a single `works.push(...[...]);` statement so a browser can read it from disk. Load files in filename order before `index.js`. Preserve IDs and publication order. Keep source URLs, observed behavior and editorial assessments separate. Use lowercase tags for material, gesture, technique, technology and context. Recheck the license at the pinned revision before including any code, dependencies or media.
 
-The [assets directory](assets/) preserves original paths below each repository name. Include only files with permission for redistribution, a complete notice and a dependency review. Record the upstream file and license URLs at one commit and both Git blob IDs. The packer checks these against the exact bytes and admits only inspected declarative SVG elements. A link is sufficient whenever rights or provenance remain uncertain.
+The [assets directory](assets/) preserves original paths below each repository name. Include only files with permission for redistribution, a complete notice and a dependency review. Record the upstream file and license URLs at one commit and both Git blob IDs. For an intact SVG the packer checks upstream bytes and admits only inspected declarative elements. For an excerpt it checks the local artifact, an independent SHA-256 allowlist, the complete notice and links to the reviewed inputs. A link is sufficient whenever rights or provenance remain uncertain.
+
+### Reproduce the moving eclipse
+
+The [Day Night Toggle](https://github.com/HamzehGhoreyshi/interactive-day-night-toggle/tree/c47d84e47a08cbfb1e7eca49cc71015df24762eb) is Hamzeh Ghoreyshi’s published implementation. The page also credits Claude. The [instructions for reuse](https://github.com/HamzehGhoreyshi/interactive-day-night-toggle/blob/c47d84e47a08cbfb1e7eca49cc71015df24762eb/README.md) describe the standalone button and optional star count. The excerpt preserves the [stage and SVG drawings](https://github.com/HamzehGhoreyshi/interactive-day-night-toggle/blob/c47d84e47a08cbfb1e7eca49cc71015df24762eb/index.html#L12-L88), all of [style.css](https://github.com/HamzehGhoreyshi/interactive-day-night-toggle/blob/c47d84e47a08cbfb1e7eca49cc71015df24762eb/style.css) and lines 1–4, 14–22 and 27–41 of [script.js](https://github.com/HamzehGhoreyshi/interactive-day-night-toggle/blob/c47d84e47a08cbfb1e7eca49cc71015df24762eb/script.js). It omits the page footer, icon files and updates, and the request for the repository star count. No external library, font, image file or service is needed. The [MIT notice](assets/HamzehGhoreyshi/interactive-day-night-toggle/LICENSE) travels with the excerpt and is also inside its HTML.
+
+From a local checkout of that exact upstream commit with LF line endings, run the following inside the external parts directory. The extraction tool checks each input hash and writes a fresh directory.
+
+```sh
+python3 tools/extract_day_night.py /path/to/interactive-day-night-toggle ../eclipse-check
+cmp ../eclipse-check/excerpt.html assets/HamzehGhoreyshi/interactive-day-night-toggle/excerpt.html
+cmp ../eclipse-check/LICENSE assets/HamzehGhoreyshi/interactive-day-night-toggle/LICENSE
+```
+
+The index creates a sandboxed frame only when requested. Its policy allows the reviewed script by hash, inline styles and no remote dependencies. It has no same-origin privilege. The original night sky twinkles while open. Reduced motion follows the upstream rules. This is a separate work from the lab’s Eclipse and the Sergi Zal reference.
 
 Run `python3 pack.py` to validate records and compute the portable digest without writing a file. [Checks](CHECKS.md) describes the browser suite, the exact observations and its limits.
