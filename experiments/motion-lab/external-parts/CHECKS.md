@@ -127,3 +127,16 @@ Checked the four original sites in Chrome and pinned the relevant implementation
 The portable file passed in Chromium, Firefox and Playwright WebKit for all 26 records and 133 facet values at both widths. The checkout also passed in Chromium. Chromium axe scans found no violations in the sampled local views.
 
 Portable file size 129,207 bytes. SHA-256 `6d286b709fcc33bbc8a4f8972d7d3a13e350c1ec92e83a599223e61e106e0a35`.
+
+## 2026-12-31 · 27–28 · Two unmodified status drawings
+
+- **Bell Alert Loop** by Vjacheslav Trushkin. Sampled the pinned SMIL file in Chromium from its short initial mark through a second swing. The housing finishes drawing before the alert mark. The clapper trails the body. The mark pulses while the bell holds.
+- **Ball Triangle** by Sam Herbert. Watched all three rings close and reopen the empty triangle over multiple turns in Chromium. The dark backing belongs to the viewer. The pinned file still contains its white strokes and credit. No claim about the historical showcase site.
+
+Both are viewed works. No direct gesture or performance grades. Verified the individual Git blob IDs of both drawings and both complete MIT notices before packing. Neither drawing loads other inputs. All three intact SVGs now have independent pins and file digests. For each, a local negative test rejected a changed path, author, revision, two incorrect blob IDs and two changed byte streams even when their catalog blob IDs matched the edits.
+
+At 320 × 740 in Chromium with reduced motion requested, neither new image loaded until Enter. Both remained legible in samples with normal and forced colors. Space removed the image. These checks concern the viewer. The original artwork still runs when explicitly played.
+
+The checkout and the portable file passed in Chromium, Firefox and Playwright WebKit for all 28 records and 138 facet values at both widths. Chromium axe scans found no violations in the sampled local views.
+
+Portable file size 143,400 bytes. SHA-256 `ea7d055b7b7abf3505f8e7b7c335cf46b855cd51052ebbff9b4564a119f41c56`.

@@ -32,7 +32,17 @@ Keep performance and stability **Unknown** unless there is reproducible isolated
 
 Each batch in [data](data/) wraps a JSON array in a single `works.push(...[...]);` statement so a browser can read it from disk. Load files in filename order before `index.js`. Preserve IDs and publication order. Keep source URLs, observed behavior and editorial assessments separate. Use lowercase tags for material, gesture, technique, technology and context. Recheck the license at the pinned revision before including any code, dependencies or media.
 
-The [assets directory](assets/) preserves original paths below each repository name. Include only files with permission for redistribution, a complete notice and a dependency review. Record the upstream file and license URLs at one commit and both Git blob IDs. For an intact SVG the packer checks upstream bytes and admits only inspected declarative elements. For an excerpt it checks the local artifact, an independent SHA-256 allowlist, the complete notice and links to the reviewed inputs. A link is sufficient whenever rights or provenance remain uncertain.
+The [assets directory](assets/) preserves original paths below each repository name. Include only files with permission for redistribution, a complete notice and a dependency review. Record the upstream file and license URLs at one commit and both Git blob IDs. For an intact SVG the packer checks the pinned revision, author, image and notice against an independent SHA-256 allowlist and admits only inspected declarative elements. For an excerpt it checks the local artifact, an independent SHA-256 allowlist, the complete notice and links to the reviewed inputs. A link is sufficient whenever rights or provenance remain uncertain.
+
+### Unmodified SVGs
+
+| Upstream file | Creator and complete notice | What to watch |
+| --- | --- | --- |
+| [Wind Toy](assets/n3r4zzurr0/svg-spinners/svg-smil/wind-toy.svg) | [Utkarsh Verma, MIT](assets/n3r4zzurr0/svg-spinners/LICENSE) | Curl in the gaps between blades |
+| [Bell Alert Loop](assets/cyberalien/line-md/svg/bell-alert-loop.svg) | [Vjacheslav Trushkin, MIT](assets/cyberalien/line-md/license.txt) | Delayed clapper and separate pulse |
+| [Ball Triangle](assets/SamHerbert/SVG-Loaders/svg-loaders/ball-triangle.svg) | [Sam Herbert, MIT](assets/SamHerbert/SVG-Loaders/LICENSE.md) | Inversion of the apparent triangle |
+
+These images have no external dependencies. The index places a dark background behind Herbert’s white strokes. It leaves all three files intact, including comments. Each license travels with its file. The notes link to the upstream bytes. These are passive loops, so playing a preview does not earn an interaction score.
 
 ### Reproduce the moving eclipse
 

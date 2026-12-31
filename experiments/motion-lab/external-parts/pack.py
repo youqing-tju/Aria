@@ -54,6 +54,28 @@ EXCERPTS = {
 }
 
 
+# Keep the SVG review independent of the catalog. Changes to a source file,
+# author, upstream pin or notice require another review before publication.
+# The two SHA-256 values are for the original SVG and the full license.
+DRAWINGS = {
+    "assets/n3r4zzurr0/svg-spinners/svg-smil/wind-toy.svg": (
+        "abfa05c49acf005b8b1e0ef8eb25a67a7057eb20", "Utkarsh Verma", "LICENSE",
+        "22f1d6b9d1f2932e272d53afe6082fa42bcfba26e42da04b68e41c26d7544d05",
+        "712f8f614e9a23cc754a21d72ea443f1166077e4ee0e6c3b6f9fa576a6d37254",
+    ),
+    "assets/cyberalien/line-md/svg/bell-alert-loop.svg": (
+        "2ed22555cee9c1e50d4269865681d01ee8cffd7c", "Vjacheslav Trushkin", "license.txt",
+        "58df2736caa9d20d73fea90547386b513f2f9175beef7141a254a07642755c6e",
+        "2b88bafca347c6a12c33612fa51c5efbdd00c2753ed67fc474d7a6af9c61e430",
+    ),
+    "assets/SamHerbert/SVG-Loaders/svg-loaders/ball-triangle.svg": (
+        "561eacac2f46e2b02e48df547324dcea94a6a1c5", "Sam Herbert", "LICENSE.md",
+        "da76a0e098b851e1a6c358c3129c3096b150c957091180ea94c1c296d464c0fc",
+        "0cde487da54d893cca70e9787cafa896de5a04460ee6a1c876c10b4391349586",
+    ),
+}
+
+
 def check_excerpt(asset, urls):
     name = asset["file"]
     require(name in EXCERPTS, "Unreviewed document")
@@ -78,35 +100,43 @@ def check_asset(work):
     if asset["file"].endswith(".html"):
         check_excerpt(asset, urls)
         return
-    pins = []
-    for field, git_key in (("file", "blob"), ("license", "licenseBlob")):
+    require(asset["file"] in DRAWINGS, "Unreviewed SVG")
+    revision, author, notice, drawing_hash, notice_hash = DRAWINGS[asset["file"]]
+    repo_path = Path(*Path(asset["file"]).parts[:3])
+    require(asset["author"] == author and asset["license"] == (repo_path / notice).as_posix(), work["id"])
+    for field, git_key, digest in (("file", "blob", drawing_hash), ("license", "licenseBlob", notice_hash)):
         name = Path(asset[field])
         require(name.parts[0] == "assets" and len(name.parts) >= 4 and ".." not in name.parts, name)
         raw = (ROOT / name).read_bytes()
-        require(git_blob(raw) == asset[git_key], name)
+        require(git_blob(raw) == asset[git_key] and sha256(raw).hexdigest() == digest, name)
         repo, path = "/".join(name.parts[1:3]), "/".join(name.parts[3:])
-        hits = [u for u in urls if PIN.fullmatch(u)
-                and u.startswith(f"https://github.com/{repo}/blob/") and u.split("/", 7)[-1] == path]
-        require(len(hits) == 1, name)
-        pins.append(hits[0].split("/", 7)[:7])
-    require(pins[0] == pins[1], "Asset and notice must use one revision")
+        require(f"https://github.com/{repo}/blob/{revision}/{path}" in urls, name)
     license_text = read(asset["license"])
     require(asset["author"] in license_text and "Permission is hereby granted" in license_text
             and "THE SOFTWARE IS PROVIDED" in license_text, asset["license"])
-    # A narrow allowlist for the inspected declarative SVGs. Review each new file manually too.
+    # No external references, script, arbitrary animation target or XML declarations.
     source = read(asset["file"])
-    require(asset["file"].endswith(".svg") and not re.search(
-        r"(?:<!|<\?|url\s*\(|@import|javascript:|data:)", source, re.I), work["id"])
+    require(not re.search(r"(?:<!(?!--)|<\?|url\s*\(|@import|javascript:|data:)", source, re.I), work["id"])
     svg = ElementTree.fromstring(source)
     ns = "{http://www.w3.org/2000/svg}"
-    allowed = {"svg", "path", "animateTransform"}
+    drawing = {"fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin",
+               "stroke-dasharray", "stroke-dashoffset", "fill-rule", "transform"}
+    timing = {"dur", "values", "begin", "repeatCount", "keyTimes", "attributeName"}
+    allowed = {
+        ns + "svg": {"width", "height", "viewBox", "stroke"},
+        ns + "g": drawing,
+        ns + "path": drawing | {"d"},
+        ns + "circle": {"cx", "cy", "r"},
+        ns + "animate": timing | {"calcMode", "from", "to", "fill"},
+        ns + "animateTransform": timing | {"type"},
+    }
     require(svg.tag == ns + "svg", work["id"])
     for node in svg.iter():
-        require(node.tag in {ns + tag for tag in allowed}, node.tag)
-        require(set(node.attrib) <= {"width", "height", "viewBox", "d", "attributeName", "type",
-                                     "dur", "values", "repeatCount"}, node.tag)
+        require(node.tag in allowed and set(node.attrib) <= allowed[node.tag], node.tag)
         if node.tag == ns + "animateTransform":
-            require(node.get("attributeName") == "transform", work["id"])
+            require(node.get("attributeName") == "transform" and node.get("type") == "rotate", work["id"])
+        if node.tag == ns + "animate":
+            require(node.get("attributeName") in {"cx", "cy", "stroke-width", "stroke-dashoffset"}, work["id"])
 
 
 def media(data):

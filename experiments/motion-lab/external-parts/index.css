@@ -79,6 +79,7 @@ footer { padding: 24px 0 32px; margin-top: 32px; border-top: 1px solid var(--lin
 .original pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.83rem }
 .notice { font-size:.88rem }
 .frame img { display:block; margin:15px 0; width:72px; height:72px }
+.frame img.on-ink { width:96px; height:96px; padding:12px; background:var(--ink); forced-color-adjust:none }
 .frame iframe { display:block; margin:15px 0; border:0; width:100%; aspect-ratio:2 / 1; min-height:155px; max-height:340px }
 @media(max-width:1060px) {
   .filters { grid-template-columns: repeat(3,minmax(0,1fr)) }

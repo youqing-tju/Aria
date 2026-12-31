@@ -109,6 +109,7 @@ function original(work) {
     }
     const image = element("img");
     image.alt = work.title + " by " + author;
+    if (work.id === "ball-triangle") image.className = "on-ink";
     image.src = embedded[file] || file;
     frame.append(image);
     sample.scrollIntoView({block: "nearest"});
