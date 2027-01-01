@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": "Midnight Spells",
+  "palette": "vellum",
+  "backdrop": "library",
+  "buttons": "brass",
+  "timeline": "stars",
+  "tasks": "scroll",
+  "completion": "seal",
+  "motion": "spark"
+}

@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": "Silver Bureau",
+  "palette": "ink",
+  "backdrop": "city",
+  "buttons": "engraved",
+  "timeline": "clues",
+  "tasks": "file",
+  "completion": "stamp",
+  "motion": "quiet"
+}

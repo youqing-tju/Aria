@@ -1,0 +1,16 @@
+#pragma once
+#define ARIA_ICON 101
+#define ARIA_TASK 201
+#define ARIA_ENTRY 202
+#define ARIA_HISTORY 203
+#define FIELD_TITLE 301
+#define FIELD_DAY 302
+#define FIELD_TIME 303
+#define FIELD_DONE 304
+#define FIELD_DELETE 305
+#define FIELD_CLEAR 306
+#define FIELD_LABEL 307
+#define FIELD_RECORDS 308
+#define FIELD_INFO 309
+#define FIELD_EARLIER 310
+#define FIELD_LATER 311

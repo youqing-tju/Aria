@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": "Orbital Academy",
+  "palette": "lagoon",
+  "backdrop": "observatory",
+  "buttons": "pixel",
+  "timeline": "orbit",
+  "tasks": "ticket",
+  "completion": "strike",
+  "motion": "glide"
+}

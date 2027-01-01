@@ -1,0 +1,826 @@
+// Optional, foreground-only check of the actual extracted executables.
+// No global input hooks, user profile reads, time changes or network requests.
+#include <windows.h>
+#include <shellapi.h>
+#include <shellscalingapi.h>
+#include "core/store.hpp"
+#include "locale/text.hpp"
+static std::wstring loc(const std::string& key) {
+    return aria::wide(aria::tr(key));
+}
+#include <oleacc.h>
+#include <psapi.h>
+#include <wrl/client.h>
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <filesystem>
+#include <iomanip>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+#include <utility>
+
+namespace {
+namespace fs = std::filesystem;
+using Clock = std::chrono::steady_clock;
+using Microsoft::WRL::ComPtr;
+void check(bool good, const char* reason) {
+    if (!good)
+        throw std::runtime_error(reason);
+}
+double elapsed(Clock::time_point from) {
+    return std::chrono::duration<double>(Clock::now() - from).count();
+}
+struct Apartment {
+    Apartment() { check(SUCCEEDED(CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED)), "COM unavailable"); }
+    ~Apartment() { CoUninitialize(); }
+};
+struct Folder {
+    fs::path bin, profile;
+    Folder() {
+        std::wstring buf(32768, 0);
+        DWORD n = GetModuleFileNameW(nullptr, buf.data(), DWORD(buf.size()));
+        check(n && n < buf.size(), "Could not locate diagnostics folder");
+        bin = fs::path(buf.substr(0, n)).parent_path().parent_path();
+        check(fs::is_regular_file(bin / L"Aria.exe") && fs::is_regular_file(bin / L"ariactl.exe"),
+              "Keep the Diagnostics folder next to Aria.exe and ariactl.exe");
+        GUID id{};
+        wchar_t guid[40]{};
+        check(SUCCEEDED(CoCreateGuid(&id)) && StringFromGUID2(id, guid, 40) > 0,
+              "Could not allocate test ID");
+        profile = fs::temp_directory_path() / (std::wstring(L"AriaCheck-") + guid);
+        check(fs::create_directory(profile), "Could not create a fresh test folder");
+    }
+    ~Folder() {
+        for (auto file : {L"preferences.json", L"plan.json", L"plan.lock"})
+            DeleteFileW((profile / file).c_str());
+        if (!RemoveDirectoryW(profile.c_str()))
+            std::cerr << "NOTE An isolated AriaCheck folder remains in the temporary directory.\n";
+    }
+};
+struct Child {
+    HANDLE process = nullptr;
+    DWORD pid = 0;
+    HWND window = nullptr;
+    Child(const Folder& f, const wchar_t* exe, const std::wstring& args) {
+        const auto app = f.bin / exe;
+        std::wstring cmd =
+            L"\"" + app.wstring() + L"\" --data-dir \"" + f.profile.wstring() + L"\" " + args;
+        STARTUPINFOW si{};
+        si.cb = sizeof(si);
+        PROCESS_INFORMATION pi{};
+        check(CreateProcessW(app.c_str(), cmd.data(), nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr,
+                             f.bin.c_str(), &si, &pi),
+              "Windows could not launch the extracted executable");
+        CloseHandle(pi.hThread);
+        process = pi.hProcess;
+        pid = pi.dwProcessId;
+    }
+    Child(const Child&) = delete;
+    bool alive() const { return WaitForSingleObject(process, 0) == WAIT_TIMEOUT; }
+    bool owns() const {
+        DWORD id = 0;
+        return window && alive() && GetWindowThreadProcessId(window, &id) && id == pid;
+    }
+    void close() {
+        if (owns()) {
+            PostMessageW(window, WM_CLOSE, 0, 0);
+            WaitForSingleObject(process, 4000);
+        }
+    }
+    ~Child() {
+        close();
+        if (alive())
+            std::cerr << "NOTE A temporary test process is still active. Close only the test widget.\n";
+        CloseHandle(process);
+    }
+    void exited() const {
+        DWORD status = 1;
+        check(WaitForSingleObject(process, 10000) == WAIT_OBJECT_0 &&
+                  GetExitCodeProcess(process, &status) && status == 0,
+              "The isolated command failed or timed out");
+    }
+    static BOOL CALLBACK find(HWND candidate, LPARAM argument) {
+        auto& child = *reinterpret_cast<Child*>(argument);
+        DWORD id = 0;
+        GetWindowThreadProcessId(candidate, &id);
+        if (id != child.pid)
+            return TRUE;
+        wchar_t name[128]{};
+        GetClassNameW(candidate, name, 128);
+        if (wcsncmp(name, L"Aria.Widget.", 12))
+            return TRUE;
+        child.window = candidate;
+        return FALSE;
+    }
+    void visible() {
+        const auto start = Clock::now();
+        while (alive() && elapsed(start) < 10.) {
+            EnumWindows(find, reinterpret_cast<LPARAM>(this));
+            if (owns() && IsWindowVisible(window)) {
+                DWORD_PTR result = 0;
+                if (SendMessageTimeoutW(window, WM_NULL, 0, 0, SMTO_ABORTIFHUNG, 500, &result))
+                    return;
+            }
+            Sleep(10);
+        }
+        throw std::runtime_error(
+            "No responsive visible Aria window. Leave fullscreen or presentation mode and retry.");
+    }
+    void pointer(UINT msg, double x, double y) const {
+        check(owns() && IsWindowVisible(window), "Test window disappeared");
+        RECT r{};
+        GetClientRect(window, &r);
+        auto point = MAKELPARAM(std::lround(r.right * x / 384.), std::lround(r.bottom * y / 684.));
+        DWORD_PTR result = 0;
+        check(SendMessageTimeoutW(window, msg, msg == WM_LBUTTONUP ? 0 : MK_LBUTTON, point,
+                                  SMTO_ABORTIFHUNG | SMTO_BLOCK, 3000, &result),
+              "Test widget stopped responding");
+    }
+};
+struct Interface {
+    ComPtr<IAccessible> root;
+    explicit Interface(Child& app) {
+        check(app.owns() &&
+                  SUCCEEDED(AccessibleObjectFromWindow(app.window, OBJID_CLIENT, IID_IAccessible,
+                                                       reinterpret_cast<void**>(root.GetAddressOf()))) &&
+                  root,
+              "Aria accessibility provider unavailable");
+    }
+    VARIANT waitFor(const std::wstring& text, const std::wstring& second = L"") {
+        auto start = Clock::now();
+        while (elapsed(start) < 6.0) {
+            LONG count = 0;
+            check(SUCCEEDED(root->get_accChildCount(&count)), "Could not enumerate Aria controls");
+            for (LONG i = 1; i <= count; ++i) {
+                VARIANT id{};
+                id.vt = VT_I4;
+                id.lVal = i;
+                BSTR value = nullptr;
+                auto hr = root->get_accName(id, &value);
+                std::wstring name = value ? std::wstring(value, SysStringLen(value)) : L"";
+                SysFreeString(value);
+                if (SUCCEEDED(hr) && name.find(text) != std::wstring::npos &&
+                    name.find(second) != std::wstring::npos)
+                    return id;
+            }
+            Sleep(40);
+        }
+        throw std::runtime_error("Expected live control did not appear in the isolated widget");
+    }
+    void press(const std::wstring& name) {
+        auto id = waitFor(name);
+        check(root->accDoDefaultAction(id) == S_OK, "Control could not be activated");
+    }
+};
+uint64_t ticks(FILETIME t) {
+    return (uint64_t(t.dwHighDateTime) << 32) | t.dwLowDateTime;
+}
+uint64_t cpu(HANDLE h) {
+    FILETIME create{}, end{}, kernel{}, user{};
+    check(GetProcessTimes(h, &create, &end, &kernel, &user), "CPU counters unavailable");
+    return ticks(kernel) + ticks(user);
+}
+template <class F> void sample(const Child& app, const char* label, F action) {
+    check(app.owns() && IsWindowVisible(app.window), "Test widget is hidden");
+    auto start = Clock::now();
+    auto before = cpu(app.process);
+    action();
+    auto after = cpu(app.process);
+    const auto seconds = elapsed(start);
+    check(app.owns() && IsWindowVisible(app.window), "Test widget is no longer visible");
+    PROCESS_MEMORY_COUNTERS_EX mem{};
+    mem.cb = sizeof(mem);
+    check(GetProcessMemoryInfo(app.process, reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&mem), sizeof(mem)),
+          "Memory counters unavailable");
+    DWORD handles = 0;
+    GetProcessHandleCount(app.process, &handles);
+    std::cout << "SAMPLE " << label << " wall_seconds=" << seconds
+              << " one_core_cpu_percent=" << (after - before) / 100000.0 / seconds
+              << " working_set_MiB=" << mem.WorkingSetSize / 1048576.
+              << " private_commit_MiB=" << mem.PrivateUsage / 1048576. << " handles=" << handles
+              << " gdi_objects=" << GetGuiResources(app.process, GR_GDIOBJECTS) << std::endl;
+}
+void available() {
+    QUERY_USER_NOTIFICATION_STATE state{};
+    check(SUCCEEDED(SHQueryUserNotificationState(&state)) && state == QUNS_ACCEPTS_NOTIFICATIONS,
+          "Windows is not accepting ordinary notifications. Wait for an idle, unlocked desktop.");
+}
+
+bool raised(const Child& app) {
+    check(app.owns(), "The test widget closed");
+    return (GetWindowLongPtrW(app.window, GWL_EXSTYLE) & WS_EX_TOPMOST) != 0;
+}
+RECT windowRect(HWND window) {
+    RECT r{};
+    check(GetWindowRect(window, &r), "Cannot measure a test window");
+    return r;
+}
+bool isTab(const Child& app) {
+    const auto r = windowRect(app.window);
+    return r.bottom > r.top && (r.right - r.left) * 3 < r.bottom - r.top;
+}
+
+// Use the same two user-facing actions as a manual test. No global mouse movement.
+void reschedule(const Child& app, Interface& ui, const Folder& folder) {
+    const aria::Store store(folder.profile);
+    const auto before = store.read();
+    check(before.tasks.size() == 1 && before.tasks.front().done && before.tasks.front().minute &&
+              *before.tasks.front().minute < 1435,
+          "First drop did not commit");
+    app.pointer(WM_LBUTTONDOWN, 214, 370);
+    app.pointer(WM_MOUSEMOVE, 146, 470);
+    app.pointer(WM_LBUTTONUP, 106, 536);
+    ui.waitFor(loc("Edit ") + L"Cloud rehearsal", L"23:55");
+    const auto after = store.read();
+    check(after.tasks.size() == 1 && after.tasks.front().done && after.tasks.front().minute == 1435 &&
+              after.tasks.front().id == before.tasks.front().id &&
+              after.tasks.front().revision == before.tasks.front().revision + 1,
+          "Reschedule changed task identity or completion");
+    std::cout << "PASS Re-dragged the completed task from " << aria::hhmm(*before.tasks.front().minute)
+              << " to 23:55 in place.\n";
+}
+
+struct Foreground {
+    HWND window = nullptr;
+    HWND focus = nullptr;
+    explicit Foreground(const Child& app) {
+        window = GetForegroundWindow();
+        GUITHREADINFO info{};
+        info.cbSize = sizeof(info);
+        check(window && window != app.window && GetGUIThreadInfo(0, &info) && info.hwndActive == window &&
+                  info.hwndFocus,
+              "Keep a normal window with keyboard focus in front of the tucked widget");
+        focus = info.hwndFocus;
+    }
+    void verify() const {
+        GUITHREADINFO info{};
+        info.cbSize = sizeof(info);
+        check(GetForegroundWindow() == window && GetGUIThreadInfo(0, &info) && info.hwndActive == window &&
+                  info.hwndFocus == focus,
+              "Foreground or keyboard focus changed during the sample. Repeat without switching apps.");
+    }
+};
+
+// Only the explicit fullscreen diagnostic can create this window. It stays small
+// and inactive until clicked. It never requests foreground activation.
+struct TestPanel {
+    HWND window = nullptr;
+    RECT small{};
+    bool armed = false, full = false, cancelled = false;
+    static LRESULT CALLBACK proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
+        if (msg == WM_NCCREATE)
+            SetWindowLongPtrW(
+                w, GWLP_USERDATA,
+                reinterpret_cast<LONG_PTR>(reinterpret_cast<CREATESTRUCTW*>(lp)->lpCreateParams));
+        auto self = reinterpret_cast<TestPanel*>(GetWindowLongPtrW(w, GWLP_USERDATA));
+        if (!self)
+            return DefWindowProcW(w, msg, wp, lp);
+        if (msg == WM_CLOSE || (msg == WM_KEYDOWN && wp == VK_ESCAPE) ||
+            (msg == WM_LBUTTONUP && self->full) || (msg == WM_ACTIVATE && self->armed && !LOWORD(wp))) {
+            self->cancelled = true;
+            return 0;
+        }
+        if (msg == WM_LBUTTONUP && GetForegroundWindow() == w) {
+            self->armed = true;
+            InvalidateRect(w, nullptr, TRUE);
+            return 0;
+        }
+        if (msg == WM_PAINT) {
+            PAINTSTRUCT ps{};
+            HDC dc = BeginPaint(w, &ps);
+            RECT r{};
+            GetClientRect(w, &r);
+            const auto label = self->full ? L"Aria fullscreen check | Esc or click to cancel"
+                               : self->armed
+                                   ? L"Aria test active | Keep this window focused | Esc to cancel"
+                                   : L"Click here to allow a brief fullscreen test | Esc to cancel";
+            SetBkMode(dc, TRANSPARENT);
+            SetTextColor(dc, GetSysColor(COLOR_WINDOWTEXT));
+            DrawTextW(dc, label, -1, &r, DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
+            EndPaint(w, &ps);
+            return 0;
+        }
+        return DefWindowProcW(w, msg, wp, lp);
+    }
+    void open(HWND widget) {
+        WNDCLASSW cls{};
+        cls.hInstance = GetModuleHandleW(nullptr);
+        cls.lpszClassName = L"Aria.DisposableFullscreenTest";
+        cls.lpfnWndProc = proc;
+        cls.hbrBackground = GetSysColorBrush(COLOR_WINDOW);
+        cls.hCursor = LoadCursorW(nullptr, IDC_ARROW);
+        check(RegisterClassW(&cls) != 0, "Could not register the fullscreen test");
+        MONITORINFO m{};
+        m.cbSize = sizeof(m);
+        check(GetMonitorInfoW(MonitorFromWindow(widget, MONITOR_DEFAULTTONEAREST), &m),
+              "Display unavailable");
+        window = CreateWindowExW(WS_EX_TOOLWINDOW, cls.lpszClassName, L"Aria fullscreen check", WS_POPUP,
+                                 m.rcWork.left + 34, m.rcWork.top + 48, 620, 100, nullptr, nullptr,
+                                 cls.hInstance, this);
+        check(window != nullptr, "Cannot create the test panel");
+        small = windowRect(window);
+        ShowWindow(window, SW_SHOWNOACTIVATE);
+        std::cout << "Click the small test panel once to arm it. Esc cancels. Keep it focused."
+                  << std::endl;
+    }
+    void pump() const {
+        MSG msg{};
+        while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE)) {
+            TranslateMessage(&msg);
+            DispatchMessageW(&msg);
+        }
+        check(!cancelled && (!armed || GetForegroundWindow() == window),
+              "Test panel cancelled or lost focus");
+    }
+    void resize(bool expand) {
+        check(armed && GetForegroundWindow() == window, "The test panel must be clicked and focused");
+        MONITORINFO m{};
+        m.cbSize = sizeof(m);
+        check(GetMonitorInfoW(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST), &m),
+              "Display unavailable");
+        const auto& r = expand ? m.rcMonitor : small;
+        full = expand;
+        check(SetWindowPos(window, nullptr, r.left, r.top, r.right - r.left, r.bottom - r.top,
+                           SWP_NOACTIVATE | SWP_NOZORDER),
+              "Test panel resize failed");
+        const auto bounds = windowRect(window);
+        check(EqualRect(&r, &bounds), "Test panel did not reach its expected bounds");
+        InvalidateRect(window, nullptr, TRUE);
+        pump();
+    }
+    ~TestPanel() {
+        if (window)
+            DestroyWindow(window);
+    }
+};
+void timed(const Folder& folder, bool fullscreen) {
+    Child app(folder, L"Aria.exe", L"");
+    app.visible();
+    Interface ui(app);
+    ui.waitFor(loc("New task"));
+    const auto deadline = ((aria::now() + 30 + 299) / 300) * 300;
+    const auto local = aria::local(deadline);
+    const auto day = aria::dayAt(deadline);
+    const int minute = local.tm_hour * 60 + local.tm_min;
+    check(aria::resolve(day, minute) == deadline, "Repeat outside a repeated local hour");
+    const auto at = aria::hhmm(minute);
+    const auto args = L" --day " + aria::wide(day) + L" --at " + aria::wide(at);
+    for (auto title : {L"Orchid", L"Marigold"})
+        Child(folder, L"ariactl.exe", std::wstring(L"add --title ") + title + args).exited();
+    const aria::Store store(folder.profile);
+    auto verify = [&](aria::Notice state) {
+        const auto plan = store.read();
+        check(plan.tasks.size() == 2, "Synthetic pair missing");
+        for (const auto& task : plan.tasks)
+            check(!task.done && task.minute == minute && task.day == day && task.notice == state,
+                  "Expected two open tasks in the same reminder state");
+    };
+    verify(aria::Notice::armed);
+    if (day == aria::dayAt(aria::now())) {
+        ui.waitFor(loc("Edit ") + L"Orchid", aria::wide(at));
+        ui.waitFor(loc("Edit ") + L"Marigold", aria::wide(at));
+    }
+    ui.press(loc("Tuck to the nearest side"));
+    ui.waitFor(loc("Show Aria"));
+    check(isTab(app) && !raised(app), "Widget did not start tucked");
+    std::cout << "ARMED two open tasks at " << day << " " << at << " local. No relaunch before delivery."
+              << std::endl;
+    TestPanel panel;
+    if (fullscreen)
+        panel.open(app.window);
+    else
+        std::cout << "Leave a normal window with keyboard focus in front. Do not switch at the deadline."
+                  << std::endl;
+    const auto start = Clock::now();
+    while (aria::now() < deadline - 8) {
+        panel.pump();
+        check(elapsed(start) < 350 && isTab(app) && !raised(app) && IsWindowVisible(app.window),
+              "Clock changed, or widget did not stay tucked on the ordinary desktop");
+        Sleep(80);
+    }
+    available();
+    check(aria::now() < deadline - 4, "Insufficient time to verify the starting state");
+    const Foreground observer(app);
+    if (fullscreen)
+        panel.resize(true);
+    auto observe = [&] {
+        panel.pump();
+        observer.verify();
+        check(elapsed(start) < 390, "Timed check exceeded its clock budget");
+    };
+    while (aria::now() < deadline + (fullscreen ? 4 : 0)) {
+        observe();
+        const auto now = aria::now();
+        if (fullscreen && now >= deadline - 3)
+            check(!IsWindowVisible(app.window) && !raised(app), "Widget appeared during fullscreen");
+        else if (now < deadline)
+            check(!raised(app) && isTab(app), "Widget revealed early");
+        Sleep(20);
+    }
+    if (fullscreen) {
+        verify(aria::Notice::deferred);
+        std::cout << "PASS Pair deferred and test widget hidden through the borderless deadline."
+                  << std::endl;
+        panel.resize(false);
+    }
+    const auto ready = Clock::now();
+    while (!raised(app)) {
+        observe();
+        check(elapsed(ready) < (fullscreen ? 19. : 5.), "Timed reveal was not observed");
+        Sleep(20);
+    }
+    observe();
+    check(IsWindowVisible(app.window) && !isTab(app), "Timed raise did not restore the widget");
+    const auto raisedAt = Clock::now();
+    std::cout << "SAMPLE observed_raise_after_" << (fullscreen ? "leaving_fullscreen" : "deadline")
+              << "_ms=" << elapsed(ready) * 1000 << std::endl;
+    ui.waitFor(loc("View scheduled starts, "), L"2" + loc(" tasks  |  View all  |  "));
+    verify(aria::Notice::deferred);
+    while (elapsed(raisedAt) < 2.1) {
+        observe();
+        check(raised(app), "Lost banner while confirming");
+        Sleep(25);
+    }
+    verify(aria::Notice::consumed);
+    while (raised(app)) {
+        observe();
+        check(elapsed(raisedAt) < 12., "Temporary raise did not end");
+        Sleep(20);
+    }
+    check(elapsed(raisedAt) > 6., "Temporary raise ended unexpectedly early");
+    observe();
+    std::cout
+        << "PASS One grouped banner and temporary raise. Foreground and focus unchanged at sampled points."
+        << std::endl;
+    ui.press(loc("Tuck to the nearest side"));
+    ui.waitFor(loc("Show Aria"));
+    app.close();
+    app.exited();
+    Child again(folder, L"Aria.exe", L"");
+    again.visible();
+    Interface restored(again);
+    restored.waitFor(loc("Show Aria"));
+    const auto restart = Clock::now();
+    while (elapsed(restart) < 2.) {
+        observe();
+        check(again.owns() && IsWindowVisible(again.window) && isTab(again) && !raised(again),
+              "Unexpected replay during restart");
+        Sleep(30);
+    }
+    verify(aria::Notice::consumed);
+    again.close();
+    again.exited();
+    std::cout << "PASS Consumed pair stayed tucked for two seconds after a separate restart.\n";
+}
+BOOL CALLBACK collectDisplays(HMONITOR monitor, HDC, LPRECT, LPARAM param) {
+    auto& targets = *reinterpret_cast<std::vector<HMONITOR>*>(param);
+    if (targets.size() < targets.capacity())
+        targets.push_back(monitor);
+    return TRUE;
+}
+void displays(const Folder& folder) {
+    std::vector<HMONITOR> targets;
+    targets.reserve(128);
+    check(EnumDisplayMonitors(nullptr, nullptr, collectDisplays, reinterpret_cast<LPARAM>(&targets)) &&
+              !targets.empty(),
+          "Display enumeration failed");
+    Child app(folder, L"Aria.exe", L"");
+    app.visible();
+    Interface ui(app);
+    ui.waitFor(loc("New task"));
+    RECT last{};
+    for (const auto monitor : targets) {
+        available();
+        MONITORINFO info{};
+        info.cbSize = sizeof(info);
+        UINT dx = 0, dy = 0;
+        check(GetMonitorInfoW(monitor, &info) &&
+                  SUCCEEDED(GetDpiForMonitor(monitor, MDT_EFFECTIVE_DPI, &dx, &dy)),
+              "DPI query failed");
+        auto r = info.rcWork;
+        const double scale = std::min({dx / 96., (r.right - r.left) / 384., (r.bottom - r.top) / 684.});
+        const LONG w = std::lround(384 * scale), h = std::lround(684 * scale);
+        auto send = [&](UINT msg) {
+            DWORD_PTR result = 0;
+            check(app.owns() && IsWindowVisible(app.window) &&
+                      SendMessageTimeoutW(app.window, msg, 0, 0, SMTO_ABORTIFHUNG | SMTO_BLOCK, 3000,
+                                          &result),
+                  "Test widget not responding on this display");
+        };
+        send(WM_ENTERSIZEMOVE);
+        check(app.owns() && SetWindowPos(app.window, nullptr, (r.left + r.right - w) / 2,
+                                         (r.top + r.bottom - h) / 2, w, h, SWP_NOACTIVATE | SWP_NOZORDER),
+              "Cannot reposition the test widget");
+        send(WM_EXITSIZEMOVE);
+        Sleep(250);
+        last = windowRect(app.window);
+        check(MonitorFromWindow(app.window, MONITOR_DEFAULTTONULL) == monitor &&
+                  GetDpiForWindow(app.window) == dx && last.left >= r.left && last.right <= r.right &&
+                  last.top >= r.top && last.bottom <= r.bottom && last.right - last.left == w &&
+                  last.bottom - last.top == h,
+              "Widget did not settle at the expected work-area size and DPI");
+        ui.press(loc("Tuck to the nearest side"));
+        ui.waitFor(loc("Show Aria"));
+        const auto tab = windowRect(app.window);
+        check(isTab(app) && (tab.left == r.left || tab.right == r.right), "Edge tab missed its work area");
+        ui.press(loc("Show Aria"));
+        ui.waitFor(loc("New task"));
+        const auto restored = windowRect(app.window);
+        check(EqualRect(&last, &restored), "Edge reveal changed placement");
+        std::cout << "PASS Work area, edge tab and reveal at DPI " << dx << " size " << w << "x" << h
+                  << std::endl;
+    }
+    app.close();
+    app.exited();
+    Child again(folder, L"Aria.exe", L"");
+    again.visible();
+    const auto restored = windowRect(again.window);
+    check(EqualRect(&last, &restored), "Position did not survive restart");
+    again.close();
+    again.exited();
+    std::cout << "PASS Final placement survived restart across " << targets.size()
+              << " tested display(s).\n";
+    if (targets.size() < 2)
+        std::cout << "SKIP Cross-display transition needs a second monitor.\n";
+}
+
+void docking(const Folder& folder) {
+    HMONITOR target{};
+    {
+        Child app(folder, L"Aria.exe", L"");
+        app.visible();
+        target = MonitorFromWindow(app.window, MONITOR_DEFAULTTONULL);
+        auto region = CreateRectRgn(0, 0, 0, 0);
+        bool rounded = region && GetWindowRgn(app.window, region) != ERROR && !PtInRegion(region, 0, 0) &&
+                       PtInRegion(region, 40, 40);
+        DeleteObject(region);
+        check(rounded, "Floating outline does not clip its outer corner");
+        app.close();
+        app.exited();
+    }
+    auto work = [&]() {
+        MONITORINFO m{};
+        m.cbSize = sizeof m;
+        check(GetMonitorInfoW(target, &m), "Cannot read work area");
+        return m.rcWork;
+    };
+    auto before = work();
+    auto path = folder.profile / L"preferences.json";
+    for (bool right : {true, false}) {
+        available();
+        auto settings = aria::readJson(aria::readText(path)).object_items();
+        settings["mode"] = 2;
+        settings["rightDock"] = right;
+        settings["dockWidth"] = right ? 384 : 352;
+        aria::saveText(path, aria::Json(settings).dump());
+        Child app(folder, L"Aria.exe", L"");
+        app.visible();
+        Interface ui(app);
+        ui.waitFor(loc("New task"));
+        Sleep(850);
+        auto dock = windowRect(app.window), during = work();
+        check(MonitorFromWindow(app.window, MONITOR_DEFAULTTONULL) == target &&
+                  (right ? during.right == dock.left && during.right < before.right &&
+                               during.left == before.left
+                         : during.left == dock.right && during.left > before.left &&
+                               during.right == before.right),
+              "Work area did not meet the dock edge");
+        auto region = CreateRectRgn(0, 0, 0, 0);
+        auto width = dock.right - dock.left;
+        bool clipped = region && GetWindowRgn(app.window, region) != ERROR &&
+                       !PtInRegion(region, right ? 0 : width - 1, 0) &&
+                       PtInRegion(region, right ? width - 1 : 0, 0);
+        DeleteObject(region);
+        check(clipped, "Dock edge and inward corners are incorrect");
+        std::cout << "SAMPLE " << (right ? "right" : "left") << " dock width_px=" << width
+                  << " dpi=" << GetDpiForWindow(app.window)
+                  << " work_width_before=" << (before.right - before.left)
+                  << " during=" << (during.right - during.left) << std::endl;
+        if (right) {
+            ui.press(loc("Always on top"));
+            Sleep(800);
+            auto restored = work();
+            check(raised(app) && EqualRect(&before, &restored), "Pin failed to release AppBar");
+            ui.press(loc("Always on top"));
+            Sleep(400);
+            check(!raised(app), "Pin did not return to floating");
+        }
+        app.close();
+        app.exited();
+        Sleep(500);
+        auto after = work();
+        check(EqualRect(&before, &after), "Work area not restored after exit");
+    }
+    std::cout << "PASS Both docks, clipping regions, pin, float and work-area recovery\n";
+}
+// Optional attended test. No process enumeration, titles, global inputs or game control.
+void returnTrial(const Folder& folder) {
+    auto work = [](HMONITOR screen) {
+        MONITORINFO m{};
+        m.cbSize = sizeof m;
+        check(GetMonitorInfoW(screen, &m), "Display no longer available");
+        return m.rcWork;
+    };
+    HMONITOR target{};
+    {
+        Child normal(folder, L"Aria.exe", L"");
+        normal.visible();
+        target = MonitorFromWindow(normal.window, MONITOR_DEFAULTTONULL);
+        normal.close();
+        normal.exited();
+    }
+    auto original = work(target);
+    auto path = folder.profile / L"preferences.json";
+    auto settings = aria::readJson(aria::readText(path)).object_items();
+    settings["mode"] = 2;
+    settings["rightDock"] = true;
+    aria::saveText(path, aria::Json(settings).dump());
+    Child app(folder, L"Aria.exe", L"");
+    app.visible();
+    Interface ui(app);
+    ui.waitFor(loc("New task"));
+    Sleep(500);
+    auto reserved = work(target);
+    check(reserved.right < original.right && windowRect(app.window).left == reserved.right,
+          "No right reservation");
+    auto due = ((aria::now() + 60 + 299) / 300) * 300;
+    auto t = aria::local(due);
+    int minute = t.tm_hour * 60 + t.tm_min;
+    auto day = aria::dayAt(due);
+    check(aria::resolve(day, minute) == due, "Avoid repeated clock hours");
+    auto at = aria::hhmm(minute);
+    Child(folder, L"ariactl.exe",
+          L"add --title ReturnTrial --day " + aria::wide(day) + L" --at " + aria::wide(at))
+        .exited();
+    aria::Store store(folder.profile);
+    auto state = [&]() {
+        auto p = store.read();
+        check(p.tasks.size() == 1 && !p.tasks[0].done, "Synthetic task missing or completed");
+        return p.tasks.front().notice;
+    };
+    check(state() == aria::Notice::armed, "Not armed");
+    std::cout << "Right work edge " << original.right << " -> " << reserved.right << ". Armed at " << day
+              << " " << at
+              << ". Manually enter fullscreen before the last 10 seconds. Stay there until 10 seconds "
+                 "AFTER the deadline, then Alt+Tab to a normal editor. Keep it focused for 15 seconds."
+              << std::endl;
+    auto start = Clock::now();
+    while (aria::now() < due - 5) {
+        check(app.alive() && elapsed(start) < 380, "Clock or app changed");
+        Sleep(200);
+    }
+    auto full = GetForegroundWindow();
+    auto rectangle = windowRect(full);
+    MONITORINFO m{};
+    m.cbSize = sizeof m;
+    check(full && full != app.window &&
+              GetMonitorInfoW(MonitorFromWindow(full, MONITOR_DEFAULTTONULL), &m) &&
+              rectangle.left <= m.rcMonitor.left + 1 && rectangle.top <= m.rcMonitor.top + 1 &&
+              rectangle.right >= m.rcMonitor.right - 1 && rectangle.bottom >= m.rcMonitor.bottom - 1 &&
+              !(IsZoomed(full) && (GetWindowLongPtrW(full, GWL_STYLE) & WS_CAPTION) == WS_CAPTION),
+          "Need an actual foreground fullscreen window");
+    DWORD pid = 0;
+    GetWindowThreadProcessId(full, &pid);
+    while (aria::now() < due + 6) {
+        check(elapsed(start) < 385 && GetForegroundWindow() == full && !IsWindowVisible(app.window) &&
+                  !raised(app),
+              "Foreground changed or Aria intruded during fullscreen");
+        if (aria::now() >= due + 2)
+            check(state() == aria::Notice::deferred, "Consumed while fullscreen");
+        Sleep(100);
+    }
+    std::cout << "PASS Foreground coverage unchanged through due time, widget hidden, state deferred."
+              << std::endl;
+    while (GetForegroundWindow() == full || !GetForegroundWindow()) {
+        check(aria::now() < due + 90 && elapsed(start) < 480,
+              "Return to a normal editor within 90 seconds");
+        Sleep(20);
+    }
+    const Foreground editor(app);
+    auto until = Clock::now();
+    bool seen = false;
+    while (elapsed(until) < 15) {
+        editor.verify();
+        if (raised(app)) {
+            if (!seen) {
+                std::cout << "Observed raise " << elapsed(until) * 1000
+                          << " ms after switching. Foreground and focus stable." << std::endl;
+                ui.waitFor(loc("Dismiss, "), L"ReturnTrial");
+                seen = true;
+            }
+            check(IsWindowVisible(app.window), "Raised window hidden");
+        } else if (seen)
+            break;
+        Sleep(20);
+    }
+    check(seen && !raised(app) && state() == aria::Notice::consumed, "No complete delivery");
+    DWORD same = 0;
+    check(IsWindow(full) && GetWindowThreadProcessId(full, &same) && same == pid,
+          "Original fullscreen window no longer alive");
+    for (int i = 0; i < 80; i++) {
+        editor.verify();
+        check(!raised(app), "Duplicate raise");
+        Sleep(30);
+    }
+    ui.press(loc("Always on top"));
+    Sleep(700);
+    auto restored = work(target);
+    check(EqualRect(&restored, &original), "Undocking left a reservation");
+    app.close();
+    app.exited();
+    std::cout << "PASS One raise, original window still alive, foreground and keyboard focus stable at "
+                 "samples, work edge restored to "
+              << restored.right << ". Confirm the visible banner by eye.\n";
+}
+void run(const std::wstring& mode) {
+    SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+    Apartment apartment;
+    aria::chinese = PRIMARYLANGID(GetUserDefaultUILanguage()) == LANG_CHINESE;
+    available();
+    const bool quick = mode == L"--quick";
+    Folder folder;
+    if (mode == L"--return")
+        return returnTrial(folder);
+    if (mode == L"--dock")
+        return docking(folder);
+    if (mode == L"--timed" || mode == L"--fullscreen")
+        return timed(folder, mode == L"--fullscreen");
+    if (mode == L"--displays")
+        return displays(folder);
+    auto cli = [&](const wchar_t* command) { Child(folder, L"ariactl.exe", command).exited(); };
+    std::cout << std::fixed << std::setprecision(3)
+              << "Aria Windows check with a temporary profile and synthetic tasks only.\n"
+              << "Leave the pointer still, outside the widget. Keep the desktop out of fullscreen.\n";
+    const auto start = Clock::now();
+    Child app(folder, L"Aria.exe", L"");
+    app.visible();
+    std::cout << "SAMPLE startup_to_responsive_ms=" << elapsed(start) * 1000
+              << " window_dpi=" << GetDpiForWindow(app.window) << std::endl;
+    Interface ui(app);
+    ui.waitFor(loc("New task"));
+    cli(L"add --title \"Cloud rehearsal\"");
+    ui.waitFor(loc("Edit ") + L"Cloud rehearsal", loc("in the task pool"));
+    std::cout << "PASS CLI write reached the running widget through its accessibility tree.\n";
+    // Mark complete before dragging so the synthetic time can never raise a reminder.
+    ui.press(loc("Completed, ") + L"Cloud rehearsal");
+    ui.waitFor(loc("Edit ") + L"Cloud rehearsal", loc(", completed"));
+    Sleep(600);
+    const DWORD seconds = quick ? 2 : 30;
+    sample(app, "idle", [&] { Sleep(seconds * 1000); });
+    cli(L"focus start");
+    ui.waitFor(loc("Stop focus"));
+    sample(app, "focus", [&] { Sleep(seconds * 1000); });
+    cli(L"focus stop");
+    ui.waitFor(loc("Start focus"));
+    sample(app, "drag_and_drop", [&] {
+        app.pointer(WM_LBUTTONDOWN, 100, 603);
+        int steps = quick ? 36 : 240;
+        for (int i = 0; i < steps; ++i) {
+            app.pointer(WM_MOUSEMOVE, 105, 370 + 90 * std::sin(i * .045));
+            Sleep(16);
+        }
+        app.pointer(WM_LBUTTONUP, 105, 370);
+        Sleep(500);
+    });
+    // y=370 maps to 11:20 at 96 DPI. Account for pointer rounding at other scales.
+    ui.waitFor(loc("Edit ") + L"Cloud rehearsal", L":");
+    reschedule(app, ui, folder);
+    ui.press(loc("Tuck to the nearest side"));
+    ui.waitFor(loc("Show Aria"));
+    sample(app, "tucked", [&] { Sleep(seconds * 1000); });
+    ui.press(loc("Show Aria"));
+    ui.waitFor(loc("Edit ") + L"Cloud rehearsal", L"23:55");
+    ui.press(loc("Tuck to the nearest side"));
+    ui.waitFor(loc("Show Aria"));
+    Child(folder, L"Aria.exe", L"").exited();
+    ui.waitFor(loc("Edit ") + L"Cloud rehearsal", loc(", completed"));
+    std::cout
+        << "PASS Focus, drag, edge action and second-launch reveal. No deadline tested in this mode.\n";
+    app.close();
+    app.exited();
+    Child again(folder, L"Aria.exe", L"");
+    again.visible();
+    Interface restored(again);
+    restored.waitFor(loc("Edit ") + L"Cloud rehearsal", L"23:55");
+    restored.waitFor(loc("Edit ") + L"Cloud rehearsal", loc(", completed"));
+    again.close();
+    again.exited();
+    std::cout << "PASS Schedule and completion survived restart.\n";
+}
+} // namespace
+int wmain(int argc, wchar_t** argv) try {
+    const std::wstring mode = argc == 2 ? argv[1] : L"";
+    if (mode != L"--quick" && mode != L"--measure" && mode != L"--timed" && mode != L"--fullscreen" &&
+        mode != L"--displays" && mode != L"--dock" && mode != L"--return") {
+        std::cout << "Use Diagnostics\\AriaCheck.exe with --quick, --measure, --timed, --fullscreen or "
+                     "--displays, --return or --dock on an idle Windows desktop.\n";
+        return 2;
+    }
+    run(mode);
+    return 0;
+} catch (const std::exception& e) {
+    std::cerr << "FAIL " << e.what() << '\n';
+    return 1;
+}

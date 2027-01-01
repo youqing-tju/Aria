@@ -1,0 +1,16 @@
+/build/
+/out/
+/.vs/
+*.user
+*.obj
+*.o
+*.exe
+*.pdb
+*.ilk
+*.log
+*.bundle
+*.zip
+*.patch
+/personal/
+/packs/
+/data/
