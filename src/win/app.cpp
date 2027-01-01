@@ -34,10 +34,17 @@ void watchBounds() {
         return;
     DWORD pid = 0;
     auto thread = GetWindowThreadProcessId(current, &pid);
-    if (pid && thread && pid != GetCurrentProcessId())
-        geometryHook =
-            SetWinEventHook(EVENT_OBJECT_LOCATIONCHANGE, EVENT_OBJECT_LOCATIONCHANGE, nullptr, observe, pid,
-                            thread, WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS);
+    if (pid && thread && pid != GetCurrentProcessId()) {
+        auto hook = [&](DWORD targetThread) {
+            return SetWinEventHook(EVENT_OBJECT_LOCATIONCHANGE, EVENT_OBJECT_LOCATIONCHANGE, nullptr,
+                                   observe, pid, targetThread, WINEVENT_OUTOFCONTEXT);
+        };
+        geometryHook = hook(thread);
+        // Some hosts reject a foreign thread filter. Keep the fallback scoped to
+        // the foreground process. The callback still filters by HWND and object.
+        if (!geometryHook)
+            geometryHook = hook(0);
+    }
 }
 struct Runtime {
     ULONG_PTR gdiplus = 0;
