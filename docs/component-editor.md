@@ -91,10 +91,12 @@ The generated `custom-layout.json` puts the pool above the timeline. The normal,
 
 ## Native acceptance
 
+See the [editor verification record](editor-validation.md) for measured results and remaining limits.
+
 Run `Diagnostics\AriaCheck.exe --editor` from the extracted folder on an idle desktop following the [Windows guide](windows-testing.md). Then verify the following with real hardware.
 
 1. Try both languages, normal and high contrast, reduced motion, 100–200% DPI, multiple monitors, a narrow dock and rounded floating corners.
 2. Drag and resize all eight directions across the window edge, hold Shift to bypass a guide, release, cancel and repeat with a mouse and touchpad. Select a covered item via Tab and move it out with the arrows.
 3. Use the native file dialogs with a Unicode path. Cancel, decline overwrite, import a malformed file and confirm the current layout survives. Import a valid preset and undo it once.
 4. While a drag or file dialog is open, change another component from the CLI. Confirm the UI shows the winner and stale Undo cannot revert it. Restart and check the full layout, language, pin, tuck, focus history and task drag.
-5. Check Narrator, keyboard focus, real reminder visibility at a moved banner, display changes and fullscreen deferral. Compare idle, focus, tucked and game frame times against the baseline on the same machine.
+5. Check Narrator, keyboard focus, real reminder visibility at a moved banner, display changes and at-start delivery during fullscreen activity. Compare idle, focus, tucked and game frame times against the baseline on the same machine.
