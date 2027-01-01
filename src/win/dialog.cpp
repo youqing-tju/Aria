@@ -5,6 +5,8 @@
 #include <algorithm>
 #include <commctrl.h>
 #include <dwmapi.h>
+#include <shobjidl.h>
+#include <memory>
 
 namespace aria {
 namespace {
@@ -320,6 +322,38 @@ std::optional<std::string> startsDialog(HWND parent, const std::vector<Task>& st
     Starts state{starts, {}};
     modal(parent, ARIA_HISTORY, startsProc, &state);
     return state.selected;
+}
+std::optional<fs::path> layoutDialog(HWND parent, bool save) {
+    auto check = [](HRESULT hr) {
+        require(SUCCEEDED(hr), "The dialog could not open.", Error::unavailable);
+    };
+    IFileDialog* raw = nullptr;
+    check(CoCreateInstance(save ? CLSID_FileSaveDialog : CLSID_FileOpenDialog, nullptr,
+                           CLSCTX_INPROC_SERVER, IID_IFileDialog, reinterpret_cast<void**>(&raw)));
+    auto release = [](IUnknown* p) { p->Release(); };
+    std::unique_ptr<IFileDialog, decltype(release)> dialog(raw, release);
+    FILEOPENDIALOGOPTIONS flags = 0;
+    check(dialog->GetOptions(&flags));
+    check(dialog->SetOptions(flags | FOS_FORCEFILESYSTEM | FOS_NOCHANGEDIR | FOS_PATHMUSTEXIST |
+                             FOS_DONTADDTORECENT | (save ? FOS_OVERWRITEPROMPT : FOS_FILEMUSTEXIST)));
+    auto label = wide(tr("Aria layout preset"));
+    COMDLG_FILTERSPEC filter{label.c_str(), L"*.json"};
+    check(dialog->SetFileTypes(1, &filter));
+    check(dialog->SetDefaultExtension(L"json"));
+    check(dialog->SetTitle(wide(tr(save ? "Export layout..." : "Import layout...")).c_str()));
+    if (save)
+        check(dialog->SetFileName(L"Aria-layout.json"));
+    auto hr = dialog->Show(parent);
+    if (hr == HRESULT_FROM_WIN32(ERROR_CANCELLED))
+        return {};
+    check(hr);
+    IShellItem* item = nullptr;
+    check(dialog->GetResult(&item));
+    std::unique_ptr<IShellItem, decltype(release)> selected(item, release);
+    PWSTR name = nullptr;
+    check(selected->GetDisplayName(SIGDN_FILESYSPATH, &name));
+    std::unique_ptr<wchar_t, decltype(&CoTaskMemFree)> path(name, CoTaskMemFree);
+    return fs::path(path.get());
 }
 void userError(HWND parent, const char* text) {
     std::string error = text;

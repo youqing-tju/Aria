@@ -3,6 +3,7 @@
 #include <windows.h>
 
 namespace aria {
+std::optional<fs::path> layoutDialog(HWND parent, bool save);
 bool confirmRemoval(HWND parent);
 bool editDialog(HWND parent, const Task& task, const std::function<void(const Task&, bool)>& save);
 std::optional<std::string> inputDialog(HWND parent, bool city, std::string value);

@@ -118,9 +118,8 @@ void Desktop::readSettings() {
         hint = "Unreadable preferences. Using defaults.";
     }
     try {
-        auto saved = store.readLayout();
-        prefs.components = saved.components;
-        componentRevision = saved.revision;
+        editor.reload(store);
+        prefs.theme = editor.current().global;
     } catch (...) {
         componentWritable = false;
         hint = "Unreadable component layout. Using defaults.";
@@ -356,11 +355,11 @@ void Desktop::reveal() {
 }
 void Desktop::refresh() {
     ui::Hit was;
-    if (keyboardIndex >= 0 && keyboardIndex < int(layout.hits.size()))
+    if (!editor.active() && keyboardIndex >= 0 && keyboardIndex < int(layout.hits.size()))
         was = layout.hits[keyboardIndex];
     layout = ui::arrange(plan.list(day), timedPage, poolPage, hasCompanion(),
                          !attention.empty() || !hint.empty());
-    layout.components = prefs.components;
+    layout.components = editor.current();
     timedPage = layout.timedPage;
     poolPage = layout.poolPage;
     keyboardIndex = -1;
@@ -427,32 +426,58 @@ void Desktop::apply(Plan updated) {
     refresh();
     armClock();
 }
-void Desktop::saveLayout() {
-    if (!componentWritable) {
-        message("Could not save layout");
+void Desktop::updateLayout(const std::function<void()>& action) {
+    try {
+        action();
+        componentWritable = true;
+    } catch (const Failure& e) {
+        editor.cancel();
+        // A rejected gesture or undo never replaces the saved state. Read the winner
+        // immediately, even inside a modal menu whose watch notifications are deferred.
+        try {
+            editor.reload(store);
+            componentWritable = true;
+        } catch (...) {
+            componentWritable = false;
+        }
+        prefs.theme = editor.current().global;
+        endAnimation();
+        hover = {};
+        message(componentWritable && e.code == Error::conflict ? "Layout changed elsewhere. Latest loaded."
+                                                               : "Could not save layout");
         return;
     }
-    try {
-        auto saved = store.updateLayout(componentRevision, prefs.components);
-        componentRevision = saved.revision;
-    } catch (...) {
-        componentWritable = false;
-        reloadLayout();
-        message("Could not save layout. Read it again.");
+    prefs.theme = editor.current().global;
+    endAnimation();
+    hover = {};
+    refresh();
+}
+void Desktop::saveLayout(const Components& next) {
+    updateLayout([&] { editor.apply(store, next); });
+}
+void Desktop::resumeLayoutReload() {
+    if (pendingLayoutReload && !busy()) {
+        pendingLayoutReload = false;
+        SetTimer(window, reloadTimer, 1, nullptr);
     }
 }
 void Desktop::reloadLayout() {
-    if (editingGrab) return;
+    if (busy()) {
+        pendingLayoutReload = true;
+        return;
+    }
+    pendingLayoutReload = false;
     try {
-        auto saved = store.readLayout();
-        if (!componentWritable || saved.revision != componentRevision) {
-            prefs.components = saved.components;
-            componentRevision = saved.revision;
-            componentWritable = true;
-            layoutUndo.clear();
+        if (editor.reload(store) || !componentWritable) {
+            prefs.theme = editor.current().global;
+            endAnimation();
+            hover = {};
             refresh();
         }
+        componentWritable = true;
     } catch (...) {
+        if (componentWritable)
+            message("Unreadable layout. Last valid layout retained.");
         componentWritable = false;
     }
 }
@@ -472,7 +497,7 @@ bool Desktop::visibleBanner() {
         !IsWindowVisible(window) || !GetWindowRect(window, &r) ||
         FAILED(DwmGetWindowAttribute(window, DWMWA_CLOAKED, &cloaked, sizeof cloaked)) || cloaked)
         return false;
-    auto a = layout.region(ui::Action::alert);
+    auto a = ui::mapBox(layout.region(ui::Action::alert), Component::notice, layout.components);
     if (a.w < 1)
         return false;
     for (float dx : {.08f, .5f, .92f})
@@ -636,15 +661,9 @@ void Desktop::tick() {
     }
     if (!resting()) {
         scheduleWeather();
-        if (!prefs.components.customized() && plan.since && local(at).tm_sec != 0) {
-            RECT client{};
-            GetClientRect(window, &client);
-            client.bottom = contentHeight(client.right, client.bottom);
-            RECT region{0, static_cast<LONG>(client.bottom * 99 / ui::height),
-                        static_cast<LONG>(client.right * 199 / ui::width),
-                        static_cast<LONG>(client.bottom * 148 / ui::height)};
-            InvalidateRect(window, &region, FALSE);
-        } else
+        if (plan.since && local(at).tm_sec != 0)
+            invalidateComponent(Component::focus, 5);
+        else
             repaint();
     }
     armClock();
@@ -680,7 +699,17 @@ void Desktop::pollLocation() {
     }
 }
 void Desktop::animate(const std::string& id, bool completed) {
-    if (reduced() || resting() || prefs.theme[Slot::motion] == Style::silver)
+    if (reduced() || resting() || editor.active())
+        return;
+    auto module = Component::companion;
+    if (id != "companion") {
+        auto row = std::find_if(layout.rows.begin(), layout.rows.end(),
+                                [&](const auto& r) { return r.task.id == id; });
+        if (row == layout.rows.end())
+            return;
+        module = row->task.minute ? Component::timeline : Component::pool;
+    }
+    if (layout.components[module].resolve(Slot::motion, prefs.theme) == Style::silver)
         return;
     startedEffect = GetTickCount64();
     effect = {id, 0.f, completed};
@@ -690,15 +719,23 @@ void Desktop::endAnimation() {
     KillTimer(window, animationTimer);
     effect = {};
 }
-void Desktop::repaintTasks() {
-    if (prefs.components.customized()) return repaint();
-    // Keep the header and its scaled illustration out of the hot drag path.
-    RECT r{};
-    if (!window || !GetClientRect(window, &r))
+void Desktop::invalidateComponent(Component id, float padding) {
+    RECT client{};
+    if (!window || !GetClientRect(window, &client))
         return;
-    r.bottom = contentHeight(r.right, r.bottom);
-    r.top = static_cast<LONG>(r.bottom * 203 / ui::height);
+    auto b = layout.components[id].box;
+    auto a = defaultGeometry(id);
+    float sx = float(client.right) / ui::width;
+    float sy = float(contentHeight(client.right, client.bottom)) / ui::height;
+    // Include scaled card shadows and transient completion decorations.
+    float dx = padding * b.w / a.w + 2, dy = padding * b.h / a.h + 2;
+    RECT r{LONG(std::floor((b.x - dx) * sx)), LONG(std::floor((b.y - dy) * sy)),
+           LONG(std::ceil((b.x + b.w + dx) * sx)), LONG(std::ceil((b.y + b.h + dy) * sy))};
     InvalidateRect(window, &r, FALSE);
+}
+void Desktop::repaintTasks() {
+    invalidateComponent(Component::timeline, 10);
+    invalidateComponent(Component::pool, 10);
 }
 void Desktop::repaint() {
     if (window)
@@ -718,8 +755,15 @@ ui::View Desktop::view() const {
     auto at = now();
     auto time = local(at);
     ui::View v;
-    v.editing = editingLayout;
-    v.selected = selectedComponent;
+    v.editing = editor.active();
+    if (v.editing) {
+        v.selected = editor.selected;
+        v.canUndo = editor.canUndo();
+        v.canRedo = editor.canRedo();
+        v.toolbarTop = editor.top;
+        v.snapping = editor.snap;
+        v.guides = editor.guides;
+    }
     v.pinned = prefs.mode == 1;
     v.theme = prefs.theme;
     v.day = day;
@@ -734,7 +778,7 @@ ui::View Desktop::view() const {
     v.drag = drag;
     v.effect = effect;
     v.reduced = reduced();
-    if (keyboardIndex >= 0 && keyboardIndex < int(layout.hits.size()))
+    if (!editor.active() && keyboardIndex >= 0 && keyboardIndex < int(layout.hits.size()))
         v.keyboard = layout.hits[keyboardIndex];
     v.alert = tr(hint);
     if (!attention.empty()) {

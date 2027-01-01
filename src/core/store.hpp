@@ -12,7 +12,7 @@ using Array = Json::array;
 
 Json readJson(const std::string& data);
 std::string readText(const fs::path& path, size_t limit = 32 * 1024 * 1024);
-void saveText(const fs::path& path, const std::string& text);
+void saveText(const fs::path& path, const std::string& text, bool replace = true);
 fs::path home();
 Json taskJson(const Task& task);
 Json sessionJson(const Session& session);
@@ -29,7 +29,9 @@ class Store {
     fs::path folder() const { return root; }
     Plan read() const;
     LayoutSnapshot readLayout() const;
-    LayoutSnapshot updateLayout(int revision, const Components& components) const;
+    LayoutSnapshot updateLayout(int revision, const Components& components,
+                                const Components* expected = nullptr) const;
+    LayoutSnapshot exportLayout(const fs::path& path, bool replace = false) const;
     Plan update(const std::function<void(Plan&)>& operation) const;
 
   private:

@@ -11,9 +11,9 @@
 #endif
 
 namespace aria {
-void require(bool condition, const std::string& explanation, Error error) {
+void require(bool condition, std::string_view explanation, Error error) {
     if (!condition)
-        throw Failure(error, explanation);
+        throw Failure(error, std::string(explanation));
 }
 std::string makeId() {
     std::array<unsigned char, 16> bytes{};

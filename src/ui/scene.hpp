@@ -1,5 +1,5 @@
 #pragma once
-#include "layout.hpp"
+#include "editor.hpp"
 #include <cstdint>
 
 namespace aria::ui {
@@ -31,13 +31,13 @@ struct Scene {
 struct Contrast {
     Color paper, ink, selected, selectedInk;
 };
-constexpr Box editorUndo{6, 650, 60, 28};
-constexpr Box editorDone{70, 650, 66, 28};
 struct View {
     std::optional<Contrast> contrast;
     bool pinned = false;
     bool editing = false;
     std::optional<Component> selected;
+    bool toolbarTop = false, snapping = true, canUndo = false, canRedo = false;
+    Guides guides;
     bool showYear = false;
     Theme theme;
     std::string day, clock, weather;

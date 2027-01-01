@@ -1,6 +1,6 @@
 # Theme composition
 
-Open **Menu > Theme** to choose a complete preset. Use **Mix components** to change just one part. The local preference file remembers the resulting selection. Re-selecting a preset resets its seven style slots. The companion choice and reduced-motion preference remain separate.
+Open **Menu > Theme** to choose a complete preset. Use **Mix components** to change just one part. The global selection lives in the [component layout](component-editor.md). An individual component can override a whole visual preset, a supported slot, or both. Re-selecting a preset resets its seven style slots. The companion choice and reduced-motion preference remain separate.
 
 | Slot | Orbital Academy | Midnight Spells | Sugar Studio | Silver Bureau |
 | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ The palette provides shared colors and text treatment. The backdrop supplies the
 
 ## A small custom manifest
 
-Save the following UTF-8 JSON as `%LOCALAPPDATA%\Aria\theme.json` or in the root of the selected data directory. Use **Menu > Theme > Load local theme.json**. The file is read on that explicit action. The widget saves the resulting values in its preferences. The example pairs candy buttons and scrolls with the academy setting, an engraved completion stamp and the original glide.
+Save the following UTF-8 JSON as `%LOCALAPPDATA%\Aria\theme.json` or in the root of the selected data directory. Use **Menu > Theme > Load local theme.json**. The file is read on that explicit action. The widget saves the resulting global values as one layout revision and retains component overrides. The example pairs candy buttons and scrolls with the academy setting, an engraved completion stamp and the original glide.
 
 ```json
 {
@@ -61,7 +61,7 @@ For a harmless test, copy `assets/friend1.png` through `assets/friend4.png` into
 
 ## Where to extend the implementation
 
-- `src/core/theme.cpp` decodes a versioned manifest. The four built-in JSON files provide defaults.
+- `src/core/style.cpp` decodes versioned style manifests. `src/core/components.cpp` resolves per-component slots and `src/core/theme.cpp` loads the bundled themes and companion packs. The four built-in JSON files provide defaults.
 - `src/ui/layout.cpp` controls geometry, interactions and conversion between a pointer position and a five-minute start.
 - `src/ui/paint.cpp` supplies palettes, button surfaces and backdrops. `cards.cpp` draws the line, task bodies and completion marks.
 - `src/ui/scene.cpp` composes a scene. `src/ui/access.cpp` describes its controls for accessibility. `src/win/draw.cpp` paints the same primitives on Windows.

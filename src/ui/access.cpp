@@ -1,5 +1,6 @@
 #include "locale/text.hpp"
 #include "access.hpp"
+#include <cmath>
 
 namespace aria::ui {
 Description describe(const Layout& l, const Hit& hit, const View& v) {
@@ -53,5 +54,49 @@ Description describe(const Layout& l, const Hit& hit, const View& v) {
         break;
     }
     return {};
+}
+Description describeEditor(const Editor& editor, int index) {
+    require(index >= 0 && index < editorChildCount, "Unknown editor control");
+    if (index < componentCount) {
+        auto id = static_cast<Component>(index);
+        auto& setting = editor.current()[id];
+        auto b = setting.box;
+        auto number = [](float v) { return std::to_string(std::lround(v)); };
+        return {tr(componentTitle(id)) + ", " + number(b.x) + ", " + number(b.y) + ", " + number(b.w) +
+                    " x " + number(b.h) + ", " +
+                    tr(setting.visualOverride() ? "Local style" : "Global style"),
+                "Enter"};
+    }
+    switch (static_cast<Tool>(index - componentCount)) {
+    case Tool::undo:
+        return {tr("Undo layout change"), "Ctrl+Z"};
+    case Tool::redo:
+        return {tr("Redo layout change"), "Ctrl+Y"};
+    case Tool::snap:
+        return {tr("Snap to edges and centers"), "G", true, editor.snap};
+    case Tool::menu:
+        return {tr("Layout"), "F10"};
+    case Tool::done:
+        return {tr("Finish layout editing"), "Ctrl+S"};
+    case Tool::flip:
+        return {tr("Move toolbar"), "T"};
+    default:
+        return {};
+    }
+}
+Box editorArea(const Editor& editor, int index) {
+    require(index >= 0 && index < editorChildCount, "Unknown editor control");
+    if (index >= componentCount)
+        return toolBox(static_cast<Tool>(index - componentCount), editor.top);
+    auto b = editor.current()[static_cast<Component>(index)].box;
+    return {b.x, b.y, b.w, b.h};
+}
+int editorHit(const Editor& editor, const Layout& layout, Point point) {
+    if (toolbar(editor.top).contains(point)) {
+        auto tool = toolAt(point, editor.top);
+        return tool == Tool::none ? -1 : componentCount + int(tool);
+    }
+    auto module = editor.pick(layout, point);
+    return module ? int(*module) : -1;
 }
 } // namespace aria::ui

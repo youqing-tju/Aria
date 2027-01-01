@@ -115,7 +115,9 @@ void write(const fs::path& file, const Scene& scene, const std::optional<Pack>& 
 }
 } // namespace
 int main(int argc, char** argv) try {
-    require(argc == 2 || argc == 3, "Usage: preview OUTPUT_FOLDER [COMPANIONS_FOLDER|THEME_JSON]");
+    bool customLayout = argc == 4 && std::string(argv[2]) == "--layout";
+    require(argc == 2 || argc == 3 || customLayout,
+            "Usage: preview OUTPUT_FOLDER [COMPANIONS_FOLDER|THEME_JSON|--layout PRESET_JSON]");
     fs::path root = argv[1];
     fs::create_directories(root);
     auto themes = loadThemes("themes");
@@ -125,6 +127,40 @@ int main(int argc, char** argv) try {
         auto layout = arrange(data, 0, 0, !v.companion.empty(), !v.alert.empty());
         write(root / (name + ".svg"), render(layout, v), pack);
     };
+    auto showLayout = [&](const Components& settings) {
+        for (bool zh : {false, true}) {
+            chinese = zh;
+            auto v = sample::view(settings.global);
+            if (settings[Component::companion].visualOverride())
+                v.companion = "friend1";
+            auto data = tasks;
+            std::string suffix = zh ? "-zh.svg" : ".svg";
+            if (zh) {
+                v.weather = localWeather(v.weather);
+                for (auto& task : data)
+                    task.title = tr(task.title);
+            }
+            auto layout = arrange(data, 0, 0, !v.companion.empty(), false);
+            layout.components = settings;
+            write(root / ("custom-layout" + suffix), render(layout, v));
+            v.editing = true;
+            v.canUndo = true;
+            v.selected = Component::pool;
+            auto box = settings[Component::pool].box;
+            v.toolbarTop = box.y + box.h / 2 > height / 2;
+            write(root / ("layout-editor" + suffix), render(layout, v));
+            v.editing = false;
+            v.selected.reset();
+            v.drag = Drag{data[4], {120, 603}, {156, 380}};
+            v.drag->magnify();
+            write(root / ("layout-lens" + suffix), render(layout, v));
+        }
+        chinese = false;
+    };
+    if (customLayout) {
+        showLayout(readPreset(argv[3], themes.front()));
+        return 0;
+    }
     if (argc == 3 && fs::is_regular_file(argv[2])) {
         auto custom = decodeTheme(readJson(readText(argv[2], 4096)));
         show("custom-manifest", sample::view(custom), tasks);
@@ -182,21 +218,9 @@ int main(int argc, char** argv) try {
     v.theme.set(Slot::tasks, Style::magic);
     v.theme.set(Slot::completion, Style::silver);
     show("mixed", v, tasks);
-    auto edited = sample::view(themes.front());
-    auto custom = arrange(tasks,0,0,true,false);
-    custom.components.place(Component::clock,{170,50,196,58});
-    custom.components.place(Component::weather,{12,14,165,32});
-    custom.components.place(Component::focus,{12,56,154,40});
-    custom.components.place(Component::companion,{12,96,64,64});
-    custom.components.place(Component::timeline,{8,204,368,330});
-    custom.components.place(Component::pool,{8,548,368,126});
-    custom.components.style(Component::clock,2);
-    custom.components.style(Component::focus,3);
-    custom.components.style(Component::pool,2);
-    write(root / "custom-layout.svg",render(custom,edited));
-    edited.editing = true;
-    edited.selected = Component::clock;
-    write(root / "layout-editor.svg",render(custom,edited));
+    auto settings = sample::editorLayout();
+    showLayout(settings);
+    saveText(root / "custom-layout.json", settings.json().dump() + "\n");
     return 0;
 } catch (const std::exception& e) {
     std::cerr << e.what() << '\n';

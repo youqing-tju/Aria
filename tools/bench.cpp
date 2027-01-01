@@ -54,6 +54,33 @@ int main() {
         });
     }
     bench("tucked_tab_scene", 3000, [&](int) { return renderTab(themes[0], Edge::right).items.size(); });
+    auto custom = sample::editorLayout();
+    auto layout = arrange(data, 0, 0, true, false);
+    auto view = sample::view(custom.global);
+    layout.components = custom;
+    bench("custom_scene", 300, [&](int) { return render(layout, view).items.size(); });
+    view.editing = true;
+    view.selected = Component::pool;
+    view.canUndo = true;
+    bench("editor_scene", 300, [&](int) { return render(layout, view).items.size(); });
+    Editor editor;
+    editor.toggle();
+    layout.components = editor.current();
+    if (!editor.begin(layout, {72, 590}, false))
+        return 1;
+    bench("editor_pointer_snap", 3000, [&](int i) {
+        editor.move(layout, {float(68 + i % 15), float(580 - i % 360)}, false);
+        layout.components = editor.current();
+        return size_t(layout.components[Component::pool].box.y);
+    });
+    editor.cancel();
+    bench("editor_resize_snap", 3000, [&](int i) {
+        auto b = transformBox(Component::pool, custom[Component::pool].box, Handle::nw,
+                              {float(i % 220), float(i % 100)}, &layout);
+        return size_t(b.w + b.h);
+    });
+    auto json = custom.json().dump();
+    bench("layout_preset_decode", 80, [&](int) { return Components::decode(readJson(json)).customized(); });
     Plan plan;
     for (int i = 0; i < 200; ++i) {
         auto task = data[i % data.size()];

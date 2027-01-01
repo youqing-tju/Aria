@@ -11,7 +11,7 @@ The shared UI uses 384 by 684 logical units. The header is 154 units high. PNG i
 - The normal time display schedules the next minute boundary. An active visible focus timer requests the next second and invalidates its small region.
 - A nearer scheduled task can wake the app sooner. The clock timer is off while tucked or guarded if there is no next start. A far deadline is rechecked within one day.
 - Pointer input drives drag frames. A short change animation uses a 16 ms timer for about 260 ms or 360 ms on completion. Idle operation has no frame timer. Reduced motion and high contrast suppress movement. A quiet motion choice suppresses settling effects.
-- The task area is invalidated during dragging. The large illustrated header stays out of that paint path. Fullscreen detection uses foreground and window-geometry events. A guarded window also rechecks every 2.5 seconds for missed exits. This is separate from the optional 15-second file-watch fallback.
+- Dragging a task invalidates the mapped timeline and pool rectangles with padding for shadows and motion. A focus tick invalidates the mapped focus control. Neither path requires a continuous editor loop. Fullscreen detection uses foreground and window-geometry events. A guarded window also rechecks every 2.5 seconds for missed exits. This is separate from the optional 15-second file-watch fallback.
 - The tray icon gives an alternate way to recover the widget. An instance mutex is scoped to the current Windows session and normalized profile path.
 
 ## Civil time and reminders
@@ -38,7 +38,7 @@ When due, the window expands from either edge and raises with `SWP_NOACTIVATE`. 
 
 ## Storage and future integration
 
-The desktop and command process link the same model, time resolver, serializer and store. In the profile, `plan.json` carries the tasks, active focus start and saved sessions. `preferences.json` carries display anchoring, theme choices and optional weather state. `plan.lock` coordinates plan reads and read-modify-write operations. Users and local assistants should use [the command protocol](commands.md) for edits.
+The desktop and command process link the same model, time resolver, serializer and store. In the profile, `plan.json` carries the tasks, active focus start and saved sessions. `preferences.json` carries display anchoring, language, companion, reduced motion and optional weather state. Its legacy theme is the fallback until the first layout change. `layout.json` and `layout.lock` coordinate the global theme, component geometry and local overrides independently of plan data. See the [format and migration rules](component-editor.md). `plan.lock` coordinates plan reads and read-modify-write operations. Users and local assistants should use [the command protocol](commands.md) for edits.
 
 The store acquires a cross-process lock with bounded retries, decodes the current version, checks the expected task revision, validates the resulting plan and writes a unique temporary sibling. It flushes the file before replacing the snapshot. Windows uses `LockFileEx`, `FlushFileBuffers` and a same-directory `MoveFileExW` replacement. Linux tests use flock, fsync and rename. Use a local filesystem. Cloud-synced folders, concurrent copies and network drives have different locking and durability behavior.
 

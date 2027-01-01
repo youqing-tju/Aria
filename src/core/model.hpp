@@ -14,7 +14,7 @@ struct Failure : std::runtime_error {
     Error code;
     Failure(Error code, const std::string& message) : std::runtime_error(message), code(code) {}
 };
-void require(bool condition, const std::string& explanation, Error error = Error::invalid);
+void require(bool condition, std::string_view explanation, Error error = Error::invalid);
 std::string makeId();
 bool validId(std::string_view id);
 bool safeText(std::string_view s, size_t maxScalars);

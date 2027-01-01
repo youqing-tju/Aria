@@ -4,15 +4,6 @@
 
 namespace aria {
 namespace {
-constexpr const char* names[] = {"Orbital Academy", "Midnight Spells", "Sugar Studio", "Silver Bureau"};
-constexpr const char* keys[] = {"academy", "magic", "clay", "silver"};
-constexpr const char* slots[] = {"palette", "backdrop",   "buttons", "timeline",
-                                 "tasks",   "completion", "motion"};
-constexpr const char* variants[][4] = {
-    {"lagoon", "vellum", "peach", "ink"},    {"observatory", "library", "playroom", "city"},
-    {"pixel", "brass", "candy", "engraved"}, {"orbit", "stars", "beads", "clues"},
-    {"ticket", "scroll", "bubble", "file"},  {"strike", "seal", "press", "stamp"},
-    {"glide", "spark", "spring", "quiet"}};
 void knownKeys(const Json& row, std::initializer_list<const char*> known) {
     require(row.is_object() && known.size() == row.object_items().size(), "Unexpected manifest fields");
     for (auto field : known)
@@ -67,55 +58,6 @@ double fraction(const Json& j) {
     return value;
 }
 } // namespace
-void Theme::set(Slot slot, Style style) {
-    require(static_cast<unsigned>(style) < styleCount, "Unknown style");
-    slots.at(static_cast<size_t>(slot)) = style;
-}
-std::string presetId(Style style) {
-    return keys[static_cast<int>(style)];
-}
-std::string slotName(Slot slot) {
-    return slots[static_cast<int>(slot)];
-}
-std::string variant(Slot slot, Style style) {
-    return variants[static_cast<int>(slot)][static_cast<int>(style)];
-}
-Theme preset(Style style) {
-    Theme value;
-    value.name = names[static_cast<int>(style)];
-    value.slots.fill(style);
-    return value;
-}
-Theme decodeTheme(const Json& row) {
-    knownKeys(row, {"format", "name", "palette", "backdrop", "buttons", "timeline", "tasks", "completion",
-                    "motion"});
-    require(row["format"] == Json(1) && label(row["name"].string_value()), "Invalid theme name or version");
-    Theme theme;
-    theme.name = row["name"].string_value();
-    for (int i = 0; i < slotCount; ++i) {
-        auto slot = static_cast<Slot>(i);
-        auto key = slotName(slot);
-        bool found = false;
-        for (int j = 0; j < styleCount; ++j) {
-            auto style = static_cast<Style>(j);
-            if (row[key].string_value() == variant(slot, style)) {
-                theme.set(slot, style);
-                found = true;
-                break;
-            }
-        }
-        require(found, "Unknown " + key + " renderer");
-    }
-    return theme;
-}
-Json themeJson(const Theme& theme) {
-    Object fields{{"format", 1}, {"name", theme.name}};
-    for (int i = 0; i < slotCount; ++i) {
-        auto slot = static_cast<Slot>(i);
-        fields[slotName(slot)] = variant(slot, theme[slot]);
-    }
-    return fields;
-}
 std::array<Theme, 4> loadThemes(const fs::path& root) {
     std::array<Theme, 4> result;
     for (int i = 0; i < 4; ++i)

@@ -71,18 +71,29 @@ class Desktop {
     std::optional<ui::Drag> drag;
     ui::Effect effect;
     ui::Layout layout;
-    bool editingLayout = false, editingGrab = false, resizingComponent = false;
-    std::optional<Component> selectedComponent;
-    Geometry originalComponent{};
-    Components editorBefore;
-    int componentRevision = 0;
-    bool componentWritable = true;
-    void saveLayout();
+    ui::Editor editor;
+    bool pendingLayoutReload = false, componentWritable = true;
+    void updateLayout(const std::function<void()>& action);
+    void saveLayout(const Components& next);
     void reloadLayout();
-    std::vector<Components> layoutUndo;
+    void resumeLayoutReload();
     void toggleLayoutEditor();
-    void rememberLayout();
     void editComponentMenu(POINT point);
+    void inspectComponent();
+    int accessibleCount() const {
+        return tucked() ? 1 : editor.active() ? ui::editorChildCount : int(layout.hits.size());
+    }
+    int accessibleFocus() const {
+        if (tucked())
+            return 1;
+        if (editor.active() && editor.selected)
+            return int(*editor.selected) + 1;
+        return keyboardIndex + 1;
+    }
+    void layoutFiles(bool save);
+    void editorTool(ui::Tool tool);
+    void selectComponent(Component id);
+    void invalidateComponent(Component id, float padding);
     fs::path base;
     Store store;
     Plan plan;
@@ -97,9 +108,13 @@ class Desktop {
     bool reduced() const { return prefs.reduceMotion || !systemMotion || highContrast; }
     bool resting() const { return guarded || tucked(); }
     bool busy() const {
-        return modalLevel > 0 || dragWindow || editingGrab || press.kind != ui::Action::none || bool(drag);
+        return modalLevel > 0 || dragWindow || editor.grabbed() || press.kind != ui::Action::none ||
+               bool(drag);
     }
-    bool hasCompanion() const { return !highContrast && prefs.theme[Slot::backdrop] == Style::academy; }
+    bool hasCompanion() const {
+        return !highContrast && (prefs.theme[Slot::backdrop] == Style::academy ||
+                                 editor.current()[Component::companion].visualOverride());
+    }
     void readLanguage();
     void readSettings();
     void saveSettings();
@@ -150,8 +165,10 @@ class Desktop {
         Desktop& window;
         explicit Interaction(Desktop& app) : window(app) { ++window.modalLevel; }
         ~Interaction() {
-            if (--window.modalLevel == 0 && IsWindow(window.window))
+            if (--window.modalLevel == 0 && IsWindow(window.window)) {
+                window.resumeLayoutReload();
                 PostMessageW(window.window, foregroundMessage, 0, 0);
+            }
         }
     };
 };

@@ -24,4 +24,25 @@ inline ui::View view(const Theme& theme) {
         v.companion = "friend1";
     return v;
 }
+// Reuse the four shipped renderers and move the pool above the timeline.
+inline Components editorLayout() {
+    Components c;
+    c.global = preset(Style::academy);
+    c.place(Component::clock, {12, 8, 161, 54});
+    c.place(Component::weather, {12, 65, 164, 32});
+    c.place(Component::focus, {12, 103, 147, 40});
+    c.place(Component::history, {164, 103, 41, 40});
+    c.place(Component::pin, {239, 9, 40, 36});
+    c.place(Component::tuck, {286, 9, 40, 36});
+    c.place(Component::menu, {333, 9, 40, 36});
+    c.place(Component::companion, {269, 52, 98, 98});
+    c.place(Component::pool, {8, 212, 368, 124});
+    c.place(Component::timeline, {8, 343, 368, 331});
+    c.style(Component::clock, int(Style::silver));
+    c.style(Component::pool, int(Style::clay));
+    c.overrideSlot(Component::timeline, Slot::tasks, Style::clay);
+    c.overrideSlot(Component::timeline, Slot::completion, Style::silver);
+    c.overrideSlot(Component::timeline, Slot::motion, Style::silver);
+    return c;
+}
 } // namespace aria::sample

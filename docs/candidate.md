@@ -30,6 +30,7 @@ Run checks one at a time, with consent on an idle interactive Windows desktop. C
 | Command in PowerShell | What to check |
 | --- | --- |
 | `.\Diagnostics\AriaCheck.exe --quick` | Startup, CLI to MSAA, edits, focus, completed task drag, edge tab and restart. This deliberately cannot prove timed delivery. |
+| `.\Diagnostics\AriaCheck.exe --editor` | Component selection, drag and resize, undo and redo, cancellation, concurrent CLI patch, preset import, normal task drop and restart. |
 | `.\Diagnostics\AriaCheck.exe --measure` | Repeat with 30 second idle, focus and tucked samples, plus simulated drag CPU, memory and handles. |
 | `.\Diagnostics\AriaCheck.exe --timed` | Two unchecked tasks in the next eligible five-minute slot. Keep an ordinary editor focused. Expect one grouped banner, pending during initial display, then confirmed and no replay after restart. |
 | `.\Diagnostics\AriaCheck.exe --fullscreen` | Click the disposable test panel when prompted and leave it focused. Its temporary borderless coverage should hide the tab, preserve pending starts and restore one banner afterward. Escape cancels. |

@@ -10,10 +10,13 @@ Open PowerShell in the extracted folder, leave fullscreen and presentation mode,
 
 ```powershell
 .\Diagnostics\AriaCheck.exe --quick
+.\Diagnostics\AriaCheck.exe --editor
 .\Diagnostics\AriaCheck.exe --measure | Tee-Object -FilePath .\aria-measurement.txt
 ```
 
 The checker creates a new temporary profile. It starts the actual adjacent `Aria.exe`, invokes `ariactl.exe` and reads the widget's exposed accessibility controls. It checks that an added item appears, toggles its completion before scheduling, starts and stops focus, drags the checked sample, tucks the widget, requests a reveal by launching the same profile again and verifies persistence on restart. The synthetic task is already complete when dragged, so it should produce no reminder. The checker sends pointer messages only to its own test window. It does not move the global pointer or change the OS clock. It cleans up the known temporary files on normal exit.
+
+The dedicated `--editor` run opens the widget with F2 and checks the accessibility tree. It drags the clock, resizes beyond the canvas, invokes Undo and Redo, cancels a draft, writes from the CLI during capture, and imports a preset that swaps pool and timeline. It verifies a normal task drop after leaving edit mode and a fresh process restart. These are targeted window messages and accessibility actions. Also test actual pointer capture, menus and keyboard input using the [manual checks](component-editor.md#native-acceptance).
 
 The quick run uses short sampling intervals for a functional smoke test. The measurement run samples idle, active focus and tucked states for 30 seconds each. The drag sample sends 240 moves spaced by at least 16 ms and includes a short settling interval. It reports startup through a visible, responsive window, process CPU time divided by wall time as a percentage of one core, working set, private commit, handle count and GDI objects. CPU counters can round short runs to zero. The drag sample is a controlled message workload. Measure interactive latency separately.
 

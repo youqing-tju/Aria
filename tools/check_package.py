@@ -90,7 +90,7 @@ def main():
         check_png(root / "assets" / f"friend{i}.png", (48, 48))
     required = [
         "LICENSE", "README.md", "NOTICE.md", "docs/commands.md", "docs/themes.md",
-        "docs/architecture.md", "docs/windows-testing.md", "docs/validation.md",
+        "docs/architecture.md", "docs/windows-testing.md", "docs/validation.md", "docs/component-editor.md",
         "third_party/json11/LICENSE.txt", "third_party/runtime/MinGW-w64.txt",
         "third_party/runtime/GCC-Runtime-Exception.txt", "third_party/runtime/GPL-3.txt",
     ]
@@ -99,7 +99,7 @@ def main():
     for path in root.rglob("*"):
         verify(not path.is_symlink(), "Unexpected symbolic link")
         verify(path.name.lower() not in {"packs", "personal", "plan.json", "preferences.json",
-               "plan.lock", ".git", ".env"}, "Unexpected profile or private content")
+               "layout.json", "plan.lock", "layout.lock", ".git", ".env"}, "Unexpected profile or private content")
     print("PASS Four bundled themes, public artwork, instructions, licenses and no profile files")
 
 

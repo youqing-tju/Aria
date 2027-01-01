@@ -4,6 +4,7 @@
 #include <shellapi.h>
 #include <shellscalingapi.h>
 #include "core/store.hpp"
+#include "fixture.hpp"
 #include "locale/text.hpp"
 static std::wstring loc(const std::string& key) {
     return aria::wide(aria::tr(key));
@@ -53,7 +54,8 @@ struct Folder {
         check(fs::create_directory(profile), "Could not create a fresh test folder");
     }
     ~Folder() {
-        for (auto file : {L"preferences.json", L"plan.json", L"plan.lock"})
+        for (auto file : {L"preferences.json", L"plan.json", L"plan.lock", L"layout.json", L"layout.lock",
+                          L"example.json"})
             DeleteFileW((profile / file).c_str());
         if (!RemoveDirectoryW(profile.c_str()))
             std::cerr << "NOTE An isolated AriaCheck folder remains in the temporary directory.\n";
@@ -127,6 +129,12 @@ struct Child {
         }
         throw std::runtime_error(
             "No responsive visible Aria window. Leave fullscreen or presentation mode and retry.");
+    }
+    void key(WPARAM key) const {
+        DWORD_PTR result = 0;
+        check(owns() && SendMessageTimeoutW(window, WM_KEYDOWN, key, 1, SMTO_ABORTIFHUNG | SMTO_BLOCK, 3000,
+                                            &result),
+              "Test widget did not handle the key");
     }
     void pointer(UINT msg, double x, double y) const {
         check(owns() && IsWindowVisible(window), "Test window disappeared");
@@ -734,6 +742,118 @@ void returnTrial(const Folder& folder) {
                  "samples, work edge restored to "
               << restored.right << ". Confirm the visible banner by eye.\n";
 }
+void editorTrial(const Folder& folder) {
+    using aria::Component;
+    using aria::Geometry;
+    aria::Store store(folder.profile);
+    auto cli = [&](const std::wstring& args) { Child(folder, L"ariactl.exe", args).exited(); };
+    auto revision = [&](int n) {
+        auto start = Clock::now();
+        auto state = store.readLayout();
+        while (state.revision < n && elapsed(start) < 5.) {
+            Sleep(20);
+            state = store.readLayout();
+        }
+        check(state.revision == n, "Unexpected layout revision");
+        return state.components;
+    };
+    auto open = [&](Child& app, Interface& ui) {
+        app.key(VK_F2);
+        ui.waitFor(loc("Finish layout editing"));
+        LONG count = 0;
+        check(SUCCEEDED(ui.root->get_accChildCount(&count)) && count == aria::ui::editorChildCount,
+              "The editor should expose all components and its toolbar");
+    };
+    cli(L"add --title \"Editor rehearsal\"");
+    Child app(folder, L"Aria.exe", L"");
+    app.visible();
+    Interface ui(app);
+    ui.press(loc("Completed, ") + L"Editor rehearsal");
+    ui.waitFor(loc("Edit ") + L"Editor rehearsal", loc(", completed"));
+    const auto before = store.read();
+    open(app, ui);
+    ui.waitFor(loc("Clock"), loc("Global style"));
+    app.key('G');
+    const auto initial = revision(0);
+    sample(app, "editor_move", [&] {
+        app.pointer(WM_LBUTTONDOWN, 72, 30);
+        for (int i = 0; i <= 50; ++i) {
+            app.pointer(WM_MOUSEMOVE, 72 + i, 30 + .4 * i);
+            Sleep(16);
+        }
+        check(revision(0) == initial, "A drag wrote to disk before release");
+        app.pointer(WM_LBUTTONUP, 122, 50);
+    });
+    auto moved = revision(1);
+    Geometry b = moved[Component::clock].box;
+    check(std::abs(b.x - 62) < 2 && std::abs(b.y - 25) < 2 && b.w == 190 && b.h == 58,
+          "Move did not preserve the clock size");
+    app.pointer(WM_LBUTTONDOWN, b.x + b.w - 4, b.y + b.h - 4);
+    app.pointer(WM_MOUSEMOVE, 440, b.y + b.h + 22);
+    app.pointer(WM_LBUTTONUP, 440, b.y + b.h + 22);
+    auto resized = revision(2);
+    auto r = resized[Component::clock].box;
+    check(r.x == b.x && r.y == b.y && std::abs(r.x + r.w - 384) < .01 && r.h > b.h,
+          "Resizing past the window moved the anchored corner");
+    ui.press(loc("Undo layout change"));
+    check(revision(3) == moved, "Undo did not restore the move");
+    ui.press(loc("Redo layout change"));
+    check(revision(4) == resized, "Redo did not restore the resize");
+    app.pointer(WM_LBUTTONDOWN, 110, 56);
+    app.pointer(WM_MOUSEMOVE, 85, 120);
+    app.key(VK_ESCAPE);
+    app.pointer(WM_LBUTTONUP, 85, 120);
+    check(revision(4) == resized, "Escape during capture changed the layout");
+    std::cout << "PASS Editor accessibility, drag, anchored resize, undo, redo and cancel.\n";
+
+    app.pointer(WM_LBUTTONDOWN, 110, 56);
+    app.pointer(WM_MOUSEMOVE, 85, 120);
+    cli(L"layout set focus --box 20,99,151,42 --preset clay --rev 4");
+    auto winner = revision(5);
+    app.pointer(WM_LBUTTONUP, 85, 120);
+    ui.waitFor(loc("Focus"), loc("Local style"));
+    check(revision(5) == winner && winner[Component::clock].box == r &&
+              winner[Component::focus].preset == 2,
+          "The stale drag overwrote an external patch");
+    VARIANT state{};
+    check(SUCCEEDED(ui.root->get_accState(ui.waitFor(loc("Undo layout change")), &state)) &&
+              state.vt == VT_I4 && (state.lVal & STATE_SYSTEM_UNAVAILABLE),
+          "Undo can overwrite an external change");
+    std::cout << "PASS Windows CLI won during capture and stale history was cleared.\n";
+
+    auto example = aria::sample::editorLayout();
+    auto path = folder.profile / L"example.json";
+    aria::saveText(path, example.json().dump());
+    cli(L"layout import --file \"" + path.wstring() + L"\" --rev 5");
+    ui.waitFor(loc("Task pool"), loc("Local style"));
+    check(revision(6) == example && before.serial == store.read().serial,
+          "Layout import changed the synthetic plan");
+    ui.press(loc("Finish layout editing"));
+    ui.waitFor(loc("Edit ") + L"Editor rehearsal", loc("in the task pool"));
+    app.pointer(WM_LBUTTONDOWN, 100, 266);
+    app.pointer(WM_MOUSEMOVE, 105, 480);
+    app.pointer(WM_LBUTTONUP, 105, 480);
+    ui.waitFor(loc("Edit ") + L"Editor rehearsal", L":");
+    auto scheduled = store.read();
+    check(scheduled.tasks.size() == 1 && scheduled.tasks.front().minute && scheduled.tasks.front().done &&
+              scheduled.tasks.front().id == before.tasks.front().id,
+          "Normal drag failed after moving the task pool above the timeline");
+    app.close();
+    app.exited();
+    Child again(folder, L"Aria.exe", L"");
+    again.visible();
+    Interface restored(again);
+    restored.waitFor(loc("Edit ") + L"Editor rehearsal", loc(", completed"));
+    open(again, restored);
+    restored.waitFor(loc("Task pool"), loc("Local style"));
+    check(revision(6) == example && store.read().serial == scheduled.serial,
+          "Layout or schedule changed after restart");
+    again.key(VK_F2);
+    restored.waitFor(loc("New task"));
+    again.close();
+    again.exited();
+    std::cout << "PASS Imported layout, restored normal drops, styles and restart persistence.\n";
+}
 void run(const std::wstring& mode) {
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     Apartment apartment;
@@ -741,6 +861,8 @@ void run(const std::wstring& mode) {
     available();
     const bool quick = mode == L"--quick";
     Folder folder;
+    if (mode == L"--editor")
+        return editorTrial(folder);
     if (mode == L"--return")
         return returnTrial(folder);
     if (mode == L"--dock")
@@ -812,10 +934,11 @@ void run(const std::wstring& mode) {
 } // namespace
 int wmain(int argc, wchar_t** argv) try {
     const std::wstring mode = argc == 2 ? argv[1] : L"";
-    if (mode != L"--quick" && mode != L"--measure" && mode != L"--timed" && mode != L"--fullscreen" &&
-        mode != L"--displays" && mode != L"--dock" && mode != L"--return") {
-        std::cout << "Use Diagnostics\\AriaCheck.exe with --quick, --measure, --timed, --fullscreen or "
-                     "--displays, --return or --dock on an idle Windows desktop.\n";
+    if (mode != L"--quick" && mode != L"--editor" && mode != L"--measure" && mode != L"--timed" &&
+        mode != L"--fullscreen" && mode != L"--displays" && mode != L"--dock" && mode != L"--return") {
+        std::cout
+            << "Use Diagnostics\\AriaCheck.exe with --quick, --editor, --measure, --timed, --fullscreen or "
+               "--displays, --return or --dock on an idle Windows desktop.\n";
         return 2;
     }
     run(mode);

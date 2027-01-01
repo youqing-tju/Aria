@@ -8,8 +8,8 @@ FLAGS := -std=c++17 -Wall -Wextra -Wpedantic -Wno-unknown-pragmas -Isrc -Ithird_
 WFLAGS := -DUNICODE -D_UNICODE -DNOMINMAX -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00 -Os -ffunction-sections -fdata-sections
 LINK := -static -s -municode -Wl,--gc-sections,--no-insert-timestamp,--nxcompat,--dynamicbase,--high-entropy-va
 COMMON := -lole32 -lshell32 -luuid
-SOURCES := src/core/components.cpp src/core/time.cpp src/core/model.cpp src/core/json.cpp src/core/store.cpp third_party/json11/json11.cpp
-LOGIC := src/core/weather.cpp src/core/theme.cpp src/ui/access.cpp src/ui/layout.cpp src/ui/paint.cpp src/ui/cards.cpp src/ui/scene.cpp
+SOURCES := src/core/style.cpp src/core/components.cpp src/core/time.cpp src/core/model.cpp src/core/json.cpp src/core/store.cpp third_party/json11/json11.cpp
+LOGIC := src/core/weather.cpp src/core/theme.cpp src/ui/access.cpp src/ui/editor.cpp src/ui/layout.cpp src/ui/paint.cpp src/ui/cards.cpp src/ui/scene.cpp
 DESKTOP := src/win/access.cpp src/win/app.cpp src/win/input.cpp src/win/platform.cpp src/win/draw.cpp src/win/network.cpp src/win/dialog.cpp
 linux = $(1:%.cpp=$(OUT)/host/%.o)
 windows = $(1:%.cpp=$(OUT)/winobj/%.o)
@@ -17,10 +17,11 @@ windows = $(1:%.cpp=$(OUT)/winobj/%.o)
 .PHONY: all test windows cli previews
 all: test windows
 cli: $(OUT)/ariactl
-test: build/recovery $(OUT)/ariactl $(OUT)/core-tests $(OUT)/component-tests
-	build/recovery
+test: $(OUT)/recovery $(OUT)/ariactl $(OUT)/core-tests $(OUT)/component-tests $(OUT)/editor-tests
+	$(OUT)/recovery
 	$(OUT)/core-tests
 	$(OUT)/component-tests
+	$(OUT)/editor-tests
 	python3 tests/commands.py $(OUT)/ariactl
 windows: $(WIN)/Aria.exe $(WIN)/ariactl.exe $(WIN)/Diagnostics/AriaCheck.exe
 	mkdir -p $(WIN)/assets $(WIN)/themes $(WIN)/docs $(WIN)/third_party/runtime $(WIN)/third_party/json11
@@ -38,6 +39,8 @@ $(OUT)/winobj/%.o: %.cpp
 	@mkdir -p $(@D)
 	$(WINCXX) $(FLAGS) $(WFLAGS) -c $< -o $@
 $(OUT)/ariactl: $(call linux,$(SOURCES) src/cli.cpp)
+	$(CXX) $(LDFLAGS) $^ -o $@
+$(OUT)/editor-tests: $(call linux,$(SOURCES) $(LOGIC) tests/editor.cpp)
 	$(CXX) $(LDFLAGS) $^ -o $@
 $(OUT)/component-tests: $(call linux,$(SOURCES) $(LOGIC) tests/components.cpp)
 	$(CXX) $(LDFLAGS) $^ -o $@
@@ -81,5 +84,5 @@ $(OUT)/weather-probe: $(call linux,$(SOURCES) src/core/weather.cpp tools/weather
 	$(CXX) $(LDFLAGS) $^ -o $@
 weather-live: $(OUT)/weather-probe
 	python3 tools/weather_live.py $(OUT)/weather-probe
-build/recovery: $(call linux,$(SOURCES) tests/recovery.cpp)
+$(OUT)/recovery: $(call linux,$(SOURCES) tests/recovery.cpp)
 	$(CXX) $(LDFLAGS) $^ -o $@

@@ -15,6 +15,11 @@ ariactl [--data-dir PATH] add --title TEXT [--day YYYY-MM-DD] [--at HH:MM]
 ariactl [--data-dir PATH] edit ID --rev N [--title TEXT] [--day YYYY-MM-DD] [--at HH:MM|none] [--done true|false]
 ariactl [--data-dir PATH] delete ID --rev N
 ariactl [--data-dir PATH] focus start|stop|status|history
+ariactl [--data-dir PATH] layout show
+ariactl [--data-dir PATH] layout export --file NEW.json
+ariactl [--data-dir PATH] layout apply|import --file PRESET.json --rev N
+ariactl [--data-dir PATH] layout set COMPONENT --rev N [--box X,Y,W,H] [--preset academy|magic|clay|silver|inherit] [--slot KEY=VALUE]
+ariactl [--data-dir PATH] layout set global --rev N [--preset academy|magic|clay|silver] [--slot KEY=VALUE]
 ```
 
 - Dates are floating local calendar days from 1971-01-01 through 2999-12-31. A new task defaults to today. Without `--day`, list returns all days, in day and time order with pool items at the end of each day.
@@ -23,6 +28,10 @@ ariactl [--data-dir PATH] focus start|stop|status|history
 - A task ID is an opaque string of 32 lowercase hexadecimal digits. It survives edits and moves. A task revision starts at 1. A real change increments it once. A no-op keeps both the task revision and plan serial.
 - `edit` requires at least one field. Omitted fields are preserved. `--done true` completes a task in place. Deleting a task permanently removes its reminder. The CLI does not prompt.
 - Focus history is ordered by insertion. Epoch timestamps and durations are integer seconds. An active interval is described by `since` and `elapsed`. Stop returns a session with `id`, `start`, `end` and `seconds`.
+
+## Layout commands
+
+Layout responses contain `api`, `ok`, a profile-local `revision` starting at 0 and the complete `layout`. An assistant should read `layout show`, patch only the requested fields, and pass that revision on the write. An unchanged write preserves the revision. On exit 3, inspect the latest layout before deciding what still applies. Use `layout export` with a new JSON path to obtain a standalone preset. See the [editor guide](component-editor.md) for supported slots, examples and legacy imports.
 
 ## Synthetic example
 
@@ -76,13 +85,13 @@ On PowerShell versions that decode piped output using a legacy code page, set `[
 
 ## Responses and conflicts
 
-Success includes `api`, `ok` and the plan-wide `serial`. The payload key is `tasks`, `task`, `deleted`, `sessions` or `session` as appropriate. Every focus operation also reports `active`, `since` and `elapsed`. Reminder bookkeeping can advance the serial without invalidating a task revision. There is no conditional write on the entire serial.
+Successful task and focus commands include `api`, `ok` and the plan-wide `serial`. The payload key is `tasks`, `task`, `deleted`, `sessions` or `session` as appropriate. Every focus operation also reports `active`, `since` and `elapsed`. Reminder bookkeeping can advance the serial without invalidating a task revision. There is no conditional write on the entire serial.
 
 | Exit | Meaning | What to do |
 | --- | --- | --- |
 | 0 | Success | Use the returned revision on the next edit. |
 | 2 | Invalid request | Correct the arguments, title, day or time. |
-| 3 | Stale revision or conflicting focus state | Fetch the current record or focus status. Compare the changed fields with the user's intent before issuing a new command. |
+| 3 | Stale revision or conflicting focus state | Fetch the current record, layout or focus status. Compare the changed fields with the user's intent before issuing a new command. |
 | 4 | Missing task | Refresh the list. Do not recreate it without a reason. |
 | 5 | Storage, plan-format or lock failure | Keep the original file. Retry a busy lock after a short delay. Back up a damaged profile before repair. |
 | 6 | Local dependency unavailable | Check the OS error and retry when available. |

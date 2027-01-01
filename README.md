@@ -27,6 +27,7 @@ This is a cross-built preview. Native desktop behavior still needs a Windows run
 | See a busy day | Page numbers appear when more than seven timed tasks or four pool tasks need room. Use the page button or wheel over that area. |
 | Focus on your own terms | Click Focus to start. Click the elapsed time to stop. The clock button beside it opens saved sessions. The timer counts elapsed wall time, including sleep and time away from the app. |
 | Choose a look | Open the three-dot menu, then Theme. Use Mix components for individual changes. Click the academy companion to change it. |
+| Rearrange the widget | Press F2 or choose Edit layout. Drag a component or one of its eight handles. Right-click for appearance and alignment. Choose Done to resume scheduling. See the [editor guide](docs/component-editor.md). |
 | Turn on weather | Click Set weather. Enter a city or explicitly allow a one-time Windows location reading. The weather menu shows the matched location and timestamps. |
 | Quit | Use the main menu or right-click the tray icon and choose Quit Aria. Closing stops live reminders. Tucking keeps them active. |
 
@@ -36,7 +37,7 @@ With Aria focused, use Tab or Shift+Tab to reach a control, Enter or Space to us
 
 ## For people and local assistants
 
-The widget and `ariactl.exe` share a local plan. A file-change notification refreshes the running widget after an accepted command. Both programs default to `%LOCALAPPDATA%\Aria`. Use the same explicit `--data-dir PATH` on both for a separate profile.
+The widget and `ariactl.exe` share a local plan and a separately revisioned layout. Use `ariactl layout show` to inspect the complete layout and `layout set` to patch a single component. A file-change notification refreshes the running widget after an accepted command. Both programs default to `%LOCALAPPDATA%\Aria`. Use the same explicit `--data-dir PATH` on both for a separate profile.
 
 Try a disposable profile in PowerShell from the extracted folder.
 

@@ -53,16 +53,22 @@ void header(Scene& g, const Layout& l, const View& v, const Tokens& t, Component
         button(g, r, v.theme, t, primary, v.hover.kind == a, v.pressed.kind == a);
         return r;
     };
-    if (id == Component::controls) {
+    if (id == Component::pin) {
         auto pin = btn(Action::pin, v.pinned);
         auto x = pin.midX(), y = pin.midY();
         auto ink = v.pinned ? t.contrast : t.cardInk;
         g.fill({x - 4, y - 7, 8, 8}, ink, 2);
         g.fill({x - 6, y, 12, 2}, ink, 1);
         g.segment({x, y + 1}, {x, y + 8}, ink, 1.6f);
+        return;
+    }
+    if (id == Component::menu) {
         auto menu = btn(Action::menu, false);
         for (int i = -1; i <= 1; ++i)
             g.circle({menu.midX() + i * 6, menu.midY()}, 1.8f, t.cardInk);
+        return;
+    }
+    if (id == Component::tuck) {
         auto tuck = btn(Action::tuck, false);
         tuck.x -= 2;
         arrow(g, tuck, t.cardInk, true);
@@ -96,17 +102,21 @@ void header(Scene& g, const Layout& l, const View& v, const Tokens& t, Component
     if (id == Component::companion) {
         if (!v.companion.empty()) {
             auto r = l.region(Action::companion);
-            if (!v.customCompanion && !v.reduced && v.effect.id == "companion")
+            if (!v.customCompanion && !v.reduced && v.theme[Slot::motion] != Style::silver &&
+                v.effect.id == "companion")
                 r.y -= std::sin(v.effect.progress * 3.14159f) * 7;
             g.image({r.x, r.y, r.w, r.w}, v.companion, true);
         }
         return;
     }
-    if (id == Component::count && !v.alert.empty()) {
+    if (id == Component::notice) {
         auto a = l.region(Action::alert);
+        if (a.w == 0)
+            a = {12, 101, 360, 43};
         button(g, a, v.theme, t, true, v.hover.kind == Action::alert, false);
         star(g, {a.x + 19, a.midY()}, t.contrast, 5);
-        g.text({a.x + 35, a.y, a.w - 54, a.h}, v.alert, 15, t.contrast, true);
+        g.text({a.x + 35, a.y, a.w - 54, a.h}, v.alert.empty() ? tr("Reminder preview") : v.alert, 15,
+               t.contrast, true);
     } else if (id == Component::focus && v.alert.empty()) {
         auto f = btn(Action::focus, true);
         float x = f.x + 19, y = f.midY();
@@ -117,6 +127,7 @@ void header(Scene& g, const Layout& l, const View& v, const Tokens& t, Component
                 g.fill({x - 4 + 2 * i, y - 5 + i, 2, 11.f - 2 * i}, t.contrast);
         g.text({f.x + 29, f.y, f.w - 38, f.h}, v.focus ? v.elapsed : tr("Focus"), 15, t.contrast, true,
                Align::center, v.focus ? Font::mono : t.title);
+    } else if (id == Component::history && v.alert.empty()) {
         auto h = btn(Action::history, false);
         Point p{h.midX(), h.midY()};
         g.circle(p, 7.5f, t.cardInk, 1.65f);
@@ -125,14 +136,18 @@ void header(Scene& g, const Layout& l, const View& v, const Tokens& t, Component
     }
 }
 void navigation(Scene& g, const Layout& l, const View& v, const Tokens& t, Component id) {
-    if (id == Component::navigation) {
-        for (auto a : {Action::previous, Action::day, Action::next, Action::timedPage}) {
-            auto r = l.region(a);
-            if (r.w && v.hover.kind == a)
-                g.fill(r, blend(t.paper, t.pin, .14f), 8);
-        }
-        arrow(g, l.region(Action::previous), t.ink, false);
-        arrow(g, l.region(Action::next), t.ink, true);
+    auto hovered = [&](Action action) {
+        auto box = l.region(action);
+        if (v.hover.kind == action)
+            g.fill(box, blend(t.paper, t.pin, .14f), 8);
+        return box;
+    };
+    if (id == Component::previous || id == Component::next) {
+        bool next = id == Component::next;
+        arrow(g, hovered(next ? Action::next : Action::previous), t.ink, next);
+        return;
+    }
+    if (id == Component::date) {
         std::string day = weekDate(v.day);
         if (v.showYear)
             day = day.substr(5) + ", " + v.day.substr(0, 4);
@@ -140,36 +155,36 @@ void navigation(Scene& g, const Layout& l, const View& v, const Tokens& t, Compo
             day = v.showYear ? v.day
                              : std::to_string(std::stoi(v.day.substr(5, 2))) + tr("month") +
                                    std::to_string(std::stoi(v.day.substr(8))) + tr("day");
-        g.text(l.region(Action::day), day, 16.5f, t.ink, true, Align::center, t.title);
+        g.text(hovered(Action::day), day, 16.5f, t.ink, true, Align::center, t.title);
         if (v.today)
             g.fill({92, 199, 32, 2}, t.pin, 1);
+        return;
+    }
+    if (id == Component::add) {
         auto add = l.region(Action::add);
         button(g, add, v.theme, t, true, v.hover.kind == Action::add, v.pressed.kind == Action::add);
         g.segment({add.x + 14, add.midY()}, {add.x + 24, add.midY()}, t.contrast, 2);
         g.segment({add.x + 19, add.midY() - 5}, {add.x + 19, add.midY() + 5}, t.contrast, 2);
         g.text({add.x + 28, add.y, add.w - 35, add.h}, tr("Task"), 15, t.contrast, true, Align::center,
                t.title);
-    }
-    auto page = [&](Action a, int current, int count) {
-        if (count <= 1)
-            return;
-        auto r = l.region(a);
-        g.text(r, std::to_string(current + 1) + "/" + std::to_string(count) + " >", 13, t.ink, true,
-               Align::center);
-    };
-    if (id == Component::navigation) {
-        page(Action::timedPage, l.timedPage, l.timedPages());
         return;
     }
-    if (l.poolPages() > 1 && v.hover.kind == Action::poolPage)
-        g.fill(l.region(Action::poolPage), blend(t.paper, t.pin, .14f), 8);
+    if (id == Component::timedPage || id == Component::poolPage) {
+        bool timed = id == Component::timedPage;
+        int current = timed ? l.timedPage : l.poolPage;
+        int count = timed ? l.timedPages() : l.poolPages();
+        auto b = hovered(timed ? Action::timedPage : Action::poolPage);
+        if (b.w == 0)
+            b = timed ? Box{210, 166, 62, 32} : Box{297, poolTop + 4, 71, 28};
+        g.text(b, std::to_string(current + 1) + "/" + std::to_string(std::max(1, count)) + " >", 13, t.ink,
+               true, Align::center);
+        return;
+    }
     g.fill({17, poolTop, 350, 1}, t.line);
     const auto poolLabel = v.theme[Slot::tasks] == Style::silver ? "Case pool" : "Task pool";
     g.text({17, poolTop + 3, 154, 28}, tr(poolLabel) + "  " + std::to_string(l.poolCount), 15, t.ink, true,
            Align::left, t.title);
-    if (l.poolPages() > 1)
-        page(Action::poolPage, l.poolPage, l.poolPages());
-    else if (l.poolCount)
+    if (l.poolPages() <= 1 && l.poolCount && !(v.editing && v.selected == Component::poolPage))
         g.text({168, poolTop + 4, 199, 27}, tr("Drag to the line"), 13, t.muted, false, Align::right);
     if (!l.poolCount) {
         g.text({18, 590, 345, 56}, tr("New tasks land here"), 14, t.muted, false, Align::center, t.title);
@@ -225,6 +240,61 @@ Tokens colors(const Theme& theme, const std::optional<Contrast>& high) {
     const auto& [paper, ink, selected, active] = *high;
     return {paper, paper, ink, ink, ink, paper, ink, selected, active, ink, ink, ink, paper, Font::normal};
 }
+void drawEditor(Scene& g, const Layout& layout, const View& v, const Tokens& t) {
+    const auto active = v.contrast ? t.accent : t.gold;
+    const auto frame = v.contrast ? t.ink : blend(t.line, t.ink, .36f);
+    for (int i = 0; i < componentCount; ++i) {
+        auto id = static_cast<Component>(i);
+        if (v.selected == id || !layout.shown(id))
+            continue;
+        auto b = layout.components[id].box;
+        g.frame({b.x, b.y, b.w, b.h}, frame, 3);
+    }
+    if (v.guides.x)
+        g.segment({*v.guides.x, 0}, {*v.guides.x, height}, t.pin, 1.5f);
+    if (v.guides.y)
+        g.segment({0, *v.guides.y}, {width, *v.guides.y}, t.pin, 1.5f);
+    std::string hint = tr("Drag to move. Right-click to style.");
+    if (v.selected) {
+        auto id = *v.selected;
+        auto b = layout.components[id].box;
+        Box bounds{b.x, b.y, b.w, b.h};
+        g.frame(bounds.inset(1), t.ink, 3, 3);
+        g.frame(bounds.inset(1), active, 3, 1.8f);
+        for (auto handle : handles) {
+            auto r = handleBox(b, handle);
+            g.fill(r, active, 1.5f);
+            g.frame(r, t.ink, 1.5f);
+        }
+        auto number = [](float v) { return std::to_string(int(std::round(v))); };
+        hint = tr(componentTitle(id)) + "    " + number(b.x) + ", " + number(b.y) + "    " + number(b.w) +
+               " x " + number(b.h) + "    " +
+               (layout.components[id].visualOverride() ? tr("Local style") : tr("Global style"));
+    }
+    auto bar = toolbar(v.toolbarTop);
+    g.fill(bar, t.paper, 9);
+    g.frame(bar, t.edge, 9, 1.5f);
+    g.text({14, bar.y + 1, 315, 22}, hint, 12, t.ink, true);
+    auto flip = toolBox(Tool::flip, v.toolbarTop);
+    float dy = v.toolbarTop ? 3.f : -3.f;
+    g.segment({flip.midX() - 5, flip.midY() - dy}, {flip.midX(), flip.midY() + dy}, t.ink, 1.8f);
+    g.segment({flip.midX(), flip.midY() + dy}, {flip.midX() + 5, flip.midY() - dy}, t.ink, 1.8f);
+    auto tool = [&](Tool action, const char* name, bool enabled, bool selected) {
+        auto r = toolBox(action, v.toolbarTop);
+        g.fill(r, selected ? t.accent : t.card, 6);
+        g.frame(r, selected ? t.accent : t.line, 6);
+        g.text(r, tr(name), 13,
+               selected  ? t.contrast
+               : enabled ? t.cardInk
+                         : blend(t.cardInk, t.card, .48f),
+               true, Align::center);
+    };
+    tool(Tool::undo, "Undo", v.canUndo, false);
+    tool(Tool::redo, "Redo", v.canRedo, false);
+    tool(Tool::snap, "Snap", true, v.snapping);
+    tool(Tool::menu, "Layout", true, false);
+    tool(Tool::done, "Done", true, true);
+}
 } // namespace
 
 Scene render(const Layout& l, const View& source) {
@@ -240,30 +310,50 @@ Scene render(const Layout& l, const View& source) {
     g.items.reserve(380);
     auto t = colors(v.theme, v.contrast);
     drawBackdrop(g, v, t);
-    auto component = [&](Component id, auto draw) {
+    auto component = [&](Component id, auto draw, bool overlay = false) {
+        bool placeholder = !l.shown(id);
+        if (placeholder && (!v.editing || v.selected != id))
+            return;
+        const auto& setting = l.components[id];
+        bool visual = !v.contrast && setting.visualOverride();
         std::optional<View> overrideView;
-        if (!v.contrast && l.components[id].preset) {
+        if (visual || (!v.contrast && setting.slots[int(Slot::motion)])) {
             overrideView = v;
-            overrideView->theme = preset(static_cast<Style>(*l.components[id].preset));
+            for (int i = 0; i < slotCount; ++i) {
+                auto slot = static_cast<Slot>(i);
+                overrideView->theme.set(slot, setting.resolve(slot, v.theme));
+            }
         }
         const auto& local = overrideView ? *overrideView : v;
         auto start = g.items.size();
-        auto a = defaultGeometry(id), b = l.components[id].box;
-        auto localTokens = colors(local.theme, local.contrast);
-        bool moved = a.x != b.x || a.y != b.y || a.w != b.w || a.h != b.h;
-        // A module may move away from the original header/background; create its own readable surface.
-        if ((moved || overrideView) && id != Component::companion) {
+        auto a = defaultGeometry(id), b = setting.box;
+        auto localTokens = visual ? colors(local.theme, local.contrast) : t;
+        bool moved = !(a == b);
+        // A drag preview is painted on the existing scene. Painting a second backing plate
+        // here would erase all neighboring tasks in a moved or locally styled timeline.
+        bool panel = id == Component::clock || id == Component::timeline || id == Component::pool ||
+                     id == Component::date || id == Component::previous || id == Component::next ||
+                     id == Component::timedPage || id == Component::poolPage;
+        if (!overlay &&
+            (placeholder || ((moved || visual) && panel) || (visual && id == Component::companion))) {
             auto bg = localTokens.paper;
             if (!v.contrast && id == Component::clock) {
                 auto style = local.theme[Slot::backdrop];
-                bg = style == Style::academy ? 0x25566b : style == Style::magic ? 0x402944 :
-                     style == Style::silver ? 0x253649 : 0xffded3;
+                bg = style == Style::academy  ? 0x25566b
+                     : style == Style::magic  ? 0x402944
+                     : style == Style::silver ? 0x253649
+                                              : 0xffded3;
             }
-            g.fill({a.x,a.y,a.w,a.h}, bg, 6);
-            g.frame({a.x,a.y,a.w,a.h}, localTokens.line, 6);
+            g.fill({a.x, a.y, a.w, a.h}, bg, 6);
+            g.frame({a.x, a.y, a.w, a.h}, localTokens.line, 6);
         }
-        draw(local, localTokens);
-        if (a.x == b.x && a.y == b.y && a.w == b.w && a.h == b.h) return;
+        if (placeholder && id != Component::notice && id != Component::timedPage &&
+            id != Component::poolPage)
+            g.text({a.x, a.y, a.w, a.h}, tr(componentTitle(id)), 12, localTokens.ink, true, Align::center);
+        else
+            draw(local, localTokens);
+        if (!moved)
+            return;
         float scale = std::min(b.w / a.w, b.h / a.h);
         for (size_t i = start; i < g.items.size(); ++i) {
             auto& p = g.items[i];
@@ -273,19 +363,24 @@ Scene render(const Layout& l, const View& source) {
             p.size *= scale;
         }
     };
-    for (auto id : {Component::clock, Component::weather, Component::focus, Component::controls, Component::companion})
-        component(id, [&](const View& v, const Tokens& t) { header(g, l, v, t, id); });
-    component(Component::navigation, [&](const View& v, const Tokens& t) {
-        navigation(g, l, v, t, Component::navigation);
-    });
+    for (int i = 0; i < int(Component::timeline); ++i) {
+        auto id = static_cast<Component>(i);
+        component(id, [&](const View& v, const Tokens& t) {
+            if (id < Component::previous)
+                header(g, l, v, t, id);
+            else
+                navigation(g, l, v, t, id);
+        });
+    }
     component(Component::timeline, [&](const View& v, const Tokens& t) {
         std::vector<float> neighbors;
         bool zoom = v.drag && v.drag->target() == Target::timeline && v.drag->anchorY >= 0;
         if (!zoom)
             drawTrack(g, l, v, t);
         for (auto& row : l.rows) {
-            if (!row.task.minute) continue;
-            if (!zoom || !row.task.minute) {
+            if (!row.task.minute)
+                continue;
+            if (!zoom) {
                 drawTask(g, row, v, t);
                 continue;
             }
@@ -321,34 +416,28 @@ Scene render(const Layout& l, const View& source) {
     });
     component(Component::pool, [&](const View& v, const Tokens& t) {
         navigation(g, l, v, t, Component::pool);
-        for (auto& row : l.rows) if (!row.task.minute) drawTask(g, row, v, t);
+        for (auto& row : l.rows)
+            if (!row.task.minute)
+                drawTask(g, row, v, t);
     });
+    component(Component::poolPage,
+              [&](const View& v, const Tokens& t) { navigation(g, l, v, t, Component::poolPage); });
     if (v.drag && v.drag->target() != Target::outside) {
         auto id = v.drag->target() == Target::pool ? Component::pool : Component::timeline;
-        component(id, [&](const View& v, const Tokens& t) { dragPreview(g, v, t); });
+        component(id, [&](const View& v, const Tokens& t) { dragPreview(g, v, t); }, true);
     }
     if (v.keyboard.kind != Action::none && !v.drag && !v.editing) {
         auto area = l.physicalArea(v.keyboard);
         g.frame(area.inset(-2), t.ink, 5, 2);
         g.frame(area.inset(-3), t.paper, 6, 1);
     }
-    header(g, l, v, t, Component::count);
-    if (v.editing) {
-        for (int i = 0; i < componentCount; ++i) {
-            auto id = static_cast<Component>(i);
-            auto b = l.components[id].box;
-            bool active = v.selected == id;
-            g.frame({b.x,b.y,b.w,b.h}, active ? 0xf0b64f : 0x58a6c0, 3, active ? 2.5f : 1.f);
-            if (active) {
-                g.fill({b.x+b.w-9,b.y+b.h-9,9,9},0xf0b64f,2);
-                g.text({b.x+2,b.y+1,std::min(90.f,b.w-4),16}, tr(componentName(id)), 11, t.ink, true);
-            }
-        }
-        g.fill(editorUndo, t.edge, 6);
-        g.text(editorUndo, tr("Undo"), 13, t.paper, true, Align::center);
-        g.fill(editorDone, t.accent, 6);
-        g.text(editorDone, tr("Done"), 13, t.contrast, true, Align::center);
-    }
+    // A real reminder must remain above the editor for the native visibility check.
+    if (v.editing && !v.alert.empty())
+        drawEditor(g, l, v, t);
+    component(Component::notice,
+              [&](const View& v, const Tokens& t) { header(g, l, v, t, Component::notice); });
+    if (v.editing && v.alert.empty())
+        drawEditor(g, l, v, t);
     g.frame({.5f, .5f, width - 1, height - 1}, t.edge, 0, 1);
     return g;
 }

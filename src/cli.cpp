@@ -21,7 +21,11 @@ ariactl [--data-dir PATH] COMMAND
   delete ID --rev N
   focus start|stop|status|history
   layout show
-  layout apply --file PATH --rev N
+  layout export --file PATH.json
+  layout import|apply --file PATH --rev N
+  layout set COMPONENT --rev N [--box X,Y,W,H] [--preset PRESET|inherit] [--slot KEY=VALUE]
+  layout set global --rev N [--preset PRESET] [--slot KEY=VALUE]
+  PRESET is academy, magic, clay or silver. A local slot also accepts inherit.
 
 Times are local, in five-minute increments. New tasks default to today's pool.
 Success and errors are UTF-8 JSON. See docs/commands.md for exit codes.
@@ -48,11 +52,12 @@ class Options {
         require(s.has_value(), "Missing " + key);
         return *s;
     }
-    int rev() const {
+    int rev(bool allowZero = false) const {
         auto s = get("--rev");
         int n = 0;
         auto r = std::from_chars(s.data(), s.data() + s.size(), n);
-        require(r.ec == std::errc{} && r.ptr == s.data() + s.size() && n > 0, "Expected a positive --rev");
+        require(r.ec == std::errc{} && r.ptr == s.data() + s.size() && n >= (allowZero ? 0 : 1),
+                allowZero ? "Expected a nonnegative --rev" : "Expected a positive --rev");
         return n;
     }
 };
@@ -62,21 +67,63 @@ Json execute(const Args& args, const Store& store) {
     Object result{{"ok", true}, {"api", 1}};
     Plan p;
     if (cmd == "layout") {
-        require(args.size() >= 2, "Use layout show or apply");
+        require(args.size() >= 2, "Use layout show, export, apply, import or set");
         LayoutSnapshot value;
         if (args[1] == "show") {
             require(args.size() == 2, "Unexpected argument");
             value = store.readLayout();
-        } else if (args[1] == "apply") {
+        } else if (args[1] == "export") {
+            Options flags(args, 2, {"--file"});
+            value = store.exportLayout(fs::u8path(flags.get("--file")));
+        } else if (args[1] == "apply" || args[1] == "import") {
             Options flags(args, 2, {"--file", "--rev"});
-            auto revisionText = flags.get("--rev");
-            int revision = -1;
-            auto parsed = std::from_chars(revisionText.data(), revisionText.data() + revisionText.size(), revision);
-            require(parsed.ec == std::errc{} && parsed.ptr == revisionText.data() + revisionText.size() && revision >= 0,
-                    "Expected a nonnegative --rev");
-            auto config = Components::decode(readJson(readText(fs::u8path(flags.get("--file")), 32768)));
-            value = store.updateLayout(revision, config);
-        } else throw Failure(Error::invalid, "Unknown layout operation");
+            int revision = flags.rev(true);
+            auto previous = store.readLayout();
+            auto config = readPreset(fs::u8path(flags.get("--file")), previous.components.global);
+            value = store.updateLayout(revision, config, &previous.components);
+        } else if (args[1] == "set") {
+            require(args.size() >= 3, "Expected a component name");
+            bool global = args[2] == "global";
+            auto id = global ? Component::count : componentByName(args[2]);
+            Options flags(args, 3, {"--rev", "--box", "--preset", "--slot"});
+            require(flags.find("--box") || flags.find("--preset") || flags.find("--slot"),
+                    "Supply a box, a preset or a slot");
+            auto previous = store.readLayout();
+            auto config = previous.components;
+            if (auto box = flags.find("--box")) {
+                require(!global, "Only components have a box");
+                std::string error;
+                auto parsed = Json::parse("[" + *box + "]", error);
+                require(error.empty(), "Expected X,Y,W,H");
+                config.place(id, componentBox(id, parsed));
+            }
+            if (auto name = flags.find("--preset")) {
+                if (global)
+                    config.global = preset(presetByName(*name));
+                else if (*name == "inherit")
+                    config.style(id, {});
+                else
+                    config.style(id, int(presetByName(*name)));
+            }
+            if (auto change = flags.find("--slot")) {
+                auto separator = change->find('=');
+                require(separator != std::string::npos, "Expected KEY=VALUE");
+                auto slot = slotByName(change->substr(0, separator));
+                auto name = change->substr(separator + 1);
+                if (global) {
+                    auto style = variantByName(slot, name);
+                    if (config.global[slot] != style) {
+                        config.global.set(slot, style);
+                        config.global.name = "Custom";
+                    }
+                } else if (name == "inherit")
+                    config.overrideSlot(id, slot, {});
+                else
+                    config.overrideSlot(id, slot, variantByName(slot, name));
+            }
+            value = store.updateLayout(flags.rev(true), config, &previous.components);
+        } else
+            throw Failure(Error::invalid, "Unknown layout operation");
         result["revision"] = value.revision;
         result["layout"] = value.components.json();
         return result;

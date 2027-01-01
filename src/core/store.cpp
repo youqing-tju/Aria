@@ -121,7 +121,7 @@ std::string readText(const fs::path& path, size_t maxBytes) {
     io(bool(in.read(data.data(), size)), "Incomplete file read");
     return data;
 }
-void saveText(const fs::path& path, const std::string& data) {
+void saveText(const fs::path& path, const std::string& data, bool replace) {
     io(data.size() <= limit, "Local file exceeds the safety limit");
     auto temp = path;
     temp += "." + makeId() + ".tmp";
@@ -135,7 +135,8 @@ void saveText(const fs::path& path, const std::string& data) {
               count == data.size() && FlushFileBuffers(file);
     ok = CloseHandle(file) && ok;
     if (ok)
-        ok = MoveFileExW(temp.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);
+        ok = MoveFileExW(temp.c_str(), path.c_str(),
+                         (replace ? MOVEFILE_REPLACE_EXISTING : 0) | MOVEFILE_WRITE_THROUGH);
     if (!ok)
         DeleteFileW(temp.c_str());
 #else
@@ -153,10 +154,10 @@ void saveText(const fs::path& path, const std::string& data) {
     bool ok = sent == data.size() && fsync(fd) == 0;
     ok = close(fd) == 0 && ok;
     if (ok)
-        ok = rename(temp.c_str(), path.c_str()) == 0;
-    if (!ok)
+        ok = replace ? rename(temp.c_str(), path.c_str()) == 0 : link(temp.c_str(), path.c_str()) == 0;
+    if (!ok || !replace)
         unlink(temp.c_str());
-    else {
+    if (ok) {
         int parent = open(path.parent_path().c_str(), O_DIRECTORY | O_RDONLY | O_CLOEXEC);
         if (parent >= 0) {
             fsync(parent);
@@ -207,10 +208,29 @@ LayoutSnapshot Store::loadLayout() const {
     std::error_code ec;
     const bool exists = fs::exists(path, ec);
     io(!ec, "Cannot inspect component layout");
-    if (!exists) return {};
+    // Older profiles kept the global theme in preferences. Once migrated, the entire
+    // layout and theme are one revisioned document, independent of the task store.
+    auto legacyTheme = [&] {
+        try {
+            auto prefs = root / "preferences.json";
+            if (fs::exists(prefs))
+                return decodeTheme(readJson(readText(prefs, 32768))["theme"]);
+        } catch (const Failure&) {
+            // The desktop handles unreadable preferences separately.
+        }
+        return Theme{};
+    };
+    if (!exists) {
+        LayoutSnapshot initial;
+        initial.components.global = legacyTheme();
+        return initial;
+    }
     try {
         auto j = readJson(readText(path, 32768));
-        return {int(integer(j["revision"], 2147483646)), Components::decode(j["layout"])};
+        require(j.object_items().size() == 2, "Invalid layout snapshot");
+        auto& layout = j["layout"];
+        auto global = layout["format"] == Json(1) ? legacyTheme() : Theme{};
+        return {int(integer(j["revision"], 2147483646)), Components::decode(layout, global)};
     } catch (const Failure& e) {
         throw Failure(Error::storage, std::string("Layout left untouched. ") + e.what());
     }
@@ -219,15 +239,47 @@ LayoutSnapshot Store::readLayout() const {
     Guard lock(root / "layout.lock");
     return loadLayout();
 }
-LayoutSnapshot Store::updateLayout(int revision, const Components& components) const {
+LayoutSnapshot Store::updateLayout(int revision, const Components& components,
+                                   const Components* expected) const {
     Guard lock(root / "layout.lock");
     auto current = loadLayout();
-    require(revision == current.revision, "The layout changed. Read it again before editing.", Error::conflict);
-    if (current.components.json() == components.json()) return current;
+    require(revision == current.revision && (!expected || *expected == current.components),
+            "The layout changed. Read it again before editing.", Error::conflict);
+    if (current.components == components)
+        return current;
     require(current.revision < 2147483646, "Layout revision limit", Error::storage);
     current.components = Components::decode(components.json());
     ++current.revision;
-    saveText(root / "layout.json", Json(Object{{"revision",current.revision},{"layout", current.components.json()}}).dump() + "\n");
+    saveText(root / "layout.json",
+             Json(Object{{"revision", current.revision}, {"layout", current.components.json()}}).dump() +
+                 "\n");
     return current;
+}
+LayoutSnapshot Store::exportLayout(const fs::path& path, bool replace) const {
+    require(!path.empty() && !path.filename().empty(), "Expected an export file");
+    std::error_code ec;
+    auto parent = path.has_parent_path() ? path.parent_path() : fs::current_path();
+    bool inProfile = fs::equivalent(parent, root, ec);
+    io(!ec, "Cannot open the export folder");
+    auto name = path.filename().u8string();
+    for (char& c : name)
+        if (c >= 'A' && c <= 'Z')
+            c += 'a' - 'A';
+    require(name.size() > 5 && name.compare(name.size() - 5, 5, ".json") == 0,
+            "Choose a JSON file for the layout preset");
+    require(!inProfile || (name != "layout.json" && name != "plan.json" && name != "preferences.json" &&
+                           name != "theme.json"),
+            "Choose a preset outside the live profile files");
+    // Never operate on an alias to a live snapshot, even from another directory.
+    if (fs::exists(path)) {
+        require(replace && fs::is_regular_file(path) && !fs::is_symlink(path), "Choose a new preset file");
+        for (const auto* leaf :
+             {"plan.json", "preferences.json", "layout.json", "layout.lock", "plan.lock", "theme.json"})
+            require(!fs::exists(root / leaf) || !fs::equivalent(path, root / leaf),
+                    "Choose a separate preset file");
+    }
+    auto snapshot = readLayout();
+    saveText(path, snapshot.components.json().dump() + "\n", replace);
+    return snapshot;
 }
 } // namespace aria

@@ -250,18 +250,31 @@ LRESULT Desktop::messageProc(UINT msg, WPARAM wp, LPARAM lp) {
             return 0;
         const bool takeFocus = (wp & 0x10000u) != 0;
         const int index = int(LOWORD(wp)) - 1;
-        if (index < 0 || index >= (tucked() ? 1 : int(layout.hits.size())))
+        if (index < 0 || index >= accessibleCount())
             return 0;
         if (takeFocus) {
             if (GetForegroundWindow() != window)
                 return 0;
             SetFocus(window);
+            if (editor.active() && !tucked()) {
+                if (index < componentCount) {
+                    selectComponent(static_cast<Component>(index));
+                    return 0;
+                }
+                editor.selected.reset();
+            }
             keyboardIndex = index;
             NotifyWinEvent(EVENT_OBJECT_FOCUS, window, OBJID_CLIENT, index + 1);
             repaint();
         } else if (tucked())
             reveal();
-        else {
+        else if (editor.active()) {
+            if (index < componentCount) {
+                selectComponent(static_cast<Component>(index));
+                inspectComponent();
+            } else
+                editorTool(static_cast<ui::Tool>(index - componentCount));
+        } else {
             const auto selected = layout.hits[index];
             activate(selected);
         }
@@ -273,12 +286,13 @@ LRESULT Desktop::messageProc(UINT msg, WPARAM wp, LPARAM lp) {
     case WM_ERASEBKGND:
         return 1;
     case WM_NCHITTEST: {
-        if (tucked() || editingLayout || drag || GetCapture() == window)
+        if (tucked() || editor.active() || drag || GetCapture() == window)
             return HTCLIENT;
         POINT client{GET_X_LPARAM(lp), GET_Y_LPARAM(lp)};
         ScreenToClient(window, &client);
         auto p = point(MAKELPARAM(client.x, client.y));
-        if (p.y < ui::banner && layout.hit(p).kind == ui::Action::none)
+        if (layout.hit(p).kind == ui::Action::none &&
+            (p.y < ui::banner || layout.componentAt(p) == Component::clock))
             return registered ? HTCLIENT : HTCAPTION;
         return HTCLIENT;
     }
@@ -293,6 +307,7 @@ LRESULT Desktop::messageProc(UINT msg, WPARAM wp, LPARAM lp) {
         return 0;
     case WM_EXITSIZEMOVE:
         dragWindow = false;
+        resumeLayoutReload();
         savePosition(true);
         PostMessageW(window, foregroundMessage, 0, 0);
         return 0;
@@ -355,7 +370,7 @@ LRESULT Desktop::messageProc(UINT msg, WPARAM wp, LPARAM lp) {
         repaint();
         return 0;
     case WM_CAPTURECHANGED:
-        if (editingGrab || press.kind != ui::Action::none || drag)
+        if (editor.grabbed() || press.kind != ui::Action::none || drag)
             cancelGrab();
         return 0;
     case WM_CANCELMODE:
@@ -376,6 +391,8 @@ LRESULT Desktop::messageProc(UINT msg, WPARAM wp, LPARAM lp) {
             key(wp);
         return 0;
     case WM_KILLFOCUS:
+        if (editor.grabbed())
+            cancelGrab();
         keyboardIndex = -1;
         repaint();
         break;
@@ -385,10 +402,18 @@ LRESULT Desktop::messageProc(UINT msg, WPARAM wp, LPARAM lp) {
             GetCursorPos(&screen);
         auto c = screen;
         ScreenToClient(window, &c);
-        if (editingLayout) {
-            selectedComponent = ui::componentAt(point(MAKELPARAM(c.x, c.y)), prefs.components);
+        if (editor.active() && !tucked()) {
+            if (editor.grabbed())
+                cancelGrab();
+            auto p = point(MAKELPARAM(c.x, c.y));
+            if (lp != -1)
+                editor.selected =
+                    ui::toolbar(editor.top).contains(p) ? std::nullopt : editor.pick(layout, p);
             repaint();
-            editComponentMenu(screen);
+            if (editor.selected)
+                editComponentMenu(screen);
+            else
+                popup(ui::Action::menu, "", screen);
             return 0;
         }
         auto h = layout.hit(point(MAKELPARAM(c.x, c.y)));
@@ -433,7 +458,7 @@ LRESULT Desktop::messageProc(UINT msg, WPARAM wp, LPARAM lp) {
             if (effect.progress >= 1 || resting() || reduced())
                 endAnimation();
             if (portrait)
-                repaint();
+                invalidateComponent(Component::companion, 9);
             else
                 repaintTasks();
             break;

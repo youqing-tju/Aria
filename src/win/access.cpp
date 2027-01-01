@@ -34,12 +34,14 @@ class AccessProvider final : public IAccessible {
         auto link = target.lock();
         return link ? *link : nullptr;
     }
-    static LONG count(const Desktop& d) { return d.tucked() ? 1 : LONG(d.layout.hits.size()); }
+    static LONG count(const Desktop& d) { return d.accessibleCount(); }
     static ui::Description describe(const Desktop& d, int index) {
         if (!index)
             return {"Aria, " + d.day + ", " + d.view().clock, {}};
         if (d.tucked())
             return {tr("Show Aria"), "Enter"};
+        if (d.editor.active())
+            return ui::describeEditor(d.editor, index - 1);
         return ui::describe(d.layout, d.layout.hits[index - 1], d.view());
     }
     template <class Func> HRESULT child(VARIANT id, Func&& f) const noexcept {
@@ -160,13 +162,17 @@ class AccessProvider final : public IAccessible {
     }
     HRESULT STDMETHODCALLTYPE get_accValue(VARIANT id, BSTR* out) override {
         return child(id, [&](Desktop& d, int i) {
-            if (i && !d.tucked() && d.layout.hits[i - 1].kind == ui::Action::weather)
+            if (i && !d.tucked() && !d.editor.active() && d.layout.hits[i - 1].kind == ui::Action::weather)
                 return stringValue(out, localWeather(d.prefs.weather.detail(now())));
             return stringValue(out, {});
         });
     }
     HRESULT STDMETHODCALLTYPE get_accDescription(VARIANT id, BSTR* out) override {
-        return child(id, [&](Desktop&, int i) {
+        return child(id, [&](Desktop& d, int i) {
+            if (d.editor.active() && !d.tucked())
+                return stringValue(out, i ? ""
+                                          : tr("Edit layout. Tab selects a component. Arrows move it. "
+                                               "Shift and arrows resize it."));
             return stringValue(out, i ? "" : tr("Schedule and focus. Tab moves between controls."));
         });
     }
@@ -184,8 +190,12 @@ class AccessProvider final : public IAccessible {
                 state |= STATE_SYSTEM_INVISIBLE;
             if (!IsWindowEnabled(d.window))
                 state |= STATE_SYSTEM_UNAVAILABLE;
-            if (GetFocus() == d.window && (d.tucked() ? 1 : d.keyboardIndex + 1) == i)
+            if (GetFocus() == d.window && d.accessibleFocus() == i)
                 state |= STATE_SYSTEM_FOCUSED;
+            if (d.editor.active() && !d.tucked() &&
+                ((i == componentCount + int(ui::Tool::undo) + 1 && !d.editor.canUndo()) ||
+                 (i == componentCount + int(ui::Tool::redo) + 1 && !d.editor.canRedo())))
+                state |= STATE_SYSTEM_UNAVAILABLE;
             if (i && describe(d, i).checked)
                 state |= STATE_SYSTEM_CHECKED;
             return number(out, state);
@@ -211,7 +221,7 @@ class AccessProvider final : public IAccessible {
             return CO_E_OBJNOTCONNECTED;
         if (GetFocus() != d->window)
             return S_FALSE;
-        return number(out, d->tucked() ? 1 : d->keyboardIndex + 1);
+        return number(out, d->accessibleFocus());
     }
     HRESULT STDMETHODCALLTYPE get_accSelection(VARIANT* out) override {
         if (!out)
@@ -240,7 +250,8 @@ class AccessProvider final : public IAccessible {
             *w = rect.right;
             *h = rect.bottom;
             if (i && !d.tucked()) {
-                const auto b = d.layout.physicalArea(d.layout.hits[i - 1]);
+                const auto b = d.editor.active() ? ui::editorArea(d.editor, i - 1)
+                                                 : d.layout.physicalArea(d.layout.hits[i - 1]);
                 *x += std::lround(b.x * rect.right / ui::width);
                 *y += std::lround(b.y * d.contentHeight(rect.right, rect.bottom) / ui::height);
                 *w = std::lround(b.w * rect.right / ui::width);
@@ -281,6 +292,8 @@ class AccessProvider final : public IAccessible {
         if (d->tucked())
             return number(out, 1);
         auto point = d->point(MAKELPARAM(p.x, p.y));
+        if (d->editor.active())
+            return number(out, ui::editorHit(d->editor, d->layout, point) + 1);
         auto hit = d->layout.hit(point);
         for (int i = count(*d); i > 0; --i)
             if (d->layout.hits[i - 1].matches(hit))

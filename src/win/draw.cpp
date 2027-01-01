@@ -90,6 +90,10 @@ struct Surface::Impl {
     gd::Font* font(const ui::Primitive& p) {
         int flags = (p.bold ? gd::FontStyleBold : 0) | (p.struck ? gd::FontStyleStrikeout : 0);
         auto key = std::make_tuple(int(p.font), int(p.size * 10), flags);
+        // Resizing can visit hundreds of distinct text sizes. Bound the cache even
+        // during a very long editing session and reuse ordinary sizes between paints.
+        if (fonts.size() >= 96 && !fonts.count(key))
+            fonts.clear();
         auto& face = fonts[key];
         if (!face) {
             face = std::make_unique<gd::Font>(family(p.font), p.size, flags, gd::UnitPixel);

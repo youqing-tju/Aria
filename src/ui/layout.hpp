@@ -1,8 +1,9 @@
 #pragma once
 #include "core/theme.hpp"
+#include "core/components.hpp"
 
 namespace aria::ui {
-constexpr int width = 384, height = 684, banner = 154;
+constexpr int width = canvasWidth, height = canvasHeight, banner = 154;
 constexpr int axis = 79, first = 233, last = 523, poolTop = 551;
 constexpr int timelineSize = 7, poolSize = 4;
 struct Point {
@@ -48,9 +49,11 @@ struct Row {
 Component componentFor(const Hit& hit);
 Box mapBox(Box box, Component id, const Components& settings);
 Point unmapPoint(Point point, Component id, const Components& settings);
-std::optional<Component> componentAt(Point point, const Components& settings);
 struct Layout {
     Components components;
+    std::array<bool, componentCount> visible{};
+    bool shown(Component id) const { return visible.at(static_cast<size_t>(id)); }
+    std::optional<Component> componentAt(Point point) const;
     Box physicalArea(const Hit& hit) const;
     Point taskPoint(Point point) const;
     std::vector<Hit> hits;
