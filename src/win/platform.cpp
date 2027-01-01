@@ -117,6 +117,14 @@ void Desktop::readSettings() {
         settingsWritable = false;
         hint = "Unreadable preferences. Using defaults.";
     }
+    try {
+        auto saved = store.readLayout();
+        prefs.components = saved.components;
+        componentRevision = saved.revision;
+    } catch (...) {
+        componentWritable = false;
+        hint = "Unreadable component layout. Using defaults.";
+    }
     auto root = store.folder() / "packs" / "companions";
     try {
         if (fs::exists(root / "pack.json"))
@@ -352,6 +360,7 @@ void Desktop::refresh() {
         was = layout.hits[keyboardIndex];
     layout = ui::arrange(plan.list(day), timedPage, poolPage, hasCompanion(),
                          !attention.empty() || !hint.empty());
+    layout.components = prefs.components;
     timedPage = layout.timedPage;
     poolPage = layout.poolPage;
     keyboardIndex = -1;
@@ -418,7 +427,37 @@ void Desktop::apply(Plan updated) {
     refresh();
     armClock();
 }
+void Desktop::saveLayout() {
+    if (!componentWritable) {
+        message("Could not save layout");
+        return;
+    }
+    try {
+        auto saved = store.updateLayout(componentRevision, prefs.components);
+        componentRevision = saved.revision;
+    } catch (...) {
+        componentWritable = false;
+        reloadLayout();
+        message("Could not save layout. Read it again.");
+    }
+}
+void Desktop::reloadLayout() {
+    if (editingGrab) return;
+    try {
+        auto saved = store.readLayout();
+        if (!componentWritable || saved.revision != componentRevision) {
+            prefs.components = saved.components;
+            componentRevision = saved.revision;
+            componentWritable = true;
+            layoutUndo.clear();
+            refresh();
+        }
+    } catch (...) {
+        componentWritable = false;
+    }
+}
 void Desktop::reload() {
+    reloadLayout();
     auto changed = store.read();
     if (changed.serial != plan.serial)
         apply(std::move(changed));
@@ -597,7 +636,7 @@ void Desktop::tick() {
     }
     if (!resting()) {
         scheduleWeather();
-        if (plan.since && local(at).tm_sec != 0) {
+        if (!prefs.components.customized() && plan.since && local(at).tm_sec != 0) {
             RECT client{};
             GetClientRect(window, &client);
             client.bottom = contentHeight(client.right, client.bottom);
@@ -652,6 +691,7 @@ void Desktop::endAnimation() {
     effect = {};
 }
 void Desktop::repaintTasks() {
+    if (prefs.components.customized()) return repaint();
     // Keep the header and its scaled illustration out of the hot drag path.
     RECT r{};
     if (!window || !GetClientRect(window, &r))
@@ -678,6 +718,8 @@ ui::View Desktop::view() const {
     auto at = now();
     auto time = local(at);
     ui::View v;
+    v.editing = editingLayout;
+    v.selected = selectedComponent;
     v.pinned = prefs.mode == 1;
     v.theme = prefs.theme;
     v.day = day;

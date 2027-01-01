@@ -1,5 +1,6 @@
 #pragma once
 #include "weather.hpp"
+#include "components.hpp"
 #include <array>
 
 namespace aria {
@@ -30,6 +31,7 @@ Pack loadPack(const fs::path& folder);
 
 struct Preferences {
     Theme theme;
+    Components components;
     int mode = 0, language = 0, dockWidth = 384;
     bool rightDock = true;
     bool reduceMotion = false;

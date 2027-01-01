@@ -3,12 +3,66 @@
 #include <cmath>
 
 namespace aria::ui {
+Component componentFor(const Hit& h) {
+    switch (h.kind) {
+    case Action::weather: return Component::weather;
+    case Action::focus: case Action::history: return Component::focus;
+    case Action::pin: case Action::menu: case Action::tuck: return Component::controls;
+    case Action::companion: return Component::companion;
+    case Action::previous: case Action::day: case Action::next: case Action::add: case Action::timedPage:
+        return Component::navigation;
+    case Action::poolPage: return Component::pool;
+    case Action::task: case Action::check: return h.area.y >= poolTop ? Component::pool : Component::timeline;
+    default: return Component::count; // Fixed alert overlay.
+    }
+}
+Box mapBox(Box box, Component id, const Components& settings) {
+    if (id == Component::count) return box;
+    auto a = defaultGeometry(id), b = settings[id].box;
+    return {b.x + (box.x - a.x) * b.w / a.w, b.y + (box.y - a.y) * b.h / a.h,
+            box.w * b.w / a.w, box.h * b.h / a.h};
+}
+Point unmapPoint(Point p, Component id, const Components& settings) {
+    auto a = defaultGeometry(id), b = settings[id].box;
+    return {a.x + (p.x - b.x) * a.w / b.w, a.y + (p.y - b.y) * a.h / b.h};
+}
+std::optional<Component> componentAt(Point p, const Components& settings) {
+    for (int i = componentCount - 1; i >= 0; --i) {
+        auto id = static_cast<Component>(i);
+        auto b = settings[id].box;
+        if (Box{b.x,b.y,b.w,b.h}.contains(p)) return id;
+    }
+    return {};
+}
+Box Layout::physicalArea(const Hit& h) const { return mapBox(h.area, componentFor(h), components); }
+Point Layout::taskPoint(Point p) const {
+    if (!components.customized()) return p;
+    // Only the two task-bearing modules accept drops. Hit-testing follows paint order.
+    auto target = componentAt(p, components);
+    if (target == Component::timeline || target == Component::pool) {
+        auto q = unmapPoint(p, *target, components);
+        if (target == Component::pool) q.y = std::max(q.y, float(poolTop));
+        else q.y = std::clamp(q.y, 211.f, float(poolTop - 1));
+        return q;
+    }
+    return {-1, -1};
+}
 Hit Layout::hit(Point point) const {
+    // Alert is rendered last. Other components are rendered in declaration order.
     for (auto i = hits.rbegin(); i != hits.rend(); ++i)
-        if (i->area.contains(point))
-            return *i;
+        if (i->kind == Action::alert && i->area.contains(point)) return *i;
+    if (!components.customized()) {
+        for (auto i = hits.rbegin(); i != hits.rend(); ++i)
+            if (i->area.contains(point)) return *i;
+    } else {
+        auto module = componentAt(point, components);
+        if (!module) return {};
+        for (auto i = hits.rbegin(); i != hits.rend(); ++i)
+            if (componentFor(*i) == *module && physicalArea(*i).contains(point)) return *i;
+    }
+    auto p = taskPoint(point);
     for (auto& r : rows)
-        if (r.task.minute && point.x >= 8 && point.x < 69 && std::abs(point.y - r.box.midY()) < 14)
+        if (r.task.minute && p.x >= 8 && p.x < 69 && std::abs(p.y - r.box.midY()) < 14)
             return {Action::task, r.box, r.task.id};
     return {};
 }

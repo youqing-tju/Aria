@@ -45,7 +45,14 @@ struct Row {
     Box box;
     int tick;
 };
+Component componentFor(const Hit& hit);
+Box mapBox(Box box, Component id, const Components& settings);
+Point unmapPoint(Point point, Component id, const Components& settings);
+std::optional<Component> componentAt(Point point, const Components& settings);
 struct Layout {
+    Components components;
+    Box physicalArea(const Hit& hit) const;
+    Point taskPoint(Point point) const;
     std::vector<Hit> hits;
     std::vector<Row> rows;
     int timedCount = 0, poolCount = 0, timedPage = 0, poolPage = 0;

@@ -210,12 +210,72 @@ void combinations() {
     VERIFY(effect.xScale(Style::silver) == 1 && effect.yScale(Style::silver) == 1);
     pass("Static optional sprites, public selection motion, reduced motion and clay response");
 }
+void moduleLayout() {
+    Components config;
+    VERIFY(!config.customized());
+    VERIFY(Components::decode(config.json()).json() == config.json());
+    auto global = preset(Style::academy);
+    config.place(Component::clock, {178, 162, 190, 58});
+    config.style(Component::clock, 2);
+    config.place(Component::timeline, {8, 300, 190, 374});
+    config.place(Component::pool, {206, 300, 170, 150});
+    VERIFY(config.customized());
+    VERIFY(Components::decode(config.json()).json() == config.json());
+    auto b = constrainGeometry(Component::weather, {-20, 900, 1, 1});
+    VERIFY(b.x == 0 && b.y + b.h <= 684.001f && b.w >= 165*.45f);
+    rejects([&] { config.style(Component::pool, 4); });
+    rejects([&] { config.place(Component::pool, {0, 0, NAN, 10}); });
+    rejects([&] { Components::decode(Object{{"format", 2}}); });
+    auto view = View{};
+    view.theme = global; view.clock = "08:25"; view.day = "2030-05-12"; view.weather = "Clear";
+    Task a; a.id = "timed"; a.title = "Timed task"; a.day = view.day; a.minute = 750;
+    Task p = a; p.id = "pool"; p.title = "Pool task"; p.minute.reset();
+    auto layout = arrange({a,p},0,0,false,false);
+    layout.components = config;
+    for (const auto& hit : layout.hits) {
+        if (hit.kind != Action::task && hit.kind != Action::check) continue;
+        auto b = layout.physicalArea(hit);
+        auto pointer = Point{b.x + b.w * (hit.kind == Action::check ? .5f : .8f), b.midY()};
+        VERIFY(layout.hit(pointer).matches(hit));
+        auto target = layout.taskPoint(pointer);
+        VERIFY((Drag{a,{},target}.target()) == (hit.id == "timed" ? Target::timeline : Target::pool));
+    }
+    auto timeline = config[Component::timeline].box;
+    auto bottom = layout.taskPoint({timeline.x + 20, timeline.y + timeline.h - 2});
+    VERIFY((Drag{p,{},bottom}.minute()) == 1435);
+    auto scene = render(layout, view);
+    auto found = false;
+    for (auto& primitive : scene.items) {
+        if (primitive.value == "08:25" && primitive.shape == Shape::text) {
+            VERIFY(primitive.box.x >= 178 && primitive.box.y >= 162);
+            found = true;
+        }
+    }
+    VERIFY(found);
+    VERIFY(view.theme.slots == global.slots);
+    view.editing = true; view.selected = Component::timeline;
+    auto editor = render(layout, view);
+    VERIFY(editor.items.size() > scene.items.size());
+    VERIFY(std::any_of(editor.items.begin(),editor.items.end(),[](auto& p){return p.value == "Done";}));
+    config.reset(Component::clock);
+    VERIFY(!config[Component::clock].preset);
+    TempFolder tmp;
+    Store store(tmp.root);
+    VERIFY(store.readLayout().revision == 0);
+    auto first = store.updateLayout(0, config);
+    VERIFY(first.revision == 1 && store.readLayout().components.json() == config.json());
+    rejects([&] { store.updateLayout(0, Components{}); });
+    VERIFY(store.updateLayout(1, config).revision == 1);
+    VERIFY(store.updateLayout(1, Components{}).revision == 2);
+    pass("Independent component geometry, appearance, mapped hit/drop targets, editor and revisioned storage");
+}
 } // namespace
 int main() try {
     reminders();
     packs();
     accessibility();
     combinations();
+    moduleLayout();
     std::cout << "PASS " << groups << " groups, " << checks << " assertions\n";
     return 0;
 } catch (const std::exception& e) {

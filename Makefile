@@ -8,7 +8,7 @@ FLAGS := -std=c++17 -Wall -Wextra -Wpedantic -Wno-unknown-pragmas -Isrc -Ithird_
 WFLAGS := -DUNICODE -D_UNICODE -DNOMINMAX -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00 -Os -ffunction-sections -fdata-sections
 LINK := -static -s -municode -Wl,--gc-sections,--no-insert-timestamp,--nxcompat,--dynamicbase,--high-entropy-va
 COMMON := -lole32 -lshell32 -luuid
-SOURCES := src/core/time.cpp src/core/model.cpp src/core/json.cpp src/core/store.cpp third_party/json11/json11.cpp
+SOURCES := src/core/components.cpp src/core/time.cpp src/core/model.cpp src/core/json.cpp src/core/store.cpp third_party/json11/json11.cpp
 LOGIC := src/core/weather.cpp src/core/theme.cpp src/ui/access.cpp src/ui/layout.cpp src/ui/paint.cpp src/ui/cards.cpp src/ui/scene.cpp
 DESKTOP := src/win/access.cpp src/win/app.cpp src/win/input.cpp src/win/platform.cpp src/win/draw.cpp src/win/network.cpp src/win/dialog.cpp
 linux = $(1:%.cpp=$(OUT)/host/%.o)

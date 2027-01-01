@@ -273,7 +273,7 @@ LRESULT Desktop::messageProc(UINT msg, WPARAM wp, LPARAM lp) {
     case WM_ERASEBKGND:
         return 1;
     case WM_NCHITTEST: {
-        if (tucked() || drag || GetCapture() == window)
+        if (tucked() || editingLayout || drag || GetCapture() == window)
             return HTCLIENT;
         POINT client{GET_X_LPARAM(lp), GET_Y_LPARAM(lp)};
         ScreenToClient(window, &client);
@@ -355,7 +355,7 @@ LRESULT Desktop::messageProc(UINT msg, WPARAM wp, LPARAM lp) {
         repaint();
         return 0;
     case WM_CAPTURECHANGED:
-        if (press.kind != ui::Action::none || drag)
+        if (editingGrab || press.kind != ui::Action::none || drag)
             cancelGrab();
         return 0;
     case WM_CANCELMODE:
@@ -385,6 +385,12 @@ LRESULT Desktop::messageProc(UINT msg, WPARAM wp, LPARAM lp) {
             GetCursorPos(&screen);
         auto c = screen;
         ScreenToClient(window, &c);
+        if (editingLayout) {
+            selectedComponent = ui::componentAt(point(MAKELPARAM(c.x, c.y)), prefs.components);
+            repaint();
+            editComponentMenu(screen);
+            return 0;
+        }
         auto h = layout.hit(point(MAKELPARAM(c.x, c.y)));
         popup(tucked() ? ui::Action::menu : h.kind, h.id, screen);
         return 0;

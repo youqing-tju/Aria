@@ -1,4 +1,5 @@
 #include "core/store.hpp"
+#include "core/components.hpp"
 #include <charconv>
 #include <iostream>
 #include <map>
@@ -19,6 +20,8 @@ ariactl [--data-dir PATH] COMMAND
   edit ID --rev N [--title TEXT] [--day YYYY-MM-DD] [--at HH:MM|none] [--done true|false]
   delete ID --rev N
   focus start|stop|status|history
+  layout show
+  layout apply --file PATH --rev N
 
 Times are local, in five-minute increments. New tasks default to today's pool.
 Success and errors are UTF-8 JSON. See docs/commands.md for exit codes.
@@ -58,6 +61,26 @@ Json execute(const Args& args, const Store& store) {
     const auto& cmd = args[0];
     Object result{{"ok", true}, {"api", 1}};
     Plan p;
+    if (cmd == "layout") {
+        require(args.size() >= 2, "Use layout show or apply");
+        LayoutSnapshot value;
+        if (args[1] == "show") {
+            require(args.size() == 2, "Unexpected argument");
+            value = store.readLayout();
+        } else if (args[1] == "apply") {
+            Options flags(args, 2, {"--file", "--rev"});
+            auto revisionText = flags.get("--rev");
+            int revision = -1;
+            auto parsed = std::from_chars(revisionText.data(), revisionText.data() + revisionText.size(), revision);
+            require(parsed.ec == std::errc{} && parsed.ptr == revisionText.data() + revisionText.size() && revision >= 0,
+                    "Expected a nonnegative --rev");
+            auto config = Components::decode(readJson(readText(fs::u8path(flags.get("--file")), 32768)));
+            value = store.updateLayout(revision, config);
+        } else throw Failure(Error::invalid, "Unknown layout operation");
+        result["revision"] = value.revision;
+        result["layout"] = value.components.json();
+        return result;
+    }
     if (cmd == "list") {
         Options flags(args, 1, {"--day"});
         p = store.read();

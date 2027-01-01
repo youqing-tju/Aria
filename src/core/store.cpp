@@ -1,4 +1,5 @@
 #include "store.hpp"
+#include "components.hpp"
 #include <cerrno>
 #include <chrono>
 #include <cstdlib>
@@ -200,5 +201,33 @@ Plan Store::update(const std::function<void(Plan&)>& operation) const {
     check(p);
     saveText(root / "plan.json", planJson(p).dump() + "\n");
     return p;
+}
+LayoutSnapshot Store::loadLayout() const {
+    const auto path = root / "layout.json";
+    std::error_code ec;
+    const bool exists = fs::exists(path, ec);
+    io(!ec, "Cannot inspect component layout");
+    if (!exists) return {};
+    try {
+        auto j = readJson(readText(path, 32768));
+        return {int(integer(j["revision"], 2147483646)), Components::decode(j["layout"])};
+    } catch (const Failure& e) {
+        throw Failure(Error::storage, std::string("Layout left untouched. ") + e.what());
+    }
+}
+LayoutSnapshot Store::readLayout() const {
+    Guard lock(root / "layout.lock");
+    return loadLayout();
+}
+LayoutSnapshot Store::updateLayout(int revision, const Components& components) const {
+    Guard lock(root / "layout.lock");
+    auto current = loadLayout();
+    require(revision == current.revision, "The layout changed. Read it again before editing.", Error::conflict);
+    if (current.components.json() == components.json()) return current;
+    require(current.revision < 2147483646, "Layout revision limit", Error::storage);
+    current.components = Components::decode(components.json());
+    ++current.revision;
+    saveText(root / "layout.json", Json(Object{{"revision",current.revision},{"layout", current.components.json()}}).dump() + "\n");
+    return current;
 }
 } // namespace aria

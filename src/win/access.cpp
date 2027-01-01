@@ -240,7 +240,7 @@ class AccessProvider final : public IAccessible {
             *w = rect.right;
             *h = rect.bottom;
             if (i && !d.tucked()) {
-                const auto b = d.layout.hits[i - 1].area;
+                const auto b = d.layout.physicalArea(d.layout.hits[i - 1]);
                 *x += std::lround(b.x * rect.right / ui::width);
                 *y += std::lround(b.y * d.contentHeight(rect.right, rect.bottom) / ui::height);
                 *w = std::lround(b.w * rect.right / ui::width);

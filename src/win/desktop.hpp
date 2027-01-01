@@ -71,6 +71,18 @@ class Desktop {
     std::optional<ui::Drag> drag;
     ui::Effect effect;
     ui::Layout layout;
+    bool editingLayout = false, editingGrab = false, resizingComponent = false;
+    std::optional<Component> selectedComponent;
+    Geometry originalComponent{};
+    Components editorBefore;
+    int componentRevision = 0;
+    bool componentWritable = true;
+    void saveLayout();
+    void reloadLayout();
+    std::vector<Components> layoutUndo;
+    void toggleLayoutEditor();
+    void rememberLayout();
+    void editComponentMenu(POINT point);
     fs::path base;
     Store store;
     Plan plan;
@@ -85,7 +97,7 @@ class Desktop {
     bool reduced() const { return prefs.reduceMotion || !systemMotion || highContrast; }
     bool resting() const { return guarded || tucked(); }
     bool busy() const {
-        return modalLevel > 0 || dragWindow || press.kind != ui::Action::none || bool(drag);
+        return modalLevel > 0 || dragWindow || editingGrab || press.kind != ui::Action::none || bool(drag);
     }
     bool hasCompanion() const { return !highContrast && prefs.theme[Slot::backdrop] == Style::academy; }
     void readLanguage();

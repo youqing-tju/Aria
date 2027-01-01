@@ -82,6 +82,26 @@ with tempfile.TemporaryDirectory(prefix="aria-test-") as temp:
     invoke("focus", "stop", code=3)
     assert invoke("focus", "history")["sessions"] == [record]
     print("PASS focus survives separate processes and retains its record")
+    original = invoke("layout", "show")
+    assert original["revision"] == 0
+    layout = original["layout"]
+    layout["components"]["clock"] = {"box": [160, 15, 176, 52], "preset": 2}
+    config = Path(temp) / "layout.json"
+    config.write_text(json.dumps(layout), encoding="utf-8")
+    updated = invoke("layout", "apply", "--file", str(config), "--rev", "0")
+    assert updated["revision"] == 1 and updated["layout"] == layout
+    invoke("layout", "apply", "--file", str(config), "--rev", "0", code=3)
+    assert invoke("layout", "show") == updated
+    assert invoke("layout", "apply", "--file", str(config), "--rev", "1") == updated
+    layout["components"]["clock"]["box"][0] = 999
+    config.write_text(json.dumps(layout), encoding="utf-8")
+    invoke("layout", "apply", "--file", str(config), "--rev", "1", code=2)
+    assert invoke("layout", "show") == updated
+    config_file = folder / "layout.json"
+    config_file.write_text("{", encoding="utf-8")
+    invoke("layout", "show", code=5)
+    assert config_file.read_text(encoding="utf-8") == "{"
+    print("PASS layout CLI, stale-revision rejection, validation and corrupt-file recovery")
     for damaged in [b"{", b"null", b'{"format":91}', b"{}", b'{"format":1,"format":2}']:
         plan.write_bytes(damaged)
         invoke("add", "--title", "Keep original", code=5)

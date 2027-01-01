@@ -21,16 +21,21 @@ Plan decodePlan(const Json& json);
 Seconds integer(const Json& value, Seconds maximum = 32503679999LL);
 
 // Storage and OS wake-ups are independent. No renderer owns the plan.
+class Components;
+struct LayoutSnapshot;
 class Store {
   public:
     explicit Store(fs::path folder);
     fs::path folder() const { return root; }
     Plan read() const;
+    LayoutSnapshot readLayout() const;
+    LayoutSnapshot updateLayout(int revision, const Components& components) const;
     Plan update(const std::function<void(Plan&)>& operation) const;
 
   private:
     fs::path root;
     Plan load() const;
+    LayoutSnapshot loadLayout() const;
 };
 #ifdef _WIN32
 std::wstring wide(std::string_view text);

@@ -182,6 +182,21 @@ int main(int argc, char** argv) try {
     v.theme.set(Slot::tasks, Style::magic);
     v.theme.set(Slot::completion, Style::silver);
     show("mixed", v, tasks);
+    auto edited = sample::view(themes.front());
+    auto custom = arrange(tasks,0,0,true,false);
+    custom.components.place(Component::clock,{170,50,196,58});
+    custom.components.place(Component::weather,{12,14,165,32});
+    custom.components.place(Component::focus,{12,56,154,40});
+    custom.components.place(Component::companion,{12,96,64,64});
+    custom.components.place(Component::timeline,{8,204,368,330});
+    custom.components.place(Component::pool,{8,548,368,126});
+    custom.components.style(Component::clock,2);
+    custom.components.style(Component::focus,3);
+    custom.components.style(Component::pool,2);
+    write(root / "custom-layout.svg",render(custom,edited));
+    edited.editing = true;
+    edited.selected = Component::clock;
+    write(root / "layout-editor.svg",render(custom,edited));
     return 0;
 } catch (const std::exception& e) {
     std::cerr << e.what() << '\n';

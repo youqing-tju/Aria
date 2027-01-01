@@ -40,6 +40,13 @@ enum Command {
     systemLang,
     enLang,
     zhLang,
+    editLayout,
+    undoLayout,
+    resetLayout,
+    resetSelected,
+    inheritAll,
+    styleInherit = 300,
+    styleStart = 301,
     presetStart = 100,
     friendStart = 120,
     slotStart = 200
@@ -144,6 +151,13 @@ void Desktop::popup(Action type, const std::string& id, POINT point) {
         add(lang, systemLang, "System", prefs.language == 0);
         add(lang, enLang, "English", prefs.language == 1);
         add(lang, zhLang, "Simplified Chinese", prefs.language == 2);
+        Menu::rule(main);
+        add(main, editLayout, editingLayout ? "Finish layout editing" : "Edit layout");
+        if (editingLayout) {
+            item(main, undoLayout, "Undo layout change", false, !layoutUndo.empty());
+            add(main, resetLayout, "Reset layout");
+            add(main, inheritAll, "Use global style for all components");
+        }
         auto themeMenu = Menu::sub(main, "Theme");
         for (int i = 0; i < 4; ++i)
             add(themeMenu, presetStart + i, themes[i].name, prefs.theme.slots == themes[i].slots);
@@ -190,6 +204,42 @@ void Desktop::selectCompanion(int index) {
     if (!pack)
         animate("companion");
 }
+void Desktop::rememberLayout() {
+    if (layoutUndo.size() >= 30) layoutUndo.erase(layoutUndo.begin());
+    layoutUndo.push_back(prefs.components);
+}
+void Desktop::toggleLayoutEditor() {
+    if (tucked()) reveal();
+    if (editingGrab) cancelGrab();
+    editingLayout = !editingLayout;
+    selectedComponent.reset();
+    hover = {};
+    keyboardIndex = -1;
+    layoutUndo.clear();
+    endAnimation();
+    refresh();
+}
+void Desktop::editComponentMenu(POINT pt) {
+    if (!selectedComponent) return;
+    Interaction guard(*this);
+    Menu menu;
+    auto id = *selectedComponent;
+    auto current = prefs.components[id].preset;
+    Menu::item(menu.root, styleInherit, "Inherit global theme", !current);
+    for (int i = 0; i < 4; ++i)
+        Menu::item(menu.root, styleStart + i, themes[i].name, current == i);
+    Menu::rule(menu.root);
+    Menu::item(menu.root, resetSelected, "Reset selected component");
+    Menu::item(menu.root, undoLayout, "Undo layout change", false, !layoutUndo.empty());
+    Menu::item(menu.root, editLayout, "Finish layout editing");
+    auto choice = TrackPopupMenuEx(menu.root, TPM_RETURNCMD | TPM_NONOTIFY | TPM_RIGHTBUTTON, pt.x, pt.y, window, nullptr);
+    if (choice == styleInherit || (choice >= styleStart && choice < styleStart + 4)) {
+        rememberLayout();
+        prefs.components.style(id, choice == styleInherit ? std::optional<int>{} : std::optional<int>(int(choice)-styleStart));
+        saveLayout();
+        refresh();
+    } else if (choice) command(choice, {});
+}
 void Desktop::command(int cmd, const Task& task) {
     if (cmd >= presetStart && cmd < presetStart + 4)
         return chooseTheme(themes[cmd - presetStart]);
@@ -202,6 +252,25 @@ void Desktop::command(int cmd, const Task& task) {
         return preferencesChanged();
     }
     switch (cmd) {
+    case editLayout: return toggleLayoutEditor();
+    case undoLayout:
+        if (!layoutUndo.empty()) {
+            prefs.components = layoutUndo.back();
+            layoutUndo.pop_back();
+            saveLayout();
+            refresh();
+        }
+        return;
+    case resetLayout:
+    case resetSelected:
+    case inheritAll:
+        rememberLayout();
+        if (cmd == inheritAll) {
+            for (int i = 0; i < componentCount; ++i) prefs.components.style(static_cast<Component>(i), {});
+        } else if (cmd == resetSelected && selectedComponent) prefs.components.reset(*selectedComponent);
+        else if (cmd == resetLayout) prefs.components = Components{};
+        saveLayout();
+        return refresh();
     case floatingMode:
     case pinMode:
     case dockMode:
@@ -413,14 +482,16 @@ void Desktop::remove(const Task& task) {
     apply(store.update([&](Plan& p) { p.erase(task.id, task.revision); }));
 }
 void Desktop::activate(const ui::Hit& hit) {
+    if (editingLayout && hit.kind != Action::menu) return;
     switch (hit.kind) {
     case Action::menu:
     case Action::weather:
     case Action::companion: {
         RECT rect{};
         GetClientRect(window, &rect);
-        POINT p{static_cast<LONG>(hit.area.midX() * rect.right / ui::width),
-                static_cast<LONG>(hit.area.midY() * contentHeight(rect.right, rect.bottom) / ui::height)};
+        auto area = layout.physicalArea(hit);
+        POINT p{static_cast<LONG>(area.midX() * rect.right / ui::width),
+                static_cast<LONG>(area.midY() * contentHeight(rect.right, rect.bottom) / ui::height)};
         ClientToScreen(window, &p);
         popup(hit.kind, hit.id, p);
         break;
@@ -500,6 +571,22 @@ void Desktop::pointerDown(ui::Point p) {
     }
     keyboardIndex = -1;
     down = p;
+    if (editingLayout) {
+        if (ui::editorDone.contains(p)) { toggleLayoutEditor(); return; }
+        if (ui::editorUndo.contains(p)) { command(undoLayout, {}); return; }
+        selectedComponent = ui::componentAt(p, prefs.components);
+        if (selectedComponent) {
+            originalComponent = prefs.components[*selectedComponent].box;
+            editorBefore = prefs.components;
+            resizingComponent = (GetKeyState(VK_MENU) & 0x8000) ||
+                                (p.x >= originalComponent.x + originalComponent.w - 12 &&
+                                 p.y >= originalComponent.y + originalComponent.h - 12);
+            editingGrab = true;
+            SetCapture(window);
+        }
+        repaint();
+        return;
+    }
     press = layout.hit(p);
     if (!press.id.empty())
         heldTask = plan.get(press.id);
@@ -514,12 +601,25 @@ void Desktop::pointerMove(ui::Point p) {
         TRACKMOUSEEVENT request{sizeof(TRACKMOUSEEVENT), TME_LEAVE, window, 0};
         listening = TrackMouseEvent(&request);
     }
+    if (editingLayout) {
+        if (editingGrab && selectedComponent) {
+            Geometry b = originalComponent;
+            auto dx = p.x - down.x, dy = p.y - down.y;
+            if (resizingComponent) { b.w += dx; b.h += dy; }
+            else { b.x += dx; b.y += dy; }
+            prefs.components.place(*selectedComponent, b);
+            layout.components = prefs.components;
+            repaint();
+            SetCursor(LoadCursorW(nullptr, resizingComponent ? IDC_SIZENWSE : IDC_SIZEALL));
+        }
+        return;
+    }
     if (press.kind == Action::task && !drag && std::hypot(p.x - down.x, p.y - down.y) >= 4)
-        drag = ui::Drag{heldTask, down, p};
+        drag = ui::Drag{heldTask, ui::unmapPoint(down, ui::componentFor(press), prefs.components), layout.taskPoint(p)};
     if (drag) {
         if (!hover.id.empty())
             hover = {};
-        drag->point = p;
+        drag->point = layout.taskPoint(p);
         if (drag->target() == ui::Target::timeline && drag->anchorY < 0)
             SetTimer(window, lensTimer, 135, nullptr);
         repaintTasks();
@@ -534,6 +634,11 @@ void Desktop::pointerMove(ui::Point p) {
     SetCursor(LoadCursorW(nullptr, drag ? IDC_SIZEALL : hit.kind == Action::none ? IDC_ARROW : IDC_HAND));
 }
 void Desktop::cancelGrab() {
+    if (editingGrab) {
+        editingGrab = false;
+        prefs.components = editorBefore;
+        layout.components = prefs.components;
+    }
     KillTimer(window, lensTimer);
     drag.reset();
     press = {};
@@ -544,11 +649,26 @@ void Desktop::cancelGrab() {
         PostMessageW(window, foregroundMessage, 0, 0);
 }
 void Desktop::pointerUp(ui::Point p) {
+    if (editingLayout) {
+        if (editingGrab) {
+            pointerMove(p);
+            editingGrab = false;
+            if (GetCapture() == window) ReleaseCapture();
+            if (prefs.components.json() != editorBefore.json()) {
+                if (layoutUndo.size() >= 30) layoutUndo.erase(layoutUndo.begin());
+                layoutUndo.push_back(editorBefore);
+                saveLayout();
+            }
+            refresh();
+            if (deferred) PostMessageW(window, foregroundMessage, 0, 0);
+        }
+        return;
+    }
     auto snapshot = drag;
     auto was = press;
     cancelGrab();
     if (snapshot) {
-        snapshot->point = p;
+        snapshot->point = layout.taskPoint(p);
         if (auto patch = snapshot->drop())
             change(snapshot->task, *patch);
     } else if (was.kind != Action::none && was.matches(layout.hit(p))) {
@@ -559,13 +679,14 @@ void Desktop::pointerUp(ui::Point p) {
     }
 }
 void Desktop::wheel(int direction, ui::Point p) {
+    if (editingLayout) return;
     if (drag) {
         const int wanted = std::clamp(drag->minute() + 5 * direction, 0, 1435);
         drag->adjustment += wanted - drag->minute();
         repaintTasks();
         return;
     }
-    if (p.y >= ui::poolTop)
+    if (layout.taskPoint(p).y >= ui::poolTop)
         poolPage += direction;
     else
         timedPage += direction;
@@ -575,6 +696,38 @@ void Desktop::key(WPARAM k) {
     if (tucked()) {
         if (k == VK_RETURN || k == VK_SPACE || k == VK_ESCAPE)
             reveal();
+        return;
+    }
+    if (editingLayout && k != VK_F10) {
+        if (k == VK_ESCAPE) {
+            if (editingGrab) cancelGrab();
+            else toggleLayoutEditor();
+        } else if ((GetKeyState(VK_CONTROL) & 0x8000) && k == 'Z') {
+            if (editingGrab) cancelGrab();
+            else command(undoLayout, {});
+        } else if (k == VK_TAB) {
+            int i = selectedComponent ? static_cast<int>(*selectedComponent) : -1;
+            int delta = GetKeyState(VK_SHIFT) & 0x8000 ? -1 : 1;
+            if (i < 0 && delta < 0) i = 0;
+            selectedComponent = static_cast<Component>((i + delta + componentCount) % componentCount);
+            repaint();
+        } else if (selectedComponent && k == VK_RETURN) {
+            RECT r{}; GetClientRect(window,&r);
+            auto b = prefs.components[*selectedComponent].box;
+            POINT pt{LONG(b.x * r.right / ui::width), LONG(b.y * contentHeight(r.right,r.bottom) / ui::height)};
+            ClientToScreen(window,&pt);
+            editComponentMenu(pt);
+        } else if (selectedComponent && (k == VK_LEFT || k == VK_RIGHT || k == VK_UP || k == VK_DOWN)) {
+            rememberLayout();
+            auto b = prefs.components[*selectedComponent].box;
+            float dx = k == VK_LEFT ? -2.f : k == VK_RIGHT ? 2.f : 0.f;
+            float dy = k == VK_UP ? -2.f : k == VK_DOWN ? 2.f : 0.f;
+            if (GetKeyState(VK_SHIFT) & 0x8000) { b.w += dx; b.h += dy; }
+            else { b.x += dx; b.y += dy; }
+            prefs.components.place(*selectedComponent, b);
+            saveLayout();
+            refresh();
+        }
         return;
     }
     if (k == VK_ESCAPE) {
