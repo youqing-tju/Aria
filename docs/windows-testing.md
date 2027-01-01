@@ -58,7 +58,7 @@ The first edit must reach the current day in the running UI. The stale second ed
 
 Start focus from the widget. Use `focus status` on the CLI, wait a few seconds, tuck the widget, reveal it and stop focus through `focus stop`. Confirm the displayed elapsed duration and persisted history match. Repeat across a quit, relaunch and overnight interval if practical.
 
-### Timed reveal and fullscreen deferral
+### Timed reveal during fullscreen use
 
 Run this sample block afresh before each timed trial. It chooses a five-minute boundary roughly two to seven minutes away, including the next calendar day if necessary.
 
@@ -73,9 +73,9 @@ $b = (.\ariactl.exe --data-dir $p add --title "Set out pencils" --day $day --at 
 ```
 
 1. **Ordinary desktop.** Tuck the widget. Type in a text editor across the deadline. Expect one reveal and one grouped banner. Keystrokes must remain with the editor. After about eight seconds another window should be able to cover Aria. It must not alert again after a relaunch. Repeat and click the banner to select another task in the group.
-2. **Borderless fullscreen.** Tuck before the deadline, then put a browser in F11 fullscreen on the same display. Stay there across the start. Check for no visible overlay, no activation and no audio. Leave fullscreen. Confirm one grouped reveal after foreground detection, with a fallback recheck within about 2.5 seconds. Repeat with the target game in its actual borderless and exclusive modes if available. Test a different monitor too. Browser behavior alone is insufficient evidence for any particular game.
-3. **Changes while pending.** Before the deadline, complete one task and move the other into the pool using `edit ID --rev N --done true` and `edit ID --rev N --at none`. Expect no reminder. Repeat with one deletion and a later reschedule. Only the new start should appear. For a deferred case, use a second monitor or a prearranged CLI invocation that leaves fullscreen undisturbed.
-4. **Sleep and restart.** Suspend across an eligible start, then resume and unlock. Expect one catch-up. A later restart should be quiet. Check an ordinary start older than twelve hours and one already deferred by fullscreen, which have different expiry rules. Test near midnight when possible. Do not change the time on a production machine.
+2. **Borderless fullscreen.** Tuck before the deadline, then put a browser in F11 fullscreen on the same display. Expect a readable grouped banner at the scheduled time. Keep typing or moving the pointer in the original application. Expect no activation, capture change or sound. Leaving fullscreen should produce no replay. Repeat with the target game in its actual borderless and exclusive modes. Try a different monitor too. Record whether the banner was actually visible over each application. Browser behavior alone cannot verify a game.
+3. **Changes while pending.** Before the deadline, complete one task and move the other into the pool using `edit ID --rev N --done true` and `edit ID --rev N --at none`. Expect no reminder. Repeat with one deletion and a later reschedule. Only the new start should appear. For a deferred case, hold an Aria dialog open and change the task from the CLI.
+4. **Sleep and restart.** Suspend across an eligible start, then resume and unlock. Expect one catch-up. A later restart should be quiet. Check an ordinary start older than twelve hours and one already deferred during an interaction, which have different expiry rules. Test near midnight when possible. Do not change the time on a production machine.
 5. **During an edit.** Keep an edit dialog open over the deadline. The draft should remain intact. Close the dialog and verify the start appears once unless the edit canceled or moved it.
 
 ### Weather, artwork and privacy

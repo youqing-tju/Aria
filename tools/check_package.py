@@ -36,6 +36,10 @@ def check_exe(path, gui=False):
         print(f"PASS {path.name} AMD64 {'GUI' if gui else 'console'}, {path.stat().st_size} bytes")
         print("Imports", ", ".join(sorted(imports)))
         if gui:
+            names = {symbol.name for lib in image.DIRECTORY_ENTRY_IMPORT for symbol in lib.imports}
+            verify(not names.intersection({b"SHQueryUserNotificationState", b"SetWinEventHook"}),
+                   "Unexpected foreground or notification-state observer")
+            print("PASS No WinEvent hook or shell notification-state query in GUI imports")
             table = {item.id: item.directory.entries for item in image.DIRECTORY_ENTRY_RESOURCE.entries}
             verify(len(table[5]) == 3 and table[3] and table[14] and table[16], "Missing UI resources")
             entry = table[24][0].directory.entries[0].data.struct

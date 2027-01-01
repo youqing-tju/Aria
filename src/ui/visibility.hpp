@@ -1,15 +1,13 @@
 #pragma once
-#include "core/model.hpp"
+#include <initializer_list>
+
 namespace aria::ui {
-// Compare visible frame bounds with the physical monitor, never its work area.
-inline bool coversDisplay(Area window, Area monitor, bool framedMaximized) {
-    return !framedMaximized && window.x <= monitor.x + 1 && window.y <= monitor.y + 1 &&
-           window.x + window.w >= monitor.x + monitor.w - 1 &&
-           window.y + window.h >= monitor.y + monitor.h - 1;
-}
-// The shell supplies no window identity with ABN_FULLSCREENAPP. A brief
-// grace interval prevents an early raise during the foreground transition.
-inline bool suppress(bool locked, bool foregroundFull, unsigned long long until, unsigned long long at) {
-    return locked || foregroundFull || at < until;
+// Sample the actual mapped banner on both sides and at the center of each row.
+template <class Visible> bool sampleBanner(Visible visible) {
+    for (float x : {.08f, .5f, .92f})
+        for (float y : {.2f, .8f})
+            if (!visible(x, y))
+                return false;
+    return true;
 }
 } // namespace aria::ui

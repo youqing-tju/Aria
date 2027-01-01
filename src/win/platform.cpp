@@ -49,51 +49,6 @@ Area normal(const Anchor& a, const Display& m) {
 Display currentMonitor(HWND w) {
     return monitor(MonitorFromWindow(w, MONITOR_DEFAULTTONEAREST));
 }
-bool fullscreen() {
-    QUERY_USER_NOTIFICATION_STATE mode{};
-    if (SUCCEEDED(SHQueryUserNotificationState(&mode)) &&
-        (mode == QUNS_RUNNING_D3D_FULL_SCREEN || mode == QUNS_PRESENTATION_MODE ||
-         mode == QUNS_NOT_PRESENT))
-        return true;
-    HDESK desktop = OpenInputDesktop(0, FALSE, DESKTOP_READOBJECTS);
-    if (!desktop)
-        return true;
-    wchar_t name[128]{};
-    DWORD bytes{};
-    bool active = GetUserObjectInformationW(desktop, UOI_NAME, name, sizeof name, &bytes) &&
-                  !lstrcmpiW(name, L"Default");
-    CloseDesktop(desktop);
-    if (!active)
-        return true;
-    HWND other = GetForegroundWindow();
-    if (!other)
-        return true;
-    if (other == GetDesktopWindow() || other == GetShellWindow() || IsIconic(other))
-        return false;
-    DWORD pid = 0;
-    GetWindowThreadProcessId(other, &pid);
-    if (pid == GetCurrentProcessId())
-        return false;
-    wchar_t className[64]{};
-    GetClassNameW(other, className, int(std::size(className)));
-    for (auto shell : {L"Progman", L"WorkerW", L"Shell_TrayWnd", L"Shell_SecondaryTrayWnd"})
-        if (!lstrcmpW(className, shell))
-            return false;
-    MONITORINFO m{};
-    m.cbSize = sizeof m;
-    RECT r{};
-    if (!GetMonitorInfoW(MonitorFromWindow(other, MONITOR_DEFAULTTONEAREST), &m))
-        return true;
-    if (FAILED(DwmGetWindowAttribute(other, DWMWA_EXTENDED_FRAME_BOUNDS, &r, sizeof r)) &&
-        !GetWindowRect(other, &r))
-        return true;
-    auto area = [](RECT a) {
-        return Area{int(a.left), int(a.top), int(a.right - a.left), int(a.bottom - a.top)};
-    };
-    return ui::coversDisplay(area(r), area(m.rcMonitor),
-                             IsZoomed(other) &&
-                                 (GetWindowLongPtrW(other, GWL_STYLE) & WS_CAPTION) == WS_CAPTION);
-}
 Desktop::Desktop(fs::path folder, fs::path resources)
     : today(dayAt(now())), day(today), base(std::move(resources)), store(std::move(folder)),
       themes(loadThemes(base / "themes")),
@@ -192,7 +147,6 @@ void Desktop::releaseBar() {
     b.cbSize = sizeof b;
     b.hWnd = window;
     SHAppBarMessage(ABM_REMOVE, &b);
-    shellUntil = 0;
 }
 void Desktop::arrangeBar() {
     if (positioning || prefs.mode != 2 || tucked() || guarded || blocked())
@@ -488,27 +442,51 @@ void Desktop::reload() {
         apply(std::move(changed));
 }
 bool Desktop::blocked() const {
-    return ui::suppress(locked, fullscreen(), shellUntil, GetTickCount64());
+    // Only the interactive desktop matters. The app in front can have any size or mode.
+    if (locked)
+        return true;
+    HDESK desktop = OpenInputDesktop(0, FALSE, DESKTOP_READOBJECTS);
+    if (!desktop)
+        return true;
+    wchar_t name[128]{};
+    DWORD bytes{};
+    const bool active = GetUserObjectInformationW(desktop, UOI_NAME, name, sizeof name, &bytes) &&
+                        !lstrcmpiW(name, L"Default");
+    CloseDesktop(desktop);
+    return !active;
 }
 bool Desktop::visibleBanner() {
-    DWORD cloaked = 0;
     RECT r{};
     if (!painted || !raised || attention.empty() || guarded || blocked() || tucked() || IsIconic(window) ||
-        !IsWindowVisible(window) || !GetWindowRect(window, &r) ||
-        FAILED(DwmGetWindowAttribute(window, DWMWA_CLOAKED, &cloaked, sizeof cloaked)) || cloaked)
+        !IsWindowVisible(window) || !GetWindowRect(window, &r))
         return false;
-    auto a = ui::mapBox(layout.region(ui::Action::alert), Component::notice, layout.components);
-    if (a.w < 1)
+    const auto a = ui::mapBox(layout.region(ui::Action::alert), Component::notice, layout.components);
+    if (a.w < 1 || a.h < 1)
         return false;
-    for (float dx : {.08f, .5f, .92f})
-        for (float dy : {.2f, .8f}) {
-            POINT p{r.left + LONG((a.x + dx * a.w) * (r.right - r.left) / ui::width),
-                    r.top + LONG((a.y + dy * a.h) * contentHeight(r.right - r.left, r.bottom - r.top) /
-                                 ui::height)};
-            if (!MonitorFromPoint(p, MONITOR_DEFAULTTONULL) || WindowFromPoint(p) != window)
-                return false;
-        }
-    return true;
+    DWORD cloaked = 0;
+    const auto status = DwmGetWindowAttribute(window, DWMWA_CLOAKED, &cloaked, sizeof cloaked);
+    if (cloaked || (FAILED(status) && status != E_NOTIMPL))
+        return false;
+    // A host without the cloak attribute must supply positive clipping evidence instead.
+    // A failed query on a supported host is never an acknowledgement.
+    HDC clip = nullptr;
+    if (status == E_NOTIMPL) {
+        clip = GetDCEx(window, nullptr, DCX_WINDOW | DCX_CACHE | DCX_CLIPSIBLINGS);
+        if (!clip)
+            return false;
+    }
+    const auto w = r.right - r.left;
+    const auto h = contentHeight(w, r.bottom - r.top);
+    const bool visible = ui::sampleBanner([&](float dx, float dy) {
+        const LONG x = LONG((a.x + dx * a.w) * w / ui::width);
+        const LONG y = LONG((a.y + dy * a.h) * h / ui::height);
+        POINT point{r.left + x, r.top + y};
+        return MonitorFromPoint(point, MONITOR_DEFAULTTONULL) && WindowFromPoint(point) == window &&
+               (!clip || PtVisible(clip, x, y));
+    });
+    if (clip)
+        ReleaseDC(window, clip);
+    return visible;
 }
 void Desktop::verify() {
     KillTimer(window, verifyTimer);
@@ -626,11 +604,10 @@ void Desktop::armClock() {
     KillTimer(window, clockTimer);
     using namespace std::chrono;
     const auto nowMs = duration_cast<milliseconds>(system_clock::now().time_since_epoch()).count();
-    auto delay = wakeDelay(nowMs, nextAlarm, !resting(), bool(plan.since),
-                           deferred && !guarded && !busy() && !verifying);
-    auto stamp = GetTickCount64();
-    if (deferred && !guarded && !busy() && !verifying && retryAfter > stamp)
-        delay = unsigned(retryAfter - stamp);
+    const auto stamp = GetTickCount64();
+    const auto retryMs = retryAfter > stamp ? unsigned(retryAfter - stamp) : 0u;
+    const auto delay = wakeDelay(nowMs, nextAlarm, !resting(), bool(plan.since),
+                                 deferred && !guarded && !busy() && !verifying, retryMs);
     if (delay)
         SetTimer(window, clockTimer, delay, nullptr);
 }

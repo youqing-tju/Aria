@@ -18,7 +18,7 @@ enum Timer : UINT_PTR {
     dockTimer,
     hintTimer
 };
-constexpr UINT trayMessage = WM_APP + 40, foregroundMessage = WM_APP + 41, revealMessage = WM_APP + 42;
+constexpr UINT trayMessage = WM_APP + 40, resumeMessage = WM_APP + 41, revealMessage = WM_APP + 42;
 constexpr UINT barMessage = WM_APP + 45;
 constexpr UINT accessMessage = WM_APP + 43;
 struct Menu;
@@ -46,7 +46,6 @@ class Desktop {
     bool initialized = false, dragWindow = false, guarded = false, highContrast = false;
     bool settingsWritable = true, systemMotion = true, raised = false, listening = false;
     bool painted = false, verifying = false, registered = false, positioning = false, locked = false;
-    ULONGLONG shellUntil = 0;
     ULONGLONG retryAfter = 0;
     bool blocked() const;
     bool visibleBanner();
@@ -167,11 +166,10 @@ class Desktop {
         ~Interaction() {
             if (--window.modalLevel == 0 && IsWindow(window.window)) {
                 window.resumeLayoutReload();
-                PostMessageW(window.window, foregroundMessage, 0, 0);
+                PostMessageW(window.window, resumeMessage, 0, 0);
             }
         }
     };
 };
 Display currentMonitor(HWND hwnd);
-bool fullscreen();
 } // namespace aria

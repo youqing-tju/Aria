@@ -46,6 +46,10 @@ void reminders() {
     VERIFY(wakeDelay(12456, {}, false, false, true) == 50);
     VERIFY(wakeDelay(12456, 400000, false, false, false) == 86400000);
     VERIFY(wakeDelay(59999, {}, true, false, false) == 30);
+    VERIFY(wakeDelay(12456, {}, false, false, true, 4000) == 4000);
+    VERIFY(wakeDelay(12456, 15, false, false, true, 4000) == 2584);
+    VERIFY(wakeDelay(12456, {}, true, true, true, 4000) == 564);
+    VERIFY(wakeDelay(12456, {}, false, false, false, 4000) == 0);
     pass("Single wake timer, active focus, tucked clock suspension, overdue and deferred events");
     TempFolder temp;
     Store first(temp.root), second(temp.root);

@@ -789,7 +789,7 @@ void Desktop::cancelGrab() {
     resumeLayoutReload();
     repaint();
     if (deferred)
-        PostMessageW(window, foregroundMessage, 0, 0);
+        PostMessageW(window, resumeMessage, 0, 0);
 }
 void Desktop::pointerUp(ui::Point p) {
     if (editor.active()) {
@@ -800,7 +800,7 @@ void Desktop::pointerUp(ui::Point p) {
                 ReleaseCapture();
             resumeLayoutReload();
             if (deferred)
-                PostMessageW(window, foregroundMessage, 0, 0);
+                PostMessageW(window, resumeMessage, 0, 0);
         }
         return;
     }

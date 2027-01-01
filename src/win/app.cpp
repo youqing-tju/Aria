@@ -11,41 +11,7 @@
 
 namespace aria {
 namespace {
-constexpr UINT_PTR geometryTimer = 100, fallbackTimer = 101;
-HWND observer = nullptr, watched = nullptr;
-HWINEVENTHOOK foregroundHook = nullptr, geometryHook = nullptr;
-void CALLBACK observe(HWINEVENTHOOK, DWORD event, HWND changed, LONG object, LONG, DWORD, DWORD) {
-    if (!observer)
-        return;
-    if (event == EVENT_SYSTEM_FOREGROUND)
-        PostMessageW(observer, foregroundMessage, 0, 0);
-    if (event == EVENT_OBJECT_LOCATIONCHANGE && changed == watched && object == OBJID_WINDOW)
-        SetTimer(observer, geometryTimer, 120, nullptr);
-}
-void watchBounds() {
-    auto current = GetForegroundWindow();
-    if (watched == current)
-        return;
-    if (geometryHook)
-        UnhookWinEvent(geometryHook);
-    geometryHook = nullptr;
-    watched = current;
-    if (!current)
-        return;
-    DWORD pid = 0;
-    auto thread = GetWindowThreadProcessId(current, &pid);
-    if (pid && thread && pid != GetCurrentProcessId()) {
-        auto hook = [&](DWORD targetThread) {
-            return SetWinEventHook(EVENT_OBJECT_LOCATIONCHANGE, EVENT_OBJECT_LOCATIONCHANGE, nullptr,
-                                   observe, pid, targetThread, WINEVENT_OUTOFCONTEXT);
-        };
-        geometryHook = hook(thread);
-        // Some hosts reject a foreign thread filter. Keep the fallback scoped to
-        // the foreground process. The callback still filters by HWND and object.
-        if (!geometryHook)
-            geometryHook = hook(0);
-    }
-}
+constexpr UINT_PTR fallbackTimer = 101;
 struct Runtime {
     ULONG_PTR gdiplus = 0;
     HRESULT apartment = RoInitialize(RO_INIT_SINGLETHREADED);
@@ -134,10 +100,6 @@ int Desktop::run(const std::wstring& className) {
     restorePlacement();
     initialized = true;
     WTSRegisterSessionNotification(window, NOTIFY_FOR_THIS_SESSION);
-    observer = window;
-    foregroundHook = SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, nullptr, observe, 0,
-                                     0, WINEVENT_OUTOFCONTEXT);
-    watchBounds();
     tray(true);
     setGuarded(blocked());
     if (!guarded) {
@@ -148,7 +110,7 @@ int Desktop::run(const std::wstring& className) {
     }
     if (!hint.empty())
         SetTimer(window, hintTimer, 7000, nullptr);
-    PostMessageW(window, foregroundMessage, 0, 0);
+    PostMessageW(window, resumeMessage, 0, 0);
     MSG msg{};
     bool running = true;
     while (running) {
@@ -174,11 +136,6 @@ int Desktop::run(const std::wstring& className) {
             DispatchMessageW(&msg);
         }
     }
-    observer = nullptr;
-    if (foregroundHook)
-        UnhookWinEvent(foregroundHook);
-    if (geometryHook)
-        UnhookWinEvent(geometryHook);
     if (watch != INVALID_HANDLE_VALUE)
         FindCloseChangeNotification(watch);
     if (IsWindow(window))
@@ -199,7 +156,7 @@ LRESULT CALLBACK Desktop::callback(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         return app->messageProc(msg, wp, lp);
     } catch (const std::exception& e) {
         // An external I/O failure must never steal focus over another app.
-        if (msg == WM_TIMER || msg == foregroundMessage || msg == weatherMessage || msg == WM_TIMECHANGE ||
+        if (msg == WM_TIMER || msg == resumeMessage || msg == weatherMessage || msg == WM_TIMECHANGE ||
             msg == WM_POWERBROADCAST) {
             app->message("Local update failed. Retrying shortly.");
             SetTimer(hwnd, clockTimer, 15000, nullptr);
@@ -217,7 +174,6 @@ LRESULT Desktop::messageProc(UINT msg, WPARAM wp, LPARAM lp) {
     if (msg == taskbarCreated && taskbarCreated) {
         tray(true);
         registered = false;
-        shellUntil = 0;
         SetTimer(window, dockTimer, 200, nullptr);
         return 0;
     }
@@ -227,10 +183,6 @@ LRESULT Desktop::messageProc(UINT msg, WPARAM wp, LPARAM lp) {
             return 0;
         if (wp == ABN_POSCHANGED && !positioning)
             SetTimer(window, dockTimer, 150, nullptr);
-        if (wp == ABN_FULLSCREENAPP) {
-            shellUntil = lp ? GetTickCount64() + 1200 : 0;
-            PostMessageW(window, foregroundMessage, 0, 0);
-        }
         return 0;
     case WM_WINDOWPOSCHANGED:
     case WM_ACTIVATE: {
@@ -316,7 +268,7 @@ LRESULT Desktop::messageProc(UINT msg, WPARAM wp, LPARAM lp) {
         dragWindow = false;
         resumeLayoutReload();
         savePosition(true);
-        PostMessageW(window, foregroundMessage, 0, 0);
+        PostMessageW(window, resumeMessage, 0, 0);
         return 0;
     case WM_DPICHANGED: {
         auto r = reinterpret_cast<RECT*>(lp);
@@ -441,14 +393,10 @@ LRESULT Desktop::messageProc(UINT msg, WPARAM wp, LPARAM lp) {
         if (!blocked())
             reveal();
         return 0;
-    case foregroundMessage: {
-        watchBounds();
-        bool was = guarded;
+    case resumeMessage:
         setGuarded(blocked());
-        if (was != guarded || deferred || !wp)
-            tick();
+        tick();
         return 0;
-    }
     case weatherMessage:
         if (auto w = weather.take()) {
             prefs.weather = std::move(*w);
@@ -470,10 +418,6 @@ LRESULT Desktop::messageProc(UINT msg, WPARAM wp, LPARAM lp) {
                 repaintTasks();
             break;
         }
-        case geometryTimer:
-            KillTimer(window, geometryTimer);
-            PostMessageW(window, foregroundMessage, 1, 0);
-            break;
         case clockTimer:
             tick();
             break;
@@ -524,7 +468,7 @@ LRESULT Desktop::messageProc(UINT msg, WPARAM wp, LPARAM lp) {
             setGuarded(true);
         } else if (wp == WTS_SESSION_UNLOCK || wp == WTS_CONSOLE_CONNECT || wp == WTS_REMOTE_CONNECT) {
             locked = false;
-            PostMessageW(window, foregroundMessage, 0, 0);
+            PostMessageW(window, resumeMessage, 0, 0);
         }
         return 0;
     case WM_QUERYENDSESSION:

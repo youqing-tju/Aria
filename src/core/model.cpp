@@ -236,9 +236,7 @@ void Plan::acknowledge(const std::vector<Task>& shown) {
             t.notice = Notice::consumed;
 }
 unsigned wakeDelay(std::int64_t nowMs, std::optional<Seconds> nextDue, bool visible, bool focus,
-                   bool deferredReady) {
-    if (deferredReady)
-        return 50;
+                   bool deferredReady, unsigned retryMs) {
     std::int64_t delay = 0;
     if (visible) {
         const std::int64_t interval = focus ? 1000 : 60000;
@@ -248,6 +246,12 @@ unsigned wakeDelay(std::int64_t nowMs, std::optional<Seconds> nextDue, bool visi
         const auto until = std::max<std::int64_t>(50, *nextDue * 1000 - nowMs + 40);
         if (!delay || until < delay)
             delay = until;
+    }
+    // A pending banner's backoff must never postpone a new start or a visible clock tick.
+    if (deferredReady) {
+        const auto retry = std::max(50u, retryMs);
+        if (!delay || retry < delay)
+            delay = retry;
     }
     return delay ? static_cast<unsigned>(std::clamp<std::int64_t>(delay, 30, 86400000)) : 0;
 }

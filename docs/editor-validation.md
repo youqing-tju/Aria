@@ -2,6 +2,8 @@
 
 This record covers the V1.x [editor](component-editor.md) through [9822c5f](https://github.com/youqing-tju/Aria/commit/9822c5fc06a7d59f2095af99172667dc04cc9171) on 2027-01-01 UTC. The comparison source was [b3d062f](https://github.com/youqing-tju/Aria/commit/b3d062f08e2d7aac6f368ec3551a2eeddbfef243), the eight-component editor on the same branch. All profiles and tasks were synthetic. These results cover one Linux worker and an isolated Wine desktop. Native Windows and game acceptance remain open.
 
+For the subsequent at-start policy and new deadline tests, see [reminder verification](reminder-validation.md).
+
 ## Results
 
 | Check | Observation |

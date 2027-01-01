@@ -1,17 +1,20 @@
 #include "ui/visibility.hpp"
 #include "core/store.hpp"
+#include <algorithm>
 #include <iostream>
 using namespace aria;
 int main() {
-    Area monitor{-2560, -280, 2560, 1440};
-    if (ui::coversDisplay({-2560, -280, 2560, 1380}, monitor, false) ||
-        ui::coversDisplay(monitor, monitor, true) || !ui::coversDisplay(monitor, monitor, false) ||
-        ui::coversDisplay({0, 0, 1920, 1080}, monitor, false))
-        return 4;
-    if (!ui::suppress(false, false, 1200, 1000) || ui::suppress(false, false, 1200, 1201) ||
-        !ui::suppress(true, false, 0, 2000) || !ui::suppress(false, true, 0, 2000))
-        return 5;
-    std::cout << "PASS Framed maximize, work area, borderless coverage, lock and shell transition\n";
+    for (int covered = 0; covered <= 6; ++covered) {
+        int point = 0;
+        bool visible = ui::sampleBanner([&](float x, float y) {
+            if (x <= 0 || x >= 1 || y <= 0 || y >= 1)
+                return false;
+            return point++ != covered;
+        });
+        if (visible != (covered == 6) || point != std::min(6, covered + 1))
+            return 4;
+    }
+    std::cout << "PASS All six banner samples required, each covered sample blocks delivery\n";
     auto t = *resolve("2026-12-28", 600);
     Plan p;
     p.add("Synthetic", "2026-12-28", 600, t - 30);

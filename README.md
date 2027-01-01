@@ -31,7 +31,7 @@ This is a cross-built preview. Native desktop behavior still needs a Windows run
 | Turn on weather | Click Set weather. Enter a city or explicitly allow a one-time Windows location reading. The weather menu shows the matched location and timestamps. |
 | Quit | Use the main menu or right-click the tray icon and choose Quit Aria. Closing stops live reminders. Tucking keeps them active. |
 
-A scheduled start can bring Aria out briefly without taking keyboard focus. Starts that occur together share a banner. Select it to see the group. Fullscreen activity delays the interruption. See [timing and recovery](docs/architecture.md) for sleep, timezone and restart rules.
+A scheduled start can bring Aria out briefly without taking keyboard focus. Starts that occur together share a banner. Select it to see the group. Aria attempts the same nonactivating reminder at the start time during fullscreen use. Games with exclusive presentation may prevent other windows from appearing. See [timing and recovery](docs/architecture.md) for sleep, timezone and restart rules.
 
 With Aria focused, use Tab or Shift+Tab to reach a control, Enter or Space to use it, and Delete on a task to request removal. Left and Right move between days. Ctrl+N adds a task, Ctrl+F toggles focus, Ctrl+H opens history, Ctrl+T tucks the widget and F10 opens the menu. Windows high contrast and reduced motion are respected. You can also turn on Reduce motion in Aria.
 

@@ -77,7 +77,7 @@ void check(const Plan& plan);
 std::optional<Seconds> dueAt(const Task& task);
 // Returns zero when the clock needs no timer. Due times use epoch seconds.
 unsigned wakeDelay(std::int64_t nowMs, std::optional<Seconds> nextDue, bool visible, bool focus,
-                   bool deferredReady);
+                   bool deferredReady, unsigned retryMs = 0);
 
 struct Area {
     int x = 0, y = 0, w = 0, h = 0;

@@ -156,7 +156,7 @@ void reminders() {
     VERIFY(p.get(firstTask.id).revision == 1);
     p = decodePlan(planJson(p));
     VERIFY(deliver(p, at, false).empty());
-    pass("On-time batch, durable fullscreen deferral, dedup after restart and clock rollback");
+    pass("On-time batch, durable pending starts, dedup after restart and clock rollback");
     Plan q;
     for (int n = 0; n < 4; ++n)
         q.add("Study", day, 600, at - 2);
