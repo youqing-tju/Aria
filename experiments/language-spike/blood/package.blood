@@ -1,0 +1,5 @@
+Package {
+    name: "ariapool"
+    entry: "ariapool.main"
+    toolchain: "0.0.30"
+}
