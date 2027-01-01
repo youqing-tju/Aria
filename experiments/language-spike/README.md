@@ -54,6 +54,17 @@ wineboot --init
 python3 experiments/language-spike/compare.py --wine wine64
 ```
 
+## End-to-end check
+
+After building the helpers, run the following commands from the repository root.
+
+```sh
+make build/ariactl build/preview
+python3 experiments/language-spike/integration.py
+```
+
+The [integration check](integration.py) creates three temporary profiles. It reads the pool geometry and slots, invokes each helper for a move and a south-edge resize, checks the returned style IDs, and submits the proposed boxes via the revisioned CLI. It retries a deliberately stale change after each step and checks that the winner survives. All three completed layouts matched the full sample preset, including the attached pager. Each generated six byte-identical SVGs against the shared scene fixture in English and Chinese, covering normal, editing and precision-lens states. This check never launches the desktop or reads a real profile.
+
 ## Measurements on 2027-01-01
 
 The Linux host was a shared Intel Xeon Platinum 8573C guest with a four-CPU quota and 16 GiB limit. The comparison process and its children ran on one logical CPU (`taskset -c 3`). Measurements include scheduler variation. All rows use the same input and stdout contract.
