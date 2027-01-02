@@ -136,7 +136,7 @@ INT_PTR CALLBACK editProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
         case FIELD_EARLIER:
         case FIELD_LATER: {
             auto current = field(w, FIELD_TIME);
-            auto t = local(now());
+            auto t = appTime(now());
             auto minute = current.empty() ? t.tm_hour * 60 + t.tm_min / 5 * 5 : parseTime(current);
             init(w, FIELD_TIME, hhmm(std::clamp(minute + (LOWORD(wp) == FIELD_LATER ? 5 : -5), 0, 1435)),
                  5);
@@ -232,7 +232,7 @@ INT_PTR CALLBACK historyProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
             if (plan.history.empty())
                 line(tr("Finished sessions will appear here."));
             for (auto i = plan.history.rbegin(); i != plan.history.rend(); ++i) {
-                auto t = local(i->start);
+                auto t = appTime(i->start);
                 line(dayAt(i->start) + "    " + hhmm(t.tm_hour * 60 + t.tm_min) + "        " +
                      elapsedText(i->end - i->start));
             }

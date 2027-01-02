@@ -62,32 +62,39 @@ void calendar() {
     for (auto s : {"24:00", "-1:00", "13:59", "08:01", "8:00", "12:00x", "12:60", "09 00"})
         fails([&] { parseTime(s); });
     pass("Calendar boundaries and strict five-minute input");
-#ifndef _WIN32
-    zone("America/New_York");
-    VERIFY(!resolve("2026-03-08", 150));
-    VERIFY(*resolve("2026-03-09", 0) - *resolve("2026-03-08", 0) == 23 * 3600);
-    VERIFY(*resolve("2026-11-02", 0) - *resolve("2026-11-01", 0) == 25 * 3600);
-    auto fold = *resolve("2026-11-01", 90);
-    VERIFY(local(fold).tm_isdst == 1 && local(fold + 3600).tm_isdst == 0);
-    Plan p;
-    fails([&] { p.add("Gap", "2026-03-08", 150, 1); });
-    auto pending = p.add("Gap edit", "2026-03-08", {}, 1);
-    Change completeGap;
-    completeGap.minute = 150;
-    completeGap.done = true;
-    fails([&] { p.edit(pending.id, pending.revision, completeGap, 1); });
-    VERIFY(!p.get(pending.id).done && !p.get(pending.id).minute);
-    p.add("Fold", "2026-11-01", 90, 1);
-    VERIFY(deliver(p, fold, false).size() == 1);
-    VERIFY(deliver(p, fold + 3600, false).empty());
-    zone("Asia/Shanghai");
-    VERIFY(dayAt(*resolve(day, 0) - 1) == nextDay(day, -1));
+    for (auto host : {"UTC0", "America/New_York", "Asia/Tokyo", "Pacific/Honolulu"}) {
+        zone(host);
+        VERIFY(dayAt(1704038399) == "2023-12-31");
+        VERIFY(dayAt(1704038400) == "2024-01-01");
+        VERIFY(resolve("2024-01-01", 0) == 1704038400);
+        VERIFY(appTime(1704038400).tm_hour == 0 && appTime(1704038400).tm_min == 0);
+        VERIFY(resolve("2026-03-09", 0) - resolve("2026-03-08", 0) == 86400);
+        VERIFY(resolve("2026-11-02", 0) - resolve("2026-11-01", 0) == 86400);
+        for (auto date : {"1971-01-01", "2000-02-29", "2026-03-08", "2026-11-01", "2100-03-01",
+                          "2400-02-29", "2999-12-31"}) {
+            for (int m = 0; m < 1440; m += 5) {
+                auto t = resolve(date, m);
+                auto local = appTime(t);
+                VERIFY(dayAt(t) == date && local.tm_hour * 60 + local.tm_min == m);
+            }
+        }
+        for (auto date : {"2026-03-08", "2026-11-01"}) {
+            const int minute = 150;
+            auto start = resolve(date, minute);
+            Plan p;
+            p.add("Civil time", date, minute, start - 70);
+            VERIFY(p.nextDue() == start && deliver(p, start - 1, false).empty());
+            VERIFY(deliver(p, start, false).size() == 1);
+            VERIFY(deliver(p, start + 3600, false).empty());
+        }
+    }
     zone("UTC0");
-    pass("DST gap rejection, first fold, no double reminder and local midnight");
-#endif
+    fails([] { appTime(INT64_MAX); });
+    fails([] { resolve("2026-02-29", 0); });
+    pass("Fixed Beijing days, leap centuries, host DST and single delivery across four host zones");
 }
 void model() {
-    const auto at = *resolve(day, 480);
+    const auto at = resolve(day, 480);
     Plan p;
     auto t = p.add("  Sketch  ", day, {}, at);
     VERIFY(validId(t.id) && t.title == "Sketch" && !t.minute && !t.done);
@@ -141,7 +148,7 @@ void model() {
     pass("Opt-in focus, restart, midnight, elapsed records and wall-clock rollback");
 }
 void reminders() {
-    const auto at = *resolve(day, 600);
+    const auto at = resolve(day, 600);
     Plan p;
     auto firstTask = p.add("One", day, 600, at - 60);
     p.add("Two", day, 600, at - 60);
@@ -184,7 +191,7 @@ void reminders() {
     VERIFY(deliver(q, at + 11, false).empty());
     pass("Delete, complete, reopen, unschedule, retitle and move while deferred");
     Plan night;
-    auto midnight = *resolve(day, 0);
+    auto midnight = resolve(day, 0);
     night.add("Yesterday", nextDay(day, -1), 1435, midnight - 3600);
     night.add("Today", day, 0, midnight - 3600);
     VERIFY(deliver(night, midnight + 60, false).size() == 2);

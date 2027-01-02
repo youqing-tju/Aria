@@ -21,7 +21,10 @@ bool safeText(std::string_view s, size_t maxScalars);
 std::string trimmed(const std::string& text);
 
 Seconds now();
-std::tm local(Seconds instant);
+// One calendar for the CLI, window, focus history and reminder scheduler.
+// Stored dates are wall times. Elapsed durations and wire timestamps remain UTC seconds.
+inline constexpr Seconds beijingOffset = 8 * 60 * 60;
+std::tm appTime(Seconds instant);
 std::string dayAt(Seconds instant);
 bool validDay(std::string_view day);
 std::string nextDay(const std::string& day, int offset);
@@ -29,8 +32,7 @@ std::string weekDate(const std::string& day);
 std::string hhmm(int minute);
 int parseTime(std::string_view text);
 std::string elapsedText(Seconds duration);
-// Floating civil time follows the system zone. On a fold use the first occurrence.
-std::optional<Seconds> resolve(const std::string& day, int minute);
+Seconds resolve(const std::string& day, int minute);
 int minuteAt(int y, int top, int bottom);
 int positionAt(int minute, int top, int bottom);
 

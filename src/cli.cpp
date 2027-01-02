@@ -27,7 +27,7 @@ ariactl [--data-dir PATH] COMMAND
   layout set global --rev N [--preset PRESET] [--slot KEY=VALUE]
   PRESET is academy, magic, clay or silver. A local slot also accepts inherit.
 
-Times are local, in five-minute increments. New tasks default to today's pool.
+Times use Beijing time (UTC+08:00), in five-minute increments. New tasks default to today's pool.
 Success and errors are UTF-8 JSON. See docs/commands.md for exit codes.
 )";
 class Options {

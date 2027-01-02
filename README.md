@@ -9,7 +9,7 @@ Start with the [isolated launch and native acceptance steps](docs/candidate.md).
 ## Run the Windows preview
 
 1. Extract the entire Windows x64 archive into a folder you can keep. Keep `assets` and `themes` beside `Aria.exe`.
-2. Open **Aria.exe** on a Windows 10 or 11 x64 desktop. A second launch brings back the same profile. The preview is unsigned. No installer, account, administrator privileges, browser engine or separate compiler runtime is required.
+2. Open **Aria.exe** on a Windows 10 or 11 x64 desktop. A second launch reveals the existing window across all profiles in the same Windows session. Quit it first to switch data folders. The preview is unsigned. No installer, account, administrator privileges, browser engine or separate compiler runtime is required.
 3. Select **+ Task** and type a title. Save it with a blank start time. Drag the new bubble toward the line and release when the time looks right.
 4. Drag the clock or an empty part of the illustrated header to move Aria. Pull it past a side edge or use the arrow button to tuck it. Click the small tab, the notification-area icon or launch the app again to bring it back.
 
@@ -30,6 +30,8 @@ This is a cross-built preview. Native desktop behavior still needs a Windows run
 | Rearrange the widget | Press F2 or choose Edit layout. Drag a component or one of its eight handles. Right-click for appearance and alignment. Choose Done to resume scheduling. See the [editor guide](docs/component-editor.md). |
 | Turn on weather | Click Set weather. Enter a city or explicitly allow a one-time Windows location reading. The weather menu shows the matched location and timestamps. |
 | Quit | Use the main menu or right-click the tray icon and choose Quit Aria. Closing stops live reminders. Tucking keeps them active. |
+
+This candidate uses Beijing time (UTC+08:00) for the clock, dates, reminders and CLI. Existing saved wall times stay the same. Their absolute deadlines can change if you used a different OS time zone before.
 
 A scheduled start can bring Aria out briefly without taking keyboard focus. Starts that occur together share a banner. Select it to see the group. Aria attempts the same nonactivating reminder at the start time during fullscreen use. Games with exclusive presentation may prevent other windows from appearing. See [timing and recovery](docs/architecture.md) for sleep, timezone and restart rules.
 

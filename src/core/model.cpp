@@ -102,12 +102,11 @@ void arm(Task& t, Seconds at, bool reactivated = false) {
     if (!t.minute)
         return;
     auto due = resolve(t.day, *t.minute);
-    require(due.has_value(), "That local time does not exist. Choose another time.");
     if (t.done)
         return;
     // A task placed in the current minute can ring immediately. Reopening an
     // already due item must never replay a reminder in that same minute.
-    if (*due > at || (!reactivated && at - *due < 60))
+    if (due > at || (!reactivated && at - due < 60))
         t.notice = Notice::armed;
 }
 auto findTask(std::vector<Task>& tasks, const std::string& id, int rev) {
@@ -195,14 +194,7 @@ Seconds Plan::elapsed(Seconds at) const {
 std::optional<Seconds> dueAt(const Task& t) {
     if (t.done || !t.minute || t.notice == Notice::consumed)
         return {};
-    auto due = resolve(t.day, *t.minute);
-    if (due)
-        return due;
-    // A zone change can move an existing time into a spring-forward gap.
-    for (int m = *t.minute + 5; m < 1440; m += 5)
-        if (auto valid = resolve(t.day, m))
-            return valid;
-    return resolve(nextDay(t.day, 1), 0);
+    return resolve(t.day, *t.minute);
 }
 std::optional<Seconds> Plan::nextDue() const {
     std::optional<Seconds> earliest;

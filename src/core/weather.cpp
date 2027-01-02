@@ -34,7 +34,7 @@ Reading parseReading(const Json& j) {
     return {static_cast<int>(std::round(temperature)), code, integer(j["time"])};
 }
 std::string stamp(Seconds instant, Seconds at) {
-    auto t = local(instant);
+    auto t = appTime(instant);
     return (dayAt(instant) == dayAt(at) ? "" : dayAt(instant).substr(5) + " ") +
            hhmm(t.tm_hour * 60 + t.tm_min);
 }

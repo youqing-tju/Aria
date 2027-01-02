@@ -1,6 +1,6 @@
 # Windows acceptance
 
-Use an interactive Windows 10 or 11 x64 desktop. Extract the complete preview folder. Keep your real schedule closed during checks and use the isolated profile below. The executable is unsigned. Use a machine on which local policy permits the preview. Run as a normal user.
+Use an interactive Windows 10 or 11 x64 desktop. Quit other Aria windows first. Only one widget can run in a session across all profiles. Extract the complete preview folder. Keep your real schedule closed during checks and use the isolated profile below. The executable is unsigned. Use a machine on which local policy permits the preview. Run as a normal user.
 
 Follow the [candidate verification protocol](candidate.md) for timed, fullscreen, attended return, display and docking trials.
 

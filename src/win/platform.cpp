@@ -638,7 +638,7 @@ void Desktop::tick() {
     }
     if (!resting()) {
         scheduleWeather();
-        if (plan.since && local(at).tm_sec != 0)
+        if (plan.since && appTime(at).tm_sec != 0)
             invalidateComponent(Component::focus, 5);
         else
             repaint();
@@ -730,7 +730,7 @@ std::optional<ui::Contrast> Desktop::contrastColors() const {
 }
 ui::View Desktop::view() const {
     auto at = now();
-    auto time = local(at);
+    auto time = appTime(at);
     ui::View v;
     v.editing = editor.active();
     if (v.editing) {

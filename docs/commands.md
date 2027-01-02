@@ -22,7 +22,7 @@ ariactl [--data-dir PATH] layout set COMPONENT --rev N [--box X,Y,W,H] [--preset
 ariactl [--data-dir PATH] layout set global --rev N [--preset academy|magic|clay|silver] [--slot KEY=VALUE]
 ```
 
-- Dates are floating local calendar days from 1971-01-01 through 2999-12-31. A new task defaults to today. Without `--day`, list returns all days, in day and time order with pool items at the end of each day.
+- Dates are Beijing calendar days (fixed UTC+08:00) from 1971-01-01 through 2999-12-31. A new task defaults to today. Without `--day`, list returns all days, in day and time order with pool items at the end of each day.
 - Start times run from 00:00 through 23:55, in five-minute increments. Omit a time when creating a pool task. `--at none` on edit clears the time without changing completion. No duration is required.
 - Titles contain 1 to 160 Unicode scalar values on one line. The application trims ordinary surrounding spaces and rejects invalid UTF-8, controls and certain invisible formatting characters. Unknown and duplicate options fail.
 - A task ID is an opaque string of 32 lowercase hexadecimal digits. It survives edits and moves. A task revision starts at 1. A real change increments it once. A no-op keeps both the task revision and plan serial.

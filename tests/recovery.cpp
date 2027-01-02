@@ -15,7 +15,7 @@ int main() {
             return 4;
     }
     std::cout << "PASS All six banner samples required, each covered sample blocks delivery\n";
-    auto t = *resolve("2026-12-28", 600);
+    auto t = resolve("2026-12-28", 600);
     Plan p;
     p.add("Synthetic", "2026-12-28", 600, t - 30);
     auto attempt = p.pending(t);

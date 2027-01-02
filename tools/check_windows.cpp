@@ -4,6 +4,7 @@
 #include <shellapi.h>
 #include <shellscalingapi.h>
 #include "core/store.hpp"
+#include "win/instance.hpp"
 #include "fixture.hpp"
 #include "locale/text.hpp"
 static std::wstring loc(const std::string& key) {
@@ -384,13 +385,13 @@ void occluded(const Folder& folder) {
     const Foreground observer(app);
     const aria::Store store(folder.profile);
     const auto at = aria::now();
-    const auto time = aria::local(at);
+    const auto time = aria::appTime(at);
     const int minute = time.tm_hour * 60 + time.tm_min / 5 * 5;
     const auto day = aria::dayAt(at);
     const auto due = aria::resolve(day, minute);
-    check(due && *due <= at, "Choose a valid local time");
+    check(due <= at, "Current Beijing minute resolved into the future");
     store.update([&](aria::Plan& p) {
-        p.add("VisibilityTrial", day, minute, *due - 1);
+        p.add("VisibilityTrial", day, minute, due - 1);
         check(p.pending(at).size() == 1, "Cannot prepare a pending start");
     });
     auto state = [&] {
@@ -454,10 +455,10 @@ void timed(const Folder& folder, bool fullscreen) {
     Interface ui(app);
     ui.waitFor(loc("New task"));
     const auto deadline = ((aria::now() + 30 + 299) / 300) * 300;
-    const auto local = aria::local(deadline);
+    const auto local = aria::appTime(deadline);
     const auto day = aria::dayAt(deadline);
     const int minute = local.tm_hour * 60 + local.tm_min;
-    check(aria::resolve(day, minute) == deadline, "Repeat outside a repeated local hour");
+    check(aria::resolve(day, minute) == deadline, "Beijing deadline did not round-trip");
     const auto at = aria::hhmm(minute);
     const auto args = L" --day " + aria::wide(day) + L" --at " + aria::wide(at);
     for (auto title : {L"Orchid", L"Marigold"})
@@ -741,10 +742,10 @@ void returnTrial(const Folder& folder) {
     check(reserved.right < original.right && windowRect(app.window).left == reserved.right,
           "No right reservation");
     auto due = ((aria::now() + 60 + 299) / 300) * 300;
-    auto t = aria::local(due);
+    auto t = aria::appTime(due);
     int minute = t.tm_hour * 60 + t.tm_min;
     auto day = aria::dayAt(due);
-    check(aria::resolve(day, minute) == due, "Avoid repeated clock hours");
+    check(aria::resolve(day, minute) == due, "Beijing deadline did not round-trip");
     auto at = aria::hhmm(minute);
     Child(folder, L"ariactl.exe",
           L"add --title ReturnTrial --day " + aria::wide(day) + L" --at " + aria::wide(at))
@@ -928,6 +929,7 @@ void run(const std::wstring& mode) {
     Apartment apartment;
     aria::chinese = PRIMARYLANGID(GetUserDefaultUILanguage()) == LANG_CHINESE;
     available();
+    check(!aria::runningWidget(), "Close the existing Aria window before running isolated checks");
     const bool quick = mode == L"--quick";
     Folder folder;
     if (mode == L"--editor")
@@ -989,6 +991,14 @@ void run(const std::wstring& mode) {
     ui.waitFor(loc("Show Aria"));
     Child(folder, L"Aria.exe", L"").exited();
     ui.waitFor(loc("Edit ") + L"Cloud rehearsal", loc(", completed"));
+    ui.press(loc("Tuck to the nearest side"));
+    ui.waitFor(loc("Show Aria"));
+    Folder other;
+    Child(other, L"Aria.exe", L"").exited();
+    ui.waitFor(loc("Edit ") + L"Cloud rehearsal", loc(", completed"));
+    check(app.owns() && aria::runningWidget() == app.window && fs::is_empty(other.profile),
+          "A second profile changed the running window or created files");
+    std::cout << "PASS Another profile revealed the original window and stayed empty.\n";
     std::cout
         << "PASS Focus, drag, edge action and second-launch reveal. No deadline tested in this mode.\n";
     app.close();

@@ -54,7 +54,7 @@ void reminders() {
     TempFolder temp;
     Store first(temp.root), second(temp.root);
     std::string day = "2031-11-05";
-    const auto at = *resolve(day, 540);
+    const auto at = resolve(day, 540);
     auto loaded = first.update([&](Plan& p) {
         p.add("Keep", day, 540, at - 2);
         p.add("Move", day, 540, at - 2);

@@ -2,7 +2,9 @@
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from itertools import count
+import datetime
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -26,6 +28,16 @@ def invoke(*args, code=0):
 
 
 with tempfile.TemporaryDirectory(prefix="aria-test-") as temp:
+    # Deliberately set a different zone only in the standalone CLI subprocess.
+    beijing = datetime.timezone(datetime.timedelta(hours=8))
+    for tz in ["Etc/GMT+12", "Pacific/Kiritimati", "America/New_York"]:
+        before = datetime.datetime.now(beijing).date().isoformat()
+        child = subprocess.run([binary, "--data-dir", Path(temp) / "zones", "add", "--title", "Time test"],
+                               check=True, text=True, timeout=10, capture_output=True, env=dict(os.environ, TZ=tz))
+        next(calls)
+        after = datetime.datetime.now(beijing).date().isoformat()
+        assert json.loads(child.stdout)["task"]["day"] in (before, after)
+    print("PASS CLI defaults to the Beijing calendar regardless of host zone")
     folder = Path(temp) / "Sample profile"
     assert not invoke("list")["tasks"]
     title = 'Draw a "map" & read \u2606 \U0001f308'

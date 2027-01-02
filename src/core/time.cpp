@@ -28,18 +28,20 @@ std::string dateText(int y, int m, int d) {
 Seconds now() {
     return static_cast<Seconds>(std::time(nullptr));
 }
-std::tm local(Seconds instant) {
+std::tm appTime(Seconds instant) {
+    // Never change TZ, the system clock, or the zone used by another thread.
+    require(instant >= 0 && instant <= 32503680000LL, "Invalid timestamp");
+    const std::time_t seconds = static_cast<std::time_t>(instant + beijingOffset);
     std::tm t{};
-    std::time_t seconds = static_cast<std::time_t>(instant);
 #ifdef _WIN32
-    require(localtime_s(&t, &seconds) == 0, "Invalid local time");
+    require(gmtime_s(&t, &seconds) == 0, "Invalid timestamp");
 #else
-    require(localtime_r(&seconds, &t) != nullptr, "Invalid local time");
+    require(gmtime_r(&seconds, &t) != nullptr, "Invalid timestamp");
 #endif
     return t;
 }
 std::string dayAt(Seconds instant) {
-    auto t = local(instant);
+    auto t = appTime(instant);
     return dateText(t.tm_year + 1900, t.tm_mon + 1, t.tm_mday);
 }
 bool validDay(std::string_view s) {
@@ -105,27 +107,16 @@ std::string elapsedText(Seconds duration) {
                   static_cast<int>(duration / 60 % 60), static_cast<int>(duration % 60));
     return s;
 }
-std::optional<Seconds> resolve(const std::string& day, int minute) {
+Seconds resolve(const std::string& day, int minute) {
     require(validDay(day) && minute >= 0 && minute < 1440, "Invalid local date or time");
-    std::optional<Seconds> result;
-    for (int dst : {0, 1, -1}) {
-        std::tm t{};
-        t.tm_year = std::stoi(day.substr(0, 4)) - 1900;
-        t.tm_mon = std::stoi(day.substr(5, 2)) - 1;
-        t.tm_mday = std::stoi(day.substr(8));
-        t.tm_hour = minute / 60;
-        t.tm_min = minute % 60;
-        t.tm_isdst = dst;
-        auto epoch = std::mktime(&t);
-        if (epoch < 0)
-            continue;
-        auto back = local(epoch);
-        if (dayAt(epoch) != day || back.tm_hour * 60 + back.tm_min != minute)
-            continue;
-        if (!result || epoch < *result)
-            result = epoch;
-    }
-    return result;
+    const int y = digits(std::string_view(day).substr(0, 4));
+    const int m = digits(std::string_view(day).substr(5, 2));
+    const int d = digits(std::string_view(day).substr(8));
+    auto leaps = [](int year) { return year / 4 - year / 100 + year / 400; };
+    Seconds days = (y - 1970) * 365 + leaps(y - 1) - leaps(1969) + d - 1;
+    for (int month = 1; month < m; ++month)
+        days += monthLength(y, month);
+    return days * 86400 + minute * 60 - beijingOffset;
 }
 int minuteAt(int y, int top, int bottom) {
     require(top < bottom, "Empty timeline");

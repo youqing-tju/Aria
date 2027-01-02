@@ -1,5 +1,6 @@
 #include "locale/text.hpp"
 #include "desktop.hpp"
+#include "instance.hpp"
 #include <commctrl.h>
 #include <wtsapi32.h>
 #include <gdiplus.h>
@@ -37,8 +38,33 @@ fs::path projectRoot() {
     return fs::path(file).parent_path();
 }
 struct Instance {
-    HANDLE lock = nullptr;
+    HANDLE lock = CreateMutexW(nullptr, FALSE, sessionMutex);
+    bool owner = false;
+    bool first() {
+        require(lock != nullptr, "Cannot start the window", Error::unavailable);
+        // The first process may still be loading its settings. Wait for its window
+        // or acquire the mutex if it exits before becoming ready.
+        const auto started = GetTickCount64();
+        for (;;) {
+            DWORD state = WaitForSingleObject(lock, 0);
+            if (state == WAIT_OBJECT_0 || state == WAIT_ABANDONED)
+                owner = true;
+            else
+                require(state == WAIT_TIMEOUT, "Cannot start the window", Error::unavailable);
+            if (HWND previous = runningWidget()) {
+                PostMessageW(previous, revealMessage, 0, 0);
+                return false;
+            }
+            if (owner)
+                return true;
+            if (GetTickCount64() - started >= 5000)
+                return false;
+            Sleep(30);
+        }
+    }
     ~Instance() {
+        if (owner)
+            ReleaseMutex(lock);
         if (lock)
             CloseHandle(lock);
     }
@@ -51,28 +77,18 @@ int launch() {
     LocalFree(args);
     require(options.empty() || (options.size() == 2 && options[0] == L"--data-dir" && !options[1].empty()),
             "Usage: Aria.exe [--data-dir PATH]");
-    auto root = options.empty() ? home() : fs::absolute(fs::path(options[1])).lexically_normal();
-    Store ensureFolder(root);
-    auto canonical = fs::weakly_canonical(root).wstring();
-    CharLowerBuffW(canonical.data(), DWORD(canonical.size()));
-    auto windowClass = L"Aria.Widget." + std::to_wstring(std::hash<std::wstring>{}(canonical));
     Instance instance;
-    instance.lock = CreateMutexW(nullptr, FALSE, (L"Local\\" + windowClass).c_str());
-    bool existing = GetLastError() == ERROR_ALREADY_EXISTS;
-    require(instance.lock != nullptr, "Cannot start the window", Error::unavailable);
-    if (existing) {
-        HWND previous = FindWindowW(windowClass.c_str(), nullptr);
-        if (previous)
-            PostMessageW(previous, revealMessage, 0, 0);
+    if (!instance.first())
         return 0;
-    }
+    // A second launch must not create a folder or change the active profile.
+    auto root = options.empty() ? home() : fs::absolute(fs::path(options[1])).lexically_normal();
     Runtime runtime;
     auto assets = projectRoot();
     for (auto name : {"academy", "magic", "clay", "silver", "friend1", "friend2", "friend3", "friend4"})
         require(fs::is_regular_file(assets / "assets" / (std::string(name) + ".png")),
                 "Missing artwork. Extract the complete Aria folder before launching.", Error::unavailable);
     Desktop desktop(root, assets);
-    return desktop.run(windowClass);
+    return desktop.run(widgetClass);
 }
 } // namespace
 
