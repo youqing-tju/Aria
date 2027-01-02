@@ -200,6 +200,16 @@ with tempfile.TemporaryDirectory(prefix="aria-test-") as temp:
     assert patch("timeline", 10, "--slot", "motion=inherit")["layout"] == expected
     assert invoke("layout", "show")["revision"] == 11 and plan.read_bytes() == plan_before
     print("PASS CLI global and local slot patches, inheritance, independent motion and stale writes")
+    edge = patch("clock", 11, "--box", "62.4,25.2,321.6,658.8")
+    assert edge["revision"] == 12 and invoke("layout", "show") == edge
+    assert patch("clock", 12, "--box", "62.4,25.2,321.6,658.8") == edge
+    fractional = Path(temp) / "fractional.json"
+    assert invoke("layout", "export", "--file", fractional) == edge
+    assert invoke("layout", "import", "--file", fractional, "--rev", "12") == edge
+    patch("clock", 12, "--box", "62.4,25.2,321.61,658.8", code=2)
+    patch("clock", 12, "--box", "62.4,25.2,321.6,658.81", code=2)
+    assert invoke("layout", "show") == edge and plan.read_bytes() == plan_before
+    print("PASS Fractional boxes at both edges round-trip and reject actual overflow")
     config_file.write_text("{", encoding="utf-8")
     invoke("layout", "show", code=5)
     assert config_file.read_text(encoding="utf-8") == "{"

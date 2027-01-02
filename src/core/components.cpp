@@ -26,8 +26,13 @@ Geometry constrain(Geometry d, Geometry b) {
             "Invalid component geometry");
     b.w = std::clamp(b.w, d.w * .45f, float(canvasWidth));
     b.h = std::clamp(b.h, d.h * .45f, float(canvasHeight));
-    b.x = std::clamp(b.x, 0.f, canvasWidth - b.w);
-    b.y = std::clamp(b.y, 0.f, canvasHeight - b.h);
+    // Compare the far edge in canvas precision. Subtracting a fractional width from
+    // the limit can round below a valid origin (for example 384 - 321.6 vs 62.4).
+    auto fit = [](float start, float length, float limit) {
+        return start + length > limit ? limit - length : std::max(0.f, start);
+    };
+    b.x = fit(b.x, b.w, canvasWidth);
+    b.y = fit(b.y, b.h, canvasHeight);
     return b;
 }
 Geometry checkedBox(const Json& value, Geometry base) {

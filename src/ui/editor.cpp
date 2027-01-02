@@ -39,7 +39,8 @@ void transformAxis(float& start, float& length, float delta, int edge, bool move
     // Constrain the moving edge only. Clamping an oversized rectangle after a resize
     // would also translate the opposite edge and make the component jump.
     float low = move || edge < 0 ? -start : minimum - length;
-    float high = move || edge > 0 ? limit - length - start : length - minimum;
+    const float room = std::max(0.f, limit - (start + length));
+    float high = move || edge > 0 ? room : length - minimum;
     delta = std::clamp(delta, low, high);
     if (layout) {
         float distance = 4.001f;
@@ -78,10 +79,17 @@ void transformAxis(float& start, float& length, float delta, int edge, bool move
         }
         delta = snapped;
     }
-    if (move || edge < 0)
+    if (move || edge > 0) {
+        // At the limit, solve for the changing coordinate directly. Adding a rounded
+        // delta can stop one float short and cause a second release to save again.
+        float& value = move ? start : length;
+        const float maximum = limit - (move ? length : start);
+        if (delta != 0)
+            value = delta == high ? maximum : std::min(maximum, value + delta);
+    } else {
         start += delta;
-    if (!move)
-        length += edge * delta;
+        length -= delta;
+    }
 }
 void remember(std::vector<Components>& stack, const Components& snapshot) {
     if (stack.size() >= 30)

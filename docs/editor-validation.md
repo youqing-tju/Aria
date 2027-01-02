@@ -1,10 +1,32 @@
 # Component editor verification
 
-This record covers the V1.x [editor](component-editor.md) through [9822c5f](https://github.com/youqing-tju/Aria/commit/9822c5fc06a7d59f2095af99172667dc04cc9171) on 2027-01-01 UTC. The comparison source was [b3d062f](https://github.com/youqing-tju/Aria/commit/b3d062f08e2d7aac6f368ec3551a2eeddbfef243), the eight-component editor on the same branch. All profiles and tasks were synthetic. These results cover one Linux worker and an isolated Wine desktop. Native Windows and game acceptance remain open.
+## Fractional canvas edges
+
+On 2027-01-02 UTC, the [reminder build](https://github.com/youqing-tju/Aria/commit/7af14d1789aeae37c976b5d27910ce69f38e35e9) reproduced two related failures. At 120 DPI the editor changed a clock's fixed left edge from 62.4000015259 to 62.3999938965 when its right edge reached the canvas. The CLI rejected a valid box with x 62.4 and width 321.6. Subtracting the rounded width from 384 produced a smaller origin. The shared bounds check now compares the far edge at the canvas's floating-point precision. A saturated drag solves directly for the changing coordinate. This preserves the stored anchor and avoids an extra revision on repeated release.
+
+| Check after the fix | Result |
+| --- | --- |
+| Portable and sanitized suites | Each passed 151,420 assertions (87,732 core, 16,476 component and 47,212 editor), the recovery executable and 173 CLI invocations. The Win64 Cppcheck pass produced no diagnostics. |
+| Geometry | The checked-in tests cover the 100%, 125%, 150%, 175% and 200% coordinate conversions, all 17 component keys, repeated moves and resizes, the eight handles and exact fixed origins. A separate 250,000-box stress run observed no anchor changes, undershoots, repeat drift or overflow when expanding southeast and moving to the lower right. |
+| CLI | Setting `62.4,25.2,321.6,658.8` reached both edges. Save, export, import and identical update preserved the layout and revision. Increasing either dimension by 0.01 returned code 2. The PE CLI also rejected a stale write with code 3 and kept the same layout file bytes after all rejections. |
+| Windows cross-build | AMD64 PE inspection passed. Aria.exe was 1,543,168 bytes with SHA-256 `eea3ae62070d1f0edd0dec3cade52d2148b297b080a129db008670219dc681f4`. |
+| Wine 10 | `--editor` passed at both 96 and 120 DPI. A second drag beyond the edge kept revision 2. Undo, Redo, cancellation, CLI conflict handling, normal task drops, import and restart passed. The 120 DPI quick and single-display checks passed. Cross-display motion was skipped. |
+| Separate pointer trial | A real 480 × 855 Wine window received X11 pointer and keyboard input. The clock origin stayed exactly equal before and after resizing. Move, resize, repeat release, Undo, Redo and exit produced revisions 1, 2, 2, 3, 4 and 4. |
+| Compatibility | With the C++ adapter rebuilt, all 1,677 host and 177 Wine helper invocations passed. All three helpers retained matching preset output and six shared-renderer scenes. Earlier performance samples belong to the revisions stated in their respective reports. |
+
+### Native acceptance still required
+
+1. Use an isolated profile on Windows 10 or 11. At 125%, run `Diagnostics\AriaCheck.exe --editor`. Confirm that the second edge release keeps revision 2. Repeat at 100%, 150%, 175% and 200%, then move between monitors at different scales.
+2. Press F2, disable snapping with G and move the clock from logical (72, 30) to (122, 50). Save the box from `ariactl layout show`. Drag its lower-right handle past the right edge. The stored x and y must remain identical. Drag the right handle outward a second time, check for no new revision, undo and redo, then restart and try a normal task drop.
+3. Under [the same CLI profile](component-editor.md#people-and-assistants), test the fractional coordinates above and a Unicode export path. Run `--dock` in Explorer and verify work-area reservation and restoration. The earlier Wine AppBar check failed. Follow the [at-start reminder checks](reminder-validation.md) separately in actual games with visual and input observations.
+
+## Earlier editor measurements
+
+The following comparison covers the V1.x [editor](component-editor.md) through [9822c5f](https://github.com/youqing-tju/Aria/commit/9822c5fc06a7d59f2095af99172667dc04cc9171) on 2027-01-01 UTC. The comparison source was [b3d062f](https://github.com/youqing-tju/Aria/commit/b3d062f08e2d7aac6f368ec3551a2eeddbfef243), the eight-component editor on the same branch. All profiles and tasks were synthetic. These results cover one Linux worker and an isolated Wine desktop. Native Windows and game acceptance remain open.
 
 For the subsequent at-start policy and new deadline tests, see [reminder verification](reminder-validation.md).
 
-## Results
+### Results
 
 | Check | Observation |
 | --- | --- |

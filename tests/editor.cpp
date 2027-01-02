@@ -57,16 +57,40 @@ void geometry() {
                 Point delta{offset(rng), offset(rng)};
                 auto b = transformBox(id, a, handle, delta, n % 2 ? &layout : nullptr);
                 VERIFY(b == constrainGeometry(id, b));
-                VERIFY((left || near(a.x, b.x)) && (right || near(a.x + a.w, b.x + b.w)) &&
-                       (top || near(a.y, b.y)) && (bottom || near(a.y + a.h, b.y + b.h)));
+                VERIFY((left || a.x == b.x) && (right || near(a.x + a.w, b.x + b.w)) &&
+                       (top || a.y == b.y) && (bottom || near(a.y + a.h, b.y + b.h)));
                 auto move = transformBox(id, a, Handle::move, delta, n % 2 ? &layout : nullptr);
                 VERIFY(move == constrainGeometry(id, move) && move.w == a.w && move.h == a.h);
+                if (handle == Handle::se) {
+                    const Point beyond{500, 900};
+                    auto corner = transformBox(id, a, handle, beyond);
+                    VERIFY(corner.x == a.x && corner.y == a.y && corner.x + corner.w == width &&
+                           corner.y + corner.h == height);
+                    VERIFY(transformBox(id, corner, handle, beyond) == corner);
+                    auto end = transformBox(id, a, Handle::move, beyond);
+                    VERIFY(end.w == a.w && end.h == a.h && end.x + end.w == width &&
+                           end.y + end.h == height && transformBox(id, end, Handle::move, beyond) == end);
+                }
             }
         }
         for (int j = 0; j < 6; ++j) {
             auto box = alignBox(base, static_cast<Alignment>(j));
             VERIFY(box == constrainGeometry(id, box) && base.w == box.w && base.h == box.h);
         }
+    }
+    // At fractional DPI the persisted left or top can differ from an integer by a fraction
+    // of a pixel. Expanding to a canvas edge must keep those exact saved origins.
+    for (float dpi : {96.f, 120.f, 144.f, 168.f, 192.f}) {
+        auto point = [dpi](float value) { return std::lround(value * dpi / 96.f) * 96.f / dpi; };
+        auto start = transformBox(Component::clock, defaultGeometry(Component::clock), Handle::move,
+                                  {point(122) - point(72), point(50) - point(30)});
+        auto full = transformBox(Component::clock, start, Handle::se, {500, 900});
+        VERIFY(full.x == start.x && full.y == start.y);
+        VERIFY(full.x + full.w == width && full.y + full.h == height);
+        VERIFY(transformBox(Component::clock, full, Handle::se, {100, 100}) == full);
+        Components saved;
+        saved.place(Component::clock, full);
+        VERIFY(saved[Component::clock].box == full && Components::decode(saved.json()) == saved);
     }
     auto b = defaultGeometry(Component::clock);
     Guides guides;

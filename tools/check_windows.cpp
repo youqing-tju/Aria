@@ -858,6 +858,12 @@ void editorTrial(const Folder& folder) {
     auto r = resized[Component::clock].box;
     check(r.x == b.x && r.y == b.y && std::abs(r.x + r.w - 384) < .01 && r.h > b.h,
           "Resizing past the window moved the anchored corner");
+    app.pointer(WM_LBUTTONDOWN, r.x + r.w - 4, r.y + r.h / 2);
+    app.pointer(WM_MOUSEMOVE, 440, r.y + r.h / 2);
+    app.pointer(WM_LBUTTONUP, 440, r.y + r.h / 2);
+    check(revision(2) == resized, "A second drag beyond the same edge wrote another revision");
+    std::cout << "PASS Fixed origin and repeated edge release at DPI " << GetDpiForWindow(app.window)
+              << ", revision 2." << std::endl;
     ui.press(loc("Undo layout change"));
     check(revision(3) == moved, "Undo did not restore the move");
     ui.press(loc("Redo layout change"));
